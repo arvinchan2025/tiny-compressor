@@ -180,18 +180,18 @@ const nextConfig = {
   compress: true,
 
   // 重写规则
-  async rewrites() {
-    return [
-      {
-        source: '/sitemap.xml',
-        destination: '/api/sitemap'
-      },
-      {
-        source: '/robots.txt',
-        destination: '/api/robots'
-      }
-    ];
-  },
+  // async rewrites() {
+  //   return [
+  //     {
+  //       source: '/sitemap.xml',
+  //       destination: '/api/sitemap'
+  //     },
+  //     {
+  //       source: '/robots.txt',
+  //       destination: '/api/robots'
+  //     }
+  //   ];
+  // },
 
   // 头部配置
   async headers() {

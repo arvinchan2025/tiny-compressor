@@ -1,0 +1,38 @@
+# TinyCompressor
+
+> TinyCompressor currently provides browser-based image, PDF, and video processing tools. Image format conversion pages are present in the application and are connected to the browser conversion pipeline, but are not listed as working tools until browser-level output verification is complete. HEIC decoding is not currently supported.
+
+TinyCompressor's public website is https://tinycompressor.com. English pages use the root URL without an `/en` prefix. Other supported languages use locale prefixes.
+
+## Main pages
+
+- [Home](https://tinycompressor.com/)
+- [Image and file compressors](https://tinycompressor.com/compressor)
+- [Privacy policy](https://tinycompressor.com/privacy)
+- [Terms of service](https://tinycompressor.com/terms)
+- [XML sitemap](https://tinycompressor.com/sitemap.xml): discoverable public URLs and language alternates.
+
+## Image compression tools
+
+- [AVIF compressor](https://tinycompressor.com/compressor/compress-avif)
+- [JPEG compressor](https://tinycompressor.com/compressor/compress-jpeg)
+- [PNG compressor](https://tinycompressor.com/compressor/compress-png)
+- [WebP compressor](https://tinycompressor.com/compressor/compress-webp)
+
+## Document and video tools
+
+- [PDF compressor](https://tinycompressor.com/compressor/compress-pdf)
+- [Video compressor](https://tinycompressor.com/compressor/compress-video)
+
+## Product and content guidance
+
+- Use each tool page as the authoritative source for its current supported inputs, options, limitations, and instructions. Do not infer support for additional formats from the tool's name.
+- The BMP and GIF compressor routes are not listed as indexable tools because their current processing implementations need review. The GIF route does not demonstrate animated-frame preservation or a GIF-specific encoder. The converter routes are also excluded from indexing for now: the active handler has been connected to the shared browser conversion pipeline, but each source/target pair still requires browser-level verification of its actual output MIME type. HEIC-to-JPG remains unsupported because no HEIC decoder is bundled. Do not describe these routes as verified working converters until those checks pass.
+- Do not assume a specific compression ratio, processing time, maximum file size, or output quality; results depend on the input file and tool settings.
+- For privacy and data-handling questions, refer to the [Privacy policy](https://tinycompressor.com/privacy). Do not generalize one tool's processing behavior to every tool.
+- Prefer the English URLs above as canonical references. Localized versions are available through the site's language-prefixed routes and are listed in the XML sitemap.
+
+## Technical discovery
+
+- [robots.txt](https://tinycompressor.com/robots.txt): crawler preferences.
+- [sitemap.xml](https://tinycompressor.com/sitemap.xml): public page inventory and language alternates.

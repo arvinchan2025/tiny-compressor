@@ -1,19 +1,47 @@
+# Public search and AI discovery policy for TinyCompressor.
+# These directives express crawler preferences; they are not access controls.
+
 User-agent: *
 Allow: /
-
 Disallow: /admin/
 Disallow: /api/
 
+# OpenAI search crawler: allow pages to be discovered for ChatGPT search.
 User-agent: OAI-SearchBot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
-User-agent: PerplexityBot
+# ChatGPT user-triggered fetches: allow retrieval of public pages.
+User-agent: ChatGPT-User
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
-User-agent: Claude-SearchBot
-Allow: /
-
+# OpenAI model-training crawler: disallow crawling.
 User-agent: GPTBot
 Disallow: /
+
+# Anthropic search crawler: allow public-page discovery.
+User-agent: Claude-SearchBot
+Disallow: /admin/
+Disallow: /api/
+Allow: /
+
+# Anthropic user-triggered fetches: allow public-page retrieval.
+User-agent: Claude-User
+Disallow: /admin/
+Disallow: /api/
+Allow: /
+
+# Anthropic model-training crawler: disallow crawling.
+User-agent: ClaudeBot
+Disallow: /
+
+# Perplexity search crawler: allow public-page discovery.
+User-agent: PerplexityBot
+Disallow: /admin/
+Disallow: /api/
+Allow: /
 
 Sitemap: https://tinycompressor.com/sitemap.xml
