@@ -11,7 +11,6 @@
 
 import React from 'react';
 import StandardContainer from '@/components/ui/StandardContainer';
-import GradientMesh from '@/components/ui/GradientMesh';
 import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 import {getLocalizedPath, type Locale} from "@/lib/i18n";
 import DirectCompressEntry from './DirectCompressEntry';
@@ -25,8 +24,6 @@ export default function HeroSection({
 }) {
   return (
     <section className="relative overflow-hidden bg-canvas dark:bg-gray-950">
-      <GradientMesh />
-
       <StandardContainer variant="content" size="xl" center className="relative z-10">
         <div className="text-center pt-20 pb-16">
           {/* Main Headline - 关键内容优先渲染 */}
@@ -44,13 +41,13 @@ export default function HeroSection({
           <div className="mb-16 flex flex-wrap justify-center gap-4">
             <a
               href={getLocalizedPath('/compressor', locale)}
-              className="btn-pill-primary"
+              className="btn-brand-primary"
             >
               {translator.t('hero.quickActions.compressFiles')}
             </a>
             <a
               href={getLocalizedPath('/converter', locale)}
-              className="btn-pill-secondary"
+              className="btn-brand-outline"
             >
               {translator.t('hero.quickActions.convertFormats')}
             </a>
@@ -92,7 +89,7 @@ export default function HeroSection({
 
               return stats.map((stat, index) => (
                 <div key={index} className="card-surface p-6 text-center">
-                  <div className="mb-2 text-3xl font-light tabular-nums text-ink dark:text-white">
+                  <div className="mb-2 text-2xl font-bold tabular-nums text-ink dark:text-white">
                     {stat['number']}
                   </div>
                   <div className="text-sm text-ink-mute dark:text-gray-400">

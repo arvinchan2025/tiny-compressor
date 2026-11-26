@@ -141,7 +141,7 @@ export default function DirectCompressEntry({
           className={`cursor-pointer rounded-surface border border-dashed p-8 text-center transition-colors duration-300 ${
             isDragging
               ? 'border-brand bg-brand/5 dark:bg-brand/10'
-              : 'border-hairline-input bg-canvas/80 hover:border-brand/60 dark:bg-gray-900/60'
+              : 'border-hairline-input bg-canvas/80 hover:border-brand/60 dark:border-gray-700 dark:bg-gray-900/60'
           }`}
         >
           <input
@@ -159,7 +159,7 @@ export default function DirectCompressEntry({
           <p className="text-body-md mb-4 text-ink-mute dark:text-gray-400">
             {text.dropzoneSubtitle}
           </p>
-          <span className="btn-pill-primary">
+          <span className="btn-brand-primary">
             {isBridging ? text.emptyStateTitle : text.browse}
           </span>
         </div>
@@ -167,7 +167,7 @@ export default function DirectCompressEntry({
         /* No-JS / SSR fallback: static link to the compress page. */
         <a
           href={href}
-          className="block rounded-surface border border-dashed border-hairline-input bg-canvas/80 p-8 text-center transition-colors duration-300 hover:border-brand/60 dark:bg-gray-900/60"
+          className="block rounded-surface border border-dashed border-hairline-input bg-canvas/80 p-8 text-center transition-colors duration-300 hover:border-brand/60 dark:border-gray-700 dark:bg-gray-900/60"
         >
           <div className="mb-3 text-4xl">🖼️</div>
           <p className="mb-1 text-lg font-normal text-ink dark:text-white">
@@ -176,7 +176,7 @@ export default function DirectCompressEntry({
           <p className="text-body-md mb-4 text-ink-mute dark:text-gray-400">
             {text.dropzoneSubtitle}
           </p>
-          <span className="btn-pill-primary">
+          <span className="btn-brand-primary">
             {text.browse}
           </span>
         </a>

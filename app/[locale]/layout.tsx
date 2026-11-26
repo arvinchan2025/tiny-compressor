@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
-import { Inter } from 'next/font/google';
+import { IBM_Plex_Sans } from 'next/font/google';
 import Script from 'next/script';
 
 import '@/app/globals.css';
@@ -18,19 +18,13 @@ import {
 import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
 import { SITE_URL } from '@/lib/seo/seo-url';
 
-const inter = Inter({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
   display: 'swap',
   preload: true,
-  variable: '--font-inter',
-  fallback: [
-    'system-ui',
-    '-apple-system',
-    'BlinkMacSystemFont',
-    'Segoe UI',
-    'Roboto',
-    'sans-serif',
-  ],
+  variable: '--font-ibm-plex-sans',
+  weight: ['400', '500', '600', '700'],
+  fallback: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
   adjustFontFallback: true,
 });
 
@@ -190,7 +184,7 @@ export default function LocaleLayout({
     <html
       lang={locale}
       dir={langInfo.direction}
-      className={inter.variable}
+      className={ibmPlexSans.variable}
       suppressHydrationWarning
     >
       <head>
@@ -264,7 +258,7 @@ export default function LocaleLayout({
         />
       </head>
 
-      <body className={inter.className} suppressHydrationWarning>
+      <body className={ibmPlexSans.className} suppressHydrationWarning>
         <ClientProviders>
             {children}
           <PerformanceMonitor />
