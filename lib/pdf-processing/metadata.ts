@@ -19,14 +19,6 @@ export async function getPdfMetadata(file: File): Promise<PdfMetadata> {
       return { ...EMPTY_METADATA };
     }
 
-    const { SafePdfProcessor } = await import('./safe-pdf-processor');
-    const processor = SafePdfProcessor.getInstance();
-    const envCheck = processor.validateEnvironment();
-
-    if (!envCheck.supported) {
-      throw new Error(envCheck.reason || 'PDF processing is not supported.');
-    }
-
     const { PDFDocument } = await loadPdfLib();
     const pdfDoc = await PDFDocument.load(await file.arrayBuffer());
     const pages = pdfDoc.getPages();
