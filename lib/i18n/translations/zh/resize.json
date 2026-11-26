@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "图片调整大小 - 在线免费调整图片尺寸",
+    "description": "使用我们免费的图片调整工具在线调整图片尺寸。设置最长边的最大尺寸，同时保持宽高比。快速、安全且易于使用。",
+    "keywords": "图片调整大小, 调整图片尺寸, 在线调整图片尺寸, 最长边, 免费图片调整工具"
+  },
+  "hero": {
+    "title": "图片调整工具",
+    "description": "在保持宽高比的同时将图片调整为最大尺寸。免费、快速，且在浏览器本地完成。",
+    "subtitle": "使用我们免费的图片调整工具在线调整图片尺寸。设置最长边的最大尺寸，同时保持宽高比。",
+    "badge": "调整工具"
+  },
+  "operation": {
+    "upload": {
+      "title": "将图片拖放到此处，或点击选择",
+      "subtitle": "支持 {formats} — 在浏览器本地处理",
+      "selectFiles": "选择文件"
+    },
+    "settings": {
+      "title": "调整设置",
+      "description": "设置图片最长边的最大尺寸。",
+      "maxDimension": "最大尺寸（最长边）",
+      "maxDimensionDesc": "图片的最长边将调整为该像素值。短边将按比例缩放以保持宽高比。",
+      "unit": "px"
+    },
+    "emptyState": {
+      "title": "未选择图片",
+      "description": "选择一张图片以开始调整大小"
+    },
+    "validation": {
+      "invalidImage": "请选择有效的图片文件",
+      "maxDimensionRequired": "请输入最大尺寸",
+      "maxDimensionRange": "最大尺寸必须在 {min} 到 {max} 像素之间"
+    },
+    "results": {
+      "title": "调整完成！🎉",
+      "subtitle": "您的图片已成功调整大小",
+      "original": "原图",
+      "resized": "调整后",
+      "originalDimensions": "原图：{width}×{height}",
+      "newDimensions": "新尺寸：{width}×{height}",
+      "download": "下载",
+      "resizeMore": "继续调整",
+      "reset": "重置"
+    },
+    "actions": {
+      "resize": "立即调整",
+      "cancel": "取消",
+      "reset": "重置"
+    },
+    "error": {
+      "title": "错误",
+      "unknownError": "未知错误",
+      "processingFailed": "处理 {fileName} 失败",
+      "resizeFailed": "调整大小失败"
+    },
+    "status": {
+      "starting": "正在开始调整...",
+      "processing": "正在调整... {progress}%",
+      "completed": "调整完成！"
+    }
+  }
+}

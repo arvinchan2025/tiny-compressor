@@ -1,8 +1,16 @@
-
 import type {
   ImageFile,
   ConversionResult,
-} from '@/types/image';
+} from './types';
+
+import { checkDimensions } from './dimension-guard';
+import { assertSafeToProcess } from './safe-processing';
+
+interface ConversionSettings {
+  quality: number;
+  keepMetadata: boolean;
+  optimizationLevel: number;
+}
 
 const FORMAT_MIME_TYPES: Record<string, string> = {
   jpg: 'image/jpeg',
@@ -57,12 +65,16 @@ function createCanvasBlob(
 }
 
 /**
- * Convert image format without compression settings.
+ * 共享 canvas 转换管线。
+ *
+ * 输出与 convert-image.ts（统一入口）一致的 ConversionResult，
+ * 供需要 canvas 解码/编码语义的调用方使用。
  */
 export async function convertImage(
   imageFile: ImageFile,
   sourceFormat: string,
   targetFormat: string,
+  options: Partial<ConversionSettings> = {},
 ): Promise<ConversionResult> {
   const startTime = Date.now();
 
@@ -78,20 +90,34 @@ export async function convertImage(
   const mimeType = getMimeType(target);
 
   // Canvas conversion does not preserve GIF animation.
-  if (
-    imageFile.type === 'image/gif' ||
-    imageFile.file.type === 'image/gif'
-  ) {
+  if (imageFile.type === 'image/gif') {
     throw new Error(
       'Animated GIF conversion is not supported. ' +
-      'Converting GIF through Canvas would lose animation.',
+        'Converting GIF through Canvas would lose animation.',
     );
   }
 
   let bitmap: ImageBitmap | null = null;
 
   try {
-    bitmap = await createImageBitmap(imageFile.file);
+    // A3 (R-15): reject over-limit images BEFORE decoding. This is UNCONDITIONAL:
+    // when `imageFile.metadata` is present it is validated directly; when absent,
+    // `assertSafeToProcess` reads dimensions from the file HEADER via
+    // `readHeaderDimensions` (pure byte parsing — NO decode API is invoked) and
+    // rejects over-limit or undeterminable inputs. Either way the browser NEVER
+    // starts a full `createImageBitmap` decode for an over-limit image.
+    // NOTE: `getImageMetadata` (image-file.ts) DOES decode via `Image.onload`
+    // and is NOT used by the pre-decode gate.
+    const safeMetadata = await assertSafeToProcess(imageFile);
+    if (!imageFile.metadata) {
+      imageFile.metadata = safeMetadata;
+    }
+
+    bitmap = await createImageBitmap(imageFile.data);
+
+    // A3 (R-15): second guard on the actual decoded dimensions, before the
+    // full-size destination canvas (and its pixel buffer) is allocated.
+    checkDimensions(bitmap.width, bitmap.height, imageFile.name);
 
     const canvas = document.createElement('canvas');
 
@@ -128,12 +154,34 @@ export async function convertImage(
         lastModified: Date.now(),
       },
     );
+
     return {
-      originalFile: imageFile,
-      convertedFile,
-      fromFormat: source,
-      toFormat: target,
+      id: imageFile.id,
+      originalFile: {
+        name: imageFile.name,
+        size: imageFile.size,
+        type: imageFile.type,
+      },
+      convertedFile: {
+        name: filename,
+        size: convertedFile.size,
+        type: convertedFile.type,
+        data: convertedFile,
+      },
+      originalSize: imageFile.size,
+      convertedSize: convertedFile.size,
+      conversionRatio:
+        imageFile.size > 0
+          ? 1 - convertedFile.size / imageFile.size
+          : 0,
       processingTime: Date.now() - startTime,
+      settings: {
+        sourceFormat: source,
+        targetFormat: target,
+        quality: options.quality ?? 80,
+        keepMetadata: options.keepMetadata ?? false,
+        optimizationLevel: options.optimizationLevel ?? 9,
+      },
     };
   } catch (error) {
     throw new Error(

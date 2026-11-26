@@ -25,7 +25,7 @@ export async function loadModuleTranslations(locale: Locale, moduleName: Transla
 
     if (translationCache.size >= MAX_CACHE_SIZE) {
       const firstKey = translationCache.keys().next().value
-      translationCache.delete(firstKey)
+      if (firstKey !== undefined) translationCache.delete(firstKey)
     }
     translationCache.set(cacheKey, translations.default)
     return translations.default

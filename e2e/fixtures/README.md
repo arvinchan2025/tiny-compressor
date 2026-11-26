@@ -23,6 +23,10 @@
    - 建议大小: 500KB - 2MB
    - 建议尺寸: 1000x1000 或更大
 
+4. **test-image.avif** - AVIF格式测试图片（可选，用于 compress-avif 测试）
+   - AVIF 编码依赖浏览器能力，无法用 ImageMagick 简单生成时，可在支持 AVIF 的浏览器/工具中转出
+   - 若缺失，compress-avif 的 e2e 用例会跳过
+
 ## 📥 如何获取测试图片
 
 ### **方法1: 使用在线图片**
@@ -77,6 +81,7 @@ magick test-image.png test-image.webp
 - ✅ PNG压缩
 - ✅ JPEG压缩
 - ✅ WebP压缩
+- ✅ AVIF压缩（依赖浏览器编码能力；不可用时验证降级提示）
 - ✅ 质量设置
 - ✅ 批量处理
 - ✅ 文件大小减小验证

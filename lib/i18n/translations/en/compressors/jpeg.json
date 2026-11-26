@@ -39,8 +39,8 @@
       },
       {
         "icon": "⚡",
-        "title": "Progressive Loading",
-        "description": "Display low-res preview first, then progressively enhance for better UX"
+        "title": "Smart Quality Adjustment",
+        "description": "Balance file size and visual quality with an adjustable quality level for web and print"
       },
       {
         "icon": "🎨",
@@ -163,7 +163,7 @@
       {
         "icon": "📦",
         "title": "Smart Batch Compression Strategy",
-        "content": "Group photos by use case: use progressive JPEG for images over 50KB (better perceived loading), baseline for smaller images. Apply higher quality (90+) to hero images and portraits, moderate quality (80-85) to content images, and lower quality (60-75) to background images or thumbnails."
+        "content": "Group photos by use case and adjust quality accordingly: apply higher quality (90+) to hero images and portraits, moderate quality (80-85) to content images, and lower quality (60-75) to background images or thumbnails. For faster perceived loading on the web, consider converting to WebP, which offers smaller files than baseline JPEG."
       }
     ]
   },
@@ -189,7 +189,7 @@
       },
       {
         "question": "What is progressive JPEG and should I use it?",
-        "answer": "Progressive JPEG loads images in multiple passes, showing a low-resolution version first that gradually improves. This provides better perceived loading speed on slower connections and is recommended for web images larger than 10KB."
+        "answer": "Progressive JPEG is a variant that loads images in multiple passes, showing a low-resolution version first. Our compressor outputs standard baseline JPEG, which is fully compatible everywhere. If you want the perceived-loading benefits of progressive rendering for web images, consider converting large JPEGs to WebP, which our tool supports."
       },
       {
         "question": "Does JPEG support transparency?",

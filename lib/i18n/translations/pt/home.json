@@ -18,6 +18,23 @@
       "reliability": "99,9% Disponibilidade"
     }
   },
+  "directCompress": {
+    "title": "Comprima uma imagem agora mesmo",
+    "subtitle": "Grátis e local no navegador — seus arquivos nunca saem do seu dispositivo",
+    "dropzone": {
+      "title": "Arraste e solte uma imagem aqui ou clique para navegar",
+      "subtitle": "Suporta {formats} — processado localmente no seu navegador",
+      "browse": "Navegar arquivos"
+    },
+    "emptyState": {
+      "title": "Nenhuma imagem selecionada ainda",
+      "description": "Escolha uma imagem para começar a comprimir instantaneamente"
+    },
+    "freeLocal": {
+      "title": "100% grátis",
+      "description": "Todo o processamento acontece localmente no seu navegador — nada é enviado aos nossos servidores"
+    }
+  },
   "features": {
     "title": "Por Que Escolher TinyCompressor?",
     "subtitle": "Tecnologia avançada de processamento de imagens com recursos fáceis de usar",
@@ -62,7 +79,7 @@
       "button": "Começar a Comprimir",
       "features": [
         "Suporte para PNG, JPG, WebP, AVIF, GIF, BMP",
-        "Processamento em lote para múltiplos arquivos",
+        "Processamento em um arquivo por vez para máxima qualidade",
         "Controle de qualidade avançado com visualização em tempo real",
         "Opções de compressão com e sem perda",
         "Preservação e remoção de metadados",
@@ -79,15 +96,15 @@
       "description": "Converta entre diferentes formatos de imagem com precisão e velocidade",
       "button": "Começar a Converter",
       "features": [
-        "Conversão de formato entre 10+ formatos",
+        "Conversão de formato entre os pares JPG, PNG e WebP (6 pares)",
         "Algoritmos de preservação de qualidade",
-        "Capacidades de processamento em lote",
+        "Conversão focada em um arquivo por vez para os melhores resultados",
         "Múltiplas opções de formato de saída",
         "Conversão de espaço de cor",
         "Tratamento de transparência"
       ],
       "stats": {
-        "formats": "10+ formatos",
+        "formats": "6 pares (JPG, PNG, WebP)",
         "quality": "Sem perda",
         "speed": "Instantâneo"
       }
@@ -169,7 +186,14 @@
       "subtitle": "Otimize fotos e gráficos",
       "description": "Reduza o tamanho dos arquivos preservando a qualidade para web, email e armazenamento",
       "icon": "🗜️",
-      "features": ["PNG", "JPEG", "WebP", "AVIF", "GIF", "BMP"],
+      "features": [
+        "PNG",
+        "JPEG",
+        "WebP",
+        "AVIF",
+        "GIF",
+        "BMP"
+      ],
       "stats": "Até 95% de redução",
       "buttonText": "Comprimir Imagens"
     },
@@ -178,8 +202,12 @@
       "subtitle": "Transforme tipos de arquivo",
       "description": "Converta entre diferentes formatos de imagem com compatibilidade perfeita",
       "icon": "🔄",
-      "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
-      "stats": "10+ conversões",
+      "features": [
+        "PNG↔JPG",
+        "WebP↔PNG",
+        "JPG↔WebP"
+      ],
+      "stats": "6 pares de conversão",
       "buttonText": "Converter Imagens"
     },
     "pdf": {
@@ -187,7 +215,11 @@
       "subtitle": "Reduza documentos",
       "description": "Reduza o tamanho dos arquivos PDF com compressão avançada e remoção de metadados",
       "icon": "📄",
-      "features": ["PDF", "Compressão de imagens", "Remoção de metadados"],
+      "features": [
+        "PDF",
+        "Compressão de imagens",
+        "Remoção de metadados"
+      ],
       "stats": "Até 60% de redução",
       "buttonText": "Comprimir PDFs"
     },
@@ -196,9 +228,36 @@
       "subtitle": "Otimize vídeos",
       "description": "Comprima arquivos de vídeo com tecnologia FFmpeg e predefinições de qualidade",
       "icon": "🎬",
-      "features": ["MP4", "AVI", "MOV", "WebM"],
+      "features": [
+        "MP4",
+        "AVI",
+        "MOV",
+        "WebM"
+      ],
       "stats": "Até 85% de redução",
       "buttonText": "Comprimir Vídeos"
+    },
+    "resize": {
+      "title": "Redimensionador de imagens",
+      "subtitle": "Redimensionar para uma dimensão máxima",
+      "description": "Redimensione imagens para uma dimensão máxima preservando a proporção. Grátis, rápido e local no navegador.",
+      "icon": "📐",
+      "features": [
+        "Redimensionar o lado mais longo",
+        "Proporção preservada",
+        "Local no navegador"
+      ],
+      "stats": "Proporção preservada",
+      "buttonText": "Redimensionar imagens"
+    },
+    "optimize": {
+      "title": "Otimizar",
+      "subtitle": "Em breve",
+      "description": "Otimizar ainda não está disponível. Será adicionado em uma futura atualização.",
+      "icon": "✨",
+      "features": [],
+      "stats": "Indisponível",
+      "buttonText": "Indisponível"
     }
   },
   "benefits": [

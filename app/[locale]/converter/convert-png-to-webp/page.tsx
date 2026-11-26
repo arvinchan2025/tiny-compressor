@@ -1,6 +1,8 @@
 import {Metadata} from 'next';
 import {SupportedLanguage} from '@/types/i18n';
-import ModernConverterLayout, {getConverterStaticProps} from "@/components/converter/ModernConverterLayout";
+import {getConverterStaticProps} from "@/components/converter/ModernConverterLayout";
+import ModernPageLayout from "@/components/layout/ModernPageLayout";
+import {WorkspaceOperation} from "@/components/workspace";
 
 interface ConvertPngToWebpPageProps {
   params: {
@@ -22,10 +24,21 @@ export async function generateMetadata({params}: any): Promise<Metadata> {
 
 export default function ConvertPage({params}: any) {
   return (
-    <ModernConverterLayout
+    <ModernPageLayout
       locale={params.locale}
+      category="converters"
       format={format}
       targetFormat={targetFormat}
+      operation={WorkspaceOperation}
+      operationProps={{
+        locale: params.locale,
+        toolId: 'convert',
+        format,
+        targetFormat,
+        defaultGlobals: { quality: 80 }
+      }}
+      i18nPath={`converters/${format}-to-${targetFormat}`}
+      pathname={`/converter/convert-${format}-to-${targetFormat}`}
     />
   );
 }

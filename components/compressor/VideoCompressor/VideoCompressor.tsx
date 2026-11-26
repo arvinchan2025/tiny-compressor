@@ -11,8 +11,6 @@ import VideoCompressionUpload from './components/VideoCompressionUpload';
 import VideoCompressionProgress from './components/VideoCompressionProgress';
 import VideoCompressionResultView from './components/VideoCompressionResult';
 import VideoCompressionSettings from './components/VideoCompressionSettings';
-import FfmpegCompressorView from './components/FfmpegCompressorView';
-import FfmpegCompressionSettings from './components/FfmpegCompressorSettings';
 
 interface SimpleVideoCompressorProps {
   locale: Locale;
@@ -27,8 +25,8 @@ export default function VideoCompressor({
                                         }: SimpleVideoCompressorProps) {
   const compressor = useVideoCompressor({
     locale,
-    onComplete,
-    onReset,
+    ...(onComplete ? { onComplete } : {}),
+    ...(onReset ? { onReset } : {}),
   });
 
   const {t} = compressor;
@@ -89,27 +87,6 @@ export default function VideoCompressor({
     );
   }
 
-  // FFmpeg compressor
-  // if (compressor.showFFmpegCompressor) {
-  //   return (
-  //     <FfmpegCompressorView
-  //       locale={locale}
-  //       file={compressor.file}
-  //       quality={compressor.ffmpegQuality}
-  //       useCustom={compressor.ffmpegUseCustom}
-  //       customResolution={compressor.customResolution}
-  //       customBitrate={compressor.customBitrate}
-  //       customFps={compressor.customFps}
-  //       customCodec={compressor.customCodec}
-  //       removeAudio={compressor.removeAudio}
-  //       t={t}
-  //       onBack={compressor.handleBackToSimple}
-  //       onComplete={compressor.handleFfmpegComplete}
-  //       onReset={compressor.handleBackToSimple}
-  //     />
-  //   );
-  // }
-
   // Configuration state
   return (
     <motion.div
@@ -123,7 +100,6 @@ export default function VideoCompressor({
         file={compressor.file}
         onRemove={compressor.handleReset}
         accentColor="blue"
-        locale={locale}
       />
       <VideoCompressionSettings
         t={t}

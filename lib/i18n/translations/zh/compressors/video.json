@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "视频压缩器 - 免费在线视频压缩工具",
-    "description": "免费在线压缩视频文件！在保持画质的同时最多减小85%的文件大小。支持 MP4、WebM、AVI、MOV、MKV 格式。100% 客户端处理，无需上传。",
+    "description": "免费在线压缩视频文件！在保持画质的同时最多减小85%的文件大小。支持 MP4、WebM 格式（AVI/MOV/MKV 视浏览器编解码支持）。100% 客户端处理，无需上传。",
     "keywords": "视频压缩器, 压缩视频, 视频压缩, 减小视频大小, MP4压缩器, 视频优化器, 在线视频工具, 免费视频压缩"
   },
   "hero": {
@@ -13,7 +13,7 @@
     "title": "关于视频压缩",
     "description": "视频压缩通过更高效的编码方式减小文件大小。我们的工具使用 FFmpeg.wasm 在您的浏览器中完全处理视频，确保完全的隐私和安全。不会上传任何文件到服务器。",
     "features": [
-      "支持 MP4、WebM、AVI、MOV、MKV 格式",
+      "支持 MP4、WebM 格式（AVI/MOV/MKV 视浏览器编解码支持）",
       "最多减小 85% 的文件大小",
       "保持视觉质量",
       "无需上传文件",
@@ -47,7 +47,7 @@
       {
         "icon": "file-video",
         "title": "多种格式",
-        "description": "支持 MP4、WebM、AVI、MOV、MKV 等流行视频格式"
+        "description": "支持 MP4、WebM 格式（AVI/MOV/MKV 视浏览器编解码支持）"
       },
       {
         "icon": "download",
@@ -154,7 +154,7 @@
       },
       {
         "question": "支持哪些视频格式？",
-        "answer": "我们支持 MP4、WebM、AVI、MOV、MKV、M4V 和 3GP 格式作为输入。输出始终为 MP4 格式，采用 H.264 视频编解码器和 AAC 音频编解码器，以实现最大兼容性。"
+        "answer": "MP4、WebM 为可靠格式；AVI/MOV/MKV 等是否可用取决于浏览器编解码支持。输出始终为 MP4 格式，采用 H.264 视频编解码器和 AAC 音频编解码器，以实现最大兼容性。"
       },
       {
         "question": "可以一次压缩多个视频吗？",
@@ -213,7 +213,7 @@
   "operation": {
     "upload": {
       "title": "将视频文件拖放到此处或点击选择",
-      "subtitle": "支持 MP4、WebM、AVI、MOV、MKV 格式，最大 500MB",
+      "subtitle": "支持 MP4、WebM 格式，最大 500MB",
       "selectFiles": "选择视频文件"
     },
     "files": {

@@ -282,9 +282,9 @@
       "qualityMedium": "متوسط",
       "qualityHigh": "عالي",
       "keepMetadata": "الحفاظ على البيانات الوصفية",
-      "metadataDesc": "الحفاظ على معلومات EXIF و GPS والكاميرا",
-      "progressive": "JPEG تدريجي",
-      "progressiveDesc": "تحميل الصور تدريجياً لأداء ويب أفضل"
+      "metadataDesc": "الحفاظ على البيانات الوصفية مثل ملفات تعريف الألوان والتعليقات النصية",
+      "progressive": "تداخل PNG (تحميل تدريجي)",
+      "progressiveDesc": "باستخدام التداخل (Interlacing) لتحميل تدريجي وأداء ويب أفضل"
     },
     "actions": {
       "compress": "ضغط الآن",

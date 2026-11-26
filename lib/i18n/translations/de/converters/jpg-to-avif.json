@@ -1,13 +1,13 @@
-﻿{
+{
   "seo": {
     "title": "JPG zu AVIF Konverter - JPG Bilder Online Konvertieren",
-    "description": "Konvertieren Sie JPG-Bilder online in AVIF-Format. Kostenloser, schneller und einfach zu bedienender JPG zu AVIF Konverter.",
+    "description": "Konvertieren Sie JPG-Bilder online in AVIF-Format. Hinweis: Die AVIF-Kodierung ist experimentell und hängt von der Browser-Unterstützung ab - die Umwandlung ist möglicherweise nicht verfügbar.",
     "keywords": "JPG zu AVIF, JPG konvertieren, Bildkonverter, Online-Tool"
   },
   "hero": {
     "title": "JPG zu AVIF Konverter",
     "subtitle": "Konvertieren Sie JPG-Bilder online in AVIF-Format",
-    "description": "Konvertieren Sie JPG-Bilder in AVIF-Format der nächsten Generation für außergewöhnliche Kompression und überlegene Qualität mit moderner Browser-Unterstützung."
+    "description": "Konvertieren Sie JPG-Bilder in AVIF-Format der nächsten Generation für außergewöhnliche Kompression und überlegene Qualität. Hinweis: Die AVIF-Kodierung ist experimentell und hängt von der Browser-Unterstützung ab - sie kann fehlschlagen."
   },
   "features": {
     "title": "JPG zu AVIF Konvertierungsfunktionen",
@@ -15,8 +15,8 @@
     "items": [
       {
         "icon": "🚀",
-        "title": "50-60% Kleinere Dateien",
-        "description": "AVIF bietet außergewöhnliche Kompression im Vergleich zu JPG"
+        "title": "Kleinere Dateien (browserabhängig)",
+        "description": "AVIF kann deutlich kleinere Dateien liefern, abhängig von der Browser-Unterstützung für AVIF-Kodierung"
       },
       {
         "icon": "✨",

@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Redimensionar imágenes - Cambiar tamaño de imágenes gratis online",
+    "description": "Redimensiona imágenes online con nuestro redimensionador gratuito. Establece una dimensión máxima para el borde más largo mientras se conserva la proporción. Rápido, seguro y fácil de usar.",
+    "keywords": "redimensionar imagen, cambiar tamaño de imagen, redimensionar imagen online, borde más largo, redimensionador de imágenes gratis"
+  },
+  "hero": {
+    "title": "Redimensionador de imágenes",
+    "description": "Redimensiona imágenes a una dimensión máxima conservando la proporción. Gratis, rápido y local en el navegador.",
+    "subtitle": "Redimensiona imágenes online con nuestro redimensionador gratuito. Establece una dimensión máxima para el borde más largo mientras se conserva la proporción.",
+    "badge": "Redimensionador"
+  },
+  "operation": {
+    "upload": {
+      "title": "Arrastra y suelta tu imagen aquí o haz clic para seleccionar",
+      "subtitle": "Admite {formats} — se procesa localmente en tu navegador",
+      "selectFiles": "Seleccionar archivo"
+    },
+    "settings": {
+      "title": "Ajustes de redimensionado",
+      "description": "Establece la dimensión máxima para el borde más largo de tu imagen.",
+      "maxDimension": "Dimensión máxima (borde más largo)",
+      "maxDimensionDesc": "El borde más largo de la imagen se redimensionará a este valor en píxeles. El borde más corto se escala proporcionalmente para conservar la proporción.",
+      "unit": "px"
+    },
+    "emptyState": {
+      "title": "No se ha seleccionado ninguna imagen",
+      "description": "Elige una imagen para empezar a redimensionar"
+    },
+    "validation": {
+      "invalidImage": "Selecciona un archivo de imagen válido",
+      "maxDimensionRequired": "Introduce una dimensión máxima",
+      "maxDimensionRange": "La dimensión máxima debe estar entre {min} y {max} píxeles"
+    },
+    "results": {
+      "title": "¡Redimensionado completado! 🎉",
+      "subtitle": "Tu imagen se ha redimensionado correctamente",
+      "original": "Original",
+      "resized": "Redimensionada",
+      "originalDimensions": "Original: {width}×{height}",
+      "newDimensions": "Nueva: {width}×{height}",
+      "download": "Descargar",
+      "resizeMore": "Redimensionar más",
+      "reset": "Restablecer"
+    },
+    "actions": {
+      "resize": "Redimensionar ahora",
+      "cancel": "Cancelar",
+      "reset": "Restablecer"
+    },
+    "error": {
+      "title": "Error",
+      "unknownError": "Error desconocido",
+      "processingFailed": "No se pudo procesar {fileName}",
+      "resizeFailed": "El redimensionado falló"
+    },
+    "status": {
+      "starting": "Iniciando redimensionado...",
+      "processing": "Redimensionando... {progress}%",
+      "completed": "¡Redimensionado completado!"
+    }
+  }
+}

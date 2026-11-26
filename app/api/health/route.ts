@@ -105,8 +105,9 @@ export async function GET(request: NextRequest) {
     })
     
     // 根据状态设置 HTTP 状态码
+    // 健康检查返回实时数据（timestamp/responseTime/memory/uptime），不应缓存，避免监控探针读到陈旧快照。
     if (status === 'healthy') {
-      response.headers.set('Cache-Control', 'public, max-age=30')
+      response.headers.set('Cache-Control', 'no-store')
       return response
     } else {
       response.headers.set('Cache-Control', 'no-cache')

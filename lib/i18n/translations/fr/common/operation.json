@@ -91,6 +91,122 @@
       "unsupportedFormat": "Format de fichier non supporté: {fileName}",
       "conversionFailed": "Échec de la conversion",
       "processingFailed": "Échec du traitement de {fileName}"
+    },
+    "error": {
+      "title": "Une erreur est survenue",
+      "tip": "Veuillez réessayer",
+      "unknownError": "Erreur inconnue survenue",
+      "processingFailed": "Échec du traitement de {fileName}",
+      "compressionFailed": "La compression vidéo a échoué. Veuillez essayer un autre réglage de qualité ou un autre fichier"
+    },
+    "workspace": {
+      "title": "Espace de travail d'images",
+      "addFiles": "Ajouter des fichiers",
+      "start": "Démarrer le traitement ({{count}} fichiers)",
+      "cancel": "Annuler",
+      "running": "Traitement en cours…",
+      "newBatch": "Nouveau lot",
+      "clearBatch": "Vider le lot",
+      "clearWorkspace": "Vider l'espace de travail",
+      "download": "Télécharger",
+      "downloadAll": "Tout télécharger",
+      "downloadZip": "Télécharger en ZIP",
+      "downloadRequested": "Téléchargement demandé",
+      "status": {
+        "queued": "En file d'attente",
+        "running": "En cours",
+        "completed": "Terminé",
+        "partiallyFailed": "Terminé avec des erreurs",
+        "fullyFailed": "Échec",
+        "cancelled": "Annulé",
+        "pending": "En attente"
+      },
+      "files": {
+        "title": "Fichiers d'origine",
+        "empty": "Aucun fichier ajouté",
+        "count": "{{count}} fichiers",
+        "invalid": "Invalide",
+        "size": "Taille",
+        "dimensions": "Dimensions",
+        "remove": "Supprimer",
+        "status": "Statut"
+      },
+      "results": {
+        "title": "Résultats",
+        "empty": "Aucun résultat pour l'instant",
+        "original": "Original",
+        "output": "Résultat",
+        "saved": "{{bytes}} économisés",
+        "increased": "Plus grand de {{bytes}}",
+        "compressionRatio": "{{percent}}% plus petit",
+        "increasedRatio": "{{percent}}% plus grand",
+        "time": "{{ms}} ms",
+        "download": "Télécharger"
+      },
+      "settings": {
+        "title": "Paramètres",
+        "globalDefaults": "Valeurs globales par défaut",
+        "perFileOverride": "Par fichier",
+        "useGlobal": "Utiliser global",
+        "overridden": "Remplacé",
+        "maxDimension": "Dimension maximale"
+      },
+      "slider": {
+        "before": "Avant",
+        "after": "Après",
+        "drag": "Faites glisser pour comparer",
+        "differentDimensions": "Dimensions différentes"
+      },
+      "queue": {
+        "title": "File d'attente",
+        "active": "Traitement en cours",
+        "waiting": "{{count}} en attente",
+        "none": "Aucun lot en file d'attente",
+        "autoContinue": "Le lot suivant démarre automatiquement"
+      },
+      "tool": {
+        "compress": "Compresser",
+        "convert": "Convertir"
+      },
+      "progress": {
+        "starting": "Démarrage…",
+        "indeterminate": "Traitement en cours…",
+        "completed": "{{done}} sur {{total}} terminés"
+      },
+      "reprocess": {
+        "retryFailed": "Réessayer les échecs",
+        "reprocessSelected": "Retraiter la sélection",
+        "missingOriginal": "Le fichier d'origine n'est plus disponible. Veuillez l'ajouter à nouveau."
+      },
+      "warnings": {
+        "clearBatchTitle": "Vider ce lot ?",
+        "clearWorkspaceTitle": "Vider tous les lots ?",
+        "undownloaded": "Certains résultats n'ont pas encore été téléchargés.",
+        "activeCancelled": "Le traitement en cours sera annulé.",
+        "leaveTitle": "Quitter la page ?",
+        "leaveMessage": "Vous avez des résultats non téléchargés. Quitter quand même ?",
+        "confirm": "Confirmer",
+        "cancel": "Continuer à travailler"
+      },
+      "errors": {
+        "intakeFailed": "Impossible de lire ce fichier",
+        "noValidFiles": "Ajoutez au moins un fichier valide pour commencer",
+        "downloadFailed": "Échec du téléchargement"
+      },
+      "reuse": {
+        "open": "Réutiliser depuis l'espace de travail",
+        "title": "Réutiliser depuis l'espace de travail",
+        "empty": "Aucun élément réutilisable dans d'autres lots",
+        "confirm": "Ajouter la sélection",
+        "sourceMarker": "Réutilisé depuis {batch}",
+        "batchLabel": "Lot {n}",
+        "groupHeading": "Depuis {batch}",
+        "type": {
+          "original": "Original",
+          "output": "Sortie"
+        },
+        "count": "{count} éléments"
+      }
     }
   }
 }

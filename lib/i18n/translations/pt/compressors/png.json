@@ -282,9 +282,9 @@
       "qualityMedium": "Média",
       "qualityHigh": "Alta",
       "keepMetadata": "Manter Metadados",
-      "metadataDesc": "Preservar informações EXIF, GPS e de câmera",
-      "progressive": "JPEG Progressivo",
-      "progressiveDesc": "Carregar imagens progressivamente para melhor performance web"
+      "metadataDesc": "Preservar metadados de texto e perfis de cor do PNG",
+      "progressive": "Otimização de Transparência",
+      "progressiveDesc": "Preservar e otimizar canais alfa para bordas suaves e transparência de alta qualidade"
     },
     "actions": {
       "compress": "Comprimir Agora",

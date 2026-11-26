@@ -18,7 +18,7 @@
   "compressor": {
     "seo": {
       "title": "Compresor de Imágenes - Herramienta Gratuita de Compresión Online | TinyCompressor",
-      "description": "¡Comprime imágenes en línea gratis! Reduce el tamaño de archivos JPG, PNG, WebP, AVIF, GIF hasta un 90% manteniendo la calidad. Compresión inteligente con procesamiento por lotes. No requiere registro.",
+      "description": "¡Comprime imágenes en línea gratis! Reduce el tamaño de archivos JPG, PNG, WebP, AVIF y GIF manteniendo la calidad. Compresión inteligente de archivo único. No requiere registro.",
       "keywords": "compresor de imágenes, comprimir imágenes, reducir tamaño archivo, compresión JPG, compresión PNG, compresión WebP, compresión AVIF, compresión GIF, compresión por lotes, optimizador imagen online, herramienta gratuita compresión imagen"
     },
     "title": "Compresor de Imágenes",
@@ -74,9 +74,9 @@
         "name": "Compresor GIF",
         "description": "Reduce el tamaño de archivos GIF manteniendo la calidad",
         "features": [
-          "Soporte de animación",
+          "Soporte experimental (no garantizado)",
           "Optimización de color",
-          "Reducción de fotogramas"
+          "Reducción de fotogramas experimental"
         ],
         "compression": "Hasta 70%"
       },
@@ -84,9 +84,9 @@
         "name": "Compresor BMP",
         "description": "Comprime imágenes bitmap BMP con optimización avanzada",
         "features": [
-          "Optimización bitmap",
+          "Optimización experimental (no garantizada)",
           "Soporte legacy",
-          "Conversión sin pérdida"
+          "Conversión experimental (sin garantía)"
         ],
         "compression": "Hasta 90%"
       },
@@ -104,7 +104,7 @@
         "name": "Compresor de Video",
         "description": "Comprime archivos de video con tecnología FFmpeg",
         "features": [
-          "Múltiples formatos",
+          "MP4, WebM",
           "Preajustes de calidad",
           "Procesamiento del lado del cliente"
         ],
@@ -114,8 +114,8 @@
     "features": {
       "speed": {
         "title": "Súper Rápido",
-        "description": "Procesa múltiples imágenes en segundos con nuestros algoritmos optimizados",
-        "details": "Procesa hasta 100 imágenes simultáneamente"
+        "description": "Procesa cada archivo en segundos con nuestros algoritmos optimizados",
+        "details": "Compresión de un archivo a la vez para máxima calidad"
       },
       "security": {
         "title": "Privacidad Primero",
@@ -146,8 +146,8 @@
           "description": "Configuraciones avanzadas para equilibrar tamaño de archivo y calidad de imagen"
         },
         {
-          "title": "Procesamiento por Lotes",
-          "description": "Comprime múltiples imágenes a la vez para ahorrar tiempo"
+          "title": "Compresión por Archivo",
+          "description": "Procesa un archivo a la vez para obtener el mejor resultado de calidad"
         },
         {
           "title": "Gratis para Siempre",
@@ -176,7 +176,7 @@
   "converter": {
     "seo": {
       "title": "Convertidor de Imágenes - Convertidor Gratuito de Formatos Online | TinyCompressor",
-      "description": "Convierte imágenes entre formatos JPG, PNG, WebP, AVIF, GIF, HEIC instantáneamente. Conversión de formatos de alta calidad con procesamiento por lotes. Herramienta gratuita de conversión de imágenes online. No requiere registro.",
+      "description": "Convierte imágenes entre el triángulo de formatos JPG, PNG y WebP con alta calidad. Herramienta gratuita de conversión de imágenes online. No requiere registro. AVIF y HEIC son experimentales y dependen del navegador.",
       "keywords": "convertidor de imágenes, convertir imágenes, JPG a PNG, PNG a JPG, convertidor WebP, convertidor AVIF, convertidor GIF, convertidor HEIC, convertidor formato imagen, convertidor imagen online, herramienta gratuita convertidor imagen, conversión imagen por lotes"
     },
     "title": "Convertidor de Imágenes",
@@ -292,8 +292,8 @@
     "features": {
       "speed": {
         "title": "Súper Rápido",
-        "description": "Convierte múltiples imágenes en segundos con nuestros algoritmos optimizados",
-        "details": "Convierte múltiples imágenes en segundos"
+        "description": "Convierte imágenes en segundos con nuestros algoritmos optimizados",
+        "details": "Conversión de un archivo a la vez para la mejor calidad"
       },
       "security": {
         "title": "Privacidad Primero",
@@ -393,7 +393,7 @@
     },
     "heroStats": [
       {
-        "number": "10+",
+        "number": "6",
         "label": "Pares de formato",
         "color": "blue"
       },
@@ -501,7 +501,7 @@
       },
       {
         "question": "¿Qué formatos de archivo soportas para conversión?",
-        "answer": "Soportamos todos los formatos principales incluyendo PNG, JPEG, WebP, AVIF, GIF, BMP para imágenes; PDF para documentos. Puedes convertir entre cualquier formato compatible."
+        "answer": "Soportamos el triángulo de formatos JPG, PNG y WebP, que cubre 6 pares de conversión (por ejemplo, JPG↔PNG, JPG↔WebP, PNG↔WebP). Los formatos AVIF y HEIC son experimentales y dependen del soporte de tu navegador."
       },
       {
         "question": "¿Qué tan rápida es la conversión?",
@@ -547,14 +547,14 @@
       },
       {
         "format": "GIF",
-        "description": "Soporta animación y transparencia. Limitado a 256 colores, mejor para gráficos simples y animaciones.",
+        "description": "Soporta animación y transparencia. Limitado a 256 colores, mejor para gráficos simples y animaciones. Solo con fines educativos: el convertidor no garantiza ni admite la conversión de GIF.",
         "bestFor": "Animaciones simples, gráficos básicos, redes sociales",
         "size": "Variable (depende de la complejidad)",
         "icon": "🎬"
       },
       {
         "format": "BMP",
-        "description": "Formato de mapa de bits no comprimido. Archivos grandes pero conservación perfecta de calidad para propósitos de archivo.",
+        "description": "Formato de mapa de bits no comprimido. Archivos grandes pero conservación perfecta de calidad para propósitos de archivo. Solo con fines educativos: el convertidor no garantiza ni admite la conversión de BMP.",
         "bestFor": "Almacenamiento de archivos, medios impresos, máxima calidad",
         "size": "Archivos muy grandes",
         "icon": "📁"
@@ -562,6 +562,7 @@
     ],
     "labels": {
       "popular": "Popular",
+      "experimental": "Experimental",
       "keyFeatures": "Características Clave:"
     },
     "tools": [
@@ -686,6 +687,13 @@
         "stats": "Hasta 95% de reducción",
         "buttonText": "Comprimir PNG"
       },
+      "resize": {
+        "subtitle": "Redimensionar a dimensión máxima",
+        "description": "Redimensiona imágenes a una dimensión máxima conservando la proporción. Gratis, rápido y local en el navegador.",
+        "features": ["Redimensionar el borde más largo", "Proporción conservada", "Local en el navegador"],
+        "stats": "Proporción conservada",
+        "buttonText": "Redimensionar ahora"
+      },
       "jpeg": {
         "subtitle": "Compresión inteligente",
         "description": "Reduce tamaños de archivos JPEG con optimización inteligente de calidad",
@@ -731,7 +739,7 @@
       "video": {
         "subtitle": "Compresión de video",
         "description": "Comprime archivos de video con tecnología FFmpeg",
-        "features": ["Múltiples formatos", "Presets de calidad", "Procesamiento del lado del cliente"],
+        "features": ["MP4, WebM", "Presets de calidad", "Procesamiento del lado del cliente"],
         "stats": "Hasta 85% de reducción",
         "buttonText": "Comprimir Video"
       }
@@ -799,6 +807,7 @@
     },
     "labels": {
       "popular": "Popular",
+      "experimental": "Experimental",
       "keyFeatures": "Características Clave:"
     },
     "toolsSection": {

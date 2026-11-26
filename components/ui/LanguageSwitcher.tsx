@@ -36,7 +36,7 @@ export default function LanguageSwitcher({
   };
 
   const handleLanguageChange = (locale: SupportedLanguage) => {
-    const newPath = allLanguagePaths[locale];
+    const newPath = allLanguagePaths[locale]!;
     window.location.href = newPath;
   };
 

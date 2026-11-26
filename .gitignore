@@ -5,6 +5,12 @@
 /.pnp
 .pnp.js
 .yarn/install-state.gz
+/.continue
+/.cursor
+/.firmior
+/.idea
+/.vscode
+/.workbuddy-ai
 
 # testing
 /coverage

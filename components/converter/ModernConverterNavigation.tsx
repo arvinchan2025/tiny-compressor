@@ -19,6 +19,7 @@ import StandardPageLayout from '@/components/layout/StandardPageLayout';
 // import CTASection from './CTASection';
 import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
 import {getFunctionalPagePath} from "@/lib/i18n/path-utils";
+import { getToolById } from "@/config/tools";
 import HeroSection from "@/components/navigation/HeroSection";
 import ToolsSection from "@/components/navigation/ToolsSection";
 import TechniquesSection from "@/components/navigation/TechniquesSection";
@@ -34,10 +35,14 @@ interface ModernConverterNavigationProps {
 function getConverterTools(translator: any, locale: Locale) {
   const {t, getTranslation} = translator
   const tools= getTranslation('converterNavigation.tools')
-  return tools.map((tool: any) => ({
-    ...tool,
-    href: getLocalizedPath(`/converter/convert-${tool.id}`, locale)
-  }))
+  return tools.map((tool: any) => {
+    const registryTool = getToolById(`convert-${tool.id}`);
+    return {
+      ...tool,
+      href: getLocalizedPath(`/converter/convert-${tool.id}`, locale),
+      indexable: registryTool ? registryTool.indexable : false,
+    }
+  })
 }
 export default async function ModernConverterNavigation({locale}: ModernConverterNavigationProps) {
   const translations = await loadServerTranslations('common/navigation', locale);
@@ -59,7 +64,7 @@ export default async function ModernConverterNavigation({locale}: ModernConverte
         {/* Tools Section - 延迟渲染，等待翻译加载完成 */}
         <ToolsSection
           title={t('converterNavigation.sections.toolsSection.title')}
-          subtitle={t('converterNavigation.sections.toolsSection.title')}
+          subtitle={t('converterNavigation.sections.toolsSection.subtitle')}
           tools={tools}
           translator={translator}
         />

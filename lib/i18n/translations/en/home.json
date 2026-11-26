@@ -18,6 +18,23 @@
       "reliability": "99.9% Uptime"
     }
   },
+  "directCompress": {
+    "title": "Compress an image right now",
+    "subtitle": "Free and browser-local — your files never leave your device",
+    "dropzone": {
+      "title": "Drag & drop an image here or click to browse",
+      "subtitle": "Supports {formats} — processed locally in your browser",
+      "browse": "Browse files"
+    },
+    "emptyState": {
+      "title": "No image selected yet",
+      "description": "Choose an image to start compressing instantly"
+    },
+    "freeLocal": {
+      "title": "100% free",
+      "description": "All processing happens locally in your browser — nothing is uploaded to our servers"
+    }
+  },
   "features": {
     "title": "Why Choose TinyCompressor?",
     "subtitle": "Advanced image processing technology with user-friendly features",
@@ -62,7 +79,7 @@
       "button": "Start Compressing",
       "features": [
         "PNG, JPG, WebP, AVIF, GIF, BMP support",
-        "Batch processing for multiple files",
+        "Single-file optimization with focused quality settings",
         "Advanced quality control with real-time preview",
         "Lossless and lossy compression options",
         "Metadata preservation and removal",
@@ -79,15 +96,15 @@
       "description": "Convert between different image formats with precision and speed using professional-grade algorithms",
       "button": "Start Converting",
       "features": [
-        "Format conversion between 10+ formats",
+        "Format conversion across the JPG/PNG/WebP triangle (6 pairs)",
         "Quality preservation algorithms",
-        "Batch processing capabilities",
+        "Single-file conversion with focused quality settings",
         "Multiple output format options",
         "Color space conversion",
         "Transparency handling"
       ],
       "stats": {
-        "formats": "10+ formats",
+        "formats": "6 pairs",
         "quality": "Lossless",
         "speed": "Instant"
       }
@@ -179,7 +196,14 @@
       "subtitle": "Optimize photos & graphics",
       "description": "Reduce file sizes while preserving quality for web, email, and storage",
       "icon": "🗜️",
-      "features": ["PNG", "JPEG", "WebP", "AVIF", "GIF", "BMP"],
+      "features": [
+        "PNG",
+        "JPEG",
+        "WebP",
+        "AVIF",
+        "GIF",
+        "BMP"
+      ],
       "stats": "Up to 95% reduction",
       "buttonText": "Compress Images"
     },
@@ -188,8 +212,13 @@
       "subtitle": "Transform file types",
       "description": "Convert between different image formats with perfect compatibility",
       "icon": "🔄",
-      "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
-      "stats": "10+ conversions",
+      "features": [
+        "PNG↔JPG",
+        "WebP↔PNG",
+        "HEIC↔JPG",
+        "AVIF↔PNG"
+      ],
+      "stats": "6 conversions",
       "buttonText": "Convert Images"
     },
     "pdf": {
@@ -197,7 +226,11 @@
       "subtitle": "Shrink documents",
       "description": "Reduce PDF file sizes with advanced compression and metadata removal",
       "icon": "📄",
-      "features": ["PDF", "Image compression", "Metadata removal"],
+      "features": [
+        "PDF",
+        "Image compression",
+        "Metadata removal"
+      ],
       "stats": "Up to 60% reduction",
       "buttonText": "Compress PDFs"
     },
@@ -206,9 +239,36 @@
       "subtitle": "Optimize videos",
       "description": "Compress video files with FFmpeg technology and quality presets",
       "icon": "🎬",
-      "features": ["MP4", "AVI", "MOV", "WebM"],
+      "features": [
+        "MP4",
+        "AVI",
+        "MOV",
+        "WebM"
+      ],
       "stats": "Up to 85% reduction",
       "buttonText": "Compress Videos"
+    },
+    "resize": {
+      "title": "Image Resizer",
+      "subtitle": "Resize to a max dimension",
+      "description": "Resize images to a maximum dimension while preserving aspect ratio. Free, fast, and browser-local.",
+      "icon": "📐",
+      "features": [
+        "Longest-edge resize",
+        "Aspect ratio preserved",
+        "Browser-local"
+      ],
+      "stats": "Preserve aspect ratio",
+      "buttonText": "Resize Images"
+    },
+    "optimize": {
+      "title": "Optimize",
+      "subtitle": "Coming later",
+      "description": "Optimize is not available yet. It will be added in a future update.",
+      "icon": "✨",
+      "features": [],
+      "stats": "Unavailable",
+      "buttonText": "Unavailable"
     }
   },
   "benefits": [

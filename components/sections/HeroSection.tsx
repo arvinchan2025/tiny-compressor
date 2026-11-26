@@ -3,7 +3,7 @@ import React from "react";
 
 
 export function HeroSection(props: any) {
-  const {translator: {t}} = props
+  const {translator: {t}, experimentBadge} = props
   return (
     <section className="relative">
       {/* 极简背景 - 减少渲染复杂度 */}
@@ -14,6 +14,11 @@ export function HeroSection(props: any) {
         <div className="text-center pt-20 pb-16">
           {/* Main Headline - 关键内容优先渲染 */}
           <div className="mb-12">
+            {experimentBadge && (
+              <span className="inline-block mb-4 bg-slate-400 text-white text-xs font-bold px-3 py-1 rounded-full">
+                {experimentBadge}
+              </span>
+            )}
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                     <span
                       className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">

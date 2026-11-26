@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "画像リサイズ - 画像を無料でオンラインリサイズ",
+    "description": "無料の画像リサイザーで画像をオンラインでリサイズします。縦横比を保ちながら最長辺の最大寸法を設定できます。高速・安全・簡単にご利用いただけます。",
+    "keywords": "画像リサイズ, 画像をリサイズ, 画像をオンラインでリサイズ, 最長辺, 無料画像リサイザー"
+  },
+  "hero": {
+    "title": "画像リサイザー",
+    "description": "縦横比を保ちながら画像を最大寸法にリサイズします。無料・高速・ブラウザ内で完結。",
+    "subtitle": "無料の画像リサイザーで画像をオンラインでリサイズします。縦横比を保ちながら最長辺の最大寸法を設定できます。",
+    "badge": "リサイザー"
+  },
+  "operation": {
+    "upload": {
+      "title": "画像をここにドラッグ＆ドロップするか、クリックして選択",
+      "subtitle": "{formats} に対応 — ブラウザ内でローカル処理されます",
+      "selectFiles": "ファイルを選択"
+    },
+    "settings": {
+      "title": "リサイズ設定",
+      "description": "画像の最長辺の最大寸法を設定します。",
+      "maxDimension": "最大寸法（最長辺）",
+      "maxDimensionDesc": "画像の最長辺がこのピクセル値にリサイズされます。短い辺は縦横比を保つために比例して拡大・縮小されます。",
+      "unit": "px"
+    },
+    "emptyState": {
+      "title": "画像が選択されていません",
+      "description": "リサイズを開始するには画像を選択してください"
+    },
+    "validation": {
+      "invalidImage": "有効な画像ファイルを選択してください",
+      "maxDimensionRequired": "最大寸法を入力してください",
+      "maxDimensionRange": "最大寸法は {min} 〜 {max} ピクセルの間で指定してください"
+    },
+    "results": {
+      "title": "リサイズ完了！🎉",
+      "subtitle": "画像のリサイズが正常に完了しました",
+      "original": "元の画像",
+      "resized": "リサイズ後",
+      "originalDimensions": "元: {width}×{height}",
+      "newDimensions": "新: {width}×{height}",
+      "download": "ダウンロード",
+      "resizeMore": "さらにリサイズ",
+      "reset": "リセット"
+    },
+    "actions": {
+      "resize": "今すぐリサイズ",
+      "cancel": "キャンセル",
+      "reset": "リセット"
+    },
+    "error": {
+      "title": "エラー",
+      "unknownError": "不明なエラー",
+      "processingFailed": "{fileName} の処理に失敗しました",
+      "resizeFailed": "リサイズに失敗しました"
+    },
+    "status": {
+      "starting": "リサイズを開始しています...",
+      "processing": "リサイズ中... {progress}%",
+      "completed": "リサイズが完了しました！"
+    }
+  }
+}

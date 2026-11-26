@@ -1,0 +1,237 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+import { translateWithFallback } from './i18n';
+
+export interface BeforeAfterSliderProps {
+  /** Object URL of the ORIGINAL image (preview). */
+  originalUrl: string;
+  /** Output blob of the RESULT. */
+  resultBlob: Blob;
+  originalName: string;
+  resultName: string;
+  t: (key: string, params?: Record<string, string | number>) => string;
+  /** Pre-created result object URL; when provided, no URL is created/revoked. */
+  resultUrl?: string;
+  originalDims?: { width: number; height: number };
+  resultDims?: { width: number; height: number };
+}
+
+const STEP = 5;
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
+
+/**
+ * B3/D08 — Before/After comparison slider.
+ *
+ * The ORIGINAL fills the box; the RESULT is clipped to the right of the
+ * divider via `clip-path: inset(0 0 0 <pos>%)`. Both images share identical
+ * box dimensions and `object-fit: contain`, so alignment/zoom stays
+ * consistent. The result object URL is created on demand and revoked on
+ * unmount (unless a pre-created `resultUrl` is provided).
+ *
+ * Interaction: pointer (with pointer capture) + touch (`touch-action: none`)
+ * + keyboard (ArrowLeft/Right, PageUp/Down). No CSS transitions on the moving
+ * elements, so `prefers-reduced-motion` is respected by construction.
+ */
+export default function BeforeAfterSlider({
+  originalUrl,
+  resultBlob,
+  originalName,
+  resultName,
+  t,
+  resultUrl,
+  originalDims,
+  resultDims,
+}: BeforeAfterSliderProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState(50);
+  const [dragging, setDragging] = useState(false);
+  const [createdUrl, setCreatedUrl] = useState<string | null>(null);
+  const [decodedResultDims, setDecodedResultDims] = useState<
+    { width: number; height: number } | undefined
+  >(undefined);
+
+  // On-demand result object URL (lazy), revoked on unmount. Short-circuits
+  // when a pre-created `resultUrl` is provided (no create/revoke).
+  useEffect(() => {
+    if (resultUrl !== undefined) {
+      return undefined;
+    }
+    const url = URL.createObjectURL(resultBlob);
+    setCreatedUrl(url);
+    return () => {
+      URL.revokeObjectURL(url);
+      setCreatedUrl(null);
+    };
+  }, [resultUrl, resultBlob]);
+
+  // On-demand result dimension decode for the different-dimensions guard.
+  // The result blob was produced by the safe processing pipeline (the A3/A4
+  // gate already ran), so this legacy decode is used ONLY for the preview
+  // comparison display of an already-processed output — never for intake
+  // metadata extraction (A3). When `resultDims` is provided by the caller it
+  // is used directly and no decode happens.
+  useEffect(() => {
+    if (resultDims !== undefined) {
+      setDecodedResultDims(undefined);
+      return undefined;
+    }
+    let url: string | null = null;
+    let cancelled = false;
+    const img = new Image();
+    url = URL.createObjectURL(resultBlob);
+    img.onload = () => {
+      if (cancelled) {
+        return;
+      }
+      setDecodedResultDims({
+        width: img.naturalWidth,
+        height: img.naturalHeight,
+      });
+    };
+    img.src = url;
+    return () => {
+      cancelled = true;
+      if (url !== null) {
+        URL.revokeObjectURL(url);
+      }
+    };
+  }, [resultBlob, resultDims]);
+
+  const effectiveResultUrl = resultUrl ?? createdUrl;
+
+  // Different-dimensions guard: never render a misleading side-by-side when
+  // the two images are known to differ by more than 1px in either dimension.
+  // Dims may come from the caller (`resultDims`) or from the on-demand decode
+  // above; when unknown, the slider renders normally.
+  const effectiveResultDims = resultDims ?? decodedResultDims;
+  const dimsDiffer =
+    originalDims !== undefined &&
+    effectiveResultDims !== undefined &&
+    (Math.abs(originalDims.width - effectiveResultDims.width) > 1 ||
+      Math.abs(originalDims.height - effectiveResultDims.height) > 1);
+
+  const updateFromClientX = (clientX: number) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect || rect.width <= 0) {
+      return;
+    }
+    setPos(clamp(((clientX - rect.left) / rect.width) * 100, 0, 100));
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    containerRef.current?.setPointerCapture(event.pointerId);
+    setDragging(true);
+    updateFromClientX(event.clientX);
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging) {
+      return;
+    }
+    updateFromClientX(event.clientX);
+  };
+
+  const stopDragging = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (containerRef.current?.hasPointerCapture(event.pointerId)) {
+      containerRef.current.releasePointerCapture(event.pointerId);
+    }
+    setDragging(false);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    let next: number | null = null;
+    if (event.key === 'ArrowLeft' || event.key === 'PageDown') {
+      next = pos - STEP;
+    } else if (event.key === 'ArrowRight' || event.key === 'PageUp') {
+      next = pos + STEP;
+    }
+    if (next !== null) {
+      event.preventDefault();
+      setPos(clamp(next, 0, 100));
+    }
+  };
+
+  if (!originalUrl) {
+    return (
+      <div className="card-glass flex h-40 items-center justify-center text-sm text-muted">
+        —
+      </div>
+    );
+  }
+
+  if (dimsDiffer) {
+    return (
+      <div className="card-glass flex h-40 items-center justify-center px-6 text-center text-sm text-muted">
+        {translateWithFallback(
+          t,
+          'operation.workspace.slider.differentDimensions',
+          'Different dimensions'
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative h-80 w-full select-none overflow-hidden rounded-lg border border-surface bg-gray-100 dark:bg-gray-800"
+      style={{ touchAction: 'none' }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={stopDragging}
+      onPointerCancel={stopDragging}
+      onPointerLeave={stopDragging}
+    >
+      {/* Original (Before) — fills the box */}
+      <img
+        src={originalUrl}
+        alt={originalName}
+        draggable={false}
+        className="absolute inset-0 h-full w-full object-contain"
+      />
+
+      {/* Result (After) — clipped to the right of the divider */}
+      {effectiveResultUrl ? (
+        <img
+          src={effectiveResultUrl}
+          alt={resultName}
+          draggable={false}
+          className="absolute inset-0 h-full w-full object-contain"
+          style={{ clipPath: `inset(0 0 0 calc(${pos}%))` }}
+        />
+      ) : null}
+
+      {/* Labels */}
+      <span className="pointer-events-none absolute left-2 top-2 rounded bg-black/60 px-2 py-0.5 text-xs font-medium text-white">
+        {t('operation.workspace.slider.before')}
+      </span>
+      <span className="pointer-events-none absolute right-2 top-2 rounded bg-black/60 px-2 py-0.5 text-xs font-medium text-white">
+        {t('operation.workspace.slider.after')}
+      </span>
+
+      {/* Divider line */}
+      <div
+        className="pointer-events-none absolute inset-y-0 w-0.5 bg-white/90 shadow"
+        style={{ left: `${pos}%` }}
+      />
+
+      {/* Drag handle */}
+      <button
+        type="button"
+        role="slider"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(pos)}
+        aria-label={t('operation.workspace.slider.drag')}
+        onKeyDown={handleKeyDown}
+        className="pointer-events-auto absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-full border-2 border-white bg-blue-600 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+        style={{ left: `${pos}%` }}
+      />
+    </div>
+  );
+}

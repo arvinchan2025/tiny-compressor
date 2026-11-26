@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Compresseur Vidéo - Outil Gratuit de Compression Vidéo en Ligne",
-    "description": "Compressez des fichiers vidéo en ligne gratuitement ! Réduisez la taille du fichier jusqu'à 85% tout en maintenant la qualité. Prend en charge les formats MP4, WebM, AVI, MOV, MKV. Traitement 100% côté client, aucun téléchargement requis.",
+    "description": "Compressez des fichiers vidéo en ligne gratuitement ! Réduisez la taille du fichier jusqu'à 85% tout en maintenant la qualité. Formats fiables : MP4, WebM (les autres formats dépendent de la prise en charge de votre navigateur). Traitement 100% côté client, aucun téléchargement requis.",
     "keywords": "compresseur vidéo, compresser vidéo, compression vidéo, réduire taille vidéo, compresseur MP4, optimiseur vidéo, outil vidéo en ligne, compression vidéo gratuite"
   },
   "hero": {
@@ -13,7 +13,7 @@
     "title": "À Propos de la Compression Vidéo",
     "description": "La compression vidéo réduit la taille du fichier en encodant les vidéos plus efficacement. Notre outil utilise FFmpeg.wasm pour traiter les vidéos entièrement dans votre navigateur, garantissant une confidentialité et une sécurité complètes. Aucun fichier n'est téléchargé sur un serveur.",
     "features": [
-      "Prend en charge les formats MP4, WebM, AVI, MOV, MKV",
+      "Formats fiables : MP4, WebM (les autres dépendent du navigateur)",
       "Réduction de taille de fichier jusqu'à 85%",
       "Maintient la qualité visuelle",
       "Aucun téléchargement de fichier requis",
@@ -47,7 +47,7 @@
       {
         "icon": "file-video",
         "title": "Formats Multiples",
-        "description": "Prise en charge de MP4, WebM, AVI, MOV, MKV et autres formats vidéo populaires"
+        "description": "Prise en charge fiable de MP4 et WebM ; les autres formats vidéo dépendent de la prise en charge de votre navigateur"
       },
       {
         "icon": "download",
@@ -138,7 +138,7 @@
       },
       {
         "question": "Quels formats vidéo sont pris en charge ?",
-        "answer": "Nous prenons en charge la plupart des formats vidéo courants, notamment MP4, WebM, AVI, MOV et MKV. La sortie est au format MP4 pour une compatibilité maximale."
+        "answer": "MP4 et WebM sont pris en charge de manière fiable. Les autres formats (AVI, MOV, MKV, etc.) dépendent de la prise en charge de votre navigateur et peuvent ne pas être disponibles. La sortie est au format MP4 pour une compatibilité maximale."
       },
       {
         "question": "Combien de temps prend le traitement ?",
@@ -182,7 +182,7 @@
   "operation": {
     "upload": {
       "title": "Déposez le fichier vidéo ici ou cliquez pour sélectionner",
-      "subtitle": "Prend en charge les formats MP4, WebM, AVI, MOV, MKV, max 500MB",
+      "subtitle": "Formats fiables : MP4, WebM, max 500MB",
       "selectFiles": "Choisir un Fichier Vidéo"
     },
     "files": {
@@ -287,4 +287,3 @@
     }
   }
 }
-

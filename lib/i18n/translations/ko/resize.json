@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "이미지 크기 조절 - 온라인에서 무료로 이미지 리사이즈",
+    "description": "무료 이미지 리사이저로 온라인에서 이미지 크기를 조절하세요. 가로세로 비율을 유지하면서 가장 긴 변의 최대 크기를 설정할 수 있습니다. 빠르고 안전하며 사용하기 쉽습니다.",
+    "keywords": "이미지 리사이즈, 이미지 크기 조절, 온라인 이미지 리사이즈, 가장 긴 변, 무료 이미지 리사이저"
+  },
+  "hero": {
+    "title": "이미지 리사이저",
+    "description": "가로세로 비율을 유지하면서 이미지를 최대 크기로 조절합니다. 무료, 빠르며 브라우저에서 로컬로 처리됩니다.",
+    "subtitle": "무료 이미지 리사이저로 온라인에서 이미지 크기를 조절하세요. 가로세로 비율을 유지하면서 가장 긴 변의 최대 크기를 설정할 수 있습니다.",
+    "badge": "리사이저"
+  },
+  "operation": {
+    "upload": {
+      "title": "이미지를 여기로 끌어다 놓거나 클릭하여 선택하세요",
+      "subtitle": "{formats} 지원 — 브라우저에서 로컬로 처리됩니다",
+      "selectFiles": "파일 선택"
+    },
+    "settings": {
+      "title": "리사이즈 설정",
+      "description": "이미지의 가장 긴 변의 최대 크기를 설정하세요.",
+      "maxDimension": "최대 크기 (가장 긴 변)",
+      "maxDimensionDesc": "이미지의 가장 긴 변이 이 픽셀 값으로 조절됩니다. 짧은 변은 가로세로 비율을 유지하기 위해 비례적으로 조절됩니다.",
+      "unit": "px"
+    },
+    "emptyState": {
+      "title": "선택된 이미지가 없습니다",
+      "description": "리사이즈를 시작하려면 이미지를 선택하세요"
+    },
+    "validation": {
+      "invalidImage": "유효한 이미지 파일을 선택하세요",
+      "maxDimensionRequired": "최대 크기를 입력하세요",
+      "maxDimensionRange": "최대 크기는 {min}~{max} 픽셀 사이여야 합니다"
+    },
+    "results": {
+      "title": "리사이즈 완료! 🎉",
+      "subtitle": "이미지가 성공적으로 조절되었습니다",
+      "original": "원본",
+      "resized": "조절됨",
+      "originalDimensions": "원본: {width}×{height}",
+      "newDimensions": "새 크기: {width}×{height}",
+      "download": "다운로드",
+      "resizeMore": "더 리사이즈",
+      "reset": "초기화"
+    },
+    "actions": {
+      "resize": "지금 리사이즈",
+      "cancel": "취소",
+      "reset": "초기화"
+    },
+    "error": {
+      "title": "오류",
+      "unknownError": "알 수 없는 오류",
+      "processingFailed": "{fileName} 처리 실패",
+      "resizeFailed": "리사이즈 실패"
+    },
+    "status": {
+      "starting": "리사이즈 시작 중...",
+      "processing": "리사이즈 중... {progress}%",
+      "completed": "리사이즈 완료!"
+    }
+  }
+}

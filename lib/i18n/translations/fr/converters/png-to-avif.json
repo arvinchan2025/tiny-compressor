@@ -1,13 +1,13 @@
-﻿{
+{
   "seo": {
     "title": "Convertisseur PNG vers AVIF - Convertir des Images PNG en Ligne",
-    "description": "Convertissez des images PNG en format AVIF en ligne. Convertisseur PNG vers AVIF gratuit, rapide et facile à utiliser.",
+    "description": "Convertissez des images PNG en format AVIF en ligne. Remarque : l'encodage AVIF dépend de la prise en charge de votre navigateur - la conversion peut échouer et est expérimentale.",
     "keywords": "PNG vers AVIF, convertir PNG, convertisseur d'images, outil en ligne"
   },
   "hero": {
     "title": "Convertisseur PNG vers AVIF",
     "subtitle": "Convertissez des images PNG en format AVIF en ligne",
-    "description": "Convertissez des images PNG en format AVIF pour une compression de nouvelle génération et une qualité supérieure tout en maintenant le support de transparence."
+    "description": "Convertissez des images PNG en format AVIF pour une meilleure compression tout en conservant la transparence. Cet encodage dépend de la prise en charge de votre navigateur et peut ne pas fonctionner (expérimental)."
   },
   "features": {
     "title": "Fonctionnalités de Conversion PNG vers AVIF",
@@ -15,8 +15,8 @@
     "items": [
       {
         "icon": "🚀",
-        "title": "Compression 50%+ Meilleure",
-        "description": "AVIF offre une compression exceptionnelle, souvent 50-70% plus petite que PNG"
+        "title": "Compression Potentiellement Meilleure",
+        "description": "AVIF peut offrir une bien meilleure compression que PNG, selon le contenu et le support navigateur"
       },
       {
         "icon": "✨",

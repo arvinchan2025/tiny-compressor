@@ -1,61 +1,89 @@
-import type { ImageFile, CompressionOptions, CompressionResult } from './types';
+import type { ImageFile, CompressionOptions, ConversionResult } from './types';
 import { compressImage } from './compress-image';
+import {
+  conversionError,
+  errorReason,
+  throwSameSourceTarget,
+  throwUnsupportedFormat,
+} from './errors';
+
+const FORMAT_MAP: Record<string, string> = {
+  jpg: 'jpeg',
+  jpeg: 'jpeg',
+  png: 'png',
+  webp: 'webp',
+  avif: 'avif',
+  gif: 'gif',
+  bmp: 'bmp',
+};
 
 /**
- * 转换图像格式
+ * 转换图像格式（统一转换入口）。
+ *
+ * 压缩式转换：复用以目标格式为 format 的压缩器（compressImage）
+ * 产出目标格式文件，并将其规范化为统一的 ConversionResult。
  */
 export async function convertImage(
   imageFile: ImageFile,
   sourceFormat: string,
   targetFormat: string,
-  options: any = {}
-): Promise<CompressionResult> {
+  options: Partial<CompressionOptions> = {}
+): Promise<ConversionResult> {
   const startTime = Date.now();
-  
+
   try {
-    // 验证源格式和目标格式
     if (sourceFormat === targetFormat) {
-      throw new Error('Source and target formats cannot be the same');
+      throwSameSourceTarget();
     }
 
-    // 格式映射：将用户友好的格式名映射到压缩函数支持的格式
-    const formatMap: Record<string, string> = {
-      'jpg': 'jpeg',
-      'jpeg': 'jpeg',
-      'png': 'png',
-      'webp': 'webp',
-      'avif': 'avif',
-      'gif': 'gif'
-    };
-
-    const mappedTargetFormat = formatMap[targetFormat.toLowerCase()];
-    if (!mappedTargetFormat) {
-      throw new Error(`Unsupported target format: ${targetFormat}`);
+    const mappedTarget = FORMAT_MAP[targetFormat.toLowerCase()];
+    if (!mappedTarget) {
+      throwUnsupportedFormat(targetFormat);
     }
 
-    // 创建转换选项
-    const convertOptions: CompressionOptions = {
-      ...options,
-      format: mappedTargetFormat as any
-    };
-    
-    // 生成转换后的文件名
-    const originalName = imageFile.name;
-    const nameWithoutExt = originalName.replace(/\.[^/.]+$/, '');
+    const nameWithoutExt = imageFile.name.replace(/\.[^/.]+$/, '');
     const convertedFilename = `${nameWithoutExt}.${targetFormat}`;
-    
-    // 使用压缩函数进行格式转换
-    const result: any = await compressImage(imageFile, convertOptions);
-    
-    // 更新文件名
-    result.filename = convertedFilename;
-    
+
+    const compressionResult = await compressImage(imageFile, {
+      ...options,
+      format: mappedTarget as CompressionOptions['format'],
+    });
+
     const endTime = Date.now();
-    result.processingTime = endTime - startTime;
-    
-    return result;
-    
+
+    return {
+      id: compressionResult.id,
+      originalFile: compressionResult.originalFile,
+      convertedFile: {
+        name: convertedFilename,
+        size: compressionResult.compressedSize,
+        type: compressionResult.compressedFile.type,
+        data: compressionResult.compressedFile.data,
+      },
+      originalSize: compressionResult.originalSize,
+      convertedSize: compressionResult.compressedSize,
+      conversionRatio: compressionResult.compressionRatio,
+      processingTime: endTime - startTime,
+      settings: {
+        sourceFormat: sourceFormat.toLowerCase(),
+        targetFormat: targetFormat.toLowerCase(),
+        quality: options.quality ?? 80,
+        keepMetadata: options.keepMetadata ?? false,
+        optimizationLevel: options.optimizationLevel ?? 9,
+        ...(options.progressive !== undefined
+          ? { progressive: options.progressive }
+          : {}),
+      },
+      ...(compressionResult.preview ? { preview: compressionResult.preview } : {}),
+      ...(compressionResult.metadata ? { metadata: compressionResult.metadata } : {}),
+    };
   } catch (error) {
-    throw new Error(`Conversion from ${sourceFormat} to ${targetFormat} failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    throw new Error(
+      conversionError(
+        sourceFormat,
+        targetFormat,
+        errorReason(error)
+      )
+    );
   }
 }

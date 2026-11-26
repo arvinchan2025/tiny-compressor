@@ -67,11 +67,15 @@ const AccessibleFormField = forwardRef<HTMLInputElement, AccessibleFormFieldProp
     const formControlState: {
       required: boolean;
       invalid: boolean;
-      describedBy: string;
+      describedBy?: string;
     } = {
       required,
       invalid: !!error
     };
+
+    if (describedBy !== undefined) {
+      formControlState.describedBy = describedBy;
+    }
     
     if (describedBy) formControlState.describedBy = describedBy;
     

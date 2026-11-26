@@ -18,7 +18,7 @@
   "compressor": {
     "seo": {
       "title": "图片压缩器 - 免费在线压缩工具 | TinyCompressor",
-      "description": "免费在线压缩图片！将JPG、PNG、WebP、AVIF、GIF文件大小减少高达90%，同时保持质量。智能压缩，支持批量处理。无需注册。",
+      "description": "免费在线压缩图片！将JPG、PNG、WebP、AVIF、GIF文件大小减少高达90%，同时保持质量。智能压缩。无需注册。",
       "keywords": "图片压缩器, 压缩图片, 减少文件大小, JPG压缩, PNG压缩, WebP压缩, AVIF压缩, GIF压缩, 批量压缩, 在线图片优化器, 免费图片压缩工具"
     },
     "title": "图像压缩器",
@@ -74,9 +74,9 @@
         "name": "GIF 压缩器",
         "description": "在保持质量的同时减少 GIF 文件大小",
         "features": [
-          "动画支持",
+          "动画保留待完善（实验性）",
           "颜色优化",
-          "帧数减少"
+          "帧数处理待完善（实验性）"
         ],
         "compression": "高达 70%"
       },
@@ -84,9 +84,9 @@
         "name": "BMP 压缩器",
         "description": "使用高级优化压缩 BMP 位图图像",
         "features": [
-          "位图优化",
+          "高级优化（实验性）",
           "传统支持",
-          "无损转换"
+          "无损转换（实验性）"
         ],
         "compression": "高达 90%"
       },
@@ -146,8 +146,8 @@
           "description": "高级设置平衡文件大小和图像质量"
         },
         {
-          "title": "批量处理",
-          "description": "一次压缩多个图像以节省时间"
+          "title": "单文件优化",
+          "description": "暂不支持批量，建议逐文件优化"
         },
         {
           "title": "永远免费",
@@ -176,7 +176,7 @@
   "converter": {
     "seo": {
       "title": "图片转换器 - 免费在线格式转换工具 | TinyCompressor",
-      "description": "在JPG、PNG、WebP、AVIF、GIF、HEIC格式之间即时转换图片。高质量格式转换，支持批量处理。免费在线图片转换工具。无需注册。",
+      "description": "在 JPG、PNG、WebP 之间转换格式。免费在线图片转换工具。无需注册。",
       "keywords": "图片转换器, 转换图片, JPG转PNG, PNG转JPG, WebP转换器, AVIF转换器, GIF转换器, HEIC转换器, 图片格式转换器, 在线图片转换器, 免费图片转换工具, 批量图片转换"
     },
     "title": "图像转换器",
@@ -292,8 +292,8 @@
     "features": {
       "speed": {
         "title": "闪电般快速",
-        "description": "使用我们的优化算法在几秒钟内转换多个图像",
-        "details": "在几秒钟内转换多个图像"
+        "description": "使用我们的优化算法在几秒钟内完成单文件转换",
+        "details": "在几秒钟内完成单文件转换"
       },
       "security": {
         "title": "隐私优先",
@@ -365,6 +365,13 @@
         "stats": "最高减小95%",
         "buttonText": "压缩PNG"
       },
+      "resize": {
+        "subtitle": "最大尺寸调整",
+        "description": "在保持宽高比的同时将图片调整为最大尺寸。免费、快速，且在浏览器本地完成。",
+        "features": ["最长边调整", "保持宽高比", "浏览器本地处理"],
+        "stats": "保持宽高比",
+        "buttonText": "立即调整"
+      },
       "jpeg": {
         "subtitle": "智能压缩",
         "description": "通过智能质量优化减小JPEG文件大小",
@@ -410,7 +417,7 @@
       "video": {
         "subtitle": "视频优化",
         "description": "使用FFmpeg技术和质量预设压缩视频文件",
-        "features": ["MP4", "AVI", "MOV", "WebM"],
+        "features": ["MP4", "WebM"],
         "stats": "最高减小85%",
         "buttonText": "压缩视频"
       }
@@ -616,7 +623,7 @@
     },
     "heroStats": [
       {
-        "number": "10+",
+        "number": "6",
         "label": "格式对",
         "color": "blue"
       },
@@ -724,7 +731,7 @@
       },
       {
         "question": "您支持哪些文件格式进行转换？",
-        "answer": "我们支持所有主要格式，包括PNG、JPEG、WebP、AVIF、GIF、BMP用于图像；PDF用于文档。您可以在任何兼容格式之间转换。"
+        "answer": "目前支持在 JPG/PNG/WebP 三角之间转换（共 6 对）；AVIF 目标与 HEIC 为实验性功能，依赖浏览器支持。"
       },
       {
         "question": "转换过程有多快？",
@@ -770,14 +777,14 @@
       },
       {
         "format": "GIF",
-        "description": "支持动画和透明度。限制为256色，适合简单图形和动画。",
+        "description": "支持动画和透明度。限制为256色，适合简单图形和动画。（仅作格式科普，当前转换工具不保证输出 GIF。）",
         "bestFor": "简单动画、基本图形、社交媒体",
         "size": "可变（取决于复杂度）",
         "icon": "🎬"
       },
       {
         "format": "BMP",
-        "description": "未压缩的位图格式。文件大小较大，但为归档目的提供完美的质量保持。",
+        "description": "未压缩的位图格式。文件大小较大，但为归档目的提供完美的质量保持。（仅作格式科普，当前转换不支持/不保证 BMP。）",
         "bestFor": "归档存储、印刷媒体、最大质量",
         "size": "非常大的文件大小",
         "icon": "📁"
@@ -785,6 +792,7 @@
     ],
     "labels": {
       "popular": "热门",
+      "experimental": "实验性",
       "keyFeatures": "主要特点："
     },
     "tools": [
@@ -909,6 +917,13 @@
         "stats": "最高减小95%",
         "buttonText": "压缩PNG"
       },
+      "resize": {
+        "subtitle": "最大尺寸调整",
+        "description": "在保持宽高比的同时将图片调整为最大尺寸。免费、快速，且在浏览器本地完成。",
+        "features": ["最长边调整", "保持宽高比", "浏览器本地处理"],
+        "stats": "保持宽高比",
+        "buttonText": "立即调整"
+      },
       "jpeg": {
         "subtitle": "智能压缩",
         "description": "通过智能质量优化减小JPEG文件大小",
@@ -1022,6 +1037,7 @@
     },
     "labels": {
       "popular": "热门",
+      "experimental": "实验性",
       "keyFeatures": "主要特点："
     },
     "toolsSection": {

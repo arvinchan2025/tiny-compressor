@@ -97,6 +97,122 @@
       "unsupportedFormat": "지원되지 않는 파일 형식: {fileName}",
       "conversionFailed": "변환에 실패했습니다",
       "processingFailed": "{fileName} 처리에 실패했습니다"
+    },
+    "error": {
+      "title": "문제가 발생했습니다",
+      "tip": "다시 시도해 주세요",
+      "unknownError": "알 수 없는 오류가 발생했습니다",
+      "processingFailed": "{fileName} 처리에 실패했습니다",
+      "compressionFailed": "비디오 압축에 실패했습니다. 다른 품질 설정이나 파일을 시도해 주세요"
+    },
+    "workspace": {
+      "title": "이미지 작업 공간",
+      "addFiles": "파일 추가",
+      "start": "처리 시작 (파일 {{count}}개)",
+      "cancel": "취소",
+      "running": "처리 중…",
+      "newBatch": "새 배치",
+      "clearBatch": "배치 지우기",
+      "clearWorkspace": "작업 공간 지우기",
+      "download": "다운로드",
+      "downloadAll": "모두 다운로드",
+      "downloadZip": "ZIP으로 다운로드",
+      "downloadRequested": "다운로드 요청됨",
+      "status": {
+        "queued": "대기 중",
+        "running": "처리 중",
+        "completed": "완료",
+        "partiallyFailed": "오류와 함께 완료",
+        "fullyFailed": "실패",
+        "cancelled": "취소됨",
+        "pending": "대기 중"
+      },
+      "files": {
+        "title": "원본 파일",
+        "empty": "추가된 파일이 없습니다",
+        "count": "파일 {{count}}개",
+        "invalid": "잘못됨",
+        "size": "크기",
+        "dimensions": "치수",
+        "remove": "제거",
+        "status": "상태"
+      },
+      "results": {
+        "title": "결과",
+        "empty": "아직 결과가 없습니다",
+        "original": "원본",
+        "output": "결과",
+        "saved": "{{bytes}} 절약됨",
+        "increased": "{{bytes}} 더 큼",
+        "compressionRatio": "{{percent}}% 더 작음",
+        "increasedRatio": "{{percent}}% 더 큼",
+        "time": "{{ms}}ms",
+        "download": "다운로드"
+      },
+      "settings": {
+        "title": "설정",
+        "globalDefaults": "전역 기본값",
+        "perFileOverride": "파일별",
+        "useGlobal": "전역 사용",
+        "overridden": "재정의됨",
+        "maxDimension": "최대 크기"
+      },
+      "slider": {
+        "before": "전",
+        "after": "후",
+        "drag": "비교하려면 드래그",
+        "differentDimensions": "다른 크기"
+      },
+      "queue": {
+        "title": "대기열",
+        "active": "지금 처리 중",
+        "waiting": "{{count}}개 대기 중",
+        "none": "대기 중인 배치가 없습니다",
+        "autoContinue": "다음 배치가 자동으로 시작됩니다"
+      },
+      "tool": {
+        "compress": "압축",
+        "convert": "변환"
+      },
+      "progress": {
+        "starting": "시작 중…",
+        "indeterminate": "처리 중…",
+        "completed": "{{total}}개 중 {{done}}개 완료"
+      },
+      "reprocess": {
+        "retryFailed": "실패 항목 다시 시도",
+        "reprocessSelected": "선택 항목 다시 처리",
+        "missingOriginal": "원본 파일을 더 이상 사용할 수 없습니다. 다시 추가해 주세요."
+      },
+      "warnings": {
+        "clearBatchTitle": "이 배치를 지우시겠습니까?",
+        "clearWorkspaceTitle": "모든 배치를 지우시겠습니까?",
+        "undownloaded": "일부 결과가 아직 다운로드되지 않았습니다.",
+        "activeCancelled": "진행 중인 처리가 취소됩니다.",
+        "leaveTitle": "페이지를 떠나시겠습니까?",
+        "leaveMessage": "다운로드하지 않은 결과가 있습니다. 그래도 떠나시겠습니까?",
+        "confirm": "확인",
+        "cancel": "계속 작업"
+      },
+      "errors": {
+        "intakeFailed": "이 파일을 읽을 수 없습니다",
+        "noValidFiles": "시작하려면 유효한 파일을 하나 이상 추가하세요",
+        "downloadFailed": "다운로드에 실패했습니다"
+      },
+      "reuse": {
+        "open": "작업 공간에서 재사용",
+        "title": "작업 공간에서 재사용",
+        "empty": "다른 배치에 재사용 가능한 자산이 없습니다",
+        "confirm": "선택 항목 추가",
+        "sourceMarker": "{batch}에서 재사용됨",
+        "batchLabel": "배치 {n}",
+        "groupHeading": "{batch}에서",
+        "type": {
+          "original": "원본",
+          "output": "결과"
+        },
+        "count": "자산 {count}개"
+      }
     }
   }
 }

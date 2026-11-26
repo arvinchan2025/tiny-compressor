@@ -14,6 +14,7 @@ export async function compressImages(
   
   for (let i = 0; i < totalFiles; i++) {
     const file = imageFiles[i];
+    if (!file) continue;
     
     // 更新进度
     if (onProgress) {
@@ -38,14 +39,14 @@ export async function compressImages(
   
   // 完成
   if (onProgress) {
-    onProgress({
+    const completed: ProcessingProgress = {
       stage: 'completed',
       progress: 100,
-      currentFile: undefined,
       totalFiles,
       currentFileIndex: totalFiles,
       estimatedTimeRemaining: 0
-    });
+    };
+    onProgress(completed);
   }
   
   return results;

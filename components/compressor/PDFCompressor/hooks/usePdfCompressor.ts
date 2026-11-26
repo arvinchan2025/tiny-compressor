@@ -41,7 +41,7 @@ let modulePromise: Promise<PdfProcessingModule> | null = null;
 
 async function loadPdfModule(): Promise<PdfProcessingModule> {
   if (!modulePromise) {
-    modulePromise = import('@/lib/pdf-processing/compression').catch(
+    modulePromise = import('@/lib/pdf-processing').catch(
       (error) => {
         modulePromise = null;
         throw error;
@@ -71,15 +71,6 @@ export function usePdfCompressor({
   >(null);
 
   const processingRef = useRef(false);
-
-  // 文件 URL 生命周期管理
-  useEffect(() => {
-    return () => {
-      if (file?.url) {
-        URL.revokeObjectURL(file.url);
-      }
-    };
-  }, [file]);
 
   // 选择文件
   const handleFileSelect = useCallback(async (selectedFile: File) => {

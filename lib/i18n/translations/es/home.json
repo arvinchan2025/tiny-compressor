@@ -18,6 +18,23 @@
       "reliability": "99.9% Disponibilidad"
     }
   },
+  "directCompress": {
+    "title": "Comprime una imagen ahora mismo",
+    "subtitle": "Gratis y local en el navegador — tus archivos nunca salen de tu dispositivo",
+    "dropzone": {
+      "title": "Arrastra y suelta una imagen aquí o haz clic para explorar",
+      "subtitle": "Compatible con {formats} — procesado localmente en tu navegador",
+      "browse": "Explorar archivos"
+    },
+    "emptyState": {
+      "title": "Aún no se ha seleccionado ninguna imagen",
+      "description": "Elige una imagen para empezar a comprimir al instante"
+    },
+    "freeLocal": {
+      "title": "100% gratis",
+      "description": "Todo el procesamiento ocurre localmente en tu navegador — nada se sube a nuestros servidores"
+    }
+  },
   "features": {
     "title": "¿Por Qué Elegir TinyCompressor?",
     "subtitle": "Tecnología avanzada de procesamiento de imágenes con características fáciles de usar",
@@ -62,7 +79,7 @@
       "button": "Empezar a Comprimir",
       "features": [
         "Soporte para PNG, JPG, WebP, AVIF, GIF, BMP",
-        "Procesamiento por lotes para múltiples archivos",
+        "Compresión de un archivo a la vez para obtener la máxima calidad",
         "Control de calidad avanzado con vista previa en tiempo real",
         "Opciones de compresión con y sin pérdida",
         "Preservación y eliminación de metadatos",
@@ -79,15 +96,15 @@
       "description": "Convierte entre diferentes formatos de imagen con precisión y velocidad usando algoritmos profesionales",
       "button": "Empezar a Convertir",
       "features": [
-        "Conversión de formato entre 10+ formatos",
+        "Conversión entre el triángulo JPG, PNG y WebP (6 pares)",
         "Algoritmos de preservación de calidad",
-        "Capacidades de procesamiento por lotes",
+        "Conversión de un archivo a la vez para máxima calidad",
         "Múltiples opciones de formato de salida",
         "Conversión de espacio de color",
         "Manejo de transparencia"
       ],
       "stats": {
-        "formats": "10+ formatos",
+        "formats": "6 pares (JPG, PNG, WebP)",
         "quality": "Sin pérdida",
         "speed": "Instantáneo"
       }
@@ -189,7 +206,7 @@
       "description": "Convierte entre diferentes formatos de imagen con perfecta compatibilidad",
       "icon": "🔄",
       "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
-      "stats": "10+ conversiones",
+      "stats": "6 pares de conversión",
       "buttonText": "Convertir Imágenes"
     },
     "pdf": {
@@ -209,6 +226,24 @@
       "features": ["MP4", "AVI", "MOV", "WebM"],
       "stats": "Hasta 85% de reducción",
       "buttonText": "Comprimir Videos"
+    },
+    "resize": {
+      "title": "Redimensionador de imágenes",
+      "subtitle": "Redimensionar a una dimensión máxima",
+      "description": "Redimensiona imágenes a una dimensión máxima conservando la proporción. Gratis, rápido y local en el navegador.",
+      "icon": "📐",
+      "features": ["Redimensionar el borde más largo", "Proporción conservada", "Local en el navegador"],
+      "stats": "Proporción conservada",
+      "buttonText": "Redimensionar imágenes"
+    },
+    "optimize": {
+      "title": "Optimizar",
+      "subtitle": "Próximamente",
+      "description": "Optimizar aún no está disponible. Se añadirá en una futura actualización.",
+      "icon": "✨",
+      "features": [],
+      "stats": "No disponible",
+      "buttonText": "No disponible"
     }
   },
   "benefits": [
@@ -249,8 +284,8 @@
       "color": "green"
     },
     {
-      "number": "16+",
-      "label": "Formatos Soportados",
+      "number": "6",
+      "label": "Pares de Conversión",
       "color": "purple"
     },
     {

@@ -1,13 +1,13 @@
-﻿{
+{
   "seo": {
     "title": "Convertisseur JPG vers AVIF - Convertir des Images JPG en Ligne",
-    "description": "Convertissez des images JPG en format AVIF en ligne. Convertisseur JPG vers AVIF gratuit, rapide et facile à utiliser.",
+    "description": "Convertissez des images JPG en format AVIF en ligne. Remarque : l'encodage AVIF dépend de la prise en charge de votre navigateur - la conversion peut échouer et est expérimentale.",
     "keywords": "JPG vers AVIF, convertir JPG, convertisseur d'images, outil en ligne"
   },
   "hero": {
     "title": "Convertisseur JPG vers AVIF",
     "subtitle": "Convertissez des images JPG en format AVIF en ligne",
-    "description": "Convertissez des images JPG en format AVIF de nouvelle génération pour une compression exceptionnelle et une qualité supérieure avec support de navigateur moderne."
+    "description": "Convertissez des images JPG en format AVIF de nouvelle génération pour une meilleure compression et une qualité supérieure. Cet encodage dépend de la prise en charge de votre navigateur et peut ne pas fonctionner (expérimental)."
   },
   "features": {
     "title": "Fonctionnalités de Conversion JPG vers AVIF",
@@ -15,8 +15,8 @@
     "items": [
       {
         "icon": "🚀",
-        "title": "Fichiers 50-60% Plus Petits",
-        "description": "AVIF offre une compression exceptionnelle par rapport à JPG"
+        "title": "Fichiers Potentiellement Plus Petits",
+        "description": "AVIF peut offrir une meilleure compression que JPG, selon le contenu et le support navigateur"
       },
       {
         "icon": "✨",

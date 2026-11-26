@@ -40,7 +40,7 @@ type CustomResolution =
   | '480p'
   | '360p';
 
-type FfmpegQuality = Quality;
+type FfmpegQuality = Quality | 'custom';
 
 type Codec = 'h264' | 'h265' | 'vp9';
 
@@ -415,7 +415,10 @@ export function useVideoCompressor({
       link.remove();
 
       Analytics.download.start('video');
-      Analytics.download.complete('video');
+      Analytics.download.complete(
+        'video',
+        result.compressedBlob.size,
+      );
     } catch (err) {
       const message =
         err instanceof Error

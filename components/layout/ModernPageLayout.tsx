@@ -20,7 +20,15 @@ import {
 } from "components/sections";
 import {CompressorOperationSection} from "@/components/operations"
 import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
-import {getLocalizedPath, supportedLocales} from "@/lib/i18n";
+import {buildCanonical, buildHreflangs, cleanSiteUrl} from "@/lib/seo/seo-url";
+import StructuredData from '@/components/seo/StructuredData';
+import {
+  softwareApplicationStructuredData,
+  webPageStructuredData,
+  faqStructuredData,
+  breadcrumbStructuredData,
+} from '@/lib/seo/structured-data';
+import { getToolByPath } from '@/config/tools';
 
 // 懒加载压缩管理器组件 - LCP优化版本
 
@@ -29,11 +37,6 @@ export async function getPageStaticProps(props: any) {
   const {locale} = params;
   const translations = await loadServerTranslations(i18nPath, locale)
   const {t} = createTranslator(translations)
-  const languages: Record<string, string> = {};
-
-  for (const lang of supportedLocales) {
-    languages[lang] = getLocalizedPath(pathname, lang);
-  }
 
   return {
     title: t('seo.title'),
@@ -44,24 +47,30 @@ export async function getPageStaticProps(props: any) {
       description: t('seo.description'),
       type: 'website',
       locale: locale,
+      images: [
+        {
+          url: `${cleanSiteUrl()}/og-image.jpg`,
+          width: 1200,
+          height: 630,
+          alt: t('seo.title'),
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: t('seo.title'),
       description: t('seo.description'),
+      images: [`${cleanSiteUrl()}/og-image.jpg`],
     },
     alternates: {
-      canonical: getLocalizedPath(pathname, locale),
-      languages: {
-        ...languages,
-        'x-default': getLocalizedPath(pathname, 'en'),
-      },
+      canonical: buildCanonical(pathname, locale),
+      languages: buildHreflangs(pathname),
     }
   };
 }
 
 export default async function ModernPageLayout(props: any) {
-  const {locale, category, format, targetFormat, operation, operationProps, i18nPath} = props
+  const {locale, category, format, targetFormat, operation, operationProps, i18nPath, pathname} = props
   const translations = await loadServerTranslations(i18nPath, locale)
   const operationTranslations = await loadServerTranslations('common/operation', locale)
   const translator = createTranslator(translations)
@@ -69,13 +78,61 @@ export default async function ModernPageLayout(props: any) {
   // 关键内容优先渲染 - 不等待翻译加载
   // 翻译加载状态只影响非关键内容
 
+  const seoTitle = translations?.['seo']?.['title'];
+  const heroTitle = translations?.['hero']?.['title'];
+  const seoDescription = translations?.['seo']?.['description'];
+  const faqs = translations?.['faq']?.['items'];
+  const breadcrumbName = heroTitle ?? seoTitle ?? format;
+  const breadcrumbs = [
+    { name: 'TinyCompressor', path: '/' },
+    { name: breadcrumbName, path: pathname ?? `/${format}` },
+  ];
+
+  const tool = getToolByPath(pathname ?? `/${category}/${format}`);
+  let experimentBadge: string | undefined;
+  if (tool && !tool.indexable) {
+    const navTranslations = await loadServerTranslations('common/navigation', locale);
+    experimentBadge =
+      navTranslations?.['compressorNavigation']?.['labels']?.['experimental'];
+  }
+
+  const blocks = [
+    webPageStructuredData({
+      name: seoTitle ?? format,
+      description: seoDescription,
+      path: pathname,
+      locale,
+    }),
+    softwareApplicationStructuredData({
+      name: seoTitle ?? format,
+      description: seoDescription,
+      path: pathname,
+      locale,
+    }),
+    breadcrumbStructuredData(breadcrumbs, locale),
+  ];
+  if (Array.isArray(faqs) && faqs.length) {
+    blocks.push(
+      faqStructuredData(
+        faqs
+          .filter((item) => item?.question && item?.answer)
+          .map((item) => ({
+            question: item.question,
+            answer: item.answer,
+          })),
+        buildCanonical(pathname, locale),
+      ),
+    );
+  }
+
   // 渲染主要内容
   return (
     <>
+      <StructuredData blocks={blocks} />
       <StandardPageLayout locale={locale}>
         <div className="page-base min-h-screen">
           {/* Hero Section - LCP优化版本 */}
-          <HeroSection translator={translator}/>
+          <HeroSection translator={translator} experimentBadge={experimentBadge}/>
 
           {/* Compression Operation Section */}
           <Operation

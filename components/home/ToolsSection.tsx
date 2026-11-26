@@ -22,10 +22,13 @@ interface Tool {
   description: string;
   icon: string;
   gradient: string;
-  href: string;
+  /** Route for interactive cards. Absent => non-interactive placeholder. */
+  href?: string;
   features: string[];
   stats: string;
   popular: boolean;
+  /** CTA label; defaults to "Get Started" for interactive cards. */
+  buttonText?: string;
 }
 
 interface ToolsSectionProps {
@@ -82,6 +85,34 @@ export default function ToolsSection({locale, translator}: any) {
       features: getTranslation('toolCategories.video.features'),
       stats: t('toolCategories.video.stats'),
       popular: false
+    },
+    {
+      id: 'resize',
+      title: t('toolCategories.resize.title') || 'Image Resizer',
+      subtitle: t('toolCategories.resize.subtitle') || 'Resize to a max dimension',
+      description: t('toolCategories.resize.description') || 'Resize images to a maximum dimension while preserving aspect ratio. Free, fast, and browser-local.',
+      icon: t('toolCategories.resize.icon') || '📐',
+      gradient: 'from-cyan-500 to-blue-500',
+      href: getLocalizedPath('/compressor/resize', locale),
+      features: getTranslation('toolCategories.resize.features') || ['Longest-edge resize','Aspect ratio preserved','Browser-local'],
+      stats: t('toolCategories.resize.stats') || 'Preserve aspect ratio',
+      popular: false
+    },
+    {
+      id: 'optimize',
+      title: t('toolCategories.optimize.title') || 'Optimize',
+      subtitle: t('toolCategories.optimize.subtitle') || 'Coming later',
+      description: t('toolCategories.optimize.description') || 'Optimize is not available yet. It will be added in a future update.',
+      icon: t('toolCategories.optimize.icon') || '✨',
+      gradient: 'from-slate-500 to-slate-700',
+      // Intentionally NO href: Optimize is an unavailable, non-interactive
+      // placeholder (D-PLAN-1 / decision D24). It must not link or route
+      // anywhere, must not imply a defined behavior or launch date, and must
+      // create no Registry entry.
+      features: getTranslation('toolCategories.optimize.features'),
+      stats: t('toolCategories.optimize.stats') || 'Unavailable',
+      popular: false,
+      buttonText: t('toolCategories.optimize.buttonText') || 'Unavailable'
     }
   ];
 
@@ -172,19 +203,31 @@ export default function ToolsSection({locale, translator}: any) {
 
                   {/* CTA Button */}
                   <div className="mt-6">
-                    <a
-                      href={tool.href}
-                      className="group/btn inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-                    >
-                      <span className="relative z-10">
-                        Get Started
-                      </span>
-                      <svg className="w-5 h-5 ml-2 group-hover/btn:translate-x-1 transition-transform duration-300"
-                           fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                              d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                      </svg>
-                    </a>
+                    {tool.href ? (
+                      <a
+                        href={tool.href}
+                        className="group/btn inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                      >
+                        <span className="relative z-10">
+                          Get Started
+                        </span>
+                        <svg className="w-5 h-5 ml-2 group-hover/btn:translate-x-1 transition-transform duration-300"
+                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                                d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                      </a>
+                    ) : (
+                      /* Non-interactive placeholder CTA (Optimize): NOT an
+                          <a href>, does not route anywhere, does not imply a
+                          defined behavior or launch date. */
+                      <div
+                        aria-disabled="true"
+                        className="inline-flex items-center px-6 py-3 bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400 font-semibold rounded-xl cursor-not-allowed select-none"
+                      >
+                        {tool.buttonText || 'Unavailable'}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

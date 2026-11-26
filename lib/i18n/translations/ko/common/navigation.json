@@ -18,7 +18,7 @@
   "compressor": {
     "seo": {
       "title": "이미지 압축기 - 무료 온라인 압축 도구 | TinyCompressor",
-      "description": "이미지를 무료로 온라인 압축! 품질을 유지하면서 JPG, PNG, WebP, AVIF, GIF 파일 크기를 최대 90%까지 줄입니다. 스마트 압축과 배치 처리. 등록 불필요.",
+      "description": "이미지를 무료로 온라인 압축! 품질을 유지하면서 JPG, PNG, WebP, AVIF, GIF 파일 크기를 최대 90%까지 줄입니다. 스마트 압축. 등록 불필요.",
       "keywords": "이미지 압축기, 이미지 압축, 파일 크기 줄이기, JPG 압축, PNG 압축, WebP 압축, AVIF 압축, GIF 압축, 배치 압축, 온라인 이미지 최적화, 무료 이미지 압축 도구"
     },
     "title": "이미지 압축기",
@@ -72,21 +72,21 @@
       },
       "gif": {
         "name": "GIF 압축기",
-        "description": "품질을 유지하면서 GIF 파일 크기 줄이기",
+        "description": "GIF 압축은 실험적이며 지원이 보장되지 않습니다",
         "features": [
-          "애니메이션 지원",
+          "실험적 지원",
           "색상 최적화",
-          "프레임 감소"
+          "가변 결과"
         ],
         "compression": "최대 70%"
       },
       "bmp": {
         "name": "BMP 압축기",
-        "description": "고급 최적화로 BMP 비트맵 이미지 압축",
+        "description": "BMP 압축은 실험적이며 지원이 보장되지 않습니다",
         "features": [
-          "비트맵 최적화",
+          "실험적 지원",
           "레거시 지원",
-          "무손실 변환"
+          "가변 결과"
         ],
         "compression": "최대 90%"
       },
@@ -104,8 +104,8 @@
         "name": "비디오 압축기",
         "description": "FFmpeg 기술로 비디오 파일 압축",
         "features": [
-          "다중 형식",
-          "품질 사전 설정",
+          "MP4",
+          "WebM",
           "클라이언트 측 처리"
         ],
         "compression": "최대 85%"
@@ -115,7 +115,7 @@
       "speed": {
         "title": "번개처럼 빠름",
         "description": "최적화된 알고리즘으로 몇 초 안에 여러 이미지 처리",
-        "details": "최대 100개 이미지 동시 처리"
+        "details": "단일 파일을 빠르게 처리"
       },
       "security": {
         "title": "개인정보 보호 우선",
@@ -146,8 +146,8 @@
           "description": "파일 크기와 이미지 품질의 균형을 맞추는 고급 설정"
         },
         {
-          "title": "일괄 처리",
-          "description": "시간을 절약하기 위해 한 번에 여러 이미지 압축"
+          "title": "단일 파일 압축",
+          "description": "한 번에 하나의 이미지를 정밀하게 압축"
         },
         {
           "title": "영원히 무료",
@@ -205,7 +205,7 @@
   "converter": {
     "seo": {
       "title": "이미지 컨버터 - 무료 온라인 포맷 변환 도구 | TinyCompressor",
-      "description": "JPG, PNG, WebP, AVIF, GIF, HEIC 형식 간에 이미지를 즉시 변환. 고품질 형식 변환과 배치 처리. 무료 온라인 이미지 변환 도구. 등록 불필요.",
+      "description": "JPG, PNG, WebP 형식 간 이미지 변환을 지원합니다. AVIF 및 HEIC 변환은 실험적입니다. 무료 온라인 이미지 변환 도구. 등록 불필요.",
       "keywords": "이미지 컨버터, 이미지 변환, JPG에서 PNG, PNG에서 JPG, WebP 컨버터, AVIF 컨버터, GIF 컨버터, HEIC 컨버터, 이미지 형식 컨버터, 온라인 이미지 컨버터, 무료 이미지 변환 도구, 배치 이미지 변환"
     },
     "title": "이미지 변환기",
@@ -368,8 +368,8 @@
           "description": "PNG, JPG, WebP, AVIF, HEIC 등 주요 형식 지원"
         },
         {
-          "title": "일괄 변환",
-          "description": "효율성 향상을 위해 여러 파일을 동시에 변환"
+          "title": "단일 파일 변환",
+          "description": "한 번에 하나의 파일을 정확하게 변환"
         },
         {
           "title": "즉각적인 결과",
@@ -446,10 +446,11 @@
     },
     "labels": {
       "popular": "인기",
+      "experimental": "실험적",
       "keyFeatures": "주요 기능:"
     },
     "heroStats": [
-      { "number": "10+", "label": "포맷 쌍", "color": "blue" },
+      { "number": "6", "label": "포맷 쌍", "color": "blue" },
       { "number": "100%", "label": "품질 보존", "color": "green" },
       { "number": "빠름", "label": "변환 속도", "color": "purple" },
       { "number": "100%", "label": "영구 무료", "color": "orange" }
@@ -502,14 +503,14 @@
       },
       {
         "format": "GIF",
-        "description": "애니메이션과 투명도를 지원합니다. 256색으로 제한되며, 간단한 그래픽과 애니메이션에 최적입니다.",
+        "description": "애니메이션과 투명도를 지원합니다. 256색으로 제한되며, 간단한 그래픽과 애니메이션에 최적입니다. 참고: 변환기는 GIF 형식을 지원 또는 보장하지 않으며 교육용 정보입니다.",
         "bestFor": "간단한 애니메이션, 기본 그래픽, 소셜 미디어",
         "size": "가변적 (복잡성에 따라)",
         "icon": "🎬"
       },
       {
         "format": "BMP",
-        "description": "압축되지 않은 비트맵 포맷입니다. 큰 파일 크기이지만 아카이브 목적으로 완벽한 품질 보존을 제공합니다.",
+        "description": "압축되지 않은 비트맵 포맷입니다. 큰 파일 크기이지만 아카이브 목적으로 완벽한 품질 보존을 제공합니다. 참고: 변환기는 BMP 형식을 지원 또는 보장하지 않으며 교육용 정보입니다.",
         "bestFor": "아카이브 저장, 인쇄 미디어, 최대 품질",
         "size": "매우 큰 파일 크기",
         "icon": "📁"
@@ -518,7 +519,7 @@
     "faq": [
       { "question": "파일 변환이 안전한가요?", "answer": "네, 우리의 변환은 완전히 안전합니다. 모든 처리는 클라이언트 측 기술을 사용하여 브라우저에서 로컬로 이루어집니다. 파일이 디바이스를 떠나지 않으므로 최대한의 프라이버시와 보안이 보장됩니다." },
       { "question": "변환이 파일 품질에 영향을 미치나요?", "answer": "우리의 지능형 변환 알고리즘은 포맷 간 변환 중 시각적 품질을 유지하도록 설계되었습니다. 변환 정확도와 파일 크기의 균형을 맞추기 위해 다양한 품질 수준을 선택할 수 있습니다." },
-      { "question": "변환을 위해 지원하는 파일 포맷은 무엇인가요?", "answer": "이미지용 PNG, JPEG, WebP, AVIF, GIF, BMP; 문서용 PDF를 포함한 모든 주요 포맷을 지원합니다. 호환되는 모든 포맷 간에 변환할 수 있습니다." },
+      { "question": "변환을 위해 지원하는 파일 포맷은 무엇인가요?", "answer": "JPG, PNG, WebP의 6가지 주요 변환 쌍 (JPG↔PNG, JPG↔WebP, PNG↔WebP)을 지원합니다. AVIF 및 HEIC 변환은 실험적이며 브라우저 지원에 따라 달라질 수 있습니다." },
       { "question": "변환 과정은 얼마나 빠른가요?", "answer": "우리의 WebAssembly 최적화 변환은 극도로 빠릅니다. 파일 크기와 복잡성에 따라 대부분의 파일이 몇 초 안에 변환됩니다." },
       { "question": "파일 크기 제한이 있나요?", "answer": "최적의 성능을 위해 100MB 미만의 파일에서 우리의 브라우저 기반 변환이 가장 잘 작동합니다. 더 큰 파일은 처리하는 데 더 오래 걸릴 수 있지만 여전히 지원됩니다." },
       { "question": "한 번에 여러 파일을 변환할 수 있나요?", "answer": "현재 최고의 품질 결과를 위해 단일 파일 변환에 집중하고 있습니다. 배치 변환 기능은 향후 업데이트에서 계획되어 있습니다." }
@@ -578,6 +579,7 @@
     },
     "labels": {
       "popular": "인기",
+      "experimental": "실험적",
       "keyFeatures": "주요 기능:"
     },
     "heroStats": [
@@ -622,6 +624,13 @@
         "features": ["PNG", "투명도", "무손실"],
         "stats": "최대 95% 감소",
         "buttonText": "PNG 압축"
+      },
+      "resize": {
+        "subtitle": "최대 크기 조절",
+        "description": "가로세로 비율을 유지하면서 이미지를 최대 크기로 조절합니다. 무료, 빠르며 브라우저에서 로컬로 처리됩니다.",
+        "features": ["가장 긴 변 조절", "가로세로 비율 유지", "브라우저 로컬 처리"],
+        "stats": "가로세로 비율 유지",
+        "buttonText": "지금 리사이즈"
       },
       "jpeg": {
         "subtitle": "지능적 압축",
@@ -668,7 +677,7 @@
       "video": {
         "subtitle": "비디오 압축",
         "description": "FFmpeg 기술로 비디오 파일 압축",
-        "features": ["다중 형식", "품질 프리셋", "클라이언트 처리"],
+        "features": ["MP4", "WebM", "클라이언트 처리"],
         "stats": "최대 85% 감소",
         "buttonText": "비디오 압축"
       }
@@ -681,7 +690,7 @@
       { "id": "compress-gif", "title": "GIF 압축", "subtitle": "애니메이션", "description": "GIF 애니메이션과 그래픽을 압축하세요", "icon": "🎬", "gradient": "from-pink-500 to-purple-500", "features": ["GIF", "애니메이션", "색상 최적화"], "stats": "최대 70% 더 작음", "popular": false },
       { "id": "compress-bmp", "title": "BMP 압축", "subtitle": "비트맵 최적화", "description": "BMP 비트맵 이미지를 효율적으로 압축하세요", "icon": "📁", "gradient": "from-gray-500 to-blue-500", "features": ["BMP", "비트맵", "무손실"], "stats": "최대 60% 더 작음", "popular": false },
       { "id": "compress-pdf", "title": "PDF 압축", "subtitle": "문서", "description": "고급 알고리즘으로 PDF 문서를 압축하세요", "icon": "📄", "gradient": "from-red-500 to-orange-500", "features": ["PDF", "문서", "메타데이터"], "stats": "최대 60% 더 작음", "popular": false },
-      { "id": "compress-video", "title": "비디오 압축", "subtitle": "멀티미디어", "description": "FFmpeg 기술로 비디오를 압축하세요", "icon": "🎥", "gradient": "from-indigo-500 to-purple-500", "features": ["MP4", "AVI", "MOV"], "stats": "최대 85% 더 작음", "popular": false }
+      { "id": "compress-video", "title": "비디오 압축", "subtitle": "멀티미디어", "description": "FFmpeg 기술로 비디오를 압축하세요", "icon": "🎥", "gradient": "from-indigo-500 to-purple-500", "features": ["MP4", "WebM"], "stats": "최대 85% 더 작음", "popular": false }
     ]
   }
 }

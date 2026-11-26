@@ -1,13 +1,13 @@
-﻿{
+{
   "seo": {
     "title": "WebP to AVIF 변환 - WebP 이미지 온라인 변환",
-    "description": "WebP 이미지를 온라인으로 AVIF 형식으로 변환하세요. 무료, 빠르고 사용하기 쉬운 WebP to AVIF 변환 도구.",
+    "description": "WebP 이미지를 온라인으로 AVIF 형식으로 변환하세요. 참고: AVIF 인코딩은 브라우저 지원에 따라 달라지며, 실패할 수 있고 실험적일 수 있습니다.",
     "keywords": "WebP to AVIF, WebP 변환, 이미지 변환 도구, 온라인 도구"
   },
   "hero": {
     "title": "WebP to AVIF 변환",
     "subtitle": "WebP 이미지를 온라인으로 AVIF 형식으로 변환",
-    "description": "최신 브라우저 지원과 함께 훨씬 더 나은 압축 및 우수한 품질을 위해 WebP 이미지를 차세대 AVIF 형식으로 변환하세요."
+    "description": "WebP 이미지를 차세대 AVIF 형식으로 변환하세요. 단, AVIF 인코딩은 브라우저의 지원에 따라 달라지며, 브라우저에 따라 실패하거나 사용할 수 없을 수 있습니다."
   },
   "features": {
     "title": "WebP to AVIF 변환 기능",
@@ -15,8 +15,8 @@
     "items": [
       {
         "icon": "🚀",
-        "title": "20-30% 우수한 압축",
-        "description": "AVIF는 WebP와 비교하여 우수한 압축 제공"
+        "title": "우수한 압축 (브라우저 의존)",
+        "description": "AVIF는 WebP보다 우수한 압축을 제공할 수 있지만, 인코딩은 브라우저 지원에 따라 달라질 수 있습니다"
       },
       {
         "icon": "✨",

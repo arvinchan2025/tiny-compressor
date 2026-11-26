@@ -16,6 +16,7 @@ import {
   Locale,
 } from '@/lib/i18n';
 import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
+import { SITE_URL } from '@/lib/seo/seo-url';
 
 // const inter = Inter({
 //   subsets: ['latin'],
@@ -120,7 +121,7 @@ export async function generateMetadata({
   const description = t('hero.description');
 
   return {
-    metadataBase: new URL('https://tinycompressor.com'),
+    metadataBase: new URL(SITE_URL),
 
     title: title,
 
@@ -231,7 +232,7 @@ export default function LocaleLayout({
           type="image/svg+xml"
           sizes="32x32"
         />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="manifest" href="/site.webmanifest" />
 
         {/* 保留你原来的主题防闪烁脚本 */}

@@ -74,6 +74,7 @@ export {
   removeLocalePrefix,
   addLocalePrefix,
   switchLocalePath,
+  getAllLanguagePaths,
   isMissingLocale,
   getSupportedLocales,
   isValidLocale

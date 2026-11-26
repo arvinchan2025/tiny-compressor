@@ -19,7 +19,7 @@
     "items": [
       {
         "icon": "🔒",
-      "title": "Lossless Quality",
+        "title": "Lossless Quality",
         "description": "Zero quality loss - every pixel preserved perfectly with DEFLATE compression"
       },
       {
@@ -282,9 +282,9 @@
       "qualityMedium": "Medium",
       "qualityHigh": "High (Best quality)",
       "keepMetadata": "Keep Metadata",
-      "metadataDesc": "Preserve EXIF, GPS, and camera information",
-      "progressive": "Progressive JPEG",
-      "progressiveDesc": "Load images progressively for better web performance"
+      "metadataDesc": "Preserve PNG metadata such as color profiles and text annotations",
+      "progressive": "Interlaced PNG",
+      "progressiveDesc": "Enable Adam7 interlacing for progressive loading in browsers"
     },
     "actions": {
       "compress": "Compress Now",

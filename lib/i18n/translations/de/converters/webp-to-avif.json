@@ -1,13 +1,13 @@
-﻿{
+{
   "seo": {
     "title": "WebP zu AVIF Konverter - WebP Bilder Online Konvertieren",
-    "description": "Konvertieren Sie WebP-Bilder online in AVIF-Format. Kostenloser, schneller und einfach zu bedienender WebP zu AVIF Konverter.",
+    "description": "Konvertieren Sie WebP-Bilder online in AVIF-Format. Hinweis: Die AVIF-Kodierung ist experimentell und hängt von der Browser-Unterstützung ab - die Umwandlung ist möglicherweise nicht verfügbar.",
     "keywords": "WebP zu AVIF, WebP konvertieren, Bildkonverter, Online-Tool"
   },
   "hero": {
     "title": "WebP zu AVIF Konverter",
     "subtitle": "Konvertieren Sie WebP-Bilder online in AVIF-Format",
-    "description": "Konvertieren Sie WebP-Bilder in AVIF-Format der nächsten Generation für noch bessere Kompression und überlegene Qualität mit moderner Browser-Unterstützung."
+    "description": "Konvertieren Sie WebP-Bilder in AVIF-Format der nächsten Generation für noch bessere Kompression und überlegene Qualität. Hinweis: Die AVIF-Kodierung ist experimentell und hängt von der Browser-Unterstützung ab - sie kann fehlschlagen."
   },
   "features": {
     "title": "WebP zu AVIF Konvertierungsfunktionen",
@@ -15,8 +15,8 @@
     "items": [
       {
         "icon": "🚀",
-        "title": "20-30% Bessere Kompression",
-        "description": "AVIF bietet überlegene Kompression im Vergleich zu WebP"
+        "title": "Bessere Kompression (browserabhängig)",
+        "description": "AVIF kann bessere Kompression bieten, abhängig von der Browser-Unterstützung für AVIF-Kodierung"
       },
       {
         "icon": "✨",

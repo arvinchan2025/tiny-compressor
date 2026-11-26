@@ -24,7 +24,8 @@ interface CompressorToolsSectionProps {
 }
 
 export default function ToolsSection({ title, subtitle, tools, translator }: CompressorToolsSectionProps) {
-  const {t} = translator
+  const {t, getTranslation} = translator
+  const experimentalLabel = getTranslation('compressorNavigation.labels.experimental') ?? 'Experimental'
 
   return (
     <section className="py-20 bg-slate-50 dark:bg-slate-900">
@@ -59,6 +60,11 @@ export default function ToolsSection({ title, subtitle, tools, translator }: Com
                   {t('compressorNavigation.labels.popular')}
                 </span>
               )}
+              {tool.indexable === false && (
+                <span className="absolute top-4 right-4 bg-slate-400 text-white text-xs font-bold px-3 py-1 rounded-full">
+                  {experimentalLabel}
+                </span>
+              )}
               <header className="text-center mb-6 flex-shrink-0">
                 <div className={`inline-flex w-20 h-20 bg-gradient-to-br ${tool.gradient} rounded-full items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                   <span className="text-4xl">{tool.icon}</span>
@@ -81,7 +87,7 @@ export default function ToolsSection({ title, subtitle, tools, translator }: Com
                     {t('compressorNavigation.labels.keyFeatures')}
                   </h4>
                   <div className="flex flex-wrap gap-2 justify-center">
-                    {tool.features.map((feature: any, featureIndex: number) => (
+                    {(tool.features || []).map((feature: any, featureIndex: number) => (
                       <span
                         key={featureIndex}
                         className="px-3 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs rounded-full"

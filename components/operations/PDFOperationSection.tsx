@@ -23,13 +23,13 @@ export function PDFOperationSection(props: any) {
         <div className="max-w-4xl mx-auto">
           <PdfCompressor
             {...props}
-            onCompressionComplete={(results) => {
+            onCompressionComplete={(results: any) => {
               // 更新压缩结果
               // if (onDownloadAll) {
               //   onDownloadAll();
               // }
             }}
-            onError={(error) => {
+            onError={(error: string) => {
               console.error('Compression error:', error);
             }}
           />

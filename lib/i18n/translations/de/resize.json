@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Bildgröße ändern - Bilder kostenlos online skalieren",
+    "description": "Ändern Sie die Größe von Bildern online mit unserem kostenlosen Bild-Resizer. Legen Sie eine maximale Abmessung für die längste Kante fest, während das Seitenverhältnis erhalten bleibt. Schnell, sicher und einfach zu bedienen.",
+    "keywords": "Bildgröße ändern, Bild skalieren, Bild online skalieren, längste Kante, kostenloser Bild-Resizer"
+  },
+  "hero": {
+    "title": "Bild-Resizer",
+    "description": "Ändern Sie die Größe von Bildern auf eine maximale Abmessung, während das Seitenverhältnis erhalten bleibt. Kostenlos, schnell und lokal im Browser.",
+    "subtitle": "Ändern Sie die Größe von Bildern online mit unserem kostenlosen Bild-Resizer. Legen Sie eine maximale Abmessung für die längste Kante fest, während das Seitenverhältnis erhalten bleibt.",
+    "badge": "Resizer"
+  },
+  "operation": {
+    "upload": {
+      "title": "Ziehen Sie Ihr Bild hierher oder klicken Sie zum Auswählen",
+      "subtitle": "Unterstützt {formats} — wird lokal in Ihrem Browser verarbeitet",
+      "selectFiles": "Datei auswählen"
+    },
+    "settings": {
+      "title": "Größen-Einstellungen",
+      "description": "Legen Sie die maximale Abmessung für die längste Kante Ihres Bildes fest.",
+      "maxDimension": "Maximale Abmessung (längste Kante)",
+      "maxDimensionDesc": "Die längste Kante des Bildes wird auf diesen Wert in Pixeln skaliert. Die kürzere Kante wird proportional skaliert, um das Seitenverhältnis zu erhalten.",
+      "unit": "px"
+    },
+    "emptyState": {
+      "title": "Kein Bild ausgewählt",
+      "description": "Wählen Sie ein Bild aus, um mit der Größenänderung zu beginnen"
+    },
+    "validation": {
+      "invalidImage": "Bitte wählen Sie eine gültige Bilddatei",
+      "maxDimensionRequired": "Bitte geben Sie eine maximale Abmessung ein",
+      "maxDimensionRange": "Die maximale Abmessung muss zwischen {min} und {max} Pixeln liegen"
+    },
+    "results": {
+      "title": "Größenänderung abgeschlossen! 🎉",
+      "subtitle": "Ihr Bild wurde erfolgreich skaliert",
+      "original": "Original",
+      "resized": "Skaliert",
+      "originalDimensions": "Original: {width}×{height}",
+      "newDimensions": "Neu: {width}×{height}",
+      "download": "Herunterladen",
+      "resizeMore": "Weitere Größenänderung",
+      "reset": "Zurücksetzen"
+    },
+    "actions": {
+      "resize": "Jetzt skalieren",
+      "cancel": "Abbrechen",
+      "reset": "Zurücksetzen"
+    },
+    "error": {
+      "title": "Fehler",
+      "unknownError": "Unbekannter Fehler",
+      "processingFailed": "Verarbeitung von {fileName} fehlgeschlagen",
+      "resizeFailed": "Größenänderung fehlgeschlagen"
+    },
+    "status": {
+      "starting": "Größenänderung wird gestartet...",
+      "processing": "Skaliere... {progress}%",
+      "completed": "Größenänderung abgeschlossen!"
+    }
+  }
+}

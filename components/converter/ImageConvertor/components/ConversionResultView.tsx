@@ -1,7 +1,7 @@
 
 import { Download, Check } from 'lucide-react';
 
-import { ConversionResult } from '@/types/image';
+import type { ConversionResult } from '@/lib/image-processing/types';
 
 import ResultStats from '@/components/shared/ResultStats';
 import ActionButtons from '@/components/shared/ActionButtons';
@@ -59,14 +59,14 @@ export default function ConversionResultView({
             label:
               t('operation.results.originalFormat') ||
               'Original Format',
-            value: result.fromFormat.toUpperCase(),
+            value: result.settings.sourceFormat.toUpperCase(),
             color: 'gray',
           },
           {
             label:
               t('operation.results.newFormat') ||
               'New Format',
-            value: result.toFormat.toUpperCase(),
+            value: result.settings.targetFormat.toUpperCase(),
             color: 'purple',
           },
           {

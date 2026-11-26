@@ -11,7 +11,6 @@
 // 'use client';
 
 import React from 'react';
-import HomePageSEO from '@/components/seo/HomePageSEO';
 import HeroSection from './HeroSection';
 import ToolsSection from './ToolsSection';
 import BenefitsSection from './BenefitsSection';
@@ -41,9 +40,7 @@ export default function ModernHomePage({translations, locale}: ModernHomePagePro
   const faqs = translator.getTranslation('faq.items');
 
   return (
-    <>
-      <HomePageSEO locale={locale}/>
-      <div
+    <div
         className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 dark:from-slate-900 dark:via-slate-800 dark:to-blue-900/10">
 
         {/* Hero Section - 关键内容优先渲染，不等待翻译 */}
@@ -81,6 +78,5 @@ export default function ModernHomePage({translations, locale}: ModernHomePagePro
           // getLocalizedUrl={getLocalizedUrl}
         />
       </div>
-    </>
   );
 }

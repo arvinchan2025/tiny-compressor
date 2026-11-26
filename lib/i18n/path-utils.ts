@@ -140,6 +140,21 @@ export function switchLocalePath(currentPath: string, currentLocale: Locale, new
 }
 
 /**
+ * 生成当前路径在所有支持语言下的 URL（用于语言切换器）
+ * @param pathname 当前路径名（可能带语言前缀）
+ * @returns 语言 → 路径 映射
+ */
+export function getAllLanguagePaths(pathname: string): Record<string, string> {
+  const currentLocale = getPathLocale(pathname) ?? defaultLocale;
+  const cleanPath = removeLocalePrefix(pathname, currentLocale);
+  const out: Record<string, string> = {};
+  for (const locale of supportedLocales) {
+    out[locale] = addLocalePrefix(cleanPath, locale);
+  }
+  return out;
+}
+
+/**
  * 检查路径是否缺少语言前缀
  * @param pathname 路径名
  * @returns 是否缺少语言前缀

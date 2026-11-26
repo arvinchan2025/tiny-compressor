@@ -7,9 +7,9 @@ import {
 
 import {
   ImageFile,
-  ConversionResult,
-} from '@/types/image';
-import {convertImage} from "@/lib/image-processing/conversion";
+  type ConversionResult,
+} from '@/lib/image-processing/types';
+import { convertImage } from '@/lib/image-processing';
 
 interface UseSingleFileConverterOptions {
   sourceFormat: string;
@@ -17,11 +17,6 @@ interface UseSingleFileConverterOptions {
   initialFile?: ImageFile;
   onComplete?: (result: ConversionResult) => void;
   onReset?: () => void;
-}
-
-interface ConversionOptions {
-  quality: number;
-  maintainQuality: boolean;
 }
 
 type OperationState =
@@ -79,8 +74,6 @@ export function useFileConverter({
   const [error, setError] = useState<string | null>(null);
 
   const [quality, setQuality] = useState(90);
-
-  const [maintainQuality, setMaintainQuality] = useState(true);
 
   // -----------------------------------------------
   // Refs
@@ -169,13 +162,22 @@ export function useFileConverter({
           id: `file_${Date.now()}_${Math.random()
             .toString(36)
             .slice(2, 11)}`,
-          file: selectedFile,
           name: selectedFile.name,
           size: selectedFile.size,
           type: selectedFile.type,
-          url: previewUrl,
-          width: metadata.width,
-          height: metadata.height,
+          lastModified: selectedFile.lastModified,
+          data: selectedFile,
+          preview: previewUrl,
+          metadata: {
+            width: metadata.width,
+            height: metadata.height,
+            colorSpace: '',
+            hasTransparency: false,
+            colorDepth: 24,
+            format: selectedFile.type,
+            fileSize: selectedFile.size,
+            colorMode: 'rgb',
+          },
         };
 
         releasePreviewUrl();
@@ -219,47 +221,22 @@ export function useFileConverter({
     setResult(null);
 
     try {
-      const startTime = Date.now();
-
-      const options: ConversionOptions = {
-        quality,
-        maintainQuality,
+      const libFile = {
+        id: file.id,
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        lastModified: file.data.lastModified,
+        data: file.data,
+        ...(file.preview ? { preview: file.preview } : {}),
       };
 
-      /*
-       * TODO:
-       * Replace this mock with the actual image converter.
-       *
-       * Example:
-       * const convertedBlob = await convertImage(
-       *   file.file,
-       *   targetFormat,
-       *   options,
-       *   setProgress,
-       * );
-       */
-      // for (let value = 0; value <= 100; value += 10) {
-      //   await new Promise((resolve) => setTimeout(resolve, 80));
-      //
-      //   if (!mountedRef.current) return;
-      //
-      //   setProgress(value);
-      // }
       const convertedResult = await convertImage(
-        file,
+        libFile,
         sourceFormat,
-        targetFormat
+        targetFormat,
+        { quality },
       );
-      // const convertedResult: ConversionResult = {
-      //   originalFile: file,
-      //
-      //   // Mock only: this is still the original file.
-      //   convertedFile: file.file,
-      //
-      //   fromFormat: sourceFormat,
-      //   toFormat: targetFormat,
-      //   processingTime: Date.now() - startTime,
-      // };
 
       if (!mountedRef.current) return;
 
@@ -285,7 +262,6 @@ export function useFileConverter({
     sourceFormat,
     targetFormat,
     quality,
-    maintainQuality,
     onComplete,
   ]);
 
@@ -297,19 +273,14 @@ export function useFileConverter({
     if (!result) return;
 
     const objectUrl = URL.createObjectURL(
-      result.convertedFile,
+      result.convertedFile.data,
     );
 
     try {
       const link = document.createElement('a');
 
-      const newName = result.originalFile.name.replace(
-        /\.[^/.]+$/,
-        `.${targetFormat}`,
-      );
-
       link.href = objectUrl;
-      link.download = newName;
+      link.download = result.convertedFile.name;
 
       document.body.appendChild(link);
       link.click();
@@ -319,7 +290,7 @@ export function useFileConverter({
         URL.revokeObjectURL(objectUrl);
       }, 1000);
     }
-  }, [result, targetFormat]);
+  }, [result]);
 
   // -----------------------------------------------
   // Reset
@@ -349,10 +320,6 @@ export function useFileConverter({
     setIsAdvancedMode((previous) => !previous);
   }, []);
 
-  const toggleMaintainQuality = useCallback(() => {
-    setMaintainQuality((previous) => !previous);
-  }, []);
-
   const updateQuality = useCallback((value: number) => {
     setQuality(value);
   }, []);
@@ -366,7 +333,6 @@ export function useFileConverter({
     result,
     error,
     quality,
-    maintainQuality,
 
     // Actions
     handleFileSelect,
@@ -374,7 +340,6 @@ export function useFileConverter({
     handleDownload,
     handleReset,
     toggleAdvancedMode,
-    toggleMaintainQuality,
     updateQuality,
   };
 }

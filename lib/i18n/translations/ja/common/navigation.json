@@ -18,7 +18,7 @@
   "compressor": {
     "seo": {
       "title": "画像圧縮ツール - 無料オンライン圧縮ツール | TinyCompressor",
-      "description": "画像を無料でオンライン圧縮！JPG、PNG、WebP、AVIF、GIFファイルサイズを品質を保ちながら最大90%削減。スマート圧縮とバッチ処理。登録不要。",
+      "description": "画像を無料でオンライン圧縮！JPG、PNG、WebP、AVIF、GIFファイルサイズを品質を保ちながら最大90%削減。スマート圧縮。登録不要。",
       "keywords": "画像圧縮ツール, 画像圧縮, ファイルサイズ削減, JPG圧縮, PNG圧縮, WebP圧縮, AVIF圧縮, GIF圧縮, バッチ圧縮, オンライン画像最適化, 無料画像圧縮ツール"
     },
     "title": "画像圧縮器",
@@ -74,9 +74,9 @@
         "name": "GIF圧縮器",
         "description": "品質を維持しながらGIFファイルサイズを削減",
         "features": [
-          "アニメーションサポート",
+          "試験運用（アニメーションサポート）",
           "色最適化",
-          "フレーム削減"
+          "試験運用（フレーム削減）"
         ],
         "compression": "最大70%"
       },
@@ -84,9 +84,9 @@
         "name": "BMP圧縮器",
         "description": "高度な最適化でBMPビットマップ画像を圧縮",
         "features": [
-          "ビットマップ最適化",
+          "試験運用（ビットマップ最適化）",
           "レガシーサポート",
-          "可逆変換"
+          "試験運用（可逆変換）"
         ],
         "compression": "最大90%"
       },
@@ -104,7 +104,7 @@
         "name": "ビデオ圧縮",
         "description": "FFmpeg技術でビデオファイルを圧縮",
         "features": [
-          "複数フォーマット",
+          "MP4、WebM対応",
           "品質プリセット",
           "クライアント側処理"
         ],
@@ -114,8 +114,8 @@
     "features": {
       "speed": {
         "title": "超高速",
-        "description": "最適化されたアルゴリズムで数秒で複数の画像を処理",
-        "details": "最大100枚の画像を同時処理"
+        "description": "最適化されたアルゴリズムで数秒で画像を処理",
+        "details": "単一ファイルを高速に処理"
       },
       "security": {
         "title": "プライバシー優先",
@@ -131,7 +131,7 @@
       "items": [
         {
           "title": "超高速",
-          "description": "最適化されたアルゴリズムで数秒で複数の画像を処理"
+          "description": "最適化されたアルゴリズムで数秒で画像を処理"
         },
         {
           "title": "プライバシー優先",
@@ -146,8 +146,8 @@
           "description": "ファイルサイズと画像品質のバランスを取る高度な設定"
         },
         {
-          "title": "一括処理",
-          "description": "時間を節約するために一度に複数の画像を圧縮"
+          "title": "単一ファイル処理",
+          "description": "品質を保ちながら画像を1枚ずつ圧縮"
         },
         {
           "title": "永続無料",
@@ -205,7 +205,7 @@
   "converter": {
     "seo": {
       "title": "画像コンバーター - 無料オンライン形式変換ツール | TinyCompressor",
-      "description": "JPG、PNG、WebP、AVIF、GIF、HEIC形式間で画像を瞬時に変換。高品質形式変換とバッチ処理。無料オンライン画像変換ツール。登録不要。",
+      "description": "JPG、PNG、WebP形式の間で画像を変換できます（PNG↔JPG、JPG↔WebP、WebP↔PNGの計6ペア）。AVIF・HEICへの変換は試験運用です。無料オンライン画像変換ツール。登録不要。",
       "keywords": "画像コンバーター, 画像変換, JPGからPNG, PNGからJPG, WebPコンバーター, AVIFコンバーター, GIFコンバーター, HEICコンバーター, 画像形式コンバーター, オンライン画像コンバーター, 無料画像変換ツール, バッチ画像変換"
     },
     "title": "画像変換器",
@@ -321,8 +321,8 @@
     "features": {
       "speed": {
         "title": "超高速",
-        "description": "最適化されたアルゴリズムで数秒で複数の画像を変換",
-        "details": "数秒で複数の画像を変換"
+        "description": "最適化されたアルゴリズムで数秒で画像を変換",
+        "details": "数秒で画像を変換"
       },
       "security": {
         "title": "プライバシー優先",
@@ -368,8 +368,8 @@
           "description": "PNG、JPG、WebP、AVIF、HEIC等の主要形式をサポート"
         },
         {
-          "title": "バッチ変換",
-          "description": "効率向上のため複数ファイルを同時に変換"
+          "title": "単一ファイル変換",
+          "description": "効率よく画像を1枚ずつ変換"
         },
         {
           "title": "即時結果",
@@ -415,6 +415,11 @@
     "backToHome": "ホームに戻る"
   },
   "compressorNavigation": {
+    "labels": {
+      "popular": "人気",
+      "experimental": "試験運用",
+      "keyFeatures": "主な機能："
+    },
     "toolsSection": {
       "title": "圧縮ツールを選択",
       "subtitle": "異なるフォーマット用のプロフェッショナルな画像圧縮ツール。あなたの特定の圧縮ニーズに最適なツールを選択してください。"
@@ -423,56 +428,98 @@
       "png": {
         "subtitle": "ロスレス圧縮",
         "description": "透明度と品質を保ちながらPNG画像を最適化",
-        "features": ["PNG", "透明度", "ロスレス"],
+        "features": [
+          "PNG",
+          "透明度",
+          "ロスレス"
+        ],
         "stats": "最大95%削減",
         "buttonText": "PNGを圧縮"
+      },
+      "resize": {
+        "subtitle": "最大寸法にリサイズ",
+        "description": "縦横比を保ちながら画像を最大寸法にリサイズします。無料・高速・ブラウザ内で完結。",
+        "features": [
+          "最長辺のリサイズ",
+          "縦横比の保持",
+          "ブラウザ内で処理"
+        ],
+        "stats": "縦横比を保持",
+        "buttonText": "今すぐリサイズ"
       },
       "jpeg": {
         "subtitle": "スマート圧縮",
         "description": "インテリジェントな品質最適化でJPEGファイルサイズを削減",
-        "features": ["JPEG", "品質制御", "高速処理"],
+        "features": [
+          "JPEG",
+          "品質制御",
+          "高速処理"
+        ],
         "stats": "最大85%削減",
         "buttonText": "JPEGを圧縮"
       },
       "webp": {
         "subtitle": "モダンフォーマット",
         "description": "ウェブ最適化のための高度なアルゴリズムでWebP画像を圧縮",
-        "features": ["WebP", "ウェブ最適化", "高品質"],
+        "features": [
+          "WebP",
+          "ウェブ最適化",
+          "高品質"
+        ],
         "stats": "最大90%削減",
         "buttonText": "WebPを圧縮"
       },
       "avif": {
         "subtitle": "次世代フォーマット",
         "description": "優れた品質対サイズ比を持つ超モダンなAVIF圧縮",
-        "features": ["AVIF", "超高圧縮", "将来対応"],
+        "features": [
+          "AVIF",
+          "超高圧縮",
+          "将来対応"
+        ],
         "stats": "最大95%削減",
         "buttonText": "AVIFを圧縮"
       },
       "gif": {
         "subtitle": "アニメーション対応",
         "description": "スムーズな再生を保ちながらアニメーションGIFを圧縮",
-        "features": ["GIF", "アニメーション", "色最適化"],
+        "features": [
+          "GIF",
+          "アニメーション",
+          "色最適化"
+        ],
         "stats": "最大70%削減",
         "buttonText": "GIFを圧縮"
       },
       "bmp": {
         "subtitle": "ビットマップ最適化",
         "description": "画像の忠実度を保ちながらBMPファイルサイズを削減",
-        "features": ["BMP", "非圧縮", "高忠実度"],
+        "features": [
+          "BMP",
+          "非圧縮",
+          "高忠実度"
+        ],
         "stats": "最大80%削減",
         "buttonText": "BMPを圧縮"
       },
       "pdf": {
         "subtitle": "ドキュメント圧縮",
         "description": "高度な圧縮とメタデータ削除でPDFファイルサイズを削減",
-        "features": ["PDF", "メタデータ削除", "高度圧縮"],
+        "features": [
+          "PDF",
+          "メタデータ削除",
+          "高度圧縮"
+        ],
         "stats": "最大60%削減",
         "buttonText": "PDFを圧縮"
       },
       "video": {
         "subtitle": "動画最適化",
         "description": "FFmpeg技術と品質プリセットで動画ファイルを圧縮",
-        "features": ["MP4", "AVI", "MOV", "WebM"],
+        "features": [
+          "MP4",
+          "WebM"
+        ],
         "stats": "最大85%削減",
         "buttonText": "動画を圧縮"
       }
@@ -678,11 +725,12 @@
     },
     "labels": {
       "popular": "人気",
+      "experimental": "試験運用",
       "keyFeatures": "主な機能："
     },
     "heroStats": [
       {
-        "number": "10+",
+        "number": "6",
         "label": "フォーマットペア",
         "color": "blue"
       },
@@ -810,14 +858,14 @@
       },
       {
         "format": "GIF",
-        "description": "アニメーションと透明度をサポート。256色に制限され、シンプルなグラフィックとアニメーションに最適。",
+        "description": "アニメーションと透明度をサポート。256色に制限され、シンプルなグラフィックとアニメーションに最適。 ※本サイトの変換ツールではGIF変換を保証・サポートしていません（情報提供のみ）。",
         "bestFor": "シンプルなアニメーション、基本的なグラフィック、ソーシャルメディア",
         "size": "可変（複雑さによる）",
         "icon": "🎬"
       },
       {
         "format": "BMP",
-        "description": "非圧縮ビットマップフォーマット。大きなファイルサイズですが、アーカイブ目的で完璧な品質保持。",
+        "description": "非圧縮ビットマップフォーマット。大きなファイルサイズですが、アーカイブ目的で完璧な品質保持。 ※本サイトの変換ツールではBMP変換を保証・サポートしていません（情報提供のみ）。",
         "bestFor": "アーカイブストレージ、印刷メディア、最大品質",
         "size": "非常に大きなファイルサイズ",
         "icon": "📁"
@@ -834,7 +882,7 @@
       },
       {
         "question": "変換にはどのファイルフォーマットをサポートしていますか？",
-        "answer": "画像用のPNG、JPEG、WebP、AVIF、GIF、BMP、ドキュメント用のPDFを含むすべての主要フォーマットをサポートしています。互換性のあるフォーマット間で変換できます。"
+        "answer": "PNG、JPEG、WebP形式の間の変換（PNG↔JPG、JPG↔WebP、WebP↔PNGの計6ペア）をサポートしています。AVIF・HEICへの変換は試験運用です。"
       },
       {
         "question": "変換プロセスはどのくらい速いですか？",
@@ -857,7 +905,11 @@
         "description": "PNG画像をJPG形式に変換し、インテリジェントな品質最適化を実現",
         "icon": "📷",
         "gradient": "from-blue-500 to-green-500",
-        "features": ["PNG", "JPG", "品質制御"],
+        "features": [
+          "PNG",
+          "JPG",
+          "品質制御"
+        ],
         "stats": "完璧な品質",
         "popular": true
       },
@@ -868,7 +920,11 @@
         "description": "PNG画像をモダンなWebP形式に変換し、より良いWebパフォーマンスを実現",
         "icon": "🌐",
         "gradient": "from-blue-500 to-purple-500",
-        "features": ["PNG", "WebP", "Web最適化"],
+        "features": [
+          "PNG",
+          "WebP",
+          "Web最適化"
+        ],
         "stats": "最大90%削減",
         "popular": false
       },
@@ -879,7 +935,11 @@
         "description": "PNG画像を超モダンなAVIF形式に変換し、優れた圧縮を実現",
         "icon": "🚀",
         "gradient": "from-blue-500 to-orange-500",
-        "features": ["PNG", "AVIF", "超圧縮"],
+        "features": [
+          "PNG",
+          "AVIF",
+          "超圧縮"
+        ],
         "stats": "最大95%削減",
         "popular": false
       },
@@ -890,7 +950,11 @@
         "description": "JPG画像をPNG形式に変換し、背景除去機能を提供",
         "icon": "🖼️",
         "gradient": "from-green-500 to-blue-500",
-        "features": ["JPG", "PNG", "透明度"],
+        "features": [
+          "JPG",
+          "PNG",
+          "透明度"
+        ],
         "stats": "可逆品質",
         "popular": false
       },
@@ -901,7 +965,11 @@
         "description": "JPG画像をWebP形式に変換し、より良いWebパフォーマンスを実現",
         "icon": "🌐",
         "gradient": "from-green-500 to-purple-500",
-        "features": ["JPG", "WebP", "Web最適化"],
+        "features": [
+          "JPG",
+          "WebP",
+          "Web最適化"
+        ],
         "stats": "最大85%削減",
         "popular": false
       },
@@ -912,7 +980,11 @@
         "description": "JPG画像をAVIF形式に変換し、優れた圧縮比を実現",
         "icon": "🚀",
         "gradient": "from-green-500 to-orange-500",
-        "features": ["JPG", "AVIF", "超圧縮"],
+        "features": [
+          "JPG",
+          "AVIF",
+          "超圧縮"
+        ],
         "stats": "最大90%削減",
         "popular": false
       },
@@ -923,7 +995,11 @@
         "description": "WebP画像をPNG形式に変換し、最大の互換性を提供",
         "icon": "🖼️",
         "gradient": "from-purple-500 to-blue-500",
-        "features": ["WebP", "PNG", "ユニバーサル"],
+        "features": [
+          "WebP",
+          "PNG",
+          "ユニバーサル"
+        ],
         "stats": "完全互換性",
         "popular": false
       },
@@ -934,7 +1010,11 @@
         "description": "WebP画像をJPG形式に変換し、古いブラウザサポートを提供",
         "icon": "📷",
         "gradient": "from-purple-500 to-green-500",
-        "features": ["WebP", "JPG", "レガシーサポート"],
+        "features": [
+          "WebP",
+          "JPG",
+          "レガシーサポート"
+        ],
         "stats": "ブラウザ互換",
         "popular": false
       },
@@ -945,7 +1025,11 @@
         "description": "WebP画像をAVIF形式に変換し、さらに優れた圧縮を実現",
         "icon": "🚀",
         "gradient": "from-purple-500 to-orange-500",
-        "features": ["WebP", "AVIF", "次世代"],
+        "features": [
+          "WebP",
+          "AVIF",
+          "次世代"
+        ],
         "stats": "最大80%削減",
         "popular": false
       },
@@ -956,7 +1040,11 @@
         "description": "iOSデバイスからのHEIC画像をJPG形式に変換し、ユニバーサル互換性を提供",
         "icon": "📱",
         "gradient": "from-pink-500 to-green-500",
-        "features": ["HEIC", "JPG", "iOSサポート"],
+        "features": [
+          "HEIC",
+          "JPG",
+          "iOSサポート"
+        ],
         "stats": "ユニバーサルフォーマット",
         "popular": false
       }

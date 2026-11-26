@@ -25,10 +25,8 @@ export async function loadImageCompression() {
   
   loadPromise = (async () => {
     try {
-      console.log('📸 Loading browser-image-compression...')
       const lib = await import('browser-image-compression')
       compressionLibInstance = lib.default
-      console.log('✅ browser-image-compression loaded successfully')
       return lib.default
     } catch (error) {
       console.error('❌ Failed to load browser-image-compression:', error)

@@ -84,7 +84,7 @@ export async function compressPdf(
       savingsPercentage,
       processingTime: Date.now() - startTime,
       settings: { ...options },
-      metadata: pdfFile.metadata,
+      ...(pdfFile.metadata ? { metadata: pdfFile.metadata } : {}),
     };
 
     return result;

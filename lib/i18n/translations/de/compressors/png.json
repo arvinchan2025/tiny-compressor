@@ -281,9 +281,9 @@
       "qualityMedium": "Mittel",
       "qualityHigh": "Hoch",
       "keepMetadata": "Metadaten Beibehalten",
-      "metadataDesc": "EXIF-, GPS- und Kamera-Informationen erhalten",
-      "progressive": "Progressives JPEG",
-      "progressiveDesc": "Bilder progressiv laden für bessere Web-Performance"
+      "metadataDesc": "Text-Metadaten und Farbprofile erhalten",
+      "progressive": "Transparenz erhalten",
+      "progressiveDesc": "Bilder mit voller Transparenz und verlustfreier Qualität erhalten"
     },
     "actions": {
       "compress": "Jetzt Komprimieren",

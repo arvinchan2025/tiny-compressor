@@ -9,7 +9,7 @@
 // 'use client';
 
 import React from 'react';
-import {CompressionOptions, CompressionResult, ImageFile} from '@/types/image';
+import {CompressionOptions, CompressionResult, ImageFile} from '@/lib/image-processing/types';
 import {CompressorOperationSection} from "components/operations";
 import ModernPageLayout, {getPageStaticProps} from "@/components/layout/ModernPageLayout";
 
@@ -22,6 +22,26 @@ export async function getCompressorStaticProps({params, format}: any) {
     params,
     category,
     format,
+    pathname,
+    i18nPath
+  })
+}
+
+/**
+ * Static props for the standalone Resize tool page.
+ *
+ * Unlike the per-format compressors, the Resize tool uses its own i18n module
+ * (`resize`) and its own route (`/compressor/resize`), so it cannot reuse the
+ * compress-specific `getCompressorStaticProps` (which builds
+ * `compressors/{format}` / `/compressor/compress-{format}`).
+ */
+export async function getResizeStaticProps({params}: any) {
+  const pathname = `/compressor/resize`
+  const i18nPath = `resize`
+  return await getPageStaticProps({
+    params,
+    category,
+    format: 'resize',
     pathname,
     i18nPath
   })
@@ -53,6 +73,7 @@ export default async function ModernCompressorLayout(props: any) {
       category={category}
       operation={CompressorOperationSection}
       i18nPath={i18nPath}
+      pathname={`/compressor/compress-${props.format}`}
       {...props}
     />
   );

@@ -279,6 +279,44 @@ test.describe('错误处理测试', () => {
   });
 });
 
+test.describe('AVIF压缩功能测试', () => {
+  const testImagePath = path.join(__dirname, 'fixtures', 'test-image.avif');
+
+  test('AVIF压缩 - 完整流程', async ({ page }) => {
+    // 跳过测试如果没有 avif 测试图片（AVIF 编码依赖浏览器能力，无法在此静态生成）
+    test.skip(!fs.existsSync(testImagePath), 'AVIF测试图片不存在');
+
+    await page.goto('/compressor/compress-avif');
+
+    await expect(page.locator('h1')).toBeVisible();
+
+    const fileInput = page.locator('input[type="file"]');
+    await expect(fileInput).toBeAttached();
+    await fileInput.setInputFiles(testImagePath);
+
+    // 等待压缩处理完成（AVIF 编码依赖浏览器能力，可能走成功或降级路径）
+    await page.waitForSelector('text=/compressed|complete|done|not supported|AVIF encoding/i', {
+      timeout: 30000,
+    });
+
+    const bodyText = await page.locator('body').textContent();
+
+    const hasResult = /compressed|complete|done/i.test(bodyText ?? '');
+    const hasCleanError = /does not support AVIF|AVIF encoding|not supported/i.test(
+      bodyText ?? '',
+    );
+
+    // 绝不允许静默产出非 AVIF 文件：要么合法结果，要么明确"不支持"错误
+    expect(hasResult || hasCleanError).toBe(true);
+
+    console.log(
+      hasResult
+        ? '✓ AVIF 压缩产出合法结果'
+        : '✓ AVIF 不可用时干净提示（未静默产出坏文件）',
+    );
+  });
+});
+
 
 
 

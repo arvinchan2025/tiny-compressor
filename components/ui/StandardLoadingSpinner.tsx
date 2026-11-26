@@ -48,7 +48,7 @@ export default function StandardLoadingSpinner({
     }
   };
 
-  const animation = loadingAnimations[variant];
+  const animation = loadingAnimations[variant] as any;
 
   if (variant === 'spin') {
     return (

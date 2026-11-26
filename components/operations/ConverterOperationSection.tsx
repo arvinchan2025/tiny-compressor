@@ -23,11 +23,11 @@ export function ConverterOperationSection(props: any) {
         <div className="max-w-4xl mx-auto">
           <ImagerConverter
             {...props}
-            onConversionComplete={(results) => {
+            onConversionComplete={(results: any) => {
               // 转换完成回调
               console.log('Conversion completed:', results);
             }}
-            onError={(error) => {
+            onError={(error: string) => {
               console.error('Conversion error:', error);
             }}
           />

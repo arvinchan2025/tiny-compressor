@@ -54,7 +54,7 @@ export default function PdfCompressor(props: any) {
       {/* 结果区域 */}
       {compressor.state === 'result' && compressor.result && (
         <CompressorResult
-          result={compressor.result}
+          result={compressor.result as any}
           format={format}
           quality={compressor.options.imageQuality}
           onDownload={compressor.handleDownload}

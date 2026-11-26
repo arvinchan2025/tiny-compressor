@@ -7,7 +7,7 @@ import { hoverEffects, transitions, commonVariants } from '@/lib/micro-interacti
 interface StandardCardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant: 'default' | 'elevated' | 'outlined' | 'filled';
   size: 'sm' | 'md' | 'lg';
-  hover: boolean;
+  hover?: boolean;
   children: React.ReactNode;
 }
 

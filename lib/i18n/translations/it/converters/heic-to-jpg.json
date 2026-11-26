@@ -1,13 +1,13 @@
-﻿{
+{
   "seo": {
     "title": "Convertitore HEIC a JPG - Converti Immagini HEIC Online",
-    "description": "Converti immagini HEIC in formato JPG online. Convertitore HEIC a JPG gratuito, veloce e facile da usare.",
+    "description": "Scopri come convertire HEIC a JPG per compatibilità universale. Nota: la conversione HEIC è sperimentale e richiede il supporto di decodifica HEIC del browser.",
     "keywords": "HEIC a JPG, converti HEIC, convertitore di immagini, strumento online"
   },
   "hero": {
     "title": "Convertitore HEIC a JPG",
     "subtitle": "Converti immagini HEIC in formato JPG online",
-    "description": "Converti immagini Apple HEIC/HEIF in formato JPG per compatibilità universale su tutti i dispositivi e piattaforme."
+    "description": "Converti immagini Apple HEIC/HEIF in formato JPG per compatibilità universale. Questa funzione è sperimentale - la decodifica HEIC dipende dal supporto del tuo browser e non è garantita."
   },
   "features": {
     "title": "Funzionalità di Conversione HEIC a JPG",
@@ -35,8 +35,8 @@
       },
       {
         "icon": "⚡",
-        "title": "Conversione Batch",
-        "description": "Converti più file HEIC in JPG simultaneamente"
+        "title": "Funzione Sperimentale",
+        "description": "La conversione HEIC è sperimentale e richiede il supporto di decodifica HEIC del browser"
       },
       {
         "icon": "🔐",
@@ -74,7 +74,7 @@
       {
         "icon": "🔄",
         "title": "Decompressione HEVC & Ri-codifica JPG",
-        "description": "I dati compressi HEVC (H.265) di HEIC vengono completamente decompressi, poi ri-codificati usando compressione DCT di JPG per compatibilità universale su tutte le piattaforme.",
+        "description": "Convertire HEIC a JPG richiede decomprimere i dati HEVC (H.265) di HEIC e ri-codificarli con la compressione DCT di JPG. Su questo sito la decodifica HEIC è sperimentale e funziona solo quando il tuo browser supporta la decodifica HEIC/HEVC - altrimenti la conversione non è disponibile.",
         "benefits": [
           "Decompressione HEVC",
           "Ri-codifica JPG DCT",
@@ -177,7 +177,7 @@
       },
       {
         "question": "Come converto foto iPhone a JPG automaticamente?",
-        "answer": "Impostazioni iPhone → Fotocamera → Formati → Scegli 'Più Compatibile' per salvare foto come JPG invece di HEIC. Per foto HEIC esistenti, usa nostro convertitore per conversione batch a JPG. Alternativamente, abilita impostazione trasferimento 'Automatico' che converte HEIC a JPG quando condividi con dispositivi non-Apple. Per massima compatibilità, scatta in modalità JPG o converti batch librerie HEIC."
+        "answer": "Impostazioni iPhone → Fotocamera → Formati → Scegli 'Più Compatibile' per salvare foto come JPG invece di HEIC. Per foto HEIC esistenti, nota che su questo sito la conversione HEIC è sperimentale e dipende dal supporto di decodifica HEIC del tuo browser - potrebbe non essere disponibile. In alternativa, usa software desktop o servizi cloud che decodificano HEIC."
       },
       {
         "question": "Posso convertire HEIC indietro a qualità originale?",

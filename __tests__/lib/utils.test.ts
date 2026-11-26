@@ -1,6 +1,37 @@
-import { formatFileSize, getCompressionRatio } from '@/lib/utils';
+import { cn, formatFileSize, getCompressionRatio } from '@/lib/utils';
 
 describe('Utility Functions', () => {
+  describe('cn', () => {
+    it('returns an empty string for no arguments', () => {
+      expect(cn()).toBe('');
+      expect(cn('')).toBe('');
+    });
+
+    it('merges plain string class names', () => {
+      expect(cn('a', 'b')).toBe('a b');
+    });
+
+    it('ignores falsy values', () => {
+      expect(cn('a', false, null, undefined, 'b')).toBe('a b');
+      expect(cn('a', 0, '', 'b')).toBe('a b');
+    });
+
+    it('resolves conflicting Tailwind classes with the last one winning', () => {
+      expect(cn('px-2', 'px-4')).toBe('px-4');
+      expect(cn('bg-red-500', 'bg-blue-500')).toBe('bg-blue-500');
+    });
+
+    it('dedupes identical Tailwind classes', () => {
+      expect(cn('text-sm', 'text-sm')).toBe('text-sm');
+    });
+
+    it('supports array and object conditional class names', () => {
+      expect(cn(['a', 'b'])).toBe('a b');
+      expect(cn({ a: true, b: false })).toBe('a');
+      expect(cn('a', { b: true })).toBe('a b');
+    });
+  });
+
   describe('formatFileSize', () => {
     it('formats bytes correctly', () => {
       expect(formatFileSize(0)).toBe('0 Bytes');
@@ -13,7 +44,7 @@ describe('Utility Functions', () => {
 
     it('handles large numbers', () => {
       expect(formatFileSize(1024 * 1024 * 1024 * 2)).toBe('2 GB');
-      expect(formatFileSize(1024 * 1024 * 1024 * 1024)).toBe('1024 GB');
+      expect(formatFileSize(1024 * 1024 * 1024 * 1024)).toBe('1 TB');
     });
 
     it('rounds to 2 decimal places', () => {

@@ -72,8 +72,8 @@ export default function BestPracticesSection({
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {bestPractices.tips && bestPractices.tips.map((tip, index) => {
-              const style = practiceItems[index % practiceItems.length];
+            {bestPractices.tips && (bestPractices.tips as string[]).map((tip, index) => {
+              const style = practiceItems[index % practiceItems.length]!;
 
               return (
                 <div

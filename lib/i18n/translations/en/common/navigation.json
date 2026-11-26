@@ -18,7 +18,7 @@
   "compressor": {
     "seo": {
       "title": "Image Compressor - Free Online Compression Tool | TinyCompressor",
-      "description": "Compress images online for free! Reduce JPG, PNG, WebP, AVIF, GIF file sizes by up to 90% while maintaining quality. Smart compression with batch processing. No registration required.",
+      "description": "Compress images online for free! Reduce JPG, PNG, WebP, AVIF, GIF file sizes by up to 90% while maintaining quality. Smart compression. No registration required.",
       "keywords": "image compressor, compress images, reduce file size, JPG compression, PNG compression, WebP compression, AVIF compression, GIF compression, batch compression, online image optimizer, free image compression tool"
     },
     "title": "Image Compressor",
@@ -74,9 +74,9 @@
         "name": "GIF Compressor",
         "description": "Reduce GIF file size while maintaining quality",
         "features": [
-          "Animation support",
+          "Experimental",
           "Color optimization",
-          "Frame reduction"
+          "Animation preservation pending"
         ],
         "compression": "Up to 70%"
       },
@@ -84,9 +84,8 @@
         "name": "BMP Compressor",
         "description": "Compress BMP bitmap images with advanced optimization",
         "features": [
-          "Bitmap optimization",
-          "Legacy support",
-          "Lossless conversion"
+          "Experimental",
+          "Legacy support"
         ],
         "compression": "Up to 90%"
       },
@@ -104,8 +103,8 @@
         "name": "Video Compressor",
         "description": "Compress video files with FFmpeg technology",
         "features": [
-          "Multiple formats",
-          "Quality presets",
+          "MP4",
+          "WebM",
           "Client-side processing"
         ],
         "compression": "Up to 85%"
@@ -115,7 +114,7 @@
       "speed": {
         "title": "Lightning Fast",
         "description": "Process multiple images in seconds with our optimized algorithms",
-        "details": "Process up to 100 images simultaneously"
+        "details": "Optimize one file at a time with focused quality settings"
       },
       "security": {
         "title": "Privacy First",
@@ -146,8 +145,8 @@
           "description": "Advanced settings to balance file size and image quality"
         },
         {
-          "title": "Batch Processing",
-          "description": "Compress multiple images at once to save time"
+          "title": "Single-File Optimization",
+          "description": "Optimize one file at a time with focused quality settings"
         },
         {
           "title": "Free Forever",
@@ -176,7 +175,7 @@
   "converter": {
     "seo": {
       "title": "Image Converter - Free Online Format Converter | TinyCompressor",
-      "description": "Convert images between JPG, PNG, WebP, AVIF, GIF, HEIC formats instantly. High-quality format conversion with batch processing. Free online image converter tool. No registration required.",
+      "description": "Convert images between JPG, PNG, and WebP formats. Free online image converter tool. No registration required.",
       "keywords": "image converter, convert images, JPG to PNG, PNG to JPG, WebP converter, AVIF converter, GIF converter, HEIC converter, image format converter, online image converter, free image converter tool, batch image conversion"
     },
     "title": "Image Converter",
@@ -292,8 +291,8 @@
     "features": {
       "speed": {
         "title": "Lightning Fast",
-        "description": "Convert multiple images in seconds with our optimized algorithms",
-        "details": "Convert multiple images in seconds"
+        "description": "Convert images in seconds with our optimized algorithms",
+        "details": "Convert images in seconds with focused quality settings"
       },
       "security": {
         "title": "Privacy First",
@@ -361,56 +360,97 @@
       "png": {
         "subtitle": "Lossless compression",
         "description": "Optimize PNG images while preserving transparency and quality",
-        "features": ["PNG", "Transparency", "Lossless"],
+        "features": [
+          "PNG",
+          "Transparency",
+          "Lossless"
+        ],
         "stats": "Up to 95% reduction",
         "buttonText": "Compress PNG"
+      },
+      "resize": {
+        "subtitle": "Max dimension resize",
+        "description": "Resize images to a maximum dimension while preserving aspect ratio. Free, fast, and browser-local.",
+        "features": [
+          "Longest-edge resize",
+          "Aspect ratio preserved",
+          "Browser-local"
+        ],
+        "stats": "Preserve aspect ratio",
+        "buttonText": "Resize Now"
       },
       "jpeg": {
         "subtitle": "Smart compression",
         "description": "Reduce JPEG file sizes with intelligent quality optimization",
-        "features": ["JPEG", "Quality control", "Fast processing"],
+        "features": [
+          "JPEG",
+          "Quality control",
+          "Fast processing"
+        ],
         "stats": "Up to 85% reduction",
         "buttonText": "Compress JPEG"
       },
       "webp": {
         "subtitle": "Modern format",
         "description": "Compress WebP images with advanced algorithms for web optimization",
-        "features": ["WebP", "Web optimized", "High quality"],
+        "features": [
+          "WebP",
+          "Web optimized",
+          "High quality"
+        ],
         "stats": "Up to 90% reduction",
         "buttonText": "Compress WebP"
       },
       "avif": {
         "subtitle": "Next-gen format",
         "description": "Ultra-modern AVIF compression with superior quality-to-size ratio",
-        "features": ["AVIF", "Ultra compression", "Future-ready"],
+        "features": [
+          "AVIF",
+          "Ultra compression",
+          "Future-ready"
+        ],
         "stats": "Up to 95% reduction",
         "buttonText": "Compress AVIF"
       },
       "gif": {
         "subtitle": "Animation support",
         "description": "Compress animated GIFs while maintaining smooth playback",
-        "features": ["GIF", "Animation", "Color optimization"],
+        "features": [
+          "GIF",
+          "Experimental",
+          "Animation preservation pending"
+        ],
         "stats": "Up to 70% reduction",
         "buttonText": "Compress GIF"
       },
       "bmp": {
         "subtitle": "Bitmap optimization",
         "description": "Reduce BMP file sizes while preserving image fidelity",
-        "features": ["BMP", "Uncompressed", "High fidelity"],
+        "features": [
+          "BMP",
+          "Experimental"
+        ],
         "stats": "Up to 80% reduction",
         "buttonText": "Compress BMP"
       },
       "pdf": {
         "subtitle": "Document compression",
         "description": "Reduce PDF file sizes with advanced compression and metadata removal",
-        "features": ["PDF", "Metadata removal", "Advanced compression"],
+        "features": [
+          "PDF",
+          "Metadata removal",
+          "Advanced compression"
+        ],
         "stats": "Up to 60% reduction",
         "buttonText": "Compress PDF"
       },
       "video": {
         "subtitle": "Video optimization",
         "description": "Compress video files with FFmpeg technology and quality presets",
-        "features": ["MP4", "AVI", "MOV", "WebM"],
+        "features": [
+          "MP4",
+          "WebM"
+        ],
         "stats": "Up to 85% reduction",
         "buttonText": "Compress Video"
       }
@@ -580,6 +620,7 @@
     },
     "labels": {
       "popular": "Popular",
+      "experimental": "Experimental",
       "keyFeatures": "Key Features:"
     },
     "toolsSection": {
@@ -624,11 +665,12 @@
     },
     "labels": {
       "popular": "Popular",
+      "experimental": "Experimental",
       "keyFeatures": "Key Features:"
     },
     "heroStats": [
       {
-        "number": "10+",
+        "number": "6",
         "label": "Format Pairs",
         "color": "blue"
       },
@@ -756,14 +798,14 @@
       },
       {
         "format": "GIF",
-        "description": "Supports animation and transparency. Limited to 256 colors, best for simple graphics and animations.",
+        "description": "Supports animation and transparency. Limited to 256 colors, best for simple graphics and animations. Note: the current conversion tool does not guarantee GIF output—for educational/reference only.",
         "bestFor": "Simple animations, basic graphics, social media",
         "size": "Variable (depends on complexity)",
         "icon": "🎬"
       },
       {
         "format": "BMP",
-        "description": "Uncompressed bitmap format. Large file sizes but perfect quality preservation for archival purposes.",
+        "description": "Uncompressed bitmap format. Large file sizes but perfect quality preservation for archival purposes. Note: the current conversion tool does not guarantee BMP output—for educational/reference only.",
         "bestFor": "Archival storage, print media, maximum quality",
         "size": "Very large file sizes",
         "icon": "📁"
@@ -780,7 +822,7 @@
       },
       {
         "question": "What file formats do you support for conversion?",
-        "answer": "We support all major formats including PNG, JPEG, WebP, AVIF, GIF, BMP for images; PDF for documents. You can convert between any compatible formats."
+        "answer": "The converter supports the JPG, PNG, and WebP triangle (6 format pairs). AVIF-target conversion and HEIC are experimental and may not be available in all browsers."
       },
       {
         "question": "How fast is the conversion process?",
@@ -803,7 +845,11 @@
         "description": "Convert PNG images to JPG format with intelligent quality optimization",
         "icon": "📷",
         "gradient": "from-blue-500 to-green-500",
-        "features": ["PNG", "JPG", "Quality control"],
+        "features": [
+          "PNG",
+          "JPG",
+          "Quality control"
+        ],
         "stats": "Perfect quality",
         "popular": true
       },
@@ -814,7 +860,11 @@
         "description": "Convert PNG images to modern WebP format for better web performance",
         "icon": "🌐",
         "gradient": "from-blue-500 to-purple-500",
-        "features": ["PNG", "WebP", "Web optimized"],
+        "features": [
+          "PNG",
+          "WebP",
+          "Web optimized"
+        ],
         "stats": "Up to 90% smaller",
         "popular": false
       },
@@ -825,7 +875,11 @@
         "description": "Convert PNG images to ultra-modern AVIF format with superior compression",
         "icon": "🚀",
         "gradient": "from-blue-500 to-orange-500",
-        "features": ["PNG", "AVIF", "Ultra compression"],
+        "features": [
+          "PNG",
+          "AVIF",
+          "Ultra compression"
+        ],
         "stats": "Up to 95% smaller",
         "popular": false
       },
@@ -836,7 +890,11 @@
         "description": "Convert JPG images to PNG format with background removal capability",
         "icon": "🖼️",
         "gradient": "from-green-500 to-blue-500",
-        "features": ["JPG", "PNG", "Transparency"],
+        "features": [
+          "JPG",
+          "PNG",
+          "Transparency"
+        ],
         "stats": "Lossless quality",
         "popular": false
       },
@@ -847,7 +905,11 @@
         "description": "Convert JPG images to WebP format for better web performance",
         "icon": "🌐",
         "gradient": "from-green-500 to-purple-500",
-        "features": ["JPG", "WebP", "Web optimized"],
+        "features": [
+          "JPG",
+          "WebP",
+          "Web optimized"
+        ],
         "stats": "Up to 85% smaller",
         "popular": false
       },
@@ -858,7 +920,11 @@
         "description": "Convert JPG images to AVIF format with superior compression ratios",
         "icon": "🚀",
         "gradient": "from-green-500 to-orange-500",
-        "features": ["JPG", "AVIF", "Ultra compression"],
+        "features": [
+          "JPG",
+          "AVIF",
+          "Ultra compression"
+        ],
         "stats": "Up to 90% smaller",
         "popular": false
       },
@@ -869,7 +935,11 @@
         "description": "Convert WebP images to PNG format for maximum compatibility",
         "icon": "🖼️",
         "gradient": "from-purple-500 to-blue-500",
-        "features": ["WebP", "PNG", "Universal"],
+        "features": [
+          "WebP",
+          "PNG",
+          "Universal"
+        ],
         "stats": "Full compatibility",
         "popular": false
       },
@@ -880,7 +950,11 @@
         "description": "Convert WebP images to JPG format for older browser support",
         "icon": "📷",
         "gradient": "from-purple-500 to-green-500",
-        "features": ["WebP", "JPG", "Legacy support"],
+        "features": [
+          "WebP",
+          "JPG",
+          "Legacy support"
+        ],
         "stats": "Browser compatible",
         "popular": false
       },
@@ -891,7 +965,11 @@
         "description": "Convert WebP images to AVIF format for even better compression",
         "icon": "🚀",
         "gradient": "from-purple-500 to-orange-500",
-        "features": ["WebP", "AVIF", "Next-gen"],
+        "features": [
+          "WebP",
+          "AVIF",
+          "Next-gen"
+        ],
         "stats": "Up to 80% smaller",
         "popular": false
       },
@@ -902,7 +980,11 @@
         "description": "Convert HEIC images from iOS devices to JPG format for universal compatibility",
         "icon": "📱",
         "gradient": "from-pink-500 to-green-500",
-        "features": ["HEIC", "JPG", "iOS support"],
+        "features": [
+          "HEIC",
+          "JPG",
+          "iOS support"
+        ],
         "stats": "Universal format",
         "popular": false
       }

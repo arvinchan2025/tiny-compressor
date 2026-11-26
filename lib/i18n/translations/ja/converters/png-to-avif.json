@@ -1,13 +1,13 @@
 {
   "seo": {
     "title": "PNG to AVIF変換 - PNG画像をオンラインで変換",
-    "description": "PNG画像をオンラインでAVIF形式に変換します。無料、高速、使いやすいPNG to AVIF変換ツール。",
+    "description": "PNG画像をオンラインでAVIF形式に変換します。※AVIFエンコードはブラウザのサポートに依存し、ブラウザによっては失敗する場合があります（試験運用）。",
     "keywords": "PNG to AVIF、PNG変換、画像変換ツール、オンラインツール"
   },
   "hero": {
     "title": "PNG to AVIF変換",
     "subtitle": "PNG画像をオンラインでAVIF形式に変換",
-    "description": "透明度サポートを維持しながら、次世代圧縮と卓越した品質のためにPNG画像をAVIF形式に変換します。"
+    "description": "透明度サポートを維持しながら、次世代圧縮のためにPNG画像をAVIF形式に変換します。※AVIFエンコードはブラウザのサポートに依存する試験運用機能で、必ず動作するとは限りません。"
   },
   "features": {
     "title": "PNG to AVIF変換機能",
@@ -15,8 +15,8 @@
     "items": [
       {
         "icon": "🚀",
-        "title": "50%+優れた圧縮",
-        "description": "AVIFは優れた圧縮を提供し、PNGより50-70%小さいことが多い"
+        "title": "ブラウザ依存の圧縮向上",
+        "description": "ブラウザがAVIFエンコードをサポートする場合、PNGより大幅に小さいファイルが得られる可能性があります"
       },
       {
         "icon": "✨",

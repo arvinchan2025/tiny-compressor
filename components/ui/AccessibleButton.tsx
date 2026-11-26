@@ -4,7 +4,8 @@ import { forwardRef } from 'react';
 import { motion } from 'framer-motion';
 import { keyboardNavigation, ariaLabels } from '@/lib/accessibility';
 import { hoverEffects, transitions } from '@/lib/micro-interactions';
-import { ComponentSizeScale } from '@/lib/design-system';
+
+type ComponentSizeScale = 'sm' | 'md' | 'lg' | 'xl';
 
 interface AccessibleButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant: 'primary' | 'secondary' | 'outline' | 'ghost' | 'success' | 'warning' | 'error';
@@ -75,8 +76,8 @@ const AccessibleButton = forwardRef<HTMLButtonElement, AccessibleButtonProps>(
 
     // ARIA属
     const buttonState: {
-      pressed: boolean;
-      expanded: boolean;
+      pressed?: boolean;
+      expanded?: boolean;
       disabled: boolean;
       loading: boolean;
     } = {

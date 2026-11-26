@@ -6,7 +6,7 @@
 import type { ReactNode } from 'react';
 // Translation types are now handled by the modular translation system
 import type { SupportedLanguage } from './index';
-import type { ImageFile } from './image';
+import type { ImageFile } from '@/lib/image-processing/types';
 
 // 基础组件 Props
 export interface BaseComponentProps {

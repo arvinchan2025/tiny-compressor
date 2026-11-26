@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // TypeScript配置 - 允许构建时忽略类型错误（用于快速部署）
+  // TypeScript配置 - 类型门禁已生效（tsc 0 errors），不再忽略
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   
   // 编译器优化
@@ -252,18 +252,6 @@ const nextConfig = {
             value: process.env.NODE_ENV === 'development' 
               ? 'no-cache, no-store, must-revalidate' 
               : 'public, max-age=86400, stale-while-revalidate=604800'
-          }
-        ]
-      },
-      // API路由缓存策略
-      {
-        source: '/api/(.*)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: process.env.NODE_ENV === 'development' 
-              ? 'no-cache, no-store, must-revalidate' 
-              : 'public, max-age=3600, stale-while-revalidate=86400'
           }
         ]
       },

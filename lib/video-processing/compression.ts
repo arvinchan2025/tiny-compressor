@@ -12,7 +12,21 @@ import type {
   CompressionProgress,
   VideoMetadata
 } from './types';
-import { VIDEO_PRESETS, RESOLUTION_CONFIGS } from './presets';
+import { VIDEO_PRESETS, RESOLUTION_CONFIGS, CODEC_OPTIONS } from './presets';
+
+/**
+ * Map a video codec to the container format it should be muxed into.
+ * H.264 / H.265 use the MP4 container; VP9 is intended for WebM.
+ */
+function codecContainer(codec: VideoCompressionOptions['codec']): {
+  ext: string;
+  mime: string;
+} {
+  if (codec === 'vp9') {
+    return { ext: 'webm', mime: 'video/webm' };
+  }
+  return { ext: 'mp4', mime: 'video/mp4' };
+}
 
 /**
  * Compress a video file
@@ -37,7 +51,8 @@ export async function compressVideo(
   
   // 2. Prepare input file
   const inputFileName = 'input' + getFileExtension(videoFile.name);
-  const outputFileName = 'output.mp4';
+  const container = codecContainer(options.codec);
+  const outputFileName = 'output.' + container.ext;
   
   await ffmpeg.writeFile(inputFileName, await fetchFile(videoFile.file));
   
@@ -91,7 +106,7 @@ export async function compressVideo(
   });
   
   const data = await ffmpeg.readFile(outputFileName);
-  const compressedBlob = new Blob([data], { type: 'video/mp4' });
+  const compressedBlob = new Blob([data as BlobPart], { type: container.mime });
   
   // 7. Cleanup
   try {
@@ -129,7 +144,7 @@ function buildFFmpegCommand(
   input: string,
   output: string,
   options: VideoCompressionOptions,
-  preset?: typeof VIDEO_PRESETS[keyof typeof VIDEO_PRESETS]
+  preset?: typeof VIDEO_PRESETS[keyof typeof VIDEO_PRESETS] | null
 ): string[] {
   const args = ['-i', input];
   
@@ -164,6 +179,18 @@ function buildFFmpegCommand(
       args.push('-vf', `scale=${res.width}:${res.height}`);
     }
     
+    // Apply the selected video codec (h264/h265/vp9). Default to H.264
+    // (maximum compatibility) when no codec is explicitly provided.
+    const codec = options.codec ?? 'h264';
+    const encoder = CODEC_OPTIONS[codec]?.encoder ?? 'libx264';
+    args.push('-c:v', encoder);
+    
+    // H.265 (HEVC) in MP4: tag the stream so Apple devices (QuickTime/Safari)
+    // can identify and play it (the default `hev1` tag breaks iOS playback).
+    if (codec === 'h265') {
+      args.push('-tag:v', 'hvc1');
+    }
+    
     if (options.bitrate) {
       args.push('-b:v', `${options.bitrate}`);
     }
@@ -175,7 +202,9 @@ function buildFFmpegCommand(
     if (options.removeAudio) {
       args.push('-an');
     } else {
-      args.push('-c:a', 'aac', '-b:a', '128k');
+      // WebM (VP9) does not support AAC; use Opus. MP4 uses AAC.
+      const audioCodec = codec === 'vp9' ? 'libopus' : 'aac';
+      args.push('-c:a', audioCodec, '-b:a', '128k');
     }
     
     if (options.customCommand && options.customCommand.length > 0) {

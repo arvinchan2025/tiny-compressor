@@ -282,9 +282,9 @@
       "qualityMedium": "中",
       "qualityHigh": "高",
       "keepMetadata": "保留元数据",
-      "metadataDesc": "保留 EXIF、GPS 和相机信息",
-      "progressive": "渐进式 JPEG",
-      "progressiveDesc": "渐进式加载图像以获得更好的网页性能"
+      "metadataDesc": "保留 PNG 元数据（如文本注释、色彩配置等）",
+      "progressive": "PNG 隔行扫描（Adam7）",
+      "progressiveDesc": "PNG 渐进式加载（隔行扫描），可选，通常非必需"
     },
     "actions": {
       "compress": "立即压缩",

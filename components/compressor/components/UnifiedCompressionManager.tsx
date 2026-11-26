@@ -7,8 +7,8 @@
 
 import React, { useState, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ImageFile, CompressionOptions, CompressionResult } from '@/types/image';
-import { compressImage, validateImageFile, getImageMetadata } from '@/lib/image-processing/compression';
+import { ImageFile, CompressionOptions, CompressionResult } from '@/lib/image-processing/types';
+import { compressImage, validateImageFile, getImageMetadata } from '@/lib/image-processing';
 import FileDropZone from './FileDropZone';
 import ResultsPanel from './ResultsPanel';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -75,7 +75,7 @@ export default function UnifiedCompressionManager({
   onCompressionComplete,
   onError
 }: UnifiedCompressionManagerProps) {
-  const { t } = useTranslation(`compressors/${format}` as any, locale);
+  const { t } = useTranslation(`compressors/${format}` as any, locale as Locale);
   const [imageFiles, setImageFiles] = useState<ImageFile[]>([]);
   const [isCompressing, setIsCompressing] = useState(false);
   const [compressionProgress, setCompressionProgress] = useState(0);
@@ -91,8 +91,7 @@ export default function UnifiedCompressionManager({
       quality: 85,
       format: format as any,
       keepMetadata: false,
-      maxWidth: 1920,
-      maxHeight: 1080
+      maxDimension: 1920
     };
 
     switch (format) {
@@ -173,15 +172,14 @@ export default function UnifiedCompressionManager({
 
     // 验证每个文件
     for (const file of fileArray) {
-      const validation = validateImageFile(file.file);
+      const validation = validateImageFile(file.data);
       if (validation.valid) {
         try {
           // 获取图像元数据
-          const metadata = await getImageMetadata(file.file);
+          const metadata = await getImageMetadata(file.data);
           validFiles.push({
             ...file,
-            width: metadata.width,
-            height: metadata.height,
+            metadata,
             type: file.type
           });
         } catch (error) {
@@ -206,7 +204,7 @@ export default function UnifiedCompressionManager({
   // 移除文件
   const handleRemoveFile = useCallback((fileId: string) => {
     setImageFiles(prev => prev.filter(file => file.id !== fileId));
-    setCompressionResults(prev => prev.filter(result => result.originalFile.id !== fileId));
+    setCompressionResults(prev => prev.filter(result => result.originalFile.name !== fileId));
   }, []);
 
   // 压缩处理
@@ -231,12 +229,42 @@ export default function UnifiedCompressionManager({
 
         try {
           // 使用实际的压缩逻辑
-          const result = await compressImage(file, {
+          // 将 UI 的 ImageFile（data 字段）转换为 lib 的 ImageFile（data 字段）
+          const libFile = {
+            id: file.id,
+            name: file.name,
+            size: file.size,
+            type: file.type,
+            lastModified: file.data.lastModified,
+            data: file.data,
+            ...(file.preview ? { preview: file.preview } : {})
+          };
+
+          const libResult = await compressImage(libFile, {
             ...compressionSettings,
             format: format as any
+          } as any);
+
+          // 转换回 UI 的 CompressionResult 形状
+          results.push({
+            id: file.id,
+            originalFile: {
+              name: file.name,
+              size: file.size,
+              type: file.type
+            },
+            compressedFile: {
+              name: libResult.compressedFile.name,
+              size: libResult.compressedFile.size,
+              type: libResult.compressedFile.type,
+              data: libResult.compressedFile.data
+            },
+            originalSize: file.size,
+            compressedSize: libResult.compressedSize,
+            compressionRatio: libResult.compressionRatio,
+            processingTime: libResult.processingTime,
+            settings: compressionSettings as CompressionOptions
           });
-          
-          results.push(result);
           setCompressionResults([...results]);
 
         } catch (error) {
@@ -321,7 +349,7 @@ export default function UnifiedCompressionManager({
       <SingleFileCompressor
         locale={locale as Locale}
         format={format}
-        initialFile={imageFiles[0]} // 传递已上传的文件
+        {...(imageFiles[0] ? { initialFile: imageFiles[0] } : {})} // 传递已上传的文件
         onComplete={(result) => {
           setCompressionResults([result]);
           onCompressionComplete?.([result]);
@@ -365,7 +393,7 @@ export default function UnifiedCompressionManager({
         <div className="px-6 pb-6">
           <FileDropZone 
             onFileSelect={handleFilesSelected}
-            locale={locale}
+            locale={locale as Locale}
             format={format}
             resetKey={resetKey}
           />
@@ -427,10 +455,10 @@ export default function UnifiedCompressionManager({
                 <div className="flex items-center space-x-3 sm:space-x-4">
                   {/* 图片预览缩略图 */}
                   <div className="flex-shrink-0">
-                    {file.url ? (
+                    {file.preview ? (
                       <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 border-slate-200 shadow-sm">
                         <img 
-                          src={file.url} 
+                          src={file.preview} 
                           alt={file.name}
                           className="w-full h-full object-cover"
                         />
@@ -452,7 +480,7 @@ export default function UnifiedCompressionManager({
                         <svg className="w-3 h-3 sm:w-4 sm:h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        {file.width && file.height ? `${file.width} × ${file.height}` : 'Loading...'}
+                        {file.metadata?.width && file.metadata?.height ? `${file.metadata.width} × ${file.metadata.height}` : 'Loading...'}
                       </span>
                       <span className="flex items-center">
                         <svg className="w-3 h-3 sm:w-4 sm:h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -639,16 +667,22 @@ export default function UnifiedCompressionManager({
       )}
 
       {/* 结果展示 */}
-      {compressionResults.length > 0 && (
-        <ResultsPanel
-          result={compressionResults[0]}
-          originalImageUrl={imageFiles[0]?.url}
-          locale={locale}
-          format={format}
-          onDownload={() => handleDownloadResult(compressionResults[0])}
-          onCompressMore={handleReset}
-        />
-      )}
+      {compressionResults.length > 0 && (() => {
+        const firstResult = compressionResults[0];
+        if (!firstResult) return null;
+        return (
+          <ResultsPanel
+            result={firstResult as any}
+            {...(imageFiles[0]?.preview
+              ? { originalImageUrl: imageFiles[0].preview }
+              : {})}
+            locale={locale as Locale}
+            format={format}
+            onDownload={() => handleDownloadResult(firstResult)}
+            onCompressMore={handleReset}
+          />
+        );
+      })()}
     </div>
   );
 }

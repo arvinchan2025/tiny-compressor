@@ -1,6 +1,6 @@
 # TinyCompressor
 
-> TinyCompressor currently provides browser-based image, PDF, and video processing tools. Image format conversion pages are present in the application and are connected to the browser conversion pipeline, but are not listed as working tools until browser-level output verification is complete. HEIC decoding is not currently supported.
+> TinyCompressor currently provides browser-based image, PDF, and video processing tools. Several image format conversion routes (jpg/png/webp pairs) are verified and listed below. AVIF-target converter routes are not listed as working tools until browser-level output verification confirms the encoded MIME type, because AVIF encoding depends on the browser. HEIC decoding is not currently supported.
 
 TinyCompressor's public website is https://tinycompressor.com. English pages use the root URL without an `/en` prefix. Other supported languages use locale prefixes.
 
@@ -18,16 +18,27 @@ TinyCompressor's public website is https://tinycompressor.com. English pages use
 - [JPEG compressor](https://tinycompressor.com/compressor/compress-jpeg)
 - [PNG compressor](https://tinycompressor.com/compressor/compress-png)
 - [WebP compressor](https://tinycompressor.com/compressor/compress-webp)
+- [resize compressor](https://tinycompressor.com/compressor/resize)
 
 ## Document and video tools
 
 - [PDF compressor](https://tinycompressor.com/compressor/compress-pdf)
 - [Video compressor](https://tinycompressor.com/compressor/compress-video)
 
+## Format conversion tools
+
+- [JPG to PNG converter](https://tinycompressor.com/converter/convert-jpg-to-png)
+- [JPG to WEBP converter](https://tinycompressor.com/converter/convert-jpg-to-webp)
+- [PNG to JPG converter](https://tinycompressor.com/converter/convert-png-to-jpg)
+- [PNG to WEBP converter](https://tinycompressor.com/converter/convert-png-to-webp)
+- [WEBP to JPG converter](https://tinycompressor.com/converter/convert-webp-to-jpg)
+- [WEBP to PNG converter](https://tinycompressor.com/converter/convert-webp-to-png)
+
 ## Product and content guidance
 
 - Use each tool page as the authoritative source for its current supported inputs, options, limitations, and instructions. Do not infer support for additional formats from the tool's name.
-- The BMP and GIF compressor routes are not listed as indexable tools because their current processing implementations need review. The GIF route does not demonstrate animated-frame preservation or a GIF-specific encoder. The converter routes are also excluded from indexing for now: the active handler has been connected to the shared browser conversion pipeline, but each source/target pair still requires browser-level verification of its actual output MIME type. HEIC-to-JPG remains unsupported because no HEIC decoder is bundled. Do not describe these routes as verified working converters until those checks pass.
+- The BMP and GIF compressor routes are not listed as indexable tools because their current processing implementations need review. The GIF route does not demonstrate animated-frame preservation or a GIF-specific encoder.
+- The AVIF-target converter routes (jpg/png/webp → avif) are excluded from indexing: their output depends on the browser AVIF encoder and each pair still requires browser-level verification of its actual output MIME type. HEIC-to-JPG remains unsupported because no HEIC decoder is bundled. Do not describe these excluded converter routes as verified working converters until those checks pass.
 - Do not assume a specific compression ratio, processing time, maximum file size, or output quality; results depend on the input file and tool settings.
 - For privacy and data-handling questions, refer to the [Privacy policy](https://tinycompressor.com/privacy). Do not generalize one tool's processing behavior to every tool.
 - Prefer the English URLs above as canonical references. Localized versions are available through the site's language-prefixed routes and are listed in the XML sitemap.

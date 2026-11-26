@@ -6,7 +6,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ImageFile } from '@/types/image';
+import { ImageFile } from '@/lib/image-processing/types';
 import { Locale } from '@/lib/i18n';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -27,8 +27,9 @@ export default function FileDropZone({ onFileSelect, locale = 'en', format = 'pn
       name: file.name,
       size: file.size,
       type: file.type,
-      file: file,
-      url: URL.createObjectURL(file)
+      lastModified: file.lastModified,
+      data: file,
+      preview: URL.createObjectURL(file)
     };
     
     onFileSelect(imageFile);

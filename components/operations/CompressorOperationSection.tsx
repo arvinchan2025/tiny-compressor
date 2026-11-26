@@ -5,8 +5,7 @@ import dynamic from "next/dynamic";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 const UnifiedCompressionManager = dynamic(
-  // () => import('@/components/compressor/components/UnifiedCompressionManager'),
-  () => import('@/components/compressor/ImageCompressor/ImageCompressor'),
+  () => import('@/components/compressor/components/UnifiedCompressionManager'),
   {
     loading: () => (
       <div className="card-glass p-8 min-h-[400px] flex items-center justify-center">
@@ -27,13 +26,13 @@ export function CompressorOperationSection(props: any) {
         <div className="max-w-4xl mx-auto">
           <UnifiedCompressionManager
             {...props}
-            onCompressionComplete={(results) => {
+            onCompressionComplete={(results: any) => {
               // 更新压缩结果
               // if (onDownloadAll) {
               //   onDownloadAll();
               // }
             }}
-            onError={(error) => {
+            onError={(error: string) => {
               console.error('Compression error:', error);
             }}
           />

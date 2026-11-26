@@ -91,6 +91,122 @@
       "unsupportedFormat": "不支持的文件格式: {fileName}",
       "conversionFailed": "转换失败",
       "processingFailed": "处理 {fileName} 失败"
+    },
+    "error": {
+      "title": "出错了",
+      "tip": "请重试",
+      "unknownError": "发生未知错误",
+      "processingFailed": "处理 {fileName} 失败",
+      "compressionFailed": "视频压缩失败。请尝试其他质量设置或文件"
+    },
+    "workspace": {
+      "title": "图片工作区",
+      "addFiles": "添加文件",
+      "start": "开始处理（{{count}} 个文件）",
+      "cancel": "取消",
+      "running": "处理中…",
+      "newBatch": "新建批次",
+      "clearBatch": "清空批次",
+      "clearWorkspace": "清空工作区",
+      "download": "下载",
+      "downloadAll": "全部下载",
+      "downloadZip": "下载为 ZIP",
+      "downloadRequested": "已请求下载",
+      "status": {
+        "queued": "排队中",
+        "running": "处理中",
+        "completed": "已完成",
+        "partiallyFailed": "已完成但有错误",
+        "fullyFailed": "失败",
+        "cancelled": "已取消",
+        "pending": "待处理"
+      },
+      "files": {
+        "title": "原始文件",
+        "empty": "尚未添加文件",
+        "count": "{{count}} 个文件",
+        "invalid": "无效",
+        "size": "大小",
+        "dimensions": "尺寸",
+        "remove": "移除",
+        "status": "状态"
+      },
+      "results": {
+        "title": "结果",
+        "empty": "暂无结果",
+        "original": "原始",
+        "output": "结果",
+        "saved": "节省了 {{bytes}}",
+        "increased": "增大了 {{bytes}}",
+        "compressionRatio": "缩小了 {{percent}}%",
+        "increasedRatio": "增大了 {{percent}}%",
+        "time": "{{ms}} 毫秒",
+        "download": "下载"
+      },
+      "settings": {
+        "title": "设置",
+        "globalDefaults": "全局默认值",
+        "perFileOverride": "按文件",
+        "useGlobal": "使用全局",
+        "overridden": "已覆盖",
+        "maxDimension": "最大尺寸"
+      },
+      "slider": {
+        "before": "之前",
+        "after": "之后",
+        "drag": "拖动以比较",
+        "differentDimensions": "不同尺寸"
+      },
+      "queue": {
+        "title": "队列",
+        "active": "正在处理",
+        "waiting": "{{count}} 个等待中",
+        "none": "没有排队的批次",
+        "autoContinue": "下一批次自动开始"
+      },
+      "tool": {
+        "compress": "压缩",
+        "convert": "转换"
+      },
+      "progress": {
+        "starting": "正在启动…",
+        "indeterminate": "处理中…",
+        "completed": "已完成 {{done}}/{{total}}"
+      },
+      "reprocess": {
+        "retryFailed": "重试失败项",
+        "reprocessSelected": "重新处理所选",
+        "missingOriginal": "原始文件已不可用。请重新添加。"
+      },
+      "warnings": {
+        "clearBatchTitle": "清空此批次？",
+        "clearWorkspaceTitle": "清空所有批次？",
+        "undownloaded": "部分结果尚未下载。",
+        "activeCancelled": "正在进行的处理将被取消。",
+        "leaveTitle": "离开页面？",
+        "leaveMessage": "您有未下载的结果。仍要离开吗？",
+        "confirm": "确认",
+        "cancel": "继续工作"
+      },
+      "errors": {
+        "intakeFailed": "无法读取此文件",
+        "noValidFiles": "请至少添加一个有效文件以开始",
+        "downloadFailed": "下载失败"
+      },
+      "reuse": {
+        "open": "从工作区复用",
+        "title": "从工作区复用",
+        "empty": "其他批次中没有可复用的资源",
+        "confirm": "添加所选",
+        "sourceMarker": "从 {batch} 复用",
+        "batchLabel": "批次 {n}",
+        "groupHeading": "来自 {batch}",
+        "type": {
+          "original": "原始",
+          "output": "结果"
+        },
+        "count": "{count} 个资源"
+      }
     }
   }
 }

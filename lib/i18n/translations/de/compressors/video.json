@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Video-Kompressor - Kostenloses Online-Video-Komprimierungstool",
-    "description": "Komprimieren Sie Videodateien kostenlos online! Reduzieren Sie die Dateigröße um bis zu 85% bei gleichbleibender Qualität. Unterstützt MP4, WebM, AVI, MOV, MKV-Formate. 100% clientseitige Verarbeitung, kein Upload erforderlich.",
+    "description": "Komprimieren Sie Videodateien kostenlos online! Reduzieren Sie die Dateigröße um bis zu 85% bei gleichbleibender Qualität. Zuverlässig unterstützt werden MP4 und WebM; andere Formate sind browserabhängig. 100% clientseitige Verarbeitung, kein Upload erforderlich.",
     "keywords": "Video-Kompressor, Video komprimieren, Videokomprimierung, Videogröße reduzieren, MP4-Kompressor, Video-Optimierer, Online-Video-Tool, kostenlose Videokomprimierung"
   },
   "hero": {
@@ -13,7 +13,7 @@
     "title": "Über Videokomprimierung",
     "description": "Videokomprimierung reduziert die Dateigröße durch effizientere Kodierung. Unser Tool verwendet FFmpeg.wasm, um Videos vollständig in Ihrem Browser zu verarbeiten und so vollständige Privatsphäre und Sicherheit zu gewährleisten. Keine Dateien werden auf Server hochgeladen.",
     "features": [
-      "Unterstützt MP4, WebM, AVI, MOV, MKV-Formate",
+      "Unterstützt MP4 und WebM (andere browserabhängig)",
       "Bis zu 85% Dateigrößenreduzierung",
       "Erhält die visuelle Qualität",
       "Kein Datei-Upload erforderlich",
@@ -47,7 +47,7 @@
       {
         "icon": "🎬",
         "title": "Mehrere Formate",
-        "description": "Unterstützung für MP4, WebM, AVI, MOV, MKV und andere beliebte Videoformate"
+        "description": "Zuverlässige Unterstützung für MP4 und WebM; andere Formate sind browserabhängig"
       },
       {
         "icon": "⬇️",
@@ -138,7 +138,7 @@
       },
       {
         "question": "Welche Videoformate werden unterstützt?",
-        "answer": "Wir unterstützen die meisten gängigen Videoformate, einschließlich MP4, WebM, AVI, MOV und MKV. Die Ausgabe erfolgt im MP4-Format für maximale Kompatibilität."
+        "answer": "Zuverlässig werden MP4 und WebM unterstützt. Andere Formate (z. B. AVI, MOV, MKV) können je nach Browser-Unterstützung funktionieren oder auch nicht. Die Ausgabe erfolgt im MP4-Format für maximale Kompatibilität."
       },
       {
         "question": "Wie lange dauert die Verarbeitung?",
@@ -182,7 +182,7 @@
   "operation": {
     "upload": {
       "title": "Videodatei hier ablegen oder klicken zum Auswählen",
-      "subtitle": "Unterstützt MP4, WebM, AVI, MOV, MKV-Formate, max. 500MB",
+      "subtitle": "Unterstützt MP4 und WebM, max. 500MB",
       "selectFiles": "Videodatei Auswählen"
     },
     "files": {

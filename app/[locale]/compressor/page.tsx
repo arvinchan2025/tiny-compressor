@@ -1,7 +1,8 @@
 import {SupportedLanguage} from '@/types/i18n';
 import {Metadata} from 'next';
 import {SUPPORTED_LANGUAGES} from '@/lib/language-config';
-import {getLocalizedPath, Locale, supportedLocales} from "@/lib/i18n";
+import {Locale} from '@/lib/i18n';
+import {buildCanonical, buildHreflangs} from '@/lib/seo/seo-url';
 import React from "react";
 import ModernCompressorNavigation from "@/components/compressor/ModernCompressorNavigation";
 import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
@@ -22,10 +23,6 @@ export async function generateMetadata({ params }: CompressorPageProps): Promise
   const translator = createTranslator(translations);
   const {t, getTranslation} = translator
   const pathname = '/compressor'
-  const languages: Record<string, string> = {};
-  for (const lang of supportedLocales) {
-    languages[lang] = getLocalizedPath(pathname, lang);
-  }
   return {
     title: t("compressor.seo.title"),
     description: t("compressor.seo.description"),
@@ -41,27 +38,16 @@ export async function generateMetadata({ params }: CompressorPageProps): Promise
       description: t("compressor.seo.description"),
     },
     alternates: {
-      canonical: getLocalizedPath(pathname, locale as Locale),
-      languages: {
-        ...languages,
-        'x-default': getLocalizedPath(pathname, 'en'),
-      },
+      canonical: buildCanonical(pathname, locale as Locale),
+      languages: buildHreflangs(pathname),
     },
   };
 }
 
 export default async function CompressorPage({ params }: CompressorPageProps) {
   const { locale } = params;
-  const validLocale: SupportedLanguage = SUPPORTED_LANGUAGES.includes(locale as SupportedLanguage)
-    ? (locale as SupportedLanguage)
-    : 'en';
 
   return (
     <ModernCompressorNavigation locale={locale} />
-    // <UnifiedClient
-    //   locale={validLocale}
-    //   pageType="navigation"
-    //   sourceFormat="compressor"
-    // />
   );
 }

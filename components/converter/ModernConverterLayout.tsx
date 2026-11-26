@@ -9,7 +9,7 @@
 // 'use client';
 
 import React from 'react';
-import {CompressionOptions, CompressionResult, ImageFile} from '@/types/image';
+import {CompressionOptions, CompressionResult, ImageFile} from '@/lib/image-processing/types';
 import ModernPageLayout, {getPageStaticProps} from "@/components/layout/ModernPageLayout";
 import {ConverterOperationSection} from "@/components/operations";
 
@@ -54,6 +54,7 @@ export default async function ModernConverterLayout(props: any) {
       category={category}
       operation={ConverterOperationSection}
       i18nPath={i18nPath}
+      pathname={`/converter/convert-${props.format}-to-${props.targetFormat}`}
       {...props}
     />
   );

@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Redimensionner une image - Redimensionner des images en ligne gratuitement",
+    "description": "Redimensionnez des images en ligne avec notre redimensionneur gratuit. Définissez une dimension maximale pour le bord le plus long tout en conservant le rapport hauteur/largeur. Rapide, sécurisé et facile à utiliser.",
+    "keywords": "redimensionner une image, redimensionner image en ligne, bord le plus long, redimensionneur d'images gratuit"
+  },
+  "hero": {
+    "title": "Redimensionneur d'images",
+    "description": "Redimensionnez des images à une dimension maximale tout en conservant le rapport hauteur/largeur. Gratuit, rapide et local dans le navigateur.",
+    "subtitle": "Redimensionnez des images en ligne avec notre redimensionneur gratuit. Définissez une dimension maximale pour le bord le plus long tout en conservant le rapport hauteur/largeur.",
+    "badge": "Redimensionneur"
+  },
+  "operation": {
+    "upload": {
+      "title": "Glissez-déposez votre image ici ou cliquez pour sélectionner",
+      "subtitle": "Prend en charge {formats} — traité localement dans votre navigateur",
+      "selectFiles": "Sélectionner un fichier"
+    },
+    "settings": {
+      "title": "Paramètres de redimensionnement",
+      "description": "Définissez la dimension maximale pour le bord le plus long de votre image.",
+      "maxDimension": "Dimension maximale (bord le plus long)",
+      "maxDimensionDesc": "Le bord le plus long de l'image sera redimensionné à cette valeur en pixels. Le bord le plus court est mis à l'échelle proportionnellement pour conserver le rapport hauteur/largeur.",
+      "unit": "px"
+    },
+    "emptyState": {
+      "title": "Aucune image sélectionnée",
+      "description": "Choisissez une image pour commencer le redimensionnement"
+    },
+    "validation": {
+      "invalidImage": "Veuillez sélectionner un fichier image valide",
+      "maxDimensionRequired": "Veuillez saisir une dimension maximale",
+      "maxDimensionRange": "La dimension maximale doit être comprise entre {min} et {max} pixels"
+    },
+    "results": {
+      "title": "Redimensionnement terminé ! 🎉",
+      "subtitle": "Votre image a été redimensionnée avec succès",
+      "original": "Originale",
+      "resized": "Redimensionnée",
+      "originalDimensions": "Originale : {width}×{height}",
+      "newDimensions": "Nouvelle : {width}×{height}",
+      "download": "Télécharger",
+      "resizeMore": "Redimensionner plus",
+      "reset": "Réinitialiser"
+    },
+    "actions": {
+      "resize": "Redimensionner maintenant",
+      "cancel": "Annuler",
+      "reset": "Réinitialiser"
+    },
+    "error": {
+      "title": "Erreur",
+      "unknownError": "Erreur inconnue",
+      "processingFailed": "Échec du traitement de {fileName}",
+      "resizeFailed": "Le redimensionnement a échoué"
+    },
+    "status": {
+      "starting": "Démarrage du redimensionnement...",
+      "processing": "Redimensionnement... {progress}%",
+      "completed": "Redimensionnement terminé !"
+    }
+  }
+}

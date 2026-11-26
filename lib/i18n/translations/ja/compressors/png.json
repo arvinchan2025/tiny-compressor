@@ -282,9 +282,9 @@
       "qualityMedium": "中",
       "qualityHigh": "高",
       "keepMetadata": "メタデータを保持",
-      "metadataDesc": "EXIF、GPS、カメラ情報を保持",
-      "progressive": "プログレッシブJPEG",
-      "progressiveDesc": "より良いWebパフォーマンスのために画像をプログレッシブに読み込み"
+      "metadataDesc": "テキスト注釈やカラープロファイルなどのPNGメタデータを保持",
+      "progressive": "透明度を保持",
+      "progressiveDesc": "PNGのアルファチャネル（透明度）情報を保持"
     },
     "actions": {
       "compress": "今すぐ圧縮",

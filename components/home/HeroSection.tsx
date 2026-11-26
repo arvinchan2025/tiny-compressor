@@ -12,6 +12,7 @@
 import React from 'react';
 import StandardContainer from '@/components/ui/StandardContainer';
 import {getLocalizedPath} from "@/lib/i18n";
+import DirectCompressEntry from './DirectCompressEntry';
 
 interface HeroSectionProps {
   locale: string;
@@ -68,6 +69,26 @@ export default function HeroSection({locale,translator}: any) {
                 className="absolute inset-0 bg-slate-50 dark:bg-slate-700 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"/>
             </a>
           </div>
+
+          {/* Direct Compress Entry - 首屏直接压缩入口 (D3-1) */}
+          <DirectCompressEntry
+            locale={locale}
+            href={getLocalizedPath('/compressor/compress-jpeg', locale)}
+            text={{
+              title: translator.t('directCompress.title'),
+              subtitle: translator.t('directCompress.subtitle'),
+              dropzoneTitle: translator.t('directCompress.dropzone.title'),
+              dropzoneSubtitle: translator
+                .t('directCompress.dropzone.subtitle')
+                .replace('{formats}', 'JPG, PNG, WebP, AVIF, GIF, BMP'),
+              browse: translator.t('directCompress.dropzone.browse'),
+              emptyStateTitle: translator.t('directCompress.emptyState.title'),
+              freeLocalTitle: translator.t('directCompress.freeLocal.title'),
+              freeLocalDescription: translator.t(
+                'directCompress.freeLocal.description'
+              ),
+            }}
+          />
 
           {/* Stats - 关键内容优先渲染 */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">

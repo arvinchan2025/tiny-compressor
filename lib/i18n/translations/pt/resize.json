@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Redimensionar imagem - Redimensionar imagens online grátis",
+    "description": "Redimensione imagens online com o nosso redimensionador gratuito. Defina uma dimensão máxima para o lado mais longo preservando a proporção. Rápido, seguro e fácil de usar.",
+    "keywords": "redimensionar imagem, redimensionar imagem online, lado mais longo, redimensionador de imagens grátis"
+  },
+  "hero": {
+    "title": "Redimensionador de imagens",
+    "description": "Redimensione imagens para uma dimensão máxima preservando a proporção. Grátis, rápido e local no navegador.",
+    "subtitle": "Redimensione imagens online com o nosso redimensionador gratuito. Defina uma dimensão máxima para o lado mais longo preservando a proporção.",
+    "badge": "Redimensionador"
+  },
+  "operation": {
+    "upload": {
+      "title": "Arraste e solte a sua imagem aqui ou clique para selecionar",
+      "subtitle": "Suporta {formats} — processado localmente no seu navegador",
+      "selectFiles": "Selecionar arquivo"
+    },
+    "settings": {
+      "title": "Configurações de redimensionamento",
+      "description": "Defina a dimensão máxima para o lado mais longo da sua imagem.",
+      "maxDimension": "Dimensão máxima (lado mais longo)",
+      "maxDimensionDesc": "O lado mais longo da imagem será redimensionado para este valor em pixels. O lado mais curto é dimensionado proporcionalmente para preservar a proporção.",
+      "unit": "px"
+    },
+    "emptyState": {
+      "title": "Nenhuma imagem selecionada",
+      "description": "Escolha uma imagem para começar a redimensionar"
+    },
+    "validation": {
+      "invalidImage": "Selecione um arquivo de imagem válido",
+      "maxDimensionRequired": "Digite uma dimensão máxima",
+      "maxDimensionRange": "A dimensão máxima deve estar entre {min} e {max} pixels"
+    },
+    "results": {
+      "title": "Redimensionamento concluído! 🎉",
+      "subtitle": "A sua imagem foi redimensionada com sucesso",
+      "original": "Original",
+      "resized": "Redimensionada",
+      "originalDimensions": "Original: {width}×{height}",
+      "newDimensions": "Nova: {width}×{height}",
+      "download": "Baixar",
+      "resizeMore": "Redimensionar mais",
+      "reset": "Redefinir"
+    },
+    "actions": {
+      "resize": "Redimensionar agora",
+      "cancel": "Cancelar",
+      "reset": "Redefinir"
+    },
+    "error": {
+      "title": "Erro",
+      "unknownError": "Erro desconhecido",
+      "processingFailed": "Falha ao processar {fileName}",
+      "resizeFailed": "Falha no redimensionamento"
+    },
+    "status": {
+      "starting": "Iniciando redimensionamento...",
+      "processing": "Redimensionando... {progress}%",
+      "completed": "Redimensionamento concluído!"
+    }
+  }
+}

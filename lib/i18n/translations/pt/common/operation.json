@@ -91,6 +91,122 @@
       "unsupportedFormat": "Formato de arquivo não suportado: {fileName}",
       "conversionFailed": "Falha na conversão",
       "processingFailed": "Falha ao processar {fileName}"
+    },
+    "error": {
+      "title": "Algo deu errado",
+      "tip": "Por favor, tente novamente",
+      "unknownError": "Erro desconhecido ocorreu",
+      "processingFailed": "Falha ao processar {fileName}",
+      "compressionFailed": "A compressão de vídeo falhou. Tente uma configuração de qualidade ou um arquivo diferente"
+    },
+    "workspace": {
+      "title": "Espaço de trabalho de imagens",
+      "addFiles": "Adicionar arquivos",
+      "start": "Iniciar processamento ({{count}} arquivos)",
+      "cancel": "Cancelar",
+      "running": "Processando…",
+      "newBatch": "Novo lote",
+      "clearBatch": "Limpar lote",
+      "clearWorkspace": "Limpar espaço de trabalho",
+      "download": "Baixar",
+      "downloadAll": "Baixar tudo",
+      "downloadZip": "Baixar como ZIP",
+      "downloadRequested": "Download solicitado",
+      "status": {
+        "queued": "Na fila",
+        "running": "Processando",
+        "completed": "Concluído",
+        "partiallyFailed": "Concluído com erros",
+        "fullyFailed": "Falhou",
+        "cancelled": "Cancelado",
+        "pending": "Pendente"
+      },
+      "files": {
+        "title": "Arquivos originais",
+        "empty": "Nenhum arquivo adicionado",
+        "count": "{{count}} arquivos",
+        "invalid": "Inválido",
+        "size": "Tamanho",
+        "dimensions": "Dimensões",
+        "remove": "Remover",
+        "status": "Status"
+      },
+      "results": {
+        "title": "Resultados",
+        "empty": "Ainda sem resultados",
+        "original": "Original",
+        "output": "Resultado",
+        "saved": "Economizados {{bytes}}",
+        "increased": "Maior em {{bytes}}",
+        "compressionRatio": "{{percent}}% menor",
+        "increasedRatio": "{{percent}}% maior",
+        "time": "{{ms}} ms",
+        "download": "Baixar"
+      },
+      "settings": {
+        "title": "Configurações",
+        "globalDefaults": "Padrões globais",
+        "perFileOverride": "Por arquivo",
+        "useGlobal": "Usar global",
+        "overridden": "Substituído",
+        "maxDimension": "Dimensão máxima"
+      },
+      "slider": {
+        "before": "Antes",
+        "after": "Depois",
+        "drag": "Arraste para comparar",
+        "differentDimensions": "Dimensões diferentes"
+      },
+      "queue": {
+        "title": "Fila",
+        "active": "Processando agora",
+        "waiting": "{{count}} aguardando",
+        "none": "Nenhum lote na fila",
+        "autoContinue": "O próximo lote começa automaticamente"
+      },
+      "tool": {
+        "compress": "Comprimir",
+        "convert": "Converter"
+      },
+      "progress": {
+        "starting": "Iniciando…",
+        "indeterminate": "Processando…",
+        "completed": "{{done}} de {{total}} concluídos"
+      },
+      "reprocess": {
+        "retryFailed": "Repetir falhas",
+        "reprocessSelected": "Reprocessar selecionados",
+        "missingOriginal": "O arquivo original não está mais disponível. Adicione-o novamente."
+      },
+      "warnings": {
+        "clearBatchTitle": "Limpar este lote?",
+        "clearWorkspaceTitle": "Limpar todos os lotes?",
+        "undownloaded": "Alguns resultados ainda não foram baixados.",
+        "activeCancelled": "O processamento ativo será cancelado.",
+        "leaveTitle": "Sair da página?",
+        "leaveMessage": "Você tem resultados não baixados. Sair mesmo assim?",
+        "confirm": "Confirmar",
+        "cancel": "Continuar trabalhando"
+      },
+      "errors": {
+        "intakeFailed": "Não foi possível ler este arquivo",
+        "noValidFiles": "Adicione pelo menos um arquivo válido para começar",
+        "downloadFailed": "Falha no download"
+      },
+      "reuse": {
+        "open": "Reutilizar do espaço de trabalho",
+        "title": "Reutilizar do espaço de trabalho",
+        "empty": "Nenhum recurso reutilizável em outros lotes",
+        "confirm": "Adicionar selecionados",
+        "sourceMarker": "Reutilizado de {batch}",
+        "batchLabel": "Lote {n}",
+        "groupHeading": "De {batch}",
+        "type": {
+          "original": "Original",
+          "output": "Resultado"
+        },
+        "count": "{count} recursos"
+      }
     }
   }
 }

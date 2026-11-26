@@ -168,7 +168,7 @@ export default function ResultsPanel({
               <div className="text-center">
                 <div className="text-xs text-gray-500 mb-1">{t('operation.results.format')}</div>
                 <div className="text-lg font-bold text-purple-600">
-                  {result.compressedFile.type.split('/')[1].toUpperCase()}
+                  {((result.compressedFile.type ?? '').split('/')[1] ?? '').toUpperCase()}
                 </div>
               </div>
             </div>

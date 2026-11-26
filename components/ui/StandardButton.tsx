@@ -89,7 +89,7 @@ export default function StandardButton({
       whileTap={!isDisabled ? { scale: 0.98 } : {}}
       className={buttonClasses}
       disabled={isDisabled}
-      {...props}
+      {...(props as any)}
     >
       {loading && (
         <svg

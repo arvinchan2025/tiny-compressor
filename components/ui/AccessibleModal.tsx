@@ -31,7 +31,10 @@ export default function AccessibleModal({
   closeOnEscape = true,
   className = ''
 }: AccessibleModalProps) {
-  const { t } = useTranslation('common');
+  // D-1: load the real `common/ui` module. The previous `common` maps to the
+  // non-existent `translations/{locale}/common.json`, so `t` always returned
+  // the raw key and the close button's accessible name was never localized.
+  const { t } = useTranslation('common/ui');
   const modalRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
 
@@ -69,6 +72,20 @@ export default function AccessibleModal({
       handleClose();
     }
   };
+
+  // D-1: localized close-button label with a hard English fallback. When the
+  // `common/ui` module fails to load or `buttons.close` is missing, `t`
+  // returns the raw key instead of an empty string, so the nullish fallback
+  // alone is not enough — detect the raw key and never surface it as an
+  // accessible name.
+  const closeButtonLabel = ((): string => {
+    const label = t('buttons.close');
+    return typeof label === 'string' &&
+      label.length > 0 &&
+      label !== 'buttons.close'
+      ? label
+      : 'Close modal';
+  })();
 
   // 焦点管理
   useEffect(() => {
@@ -143,7 +160,7 @@ export default function AccessibleModal({
                   variant="ghost"
                   size="sm"
                   onClick={handleClose}
-                  aria-label={t('common.button.close', 'Close modal')}
+                  aria-label={closeButtonLabel}
                   className="p-2"
                 >
                   <StandardIcon name="close" size="sm" />

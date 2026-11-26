@@ -6,12 +6,12 @@ export default function PerformanceMonitor() {
   useEffect(() => {
     // 监控 Core Web Vitals
     if (typeof window !== 'undefined' && 'web-vitals' in window) {
-      import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
-        getCLS(console.log);
-        getFID(console.log);
-        getFCP(console.log);
-        getLCP(console.log);
-        getTTFB(console.log);
+      import('web-vitals').then(({ onCLS, onINP, onFCP, onLCP, onTTFB }) => {
+        onCLS(console.log);
+        onINP(console.log);
+        onFCP(console.log);
+        onLCP(console.log);
+        onTTFB(console.log);
       });
     }
 
@@ -19,10 +19,11 @@ export default function PerformanceMonitor() {
     const observer = new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
         if (entry.entryType === 'navigation') {
+          const nav = entry as PerformanceNavigationTiming;
           console.log('Navigation timing:', {
-            domContentLoaded: entry.domContentLoadedEventEnd - entry.domContentLoadedEventStart,
-            loadComplete: entry.loadEventEnd - entry.loadEventStart,
-            totalTime: entry.loadEventEnd - entry.fetchStart,
+            domContentLoaded: nav.domContentLoadedEventEnd - nav.domContentLoadedEventStart,
+            loadComplete: nav.loadEventEnd - nav.loadEventStart,
+            totalTime: nav.loadEventEnd - nav.fetchStart,
           });
         }
       }

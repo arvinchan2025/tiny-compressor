@@ -1,6 +1,8 @@
 import {Metadata} from 'next';
 import {SupportedLanguage} from '@/types/i18n';
-import ModernCompressorLayout, {getCompressorStaticProps} from "@/components/compressor/ModernCompressorLayout";
+import {getCompressorStaticProps} from "@/components/compressor/ModernCompressorLayout";
+import ModernPageLayout from "@/components/layout/ModernPageLayout";
+import {WorkspaceOperation} from "@/components/workspace";
 // 强制动态渲染
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -19,21 +21,19 @@ export async function generateMetadata(props: any): Promise<Metadata> {
 
 export default function CompressPage({params}: any) {
   return (
-    // <CompressPngClient locale={params.locale} />
-    <ModernCompressorLayout
+    <ModernPageLayout
       locale={params.locale}
+      category="compressors"
       format={format}
+      operation={WorkspaceOperation}
       operationProps={{
-        maxFiles: 10,
-        advSettings: {
-          avifOptions: {
-            quality: 85,
-            lossless: false,
-            colorSpace: 'srgb',
-            speed: 8
-          }
-        }
+        locale: params.locale,
+        toolId: 'compress',
+        format,
+        defaultGlobals: { optimizationLevel: 9 }
       }}
+      i18nPath={`compressors/${format}`}
+      pathname={`/compressor/compress-${format}`}
     />
   );
 }

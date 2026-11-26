@@ -282,9 +282,9 @@
       "qualityMedium": "중간",
       "qualityHigh": "높음",
       "keepMetadata": "메타데이터 유지",
-      "metadataDesc": "EXIF, GPS, 카메라 정보 보존",
-      "progressive": "프로그레시브 JPEG",
-      "progressiveDesc": "더 나은 웹 성능을 위해 이미지를 프로그레시브하게 로드"
+      "metadataDesc": "색상 프로필, 감마, 텍스트 주석 정보 보존",
+      "progressive": "인터레이스 PNG",
+      "progressiveDesc": "PNG 인터레이스로 점진적으로 표시되어 네트워크 성능 향상"
     },
     "actions": {
       "compress": "지금 압축",

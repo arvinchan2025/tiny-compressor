@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Video Compressor - Free Online Video Compression Tool",
-    "description": "Compress video files online for free! Reduce file size by up to 85% while maintaining quality. Support MP4, WebM, AVI, MOV, MKV formats. 100% client-side processing, no upload required.",
+    "description": "Compress video files online for free! Reduce file size by up to 85% while maintaining quality. Support MP4 and WebM formats (AVI, MOV, MKV depend on browser codec support). 100% client-side processing, no upload required.",
     "keywords": "video compressor, compress video, video compression, reduce video size, MP4 compressor, video optimizer, online video tool, free video compression"
   },
   "hero": {
@@ -13,7 +13,7 @@
     "title": "About Video Compression",
     "description": "Video compression reduces file size by encoding videos more efficiently. Our tool uses FFmpeg.wasm to process videos entirely in your browser, ensuring complete privacy and security. No files are uploaded to any server.",
     "features": [
-      "Supports MP4, WebM, AVI, MOV, MKV formats",
+      "Supports MP4 and WebM formats (AVI, MOV, MKV depend on browser codec support)",
       "Up to 85% file size reduction",
       "Maintains visual quality",
       "No file upload required",
@@ -47,7 +47,7 @@
       {
         "icon": "🎬",
         "title": "Multiple Formats",
-        "description": "Support for MP4, WebM, AVI, MOV, MKV and other popular video formats"
+        "description": "Support for MP4 and WebM reliably (AVI, MOV, MKV only when browser codecs support them)"
       },
       {
         "icon": "⬇️",
@@ -154,7 +154,7 @@
       },
       {
         "question": "What video formats are supported?",
-        "answer": "We support MP4, WebM, AVI, MOV, MKV, M4V, and 3GP formats as input. The output is always MP4 format with H.264 video codec and AAC audio codec for maximum compatibility."
+        "answer": "MP4 and WebM are reliably supported. AVI, MOV, and MKV are only supported when your browser's codecs can decode them. The output is always MP4 format with H.264 video codec and AAC audio codec for maximum compatibility."
       },
       {
         "question": "Can I compress multiple videos at once?",
@@ -213,7 +213,7 @@
   "operation": {
     "upload": {
       "title": "Drop video file here or click to select",
-      "subtitle": "Support MP4, WebM, AVI, MOV, MKV formats, max 500MB",
+      "subtitle": "Support MP4, WebM, max 500MB",
       "selectFiles": "Choose Video File"
     },
     "files": {
@@ -317,4 +317,3 @@
     }
   }
 }
-

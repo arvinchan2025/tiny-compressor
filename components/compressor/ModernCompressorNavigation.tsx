@@ -27,9 +27,43 @@ import FAQSection from "@/components/navigation/FAQSection";
 import CTASection from "@/components/navigation/CTASection";
 import {getFunctionalPagePath} from "@/lib/i18n/path-utils";
 
-function getCompressorTools(translator: any, locale: Locale) {
+function getCompressorTools(translator: any, locale: Locale, resizeLabel: string) {
   const {t, getTranslation} = translator
   return [
+    {
+      id: 'resize',
+      title: resizeLabel,
+      subtitle:
+        t('compressorNavigation.tools.resize.subtitle') ===
+        'compressorNavigation.tools.resize.subtitle'
+          ? 'Resize images to a maximum dimension'
+          : t('compressorNavigation.tools.resize.subtitle'),
+      description:
+        t('compressorNavigation.tools.resize.description') ===
+        'compressorNavigation.tools.resize.description'
+          ? 'Set a maximum dimension for the longest edge while preserving aspect ratio.'
+          : t('compressorNavigation.tools.resize.description'),
+      icon: '📐',
+      gradient: 'from-sky-500 to-blue-500',
+      href: getFunctionalPagePath('compressor', 'resize', locale as any),
+      features: getTranslation('compressorNavigation.tools.resize.features') || [
+        'Longest-edge resize',
+        'Aspect ratio preserved',
+        'Browser-local',
+      ],
+      stats:
+        t('compressorNavigation.tools.resize.stats') ===
+        'compressorNavigation.tools.resize.stats'
+          ? 'Free · Fast · Private'
+          : t('compressorNavigation.tools.resize.stats'),
+      buttonText:
+        t('compressorNavigation.tools.resize.buttonText') ===
+        'compressorNavigation.tools.resize.buttonText'
+          ? 'Resize Now'
+          : t('compressorNavigation.tools.resize.buttonText'),
+      popular: false,
+      indexable: true
+    },
     {
       id: 'png',
       title: t('compressor.tools.png.name'),
@@ -41,7 +75,8 @@ function getCompressorTools(translator: any, locale: Locale) {
       features: getTranslation('compressorNavigation.tools.png.features'),
       stats: t('compressorNavigation.tools.png.stats'),
       buttonText: t('compressorNavigation.tools.png.buttonText'),
-      popular: true
+      popular: true,
+      indexable: true
     },
     {
       id: 'jpeg',
@@ -54,7 +89,8 @@ function getCompressorTools(translator: any, locale: Locale) {
       features: getTranslation('compressorNavigation.tools.jpeg.features'),
       stats: t('compressorNavigation.tools.jpeg.stats'),
       buttonText: t('compressorNavigation.tools.jpeg.buttonText'),
-      popular: false
+      popular: false,
+      indexable: true
     },
     {
       id: 'webp',
@@ -67,7 +103,8 @@ function getCompressorTools(translator: any, locale: Locale) {
       features: getTranslation('compressorNavigation.tools.webp.features'),
       stats: t('compressorNavigation.tools.webp.stats'),
       buttonText: t('compressorNavigation.tools.webp.buttonText'),
-      popular: false
+      popular: false,
+      indexable: true
     },
     {
       id: 'avif',
@@ -80,7 +117,8 @@ function getCompressorTools(translator: any, locale: Locale) {
       features: getTranslation('compressorNavigation.tools.avif.features', ['AVIF compression', 'Next-gen format', 'Ultra efficient']),
       stats: t('compressorNavigation.tools.avif.stats'),
       buttonText: t('compressorNavigation.tools.avif.buttonText'),
-      popular: false
+      popular: false,
+      indexable: true
     },
     {
       id: 'gif',
@@ -93,7 +131,8 @@ function getCompressorTools(translator: any, locale: Locale) {
       features: getTranslation('compressorNavigation.tools.gif.features'),
       stats: t('compressorNavigation.tools.gif.stats'),
       buttonText: t('compressorNavigation.tools.gif.buttonText'),
-      popular: false
+      popular: false,
+      indexable: false
     },
     {
       id: 'bmp',
@@ -106,7 +145,8 @@ function getCompressorTools(translator: any, locale: Locale) {
       features: getTranslation('compressorNavigation.tools.bmp.features'),
       stats: t('compressorNavigation.tools.bmp.stats'),
       buttonText: t('compressorNavigation.tools.bmp.buttonText'),
-      popular: false
+      popular: false,
+      indexable: false
     },
     {
       id: 'pdf',
@@ -119,7 +159,8 @@ function getCompressorTools(translator: any, locale: Locale) {
       features: getTranslation('compressorNavigation.tools.pdf.features'),
       stats: t('compressorNavigation.tools.pdf.stats'),
       buttonText: t('compressorNavigation.tools.pdf.buttonText'),
-      popular: false
+      popular: false,
+      indexable: true
     },
     {
       id: 'video',
@@ -132,7 +173,8 @@ function getCompressorTools(translator: any, locale: Locale) {
       features: getTranslation('compressorNavigation.tools.video.features'),
       stats: t('compressorNavigation.tools.video.stats'),
       buttonText: t('compressorNavigation.tools.video.buttonText'),
-      popular: false
+      popular: false,
+      indexable: true
     }
   ];
 }
@@ -146,7 +188,14 @@ export default async function ModernCompressorNavigation({locale}: ModernCompres
   const translations = await loadServerTranslations('common/navigation', locale);
   const translator = createTranslator(translations);
   const {t, getTranslation} = translator
-  const tools = getCompressorTools(translator, locale)
+  // The Resize tool has its own i18n module (`resize`); use its hero title as
+  // the navigation card label since `common/navigation` has no resize entry.
+  const resizeTranslations = await loadServerTranslations('resize', locale);
+  const resizeLabel =
+    resizeTranslations?.['hero']?.['title'] ??
+    resizeTranslations?.['seo']?.['title'] ??
+    'Image Resizer';
+  const tools = getCompressorTools(translator, locale, resizeLabel)
   return (
     <StandardPageLayout locale={locale}>
       <div

@@ -98,6 +98,122 @@
       "loadFailed": "Fehler beim Laden von FFmpeg. Bitte aktualisieren Sie die Seite und versuchen Sie es erneut",
       "browserNotSupported": "Ihr Browser unterstützt keine Videokomprimierung. Bitte verwenden Sie einen modernen Browser wie Chrome, Edge oder Firefox",
       "engineNotReady": "Video-Verarbeitungs-Engine lädt noch. Bitte warten..."
+    },
+    "error": {
+      "title": "Etwas ist schiefgelaufen",
+      "tip": "Bitte versuchen Sie es erneut",
+      "unknownError": "Unbekannter Fehler aufgetreten",
+      "processingFailed": "Fehler beim Verarbeiten von {{fileName}}",
+      "compressionFailed": "Videokomprimierung fehlgeschlagen. Bitte versuchen Sie eine andere Qualitätseinstellung oder Datei"
+    },
+    "workspace": {
+      "title": "Bild-Arbeitsbereich",
+      "addFiles": "Dateien hinzufügen",
+      "start": "Verarbeitung starten ({{count}} Dateien)",
+      "cancel": "Abbrechen",
+      "running": "Verarbeitung läuft…",
+      "newBatch": "Neue Charge",
+      "clearBatch": "Charge leeren",
+      "clearWorkspace": "Arbeitsbereich leeren",
+      "download": "Herunterladen",
+      "downloadAll": "Alle herunterladen",
+      "downloadZip": "Als ZIP herunterladen",
+      "downloadRequested": "Download angefordert",
+      "status": {
+        "queued": "In Warteschlange",
+        "running": "Läuft",
+        "completed": "Abgeschlossen",
+        "partiallyFailed": "Mit Fehlern abgeschlossen",
+        "fullyFailed": "Fehlgeschlagen",
+        "cancelled": "Abgebrochen",
+        "pending": "Ausstehend"
+      },
+      "files": {
+        "title": "Originaldateien",
+        "empty": "Keine Dateien hinzugefügt",
+        "count": "{{count}} Dateien",
+        "invalid": "Ungültig",
+        "size": "Größe",
+        "dimensions": "Abmessungen",
+        "remove": "Entfernen",
+        "status": "Status"
+      },
+      "results": {
+        "title": "Ergebnisse",
+        "empty": "Noch keine Ergebnisse",
+        "original": "Original",
+        "output": "Ergebnis",
+        "saved": "{{bytes}} gespart",
+        "increased": "{{bytes}} größer",
+        "compressionRatio": "{{percent}}% kleiner",
+        "increasedRatio": "{{percent}}% größer",
+        "time": "{{ms}} ms",
+        "download": "Herunterladen"
+      },
+      "settings": {
+        "title": "Einstellungen",
+        "globalDefaults": "Globale Standardwerte",
+        "perFileOverride": "Pro Datei",
+        "useGlobal": "Global verwenden",
+        "overridden": "Überschrieben",
+        "maxDimension": "Maximale Abmessung"
+      },
+      "slider": {
+        "before": "Vorher",
+        "after": "Nachher",
+        "drag": "Zum Vergleichen ziehen",
+        "differentDimensions": "Unterschiedliche Abmessungen"
+      },
+      "queue": {
+        "title": "Warteschlange",
+        "active": "Wird gerade verarbeitet",
+        "waiting": "{{count}} warten",
+        "none": "Keine Warteschlangen-Chargen",
+        "autoContinue": "Nächste Charge startet automatisch"
+      },
+      "tool": {
+        "compress": "Komprimieren",
+        "convert": "Konvertieren"
+      },
+      "progress": {
+        "starting": "Starte…",
+        "indeterminate": "Verarbeitung läuft…",
+        "completed": "{{done}} von {{total}} fertig"
+      },
+      "reprocess": {
+        "retryFailed": "Fehlgeschlagene erneut versuchen",
+        "reprocessSelected": "Ausgewählte erneut verarbeiten",
+        "missingOriginal": "Die Originaldatei ist nicht mehr verfügbar. Bitte fügen Sie sie erneut hinzu."
+      },
+      "warnings": {
+        "clearBatchTitle": "Diese Charge leeren?",
+        "clearWorkspaceTitle": "Alle Chargen leeren?",
+        "undownloaded": "Einige Ergebnisse wurden noch nicht heruntergeladen.",
+        "activeCancelled": "Die aktive Verarbeitung wird abgebrochen.",
+        "leaveTitle": "Seite verlassen?",
+        "leaveMessage": "Sie haben nicht heruntergeladene Ergebnisse. Trotzdem verlassen?",
+        "confirm": "Bestätigen",
+        "cancel": "Weiterarbeiten"
+      },
+      "errors": {
+        "intakeFailed": "Diese Datei konnte nicht gelesen werden",
+        "noValidFiles": "Fügen Sie mindestens eine gültige Datei hinzu, um zu starten",
+        "downloadFailed": "Download fehlgeschlagen"
+      },
+      "reuse": {
+        "open": "Aus Arbeitsbereich wiederverwenden",
+        "title": "Aus Arbeitsbereich wiederverwenden",
+        "empty": "Keine wiederverwendbaren Assets in anderen Chargen",
+        "confirm": "Ausgewählte hinzufügen",
+        "sourceMarker": "Wiederverwendet aus {batch}",
+        "batchLabel": "Charge {n}",
+        "groupHeading": "Aus {batch}",
+        "type": {
+          "original": "Original",
+          "output": "Ausgabe"
+        },
+        "count": "{count} Assets"
+      }
     }
   }
 }

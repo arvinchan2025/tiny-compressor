@@ -3,7 +3,7 @@
 
 import { Locale } from '@/lib/i18n';
 import { useTranslation } from '@/hooks/useTranslation';
-import { ConversionResult } from '@/types/image';
+import type { ConversionResult } from '@/lib/image-processing/types';
 
 import UploadArea from '@/components/shared/UploadArea';
 import FileInfoCard from '@/components/shared/FileInfoCard';
@@ -20,7 +20,7 @@ interface SingleFileConverterProps {
   locale: Locale;
   format: string;
   targetFormat: string;
-  initialFile?: import('@/types/image').ImageFile;
+  initialFile?: import('@/lib/image-processing/types').ImageFile;
   onComplete?: (result: ConversionResult) => void;
   onReset?: () => void;
 }
@@ -66,14 +66,12 @@ export default function ImagerConverter({
     result,
     error,
     quality,
-    maintainQuality,
 
     handleFileSelect,
     handleConvert,
     handleDownload,
     handleReset,
     toggleAdvancedMode,
-    toggleMaintainQuality,
     updateQuality,
   } = useFileConverter({
     sourceFormat,
@@ -122,11 +120,11 @@ export default function ImagerConverter({
               fileSize={file.size}
               fileType="image"
               metadata={{
-                ...(file.width && file.height
+                ...(file.metadata?.width && file.metadata?.height
                   ? {
                       dimensions: {
-                        width: file.width,
-                        height: file.height,
+                        width: file.metadata.width,
+                        height: file.metadata.height,
                       },
                     }
                   : {}),
@@ -146,9 +144,8 @@ export default function ImagerConverter({
               t={t}
               isAdvancedMode={isAdvancedMode}
               quality={quality}
-              maintainQuality={maintainQuality}
+              targetFormat={targetFormat}
               onToggleAdvanced={toggleAdvancedMode}
-              onToggleMaintainQuality={toggleMaintainQuality}
               onQualityChange={updateQuality}
             />
 

@@ -18,6 +18,23 @@
       "reliability": "99.9%稼働時間"
     }
   },
+  "directCompress": {
+    "title": "今すぐ画像を圧縮",
+    "subtitle": "無料・ブラウザ内で完結 — ファイルがデバイスから離れることはありません",
+    "dropzone": {
+      "title": "ここに画像をドラッグ＆ドロップするか、クリックして選択",
+      "subtitle": "{formats}に対応 — ブラウザ内でローカル処理",
+      "browse": "ファイルを選択"
+    },
+    "emptyState": {
+      "title": "まだ画像が選択されていません",
+      "description": "画像を選択すると、すぐに圧縮を開始できます"
+    },
+    "freeLocal": {
+      "title": "100%無料",
+      "description": "すべての処理はブラウザ内でローカルに実行 — サーバーにアップロードされることはありません"
+    }
+  },
   "features": {
     "title": "なぜTinyCompressorを選ぶのか？",
     "subtitle": "ユーザーフレンドリーな機能を持つ先進的な画像処理技術",
@@ -62,7 +79,7 @@
       "button": "圧縮開始",
       "features": [
         "PNG、JPG、WebP、AVIF、GIF、BMPサポート",
-        "複数ファイルの一括処理",
+        "単一ファイルの高速処理",
         "リアルタイムプレビュー付き高度な品質制御",
         "可逆・非可逆圧縮オプション",
         "メタデータ保存・削除",
@@ -79,15 +96,15 @@
       "description": "プロフェッショナルグレードのアルゴリズムを使用して、異なる画像フォーマット間で精密で高速な変換",
       "button": "変換開始",
       "features": [
-        "10+フォーマット間のフォーマット変換",
+        "PNG↔JPG、JPG↔WebP、WebP↔PNGの計6ペアに対応",
         "品質保持アルゴリズム",
-        "一括処理機能",
+        "単一ファイルの変換処理",
         "複数の出力フォーマットオプション",
         "カラースペース変換",
         "透明度処理"
       ],
       "stats": {
-        "formats": "10+フォーマット",
+        "formats": "6ペア",
         "quality": "可逆",
         "speed": "即座"
       }
@@ -179,7 +196,14 @@
       "subtitle": "写真・グラフィックの最適化",
       "description": "品質を保ちながらファイルサイズを削減。ウェブ、メール、ストレージに最適",
       "icon": "🗜️",
-      "features": ["PNG", "JPEG", "WebP", "AVIF", "GIF", "BMP"],
+      "features": [
+        "PNG",
+        "JPEG",
+        "WebP",
+        "AVIF",
+        "GIF",
+        "BMP"
+      ],
       "stats": "最大95%削減",
       "buttonText": "画像を圧縮"
     },
@@ -188,8 +212,12 @@
       "subtitle": "ファイルタイプの変換",
       "description": "異なる画像フォーマット間の完璧な互換性を保った変換",
       "icon": "🔄",
-      "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
-      "stats": "10+変換",
+      "features": [
+        "PNG↔JPG",
+        "JPG↔WebP",
+        "WebP↔PNG"
+      ],
+      "stats": "6変換",
       "buttonText": "画像を変換"
     },
     "pdf": {
@@ -197,7 +225,11 @@
       "subtitle": "ドキュメントの縮小",
       "description": "高度な圧縮とメタデータ削除によりPDFファイルサイズを削減",
       "icon": "📄",
-      "features": ["PDF", "画像圧縮", "メタデータ削除"],
+      "features": [
+        "PDF",
+        "画像圧縮",
+        "メタデータ削除"
+      ],
       "stats": "最大60%削減",
       "buttonText": "PDFを圧縮"
     },
@@ -206,9 +238,36 @@
       "subtitle": "動画の最適化",
       "description": "FFmpeg技術と品質プリセットで動画ファイルを圧縮",
       "icon": "🎬",
-      "features": ["MP4", "AVI", "MOV", "WebM"],
+      "features": [
+        "MP4",
+        "AVI",
+        "MOV",
+        "WebM"
+      ],
       "stats": "最大85%削減",
       "buttonText": "動画を圧縮"
+    },
+    "resize": {
+      "title": "画像リサイザー",
+      "subtitle": "最大寸法にリサイズ",
+      "description": "縦横比を保ちながら画像を最大寸法にリサイズします。無料・高速・ブラウザ内で完結。",
+      "icon": "📐",
+      "features": [
+        "最長辺のリサイズ",
+        "縦横比の保持",
+        "ブラウザ内で処理"
+      ],
+      "stats": "縦横比を保持",
+      "buttonText": "画像をリサイズ"
+    },
+    "optimize": {
+      "title": "最適化",
+      "subtitle": "近日公開",
+      "description": "最適化はまだ利用できません。今後のアップデートで追加される予定です。",
+      "icon": "✨",
+      "features": [],
+      "stats": "利用不可",
+      "buttonText": "利用不可"
     }
   },
   "benefits": [

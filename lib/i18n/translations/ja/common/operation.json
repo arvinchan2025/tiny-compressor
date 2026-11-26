@@ -94,6 +94,122 @@
   },
   "download": {
     "downloadAll": "すべてのファイルをダウンロード"
+  },
+  "error": {
+    "title": "問題が発生しました",
+    "tip": "もう一度お試しください",
+    "unknownError": "不明なエラーが発生しました",
+    "processingFailed": "{fileName} の処理に失敗しました",
+    "compressionFailed": "圧縮に失敗しました"
+  },
+  "workspace": {
+    "title": "画像ワークスペース",
+    "addFiles": "ファイルを追加",
+    "start": "処理を開始（{{count}} ファイル）",
+    "cancel": "キャンセル",
+    "running": "処理中…",
+    "newBatch": "新しいバッチ",
+    "clearBatch": "バッチをクリア",
+    "clearWorkspace": "ワークスペースをクリア",
+    "download": "ダウンロード",
+    "downloadAll": "すべてダウンロード",
+    "downloadZip": "ZIPでダウンロード",
+    "downloadRequested": "ダウンロードをリクエストしました",
+    "status": {
+      "queued": "待機中",
+      "running": "処理中",
+      "completed": "完了",
+      "partiallyFailed": "エラーありで完了",
+        "fullyFailed": "失敗",
+        "cancelled": "キャンセル済み",
+        "pending": "保留中"
+      },
+    "files": {
+      "title": "元のファイル",
+      "empty": "ファイルが追加されていません",
+      "count": "{{count}} ファイル",
+      "invalid": "無効",
+      "size": "サイズ",
+      "dimensions": "寸法",
+      "remove": "削除",
+      "status": "ステータス"
+    },
+    "results": {
+      "title": "結果",
+      "empty": "まだ結果がありません",
+      "original": "元のファイル",
+      "output": "結果",
+      "saved": "{{bytes}} 削減",
+      "increased": "{{bytes}} 増加",
+      "compressionRatio": "{{percent}}% 小さく",
+      "increasedRatio": "{{percent}}% 大きく",
+      "time": "{{ms}}ms",
+      "download": "ダウンロード"
+    },
+    "settings": {
+      "title": "設定",
+      "globalDefaults": "グローバル既定値",
+      "perFileOverride": "ファイルごと",
+        "useGlobal": "グローバルを使用",
+        "overridden": "上書き済み",
+        "maxDimension": "最大寸法"
+      },
+    "slider": {
+      "before": "処理前",
+      "after": "処理後",
+        "drag": "ドラッグして比較",
+        "differentDimensions": "異なる寸法"
+      },
+    "queue": {
+      "title": "キュー",
+      "active": "処理中",
+      "waiting": "{{count}} 件待機中",
+        "none": "キューに入っているバッチはありません",
+        "autoContinue": "次のバッチは自動的に開始されます"
+      },
+      "tool": {
+        "compress": "圧縮",
+        "convert": "変換"
+      },
+    "progress": {
+      "starting": "開始中…",
+      "indeterminate": "処理中…",
+      "completed": "{{done}} / {{total}} 完了"
+    },
+    "reprocess": {
+      "retryFailed": "失敗を再試行",
+      "reprocessSelected": "選択項目を再処理",
+      "missingOriginal": "元のファイルが利用できなくなりました。もう一度追加してください。"
+    },
+    "warnings": {
+      "clearBatchTitle": "このバッチをクリアしますか？",
+      "clearWorkspaceTitle": "すべてのバッチをクリアしますか？",
+      "undownloaded": "一部の結果がまだダウンロードされていません。",
+      "activeCancelled": "実行中の処理はキャンセルされます。",
+      "leaveTitle": "ページを離れますか？",
+      "leaveMessage": "未ダウンロードの結果があります。それでも離れますか？",
+      "confirm": "確認",
+      "cancel": "作業を続ける"
+    },
+    "errors": {
+      "intakeFailed": "このファイルを読み取れませんでした",
+      "noValidFiles": "開始するには有効なファイルを1つ以上追加してください",
+      "downloadFailed": "ダウンロードに失敗しました"
+    },
+    "reuse": {
+      "open": "ワークスペースから再利用",
+      "title": "ワークスペースから再利用",
+      "empty": "他のバッチに再利用可能なアセットはありません",
+      "confirm": "選択項目を追加",
+      "sourceMarker": "{batch} から再利用",
+      "batchLabel": "バッチ {n}",
+      "groupHeading": "{batch} から",
+      "type": {
+        "original": "元のファイル",
+        "output": "結果"
+      },
+      "count": "{count} 個のアセット"
+    }
   }
   }
 }

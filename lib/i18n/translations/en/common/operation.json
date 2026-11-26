@@ -113,6 +113,122 @@
       "loadFailed": "Failed to load FFmpeg. Please refresh the page and try again",
       "browserNotSupported": "Your browser doesn't support video compression. Please use a modern browser such as Chrome, Edge, or Firefox",
       "engineNotReady": "Video processing engine is still loading. Please wait..."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "tip": "Please try again",
+      "unknownError": "Unknown error occurred",
+      "processingFailed": "Failed to process {{fileName}}",
+      "compressionFailed": "Video compression failed. Please try a different quality setting or file"
+    },
+    "workspace": {
+      "title": "Image Workspace",
+      "addFiles": "Add Files",
+      "start": "Start Processing ({{count}} files)",
+      "cancel": "Cancel",
+      "running": "Processing…",
+      "newBatch": "New Batch",
+      "clearBatch": "Clear Batch",
+      "clearWorkspace": "Clear Workspace",
+      "download": "Download",
+      "downloadAll": "Download All",
+      "downloadZip": "Download as ZIP",
+      "downloadRequested": "Download requested",
+      "status": {
+        "queued": "Queued",
+        "running": "Running",
+        "completed": "Completed",
+        "partiallyFailed": "Completed with errors",
+        "fullyFailed": "Failed",
+        "cancelled": "Cancelled",
+        "pending": "Pending"
+      },
+      "files": {
+        "title": "Original Files",
+        "empty": "No files added",
+        "count": "{{count}} files",
+        "invalid": "Invalid",
+        "size": "Size",
+        "dimensions": "Dimensions",
+        "remove": "Remove",
+        "status": "Status"
+      },
+      "results": {
+        "title": "Results",
+        "empty": "No results yet",
+        "original": "Original",
+        "output": "Result",
+        "saved": "Saved {{bytes}}",
+        "increased": "Larger by {{bytes}}",
+        "compressionRatio": "{{percent}}% smaller",
+        "increasedRatio": "{{percent}}% larger",
+        "time": "{{ms}}ms",
+        "download": "Download"
+      },
+      "settings": {
+        "title": "Settings",
+        "globalDefaults": "Global defaults",
+        "perFileOverride": "Per-file",
+        "useGlobal": "Use global",
+        "overridden": "Overridden",
+        "maxDimension": "Max dimension"
+      },
+      "slider": {
+        "before": "Before",
+        "after": "After",
+        "drag": "Drag to compare",
+        "differentDimensions": "Different dimensions"
+      },
+      "queue": {
+        "title": "Queue",
+        "active": "Processing now",
+        "waiting": "{{count}} waiting",
+        "none": "No queued batches",
+        "autoContinue": "Next batch starts automatically"
+      },
+      "tool": {
+        "compress": "Compress",
+        "convert": "Convert"
+      },
+      "progress": {
+        "starting": "Starting…",
+        "indeterminate": "Processing…",
+        "completed": "{{done}} of {{total}} done"
+      },
+      "reprocess": {
+        "retryFailed": "Retry Failed",
+        "reprocessSelected": "Reprocess selected",
+        "missingOriginal": "Original file is no longer available. Please add it again."
+      },
+      "warnings": {
+        "clearBatchTitle": "Clear this batch?",
+        "clearWorkspaceTitle": "Clear all batches?",
+        "undownloaded": "Some results have not been downloaded yet.",
+        "activeCancelled": "Active processing will be cancelled.",
+        "leaveTitle": "Leave page?",
+        "leaveMessage": "You have undownloaded results. Leave anyway?",
+        "confirm": "Confirm",
+        "cancel": "Keep working"
+      },
+      "errors": {
+        "intakeFailed": "Could not read this file",
+        "noValidFiles": "Add at least one valid file to start",
+        "downloadFailed": "Download failed"
+      },
+      "reuse": {
+        "open": "Reuse from Workspace",
+        "title": "Reuse from Workspace",
+        "empty": "No reusable assets in other batches",
+        "confirm": "Add selected",
+        "sourceMarker": "Reused from {batch}",
+        "batchLabel": "Batch {n}",
+        "groupHeading": "From {batch}",
+        "type": {
+          "original": "Original",
+          "output": "Output"
+        },
+        "count": "{count} assets"
+      }
     }
   }
 }

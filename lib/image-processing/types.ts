@@ -7,11 +7,15 @@ export interface CompressionOptions {
   quality?: number;
   keepMetadata?: boolean;
   progressive?: boolean;
+  /** 最大边长（px）。设置后，长边超过该值的图像会先等比缩小再编码。 */
+  maxDimension?: number;
+  /** 目标文件体积（字节）。对 JPEG/WebP/AVIF 有效：结果超过该值时自动降低质量逼近目标。 */
+  targetSize?: number;
 
   
   // PNG 特定选项
   lossless?: boolean;
-  optimizationLevel: number;
+  optimizationLevel?: number;
 
   pngOptions?: {
     quality: number;
@@ -38,7 +42,7 @@ export interface CompressionOptions {
   };
   
   // AVIF 特定选项
-  speed: number;
+  speed?: number;
   avifOptions?: {
     quality: number;
     lossless: boolean;
@@ -47,8 +51,8 @@ export interface CompressionOptions {
   };
   
   // GIF 特定选项
-  optimizeFrames: boolean;
-  colors: number;
+  optimizeFrames?: boolean;
+  colors?: number;
   gifOptions?: {
     quality: number;
     lossless: boolean;

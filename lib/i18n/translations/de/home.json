@@ -18,6 +18,23 @@
       "reliability": "99,9% Verfügbarkeit"
     }
   },
+  "directCompress": {
+    "title": "Bild jetzt komprimieren",
+    "subtitle": "Kostenlos und browserlokal — Ihre Dateien verlassen nie Ihr Gerät",
+    "dropzone": {
+      "title": "Ziehen Sie ein Bild hierher oder klicken Sie zum Durchsuchen",
+      "subtitle": "Unterstützt {formats} — lokal in Ihrem Browser verarbeitet",
+      "browse": "Dateien durchsuchen"
+    },
+    "emptyState": {
+      "title": "Noch kein Bild ausgewählt",
+      "description": "Wählen Sie ein Bild, um sofort mit der Komprimierung zu beginnen"
+    },
+    "freeLocal": {
+      "title": "100% kostenlos",
+      "description": "Die gesamte Verarbeitung erfolgt lokal in Ihrem Browser — nichts wird auf unsere Server hochgeladen"
+    }
+  },
   "features": {
     "title": "Warum TinyCompressor Wählen?",
     "subtitle": "Fortschrittliche Bildverarbeitungstechnologie mit benutzerfreundlichen Funktionen",
@@ -62,7 +79,7 @@
       "button": "Komprimierung Starten",
       "features": [
         "PNG, JPG, WebP, AVIF, GIF, BMP Unterstützung",
-        "Stapelverarbeitung für mehrere Dateien",
+        "Einzeldatei-Komprimierung für beste Qualität",
         "Erweiterte Qualitätskontrolle mit Echtzeitvorschau",
         "Verlustfreie und verlustbehaftete Komprimierungsoptionen",
         "Metadaten-Bewahrung und -Entfernung",
@@ -79,15 +96,15 @@
       "description": "Konvertieren Sie zwischen verschiedenen Bildformaten mit Präzision und Geschwindigkeit",
       "button": "Konvertierung Starten",
       "features": [
-        "Formatkonvertierung zwischen 10+ Formaten",
+        "Formatkonvertierung zwischen JPG, PNG und WebP (sechs nutzbare Paare)",
         "Qualitätserhaltungsalgorithmen",
-        "Stapelverarbeitungsfähigkeiten",
+        "Einzeldatei-Konvertierung für zuverlässige Ergebnisse",
         "Mehrere Ausgabeformatoptionen",
         "Farbraumkonvertierung",
         "Transparenzbehandlung"
       ],
       "stats": {
-        "formats": "10+ Formate",
+        "formats": "6 nutzbare Paare",
         "quality": "Verlustfrei",
         "speed": "Sofort"
       }
@@ -179,7 +196,7 @@
       "description": "Zwischen verschiedenen Bildformaten mit perfekter Kompatibilität konvertieren",
       "icon": "🔄",
       "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
-      "stats": "10+ Konvertierungen",
+      "stats": "6 nutzbare Paare",
       "buttonText": "Bilder konvertieren"
     },
     "pdf": {
@@ -199,6 +216,24 @@
       "features": ["MP4", "AVI", "MOV", "WebM"],
       "stats": "Bis zu 85% Reduktion",
       "buttonText": "Videos komprimieren"
+    },
+    "resize": {
+      "title": "Bild-Resizer",
+      "subtitle": "Auf maximale Abmessung skalieren",
+      "description": "Ändern Sie die Größe von Bildern auf eine maximale Abmessung, während das Seitenverhältnis erhalten bleibt. Kostenlos, schnell und lokal im Browser.",
+      "icon": "📐",
+      "features": ["Größe der längsten Kante", "Seitenverhältnis erhalten", "Browser-lokal"],
+      "stats": "Seitenverhältnis erhalten",
+      "buttonText": "Bilder skalieren"
+    },
+    "optimize": {
+      "title": "Optimieren",
+      "subtitle": "Kommt später",
+      "description": "Optimieren ist noch nicht verfügbar. Es wird in einem zukünftigen Update hinzugefügt.",
+      "icon": "✨",
+      "features": [],
+      "stats": "Nicht verfügbar",
+      "buttonText": "Nicht verfügbar"
     }
   },
   "benefits": [

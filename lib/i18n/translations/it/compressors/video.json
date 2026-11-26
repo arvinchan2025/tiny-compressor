@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Compressore Video - Strumento Gratuito di Compressione Video Online",
-    "description": "Comprimi file video online gratuitamente! Riduci le dimensioni del file fino all'85% mantenendo la qualità. Supporta formati MP4, WebM, AVI, MOV, MKV. Elaborazione 100% lato client, nessun caricamento richiesto.",
+    "description": "Comprimi file video online gratuitamente! Riduci le dimensioni del file fino all'85% mantenendo la qualità. Supporta formati MP4 e WebM; gli altri formati dipendono dal supporto del browser. Elaborazione 100% lato client, nessun caricamento richiesto.",
     "keywords": "compressore video, comprimere video, compressione video, ridurre dimensioni video, compressore MP4, ottimizzatore video, strumento video online, compressione video gratuita"
   },
   "hero": {
@@ -13,7 +13,7 @@
     "title": "Informazioni sulla Compressione Video",
     "description": "La compressione video riduce le dimensioni del file codificando i video in modo più efficiente. Il nostro strumento utilizza FFmpeg.wasm per elaborare i video interamente nel tuo browser, garantendo privacy e sicurezza complete. Nessun file viene caricato su server.",
     "features": [
-      "Supporta formati MP4, WebM, AVI, MOV, MKV",
+      "Supporta formati MP4 e WebM (altri formati dipendono dal supporto del browser)",
       "Riduzione delle dimensioni del file fino all'85%",
       "Mantiene la qualità visiva",
       "Nessun caricamento di file richiesto",
@@ -47,7 +47,7 @@
       {
         "icon": "file-video",
         "title": "Formati Multipli",
-        "description": "Supporto per MP4, WebM, AVI, MOV, MKV e altri formati video popolari"
+        "description": "Supporto affidabile per MP4 e WebM; gli altri formati video dipendono dal supporto del browser"
       },
       {
         "icon": "download",
@@ -138,7 +138,7 @@
       },
       {
         "question": "Quali formati video sono supportati?",
-        "answer": "Supportiamo la maggior parte dei formati video comuni, tra cui MP4, WebM, AVI, MOV e MKV. L'output è in formato MP4 per la massima compatibilità."
+        "answer": "MP4 e WebM sono affidabili. Gli altri formati come AVI, MOV e MKV dipendono dal supporto del browser e potrebbero non essere disponibili. L'output è in formato MP4 per la massima compatibilità."
       },
       {
         "question": "Quanto tempo richiede l'elaborazione?",
@@ -182,7 +182,7 @@
   "operation": {
     "upload": {
       "title": "Trascina qui il file video o clicca per selezionare",
-      "subtitle": "Supporta formati MP4, WebM, AVI, MOV, MKV, max 500MB",
+      "subtitle": "Supporta formati MP4 e WebM, max 500MB",
       "selectFiles": "Scegli File Video"
     },
     "files": {
@@ -287,4 +287,3 @@
     }
   }
 }
-

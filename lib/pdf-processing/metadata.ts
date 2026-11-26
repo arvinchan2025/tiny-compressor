@@ -71,7 +71,7 @@ function estimatePdfImages(
         PDFDict
       );
 
-      if (xObjects && xObjects.size() > 0) {
+      if (xObjects && xObjects.keys().length > 0) {
         count += 1;
       }
     } catch {

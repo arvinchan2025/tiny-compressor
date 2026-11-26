@@ -91,6 +91,122 @@
       "unsupportedFormat": "Неподдерживаемый формат файла: {fileName}",
       "conversionFailed": "Ошибка конвертации",
       "processingFailed": "Ошибка обработки {fileName}"
+    },
+    "error": {
+      "title": "Что-то пошло не так",
+      "tip": "Пожалуйста, попробуйте еще раз",
+      "unknownError": "Произошла неизвестная ошибка",
+      "processingFailed": "Ошибка обработки {fileName}",
+      "compressionFailed": "Сжатие видео не удалось. Попробуйте другое качество или другой файл"
+    },
+    "workspace": {
+      "title": "Рабочее пространство изображений",
+      "addFiles": "Добавить файлы",
+      "start": "Начать обработку ({{count}} файлов)",
+      "cancel": "Отменить",
+      "running": "Обработка…",
+      "newBatch": "Новая партия",
+      "clearBatch": "Очистить партию",
+      "clearWorkspace": "Очистить рабочее пространство",
+      "download": "Скачать",
+      "downloadAll": "Скачать все",
+      "downloadZip": "Скачать как ZIP",
+      "downloadRequested": "Загрузка запрошена",
+      "status": {
+        "queued": "В очереди",
+        "running": "Выполняется",
+        "completed": "Завершено",
+        "partiallyFailed": "Завершено с ошибками",
+        "fullyFailed": "Не удалось",
+        "cancelled": "Отменено",
+        "pending": "В ожидании"
+      },
+      "files": {
+        "title": "Исходные файлы",
+        "empty": "Файлы не добавлены",
+        "count": "{{count}} файлов",
+        "invalid": "Недопустимый",
+        "size": "Размер",
+        "dimensions": "Размеры",
+        "remove": "Удалить",
+        "status": "Статус"
+      },
+      "results": {
+        "title": "Результаты",
+        "empty": "Пока нет результатов",
+        "original": "Оригинал",
+        "output": "Результат",
+        "saved": "Сэкономлено {{bytes}}",
+        "increased": "Больше на {{bytes}}",
+        "compressionRatio": "Меньше на {{percent}}%",
+        "increasedRatio": "Больше на {{percent}}%",
+        "time": "{{ms}} мс",
+        "download": "Скачать"
+      },
+      "settings": {
+        "title": "Настройки",
+        "globalDefaults": "Глобальные значения по умолчанию",
+        "perFileOverride": "Для каждого файла",
+        "useGlobal": "Использовать глобальные",
+        "overridden": "Переопределено",
+        "maxDimension": "Максимальный размер"
+      },
+      "slider": {
+        "before": "До",
+        "after": "После",
+        "drag": "Перетащите для сравнения",
+        "differentDimensions": "Разные размеры"
+      },
+      "queue": {
+        "title": "Очередь",
+        "active": "Обработка сейчас",
+        "waiting": "{{count}} в ожидании",
+        "none": "Нет партий в очереди",
+        "autoContinue": "Следующая партия начнется автоматически"
+      },
+      "tool": {
+        "compress": "Сжать",
+        "convert": "Конвертировать"
+      },
+      "progress": {
+        "starting": "Запуск…",
+        "indeterminate": "Обработка…",
+        "completed": "{{done}} из {{total}} готово"
+      },
+      "reprocess": {
+        "retryFailed": "Повторить неудачные",
+        "reprocessSelected": "Обработать выбранные повторно",
+        "missingOriginal": "Исходный файл больше недоступен. Добавьте его снова."
+      },
+      "warnings": {
+        "clearBatchTitle": "Очистить эту партию?",
+        "clearWorkspaceTitle": "Очистить все партии?",
+        "undownloaded": "Некоторые результаты еще не скачаны.",
+        "activeCancelled": "Активная обработка будет отменена.",
+        "leaveTitle": "Покинуть страницу?",
+        "leaveMessage": "У вас есть нескачанные результаты. Все равно покинуть?",
+        "confirm": "Подтвердить",
+        "cancel": "Продолжить работу"
+      },
+      "errors": {
+        "intakeFailed": "Не удалось прочитать этот файл",
+        "noValidFiles": "Добавьте хотя бы один допустимый файл, чтобы начать",
+        "downloadFailed": "Не удалось скачать"
+      },
+      "reuse": {
+        "open": "Повторно использовать из рабочего пространства",
+        "title": "Повторно использовать из рабочего пространства",
+        "empty": "Нет повторно используемых ресурсов в других партиях",
+        "confirm": "Добавить выбранные",
+        "sourceMarker": "Повторно использовано из {batch}",
+        "batchLabel": "Партия {n}",
+        "groupHeading": "Из {batch}",
+        "type": {
+          "original": "Оригинал",
+          "output": "Результат"
+        },
+        "count": "{count} ресурсов"
+      }
     }
   }
 }

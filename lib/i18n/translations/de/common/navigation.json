@@ -18,7 +18,7 @@
   "compressor": {
     "seo": {
       "title": "Bildkompressor - Kostenloses Online-Komprimierungstool | TinyCompressor",
-      "description": "Bilder kostenlos online komprimieren! Reduzieren Sie JPG, PNG, WebP, AVIF, GIF Dateigrößen um bis zu 90% bei gleichbleibender Qualität. Intelligente Komprimierung mit Stapelverarbeitung. Keine Registrierung erforderlich.",
+      "description": "Bilder kostenlos online komprimieren! Reduzieren Sie die Dateigrößen von JPG, PNG, WebP, AVIF und GIF bei gleichbleibender Qualität. Intelligente Komprimierung direkt in Ihrem Browser. Keine Registrierung erforderlich.",
       "keywords": "Bildkompressor, Bilder komprimieren, Dateigröße reduzieren, JPG-Komprimierung, PNG-Komprimierung, WebP-Komprimierung, AVIF-Komprimierung, GIF-Komprimierung, Stapelkomprimierung, Online-Bildoptimierer, kostenloses Bildkomprimierungstool"
     },
     "title": "Bildkompressor",
@@ -74,9 +74,9 @@
         "name": "GIF-Kompressor",
         "description": "Reduzieren Sie GIF-Dateigröße bei gleichbleibender Qualität",
         "features": [
-          "Animations-Unterstützung",
-          "Farboptimierung",
-          "Frame-Reduzierung"
+          "Experimentell",
+          "Browserabhängig",
+          "Keine Garantie"
         ],
         "compression": "Bis zu 60% Dateigröße-Reduzierung"
       },
@@ -84,9 +84,9 @@
         "name": "BMP-Kompressor",
         "description": "Komprimieren Sie BMP-Bitmap-Bilder mit fortschrittlicher Optimierung",
         "features": [
-          "Konvertierung zu effizienten Formaten",
-          "Massive Größenreduzierung",
-          "Paletten-Optimierung"
+          "Experimentell",
+          "Browserabhängig",
+          "Keine Garantie"
         ],
         "compression": "Bis zu 95% Dateigröße-Reduzierung"
       },
@@ -104,7 +104,7 @@
         "name": "Video-Kompressor",
         "description": "Komprimieren Sie Videodateien mit FFmpeg-Technologie",
         "features": [
-          "Mehrere Formate",
+          "MP4 & WebM",
           "Qualitätsvoreinstellungen",
           "Client-seitige Verarbeitung"
         ],
@@ -146,8 +146,8 @@
           "description": "Erweiterte Einstellungen zum Ausgleich von Dateigröße und Bildqualität"
         },
         {
-          "title": "Batch-Verarbeitung",
-          "description": "Komprimieren Sie mehrere Bilder gleichzeitig, um Zeit zu sparen"
+          "title": "Einzeldatei-Verarbeitung",
+          "description": "Komprimieren Sie jeweils eine Bilddatei mit optimierten Algorithmen"
         },
         {
           "title": "Für immer kostenlos",
@@ -205,7 +205,7 @@
   "converter": {
     "seo": {
       "title": "Bildkonverter - Kostenloser Online-Format-Konverter | TinyCompressor",
-      "description": "Konvertieren Sie Bilder zwischen JPG, PNG, WebP, AVIF, GIF, HEIC Formaten sofort. Hochwertige Formatkonvertierung mit Stapelverarbeitung. Kostenloses Online-Bildkonvertierungstool. Keine Registrierung erforderlich.",
+      "description": "Konvertieren Sie Bilder zwischen JPG, PNG und WebP, den zuverlässigen Formatpaaren unseres Konverters. Die AVIF- und HEIC-Konvertierung ist experimentell. Kostenloses Online-Bildkonvertierungstool. Keine Registrierung erforderlich.",
       "keywords": "Bildkonverter, Bilder konvertieren, JPG zu PNG, PNG zu JPG, WebP-Konverter, AVIF-Konverter, GIF-Konverter, HEIC-Konverter, Bildformat-Konverter, Online-Bildkonverter, kostenloses Bildkonvertierungstool, Stapel-Bildkonvertierung"
     },
     "title": "Bildkonverter",
@@ -321,7 +321,7 @@
     "features": {
       "speed": {
         "title": "Blitzschnell",
-        "description": "Konvertieren Sie mehrere Bilder in Sekunden mit unseren optimierten Algorithmen",
+        "description": "Konvertieren Sie jeweils eine Bilddatei in Sekunden mit unseren optimierten Algorithmen",
         "details": "Blitzschnelle Formatkonvertierung direkt in Ihrem Browser mit modernster Technologie"
       },
       "security": {
@@ -451,7 +451,7 @@
     },
     "heroStats": [
       {
-        "number": "10+",
+        "number": "6",
         "label": "Formatpaare",
         "color": "blue"
       },
@@ -559,7 +559,7 @@
       },
       {
         "question": "Welche Dateiformate unterstützen Sie für die Konvertierung?",
-        "answer": "Wir unterstützen alle gängigen Formate einschließlich PNG, JPEG, WebP, AVIF, GIF, BMP für Bilder; PDF für Dokumente. Sie können zwischen allen kompatiblen Formaten konvertieren."
+        "answer": "Wir unterstützen die zuverlässige Konvertierung zwischen JPG, PNG und WebP (sechs Paare). Die AVIF- und HEIC-Konvertierung ist experimentell und hängt von der Browser-Unterstützung ab."
       },
       {
         "question": "Wie schnell ist der Konvertierungsprozess?",
@@ -605,14 +605,14 @@
       },
       {
         "format": "GIF",
-        "description": "Unterstützt Animation und Transparenz. Auf 256 Farben beschränkt, am besten für einfache Grafiken und Animationen.",
+        "description": "Unterstützt Animation und Transparenz. Auf 256 Farben beschränkt, am besten für einfache Grafiken und Animationen. Hinweis: Diese Beschreibung dient nur zu Bildungszwecken - der Konverter garantiert keine GIF-Unterstützung.",
         "bestFor": "Einfache Animationen, grundlegende Grafiken, soziale Medien",
         "size": "Variabel (abhängig von Komplexität)",
         "icon": "🎬"
       },
       {
         "format": "BMP",
-        "description": "Unkomprimiertes Bitmap-Format. Große Dateigrößen, aber perfekte Qualitätserhaltung für Archivierungszwecke.",
+        "description": "Unkomprimiertes Bitmap-Format. Große Dateigrößen, aber perfekte Qualitätserhaltung für Archivierungszwecke. Hinweis: Diese Beschreibung dient nur zu Bildungszwecken - der Konverter garantiert keine BMP-Unterstützung.",
         "bestFor": "Archivspeicherung, Druckmedien, maximale Qualität",
         "size": "Sehr große Dateigrößen",
         "icon": "📁"
@@ -620,6 +620,7 @@
     ],
     "labels": {
       "popular": "Beliebt",
+      "experimental": "Experimentell",
       "keyFeatures": "Hauptmerkmale:"
     },
     "tools": [
@@ -772,6 +773,7 @@
     },
     "labels": {
       "popular": "Beliebt",
+      "experimental": "Experimentell",
       "keyFeatures": "Hauptmerkmale:"
     },
     "heroStats": [
@@ -816,6 +818,13 @@
         "features": ["PNG", "Transparenz", "Verlustfrei"],
         "stats": "Bis zu 95% Reduzierung",
         "buttonText": "PNG komprimieren"
+      },
+      "resize": {
+        "subtitle": "Resize auf maximale Abmessung",
+        "description": "Ändern Sie die Größe von Bildern auf eine maximale Abmessung, während das Seitenverhältnis erhalten bleibt. Kostenlos, schnell und lokal im Browser.",
+        "features": ["Größe der längsten Kante", "Seitenverhältnis erhalten", "Browser-lokal"],
+        "stats": "Seitenverhältnis erhalten",
+        "buttonText": "Jetzt skalieren"
       },
       "jpeg": {
         "subtitle": "Intelligente Komprimierung",
@@ -862,7 +871,7 @@
       "video": {
         "subtitle": "Video-Optimierung",
         "description": "Videos mit FFmpeg-Technologie und mehreren Ausgabeformaten komprimieren",
-        "features": ["MP4", "AVI", "MOV", "WebM"],
+        "features": ["MP4", "WebM"],
         "stats": "Bis zu 85% Reduzierung",
         "buttonText": "Video komprimieren"
       }

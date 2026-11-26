@@ -1,5 +1,8 @@
+'use client';
+
 import ProgressIndicator from '@/components/shared/ProgressIndicator';
-import { Translate } from '../types';
+
+type Translate = (key: any, options?: any) => any;
 
 interface Props {
   progress: number;

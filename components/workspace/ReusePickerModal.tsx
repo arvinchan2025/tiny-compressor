@@ -1,0 +1,204 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
+
+import { useWorkspaceStore, workspaceStoreSelectors } from './store';
+import AccessibleModal from '@/components/ui/AccessibleModal';
+import StandardButton from '@/components/ui/StandardButton';
+import StandardIcon from '@/components/ui/StandardIcon';
+import type { ReusableAsset } from '@/lib/image-processing/workspace/reuse';
+
+type Translator = (
+  key: string,
+  params?: Record<string, string | number>
+) => string;
+
+export interface ReusePickerModalProps {
+  toolId: 'compress' | 'convert' | 'resize';
+  /** Tool defaults used when reuseAssets must create a fresh batch. */
+  defaultGlobals?: Record<string, unknown>;
+  t: Translator;
+  onClose: () => void;
+}
+
+/** Badge styling per asset kind, consistent with OriginalFilesPanel's STATUS_BADGE. */
+const TYPE_BADGE: Record<ReusableAsset['kind'], string> = {
+  original:
+    'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
+  output:
+    'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
+};
+
+/**
+ * C1c — "Reuse from Workspace" picker.
+ *
+ * Snapshot-based flow (D20): the asset list is derived once from the store via
+ * `reusableAssets` (D21 excludes the target batch's own assets). NO navigation
+ * links, NO live-object ordering, NO live dependency hints. Focus/escape are
+ * handled by AccessibleModal.
+ *
+ * The modal is rendered through a portal to `document.body` (D1): the picker
+ * lives inside a `card-glass` panel whose `backdrop-filter` would otherwise
+ * become the containing block for the modal's `position: fixed` overlay,
+ * shrinking the overlay to the panel and making the confirm button
+ * unreachable by mouse.
+ */
+export default function ReusePickerModal({
+  toolId,
+  defaultGlobals,
+  t,
+  onClose,
+}: ReusePickerModalProps) {
+  // Client-mounted guard: `document.body` only exists after hydration, so the
+  // portal target is unavailable during SSR. All hooks run before the guard.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const targetBatchId = useWorkspaceStore((s) => s.currentBatchByTool[toolId]);
+  const currentBatch = useWorkspaceStore((s) =>
+    targetBatchId ? s.workspace.batches[targetBatchId] : undefined
+  );
+  // D21: only a 'queued' current batch receives appends (reuseAssets mirrors
+  // addFiles). When the current batch is running/terminal/missing, reuseAssets
+  // creates a FRESH batch, so nothing should be excluded — pass '' (no batch
+  // matches, deriveReusableAssets excludes nothing).
+  const exclusionBatchId =
+    currentBatch?.status === 'queued' ? currentBatch.id : '';
+  const assets = useWorkspaceStore((s) =>
+    workspaceStoreSelectors.reusableAssets(s, exclusionBatchId)
+  );
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+
+  // D23: group by source batch display seq, ascending.
+  const groups = useMemo(() => {
+    const bySeq = new Map<number, ReusableAsset[]>();
+    for (const asset of assets) {
+      const list = bySeq.get(asset.sourceBatchSeq) ?? [];
+      list.push(asset);
+      bySeq.set(asset.sourceBatchSeq, list);
+    }
+    return [...bySeq.entries()].sort((a, b) => a[0] - b[0]);
+  }, [assets]);
+
+  const toggle = (id: string) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
+  const handleConfirm = () => {
+    const selectedAssets = assets.filter((a) => selected.has(a.id));
+    // defaultGlobals mirrors addFiles: entries appended to an existing queued
+    // batch inherit its settings; a fresh batch (running/terminal/missing
+    // current batch) is seeded with the tool's defaults.
+    void useWorkspaceStore
+      .getState()
+      .reuseAssets(toolId, defaultGlobals ?? {}, selectedAssets);
+    onClose();
+  };
+
+  const batchLabel = (seq: number): string =>
+    t('operation.workspace.reuse.batchLabel', { n: seq });
+
+  if (!mounted) {
+    return null;
+  }
+
+  return createPortal(
+    <AccessibleModal
+      isOpen
+      onClose={onClose}
+      title={t('operation.workspace.reuse.title')}
+      size="lg"
+      showCloseButton={true}
+      closeOnOverlayClick={true}
+      closeOnEscape={true}
+      className=""
+    >
+      {assets.length === 0 ? (
+        <div className="space-y-4">
+          <p className="py-6 text-center text-sm text-secondary">
+            {t('operation.workspace.reuse.empty')}
+          </p>
+          <div className="flex justify-end">
+            <StandardButton variant="outline" size="md" onClick={onClose}>
+              {t('operation.workspace.warnings.cancel')}
+            </StandardButton>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {groups.map(([seq, groupAssets]) => (
+            <div key={seq}>
+              <h3 className="mb-2 text-sm font-semibold text-primary">
+                {t('operation.workspace.reuse.groupHeading', {
+                  batch: batchLabel(seq),
+                })}
+              </h3>
+              <ul className="divide-y divide-gray-200 dark:divide-gray-700">
+                {groupAssets.map((asset) => (
+                  <li key={asset.id} className="flex items-center gap-3 py-2">
+                    <input
+                      type="checkbox"
+                      id={`reuse-asset-${asset.id}`}
+                      checked={selected.has(asset.id)}
+                      onChange={() => toggle(asset.id)}
+                      className="h-4 w-4 shrink-0"
+                    />
+                    <label
+                      htmlFor={`reuse-asset-${asset.id}`}
+                      className="min-w-0 flex-1 cursor-pointer"
+                    >
+                      <span className="block truncate text-sm font-medium text-primary">
+                        {asset.name}
+                      </span>
+                    </label>
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${TYPE_BADGE[asset.kind]}`}
+                    >
+                      {t(
+                        asset.kind === 'original'
+                          ? 'operation.workspace.reuse.type.original'
+                          : 'operation.workspace.reuse.type.output'
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div className="flex items-center justify-between gap-3 border-t border-gray-200 pt-3 dark:border-gray-700">
+            <span className="text-sm text-muted">
+              {t('operation.workspace.reuse.count', { count: selected.size })}
+            </span>
+            <div className="flex gap-2">
+              <StandardButton variant="outline" size="md" onClick={onClose}>
+                {t('operation.workspace.warnings.cancel')}
+              </StandardButton>
+              <StandardButton
+                variant="primary"
+                size="md"
+                disabled={selected.size === 0}
+                onClick={handleConfirm}
+              >
+                <StandardIcon name="check" size="sm" />
+                {t('operation.workspace.reuse.confirm')}
+              </StandardButton>
+            </div>
+          </div>
+        </div>
+      )}
+    </AccessibleModal>,
+    document.body
+  );
+}

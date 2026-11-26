@@ -1,10 +1,10 @@
 'use client';
 
 import {useState} from 'react';
-import {CompressionOptions, ImageFile} from '@/types/image';
+import {CompressionOptions, ImageFile} from '@/lib/image-processing/types';
 import FileInfoCard from '@/components/shared/FileInfoCard';
 import ActionButtons from '@/components/shared/ActionButtons';
-import {AdvancedToggle, KeepMetadataToggle, ProgressiveToggle, QualityField, ScaleImageToggle} from "./widgets";
+import {AdvancedToggle, KeepMetadataToggle, ProgressiveToggle, QualityField} from "./widgets";
 
 interface Props {
   file: ImageFile;
@@ -41,8 +41,8 @@ export default function CompressorConfig({
           fileSize={file.size}
           fileType="image"
           metadata={{
-            ...(file.width && file.height
-              ? {dimensions: {width: file.width, height: file.height}}
+            ...(file.metadata?.width && file.metadata?.height
+              ? {dimensions: {width: file.metadata.width, height: file.metadata.height}}
               : {}),
             format: format.toUpperCase(),
           }}
@@ -61,11 +61,13 @@ export default function CompressorConfig({
               {t('operation.settings.advancedTitle')}
             </h4>
 
-            <QualityField
-              settings={settings}
-              onSettingsChange={onSettingsChange}
-              t={t}
-            />
+            {format !== 'pdf' && (
+              <QualityField
+                settings={settings}
+                onSettingsChange={onSettingsChange}
+                t={t}
+              />
+            )}
             <KeepMetadataToggle
               settings={settings}
               onSettingsChange={onSettingsChange}
@@ -73,13 +75,6 @@ export default function CompressorConfig({
             />
             {format === 'jpeg' && (
               <ProgressiveToggle
-                settings={settings}
-                onSettingsChange={onSettingsChange}
-                t={t}
-              />
-            )}
-            {format === 'pdf' && (
-              <ScaleImageToggle
                 settings={settings}
                 onSettingsChange={onSettingsChange}
                 t={t}

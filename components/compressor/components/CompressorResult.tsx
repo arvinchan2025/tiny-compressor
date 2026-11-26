@@ -1,5 +1,5 @@
 import { Check, Download } from 'lucide-react';
-import { CompressionResult } from '@/types/image';
+import { CompressionResult } from '@/lib/image-processing/types';
 import { formatFileSize } from './utils/format';
 
 interface Props {
@@ -20,7 +20,7 @@ export default function CompressorResult({
   t,
 }: Props) {
   const originalSize =
-    result.originalFile?.size || result.originalFile?.file?.size || 0;
+    result.originalFile?.size || 0;
   const compressedSize = result.compressedSize || 0;
   const compressedPercent =
     originalSize > 0
@@ -56,16 +56,6 @@ export default function CompressorResult({
                 {result.originalFile.name}
               </span>
             </div>
-            {result.originalFile.width && result.originalFile.height && (
-              <div>
-                <span className="text-text-secondary">
-                  {t('operation.files.dimensions')}:
-                </span>
-                <span className="ml-2 font-medium text-text-primary">
-                  {result.originalFile.width} × {result.originalFile.height}
-                </span>
-              </div>
-            )}
             <div>
               <span className="text-text-secondary">
                 {t('operation.results.format')}:
@@ -74,14 +64,16 @@ export default function CompressorResult({
                 {format}
               </span>
             </div>
-            <div>
-              <span className="text-text-secondary">
-                {t('operation.settings.quality')}:
-              </span>
-              <span className="ml-2 font-medium text-text-primary">
-                {quality}%
-              </span>
-            </div>
+            {format !== 'pdf' && (
+              <div>
+                <span className="text-text-secondary">
+                  {t('operation.settings.quality')}:
+                </span>
+                <span className="ml-2 font-medium text-text-primary">
+                  {quality}%
+                </span>
+              </div>
+            )}
           </div>
         </div>
 
@@ -143,11 +135,13 @@ export default function CompressorResult({
             label={`${t('operation.results.compressed')} ${t('operation.files.sizeInfo')}`}
             valueClassName="text-green-600 dark:text-green-400"
           />
-          <StatCard
-            value={`${quality}%`}
-            label={t('operation.stats.qualityUsed')}
-            valueClassName="text-blue-600 dark:text-blue-400"
-          />
+          {format !== 'pdf' && (
+            <StatCard
+              value={`${quality}%`}
+              label={t('operation.stats.qualityUsed')}
+              valueClassName="text-blue-600 dark:text-blue-400"
+            />
+          )}
           <StatCard
             value={`${(result.processingTime / 1000).toFixed(1)}s`}
             label={t('operation.stats.processingTime')}

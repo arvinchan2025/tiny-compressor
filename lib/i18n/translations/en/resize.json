@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Image Resizer - Resize Images Online Free",
+    "description": "Resize images online with our free image resizer. Set a maximum dimension for the longest edge while preserving aspect ratio. Fast, secure, and easy to use.",
+    "keywords": "image resizer, resize image, resize image online, longest edge, free image resizer"
+  },
+  "hero": {
+    "title": "Image Resizer",
+    "description": "Resize images to a maximum dimension while preserving aspect ratio. Free, fast, and browser-local.",
+    "subtitle": "Resize images online with our free image resizer. Set a maximum dimension for the longest edge while preserving aspect ratio.",
+    "badge": "Resizer"
+  },
+  "operation": {
+    "upload": {
+      "title": "Drag and drop your image here or click to select",
+      "subtitle": "Supports {formats} — processed locally in your browser",
+      "selectFiles": "Select File"
+    },
+    "settings": {
+      "title": "Resize Settings",
+      "description": "Set the maximum dimension for the longest edge of your image.",
+      "maxDimension": "Max dimension (longest edge)",
+      "maxDimensionDesc": "The longest edge of the image will be resized to this value in pixels. The shorter edge scales proportionally to preserve aspect ratio.",
+      "unit": "px"
+    },
+    "emptyState": {
+      "title": "No image selected",
+      "description": "Choose an image to start resizing"
+    },
+    "validation": {
+      "invalidImage": "Please select a valid image file",
+      "maxDimensionRequired": "Please enter a maximum dimension",
+      "maxDimensionRange": "Max dimension must be between {min} and {max} pixels"
+    },
+    "results": {
+      "title": "Resize Complete! 🎉",
+      "subtitle": "Your image has been resized successfully",
+      "original": "Original",
+      "resized": "Resized",
+      "originalDimensions": "Original: {width}×{height}",
+      "newDimensions": "New: {width}×{height}",
+      "download": "Download",
+      "resizeMore": "Resize More",
+      "reset": "Reset"
+    },
+    "actions": {
+      "resize": "Resize Now",
+      "cancel": "Cancel",
+      "reset": "Reset"
+    },
+    "error": {
+      "title": "Error",
+      "unknownError": "Unknown error",
+      "processingFailed": "Failed to process {fileName}",
+      "resizeFailed": "Resize failed"
+    },
+    "status": {
+      "starting": "Starting resize...",
+      "processing": "Resizing... {progress}%",
+      "completed": "Resize completed!"
+    }
+  }
+}

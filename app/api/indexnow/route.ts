@@ -4,7 +4,7 @@ const HOST = 'tinycompressor.com';
 const BASE_URL = `https://${HOST}`;
 
 export async function POST(request: NextRequest) {
-  const key = process.env.INDEXNOW_API_KEY;
+  const key = process.env['INDEXNOW_API_KEY'];
 
   if (!key) {
     return NextResponse.json(

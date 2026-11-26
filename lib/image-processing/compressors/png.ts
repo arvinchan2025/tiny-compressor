@@ -1,26 +1,31 @@
 import type { ImageFile, CompressionOptions, CompressionResult } from '@/lib/image-processing/types';
 import { loadImageCompression } from '@/lib/image-processing/image-compression-loader';
+import { applyMaxDimension } from '@/lib/image-processing/options';
+import { compressionError } from '@/lib/image-processing/errors';
+import { assertSafeToProcess } from '@/lib/image-processing/safe-processing';
+import { checkDimensions } from '@/lib/image-processing/dimension-guard';
 
 /**
  * PNG 压缩 - 使用 browser-image-compression 或 Canvas API
  */
 export async function compressPng(imageFile: ImageFile, options: CompressionOptions): Promise<CompressionResult> {
-  // const { pngOptions = {} } = options;
-  const { optimizationLevel = 9 } = options;
-  
   // 验证 imageFile.data 是否有效
-  if (!imageFile.data || (!(imageFile.data instanceof File) && !(imageFile.data instanceof Blob))) {
+  if (!imageFile.data || !(imageFile.data instanceof Blob)) {
     throw new Error('Invalid image file data');
+  }
+
+  // A3 (R-15): reject over-limit / invalid images BEFORE any full-pixel decode
+  // (covers the browser-image-compression path whose internal allocation cannot
+  // be intercepted, AND the canvas fallback below).
+  const safeMetadata = await assertSafeToProcess(imageFile);
+  if (!imageFile.metadata) {
+    imageFile.metadata = safeMetadata;
   }
   
   const originalSize = imageFile.size;
-  console.log('🔄 Starting PNG compression...');
-  console.log('📊 Original file size:', originalSize, 'bytes (', (originalSize / 1024).toFixed(2), 'KB)');
   
   // 首先尝试使用 browser-image-compression（它支持 PNG）
   try {
-    console.log('📸 Attempting compression with browser-image-compression...');
-    
     // 动态加载压缩库
     const imageCompression = await loadImageCompression();
     
@@ -28,28 +33,25 @@ export async function compressPng(imageFile: ImageFile, options: CompressionOpti
     // browser-image-compression 对 PNG 的支持有限，但可以尝试
     const compressionOptions = {
       maxSizeMB: 10,
-      maxWidthOrHeight: 4096,
+      // 仅在用户显式设置 maxDimension 时才限长；未设置（UI 默认“Original no limit”）时保持原分辨率
+      maxWidthOrHeight: options.maxDimension,
       useWebWorker: false,
       fileType: 'image/png',
       // PNG 是无损的，quality 参数对 PNG 无效，但可以设置
       initialQuality: 1.0, // PNG 使用最高质量
-      alwaysKeepResolution: true,
+      alwaysKeepResolution: !options.maxDimension,
       preserveExif: options.keepMetadata || false
     };
     
-    console.log('⚙️ Compression options:', compressionOptions);
-    
     const compressedFile = await imageCompression(imageFile.data, compressionOptions);
     
-    console.log('✅ Compression completed');
-    console.log('📊 Compressed size:', compressedFile.size, 'bytes (', (compressedFile.size / 1024).toFixed(2), 'KB)');
-    console.log('📉 Compression ratio:', ((originalSize - compressedFile.size) / originalSize * 100).toFixed(1) + '%');
-    
-    // 如果压缩后文件更大，使用原始文件
-    const finalFile = compressedFile.size < originalSize ? compressedFile : imageFile.data;
-    const finalSize = compressedFile.size < originalSize ? compressedFile.size : originalSize;
-    
-    if (compressedFile.size >= originalSize) {
+    // 仅同格式压缩且未变小时保留原文件；跨格式转换仍产出目标格式（对齐 bmp.ts 语义）
+    const isSameFormat = imageFile.data.type === 'image/png';
+    const keepOriginal = isSameFormat && compressedFile.size >= originalSize;
+    const finalFile = keepOriginal ? imageFile.data : compressedFile;
+    const finalSize = keepOriginal ? originalSize : compressedFile.size;
+
+    if (keepOriginal) {
       console.warn(`⚠️ Compressed file is larger (${compressedFile.size} >= ${originalSize}). Using original file.`);
     }
     
@@ -77,14 +79,17 @@ export async function compressPng(imageFile: ImageFile, options: CompressionOpti
       compressionRatio: Math.round(((originalSize - finalSize) / originalSize) * 100),
       processingTime: 0,
       settings: options,
-      preview,
-      metadata: imageFile.metadata
+      preview
     };
+
+    if (imageFile.metadata) {
+      result.metadata = imageFile.metadata;
+    }
     
     return result;
     
-  } catch (compressionError) {
-    const errorMessage = compressionError instanceof Error ? compressionError.message : String(compressionError);
+  } catch (libraryError) {
+    const errorMessage = libraryError instanceof Error ? libraryError.message : String(libraryError);
     console.error('❌ browser-image-compression failed:', errorMessage);
     console.warn('⚠️ Falling back to Canvas API...');
     
@@ -94,7 +99,7 @@ export async function compressPng(imageFile: ImageFile, options: CompressionOpti
     } catch (canvasError) {
       const canvasErrorMessage = canvasError instanceof Error ? canvasError.message : String(canvasError);
       console.error('❌ Canvas compression also failed:', canvasErrorMessage);
-      throw new Error(`PNG compression failed. Compression library: ${errorMessage}. Canvas: ${canvasErrorMessage}`);
+      throw new Error(compressionError('PNG', `library: ${errorMessage}; canvas: ${canvasErrorMessage}`));
     }
   }
 }
@@ -103,10 +108,8 @@ export async function compressPng(imageFile: ImageFile, options: CompressionOpti
  * PNG 压缩 - 使用 Canvas API（回退方案）
  */
 export async function compressPngWithCanvas(imageFile: ImageFile, options: CompressionOptions): Promise<CompressionResult> {
-  const { pngOptions = {} } = options;
-  
   // 验证 imageFile.data 是否有效
-  if (!imageFile.data || !(imageFile.data instanceof File) && !(imageFile.data instanceof Blob)) {
+  if (!imageFile.data || !(imageFile.data instanceof Blob)) {
     throw new Error('Invalid image file data');
   }
   
@@ -123,6 +126,16 @@ export async function compressPngWithCanvas(imageFile: ImageFile, options: Compr
     
     img.onload = () => {
       try {
+        // A3 (R-15): unconditional defensive guard before the canvas (and its
+        // pixel buffer) is allocated. Unlike relying on back-filled metadata,
+        // this uses the actual decoded `img.width/height`, so it is safe even
+        // if `compressPngWithCanvas` is ever called standalone with no metadata.
+        checkDimensions(
+          img.width,
+          img.height,
+          imageFile.name
+        );
+
         // 创建 canvas
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
@@ -133,11 +146,14 @@ export async function compressPngWithCanvas(imageFile: ImageFile, options: Compr
           return;
         }
         
-        canvas.width = img.width;
-        canvas.height = img.height;
+        // 计算目标尺寸（按 maxDimension 等比缩放）
+        const target = applyMaxDimension(img.width, img.height, options.maxDimension);
+
+        canvas.width = target.width;
+        canvas.height = target.height;
         
         // 绘制图像
-        ctx.drawImage(img, 0, 0);
+        ctx.drawImage(img, 0, 0, target.width, target.height);
         
         // 转换为 Blob（PNG 格式）
         canvas.toBlob((blob) => {
@@ -163,24 +179,21 @@ export async function compressPngWithCanvas(imageFile: ImageFile, options: Compr
             return;
           }
           
-          console.log('📊 Canvas re-encoded size:', blob.size, 'bytes (', (blob.size / 1024).toFixed(2), 'KB)');
-          console.log('📊 Original size:', imageFile.size, 'bytes (', (imageFile.size / 1024).toFixed(2), 'KB)');
-          
-          // Canvas 重新编码通常不会压缩，如果文件更大，使用原始文件
-          const finalBlob = blob.size < imageFile.size ? blob : imageFile.data;
-          const finalSize = blob.size < imageFile.size ? blob.size : imageFile.size;
-          const finalFileName = blob.size < imageFile.size 
-            ? compressedFile.name
-            : imageFile.name;
-          
-          if (blob.size >= imageFile.size) {
+          // 仅同格式压缩且 Canvas 重编码未变小时保留原文件
+          const isSameFormat = imageFile.data.type === 'image/png';
+          const keepOriginal = isSameFormat && blob.size >= imageFile.size;
+          const finalBlob = keepOriginal ? imageFile.data : blob;
+          const finalSize = keepOriginal ? imageFile.size : blob.size;
+          const finalFileName = keepOriginal ? imageFile.name : compressedFile.name;
+
+          if (keepOriginal) {
             console.warn(`⚠️ Canvas re-encoding resulted in larger file (${blob.size} >= ${imageFile.size}). Using original file.`);
           }
-          
+
           // 如果使用原始文件，需要创建新的预览 URL
-          const finalPreview = blob.size < imageFile.size 
-            ? preview 
-            : (imageFile.preview || URL.createObjectURL(imageFile.data));
+          const finalPreview = keepOriginal
+            ? (imageFile.preview || URL.createObjectURL(imageFile.data))
+            : preview;
           
           const result: CompressionResult = {
             id: `result_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
@@ -200,9 +213,12 @@ export async function compressPngWithCanvas(imageFile: ImageFile, options: Compr
             compressionRatio: Math.round(((imageFile.size - finalSize) / imageFile.size) * 100),
             processingTime: 0,
             settings: options,
-            preview: finalPreview,
-            metadata: imageFile.metadata
+            preview: finalPreview
           };
+
+          if (imageFile.metadata) {
+            result.metadata = imageFile.metadata;
+          }
           
           resolve(result);
         }, 'image/png', 1.0); // 使用最高质量（PNG 是无损的）

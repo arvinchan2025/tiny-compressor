@@ -53,8 +53,8 @@ export default function NotesSection({ customNotes }: NotesSectionProps) {
               ];
               
               const colorIndex = index % 4;
-              const [bgClass, borderClass] = colorClasses[colorIndex].split(' ') || ['', ''];
-              const [titleColor, contentColor, dotColor] = textColorClasses[colorIndex].split(' ') || ['', '', ''];
+              const [bgClass, borderClass] = colorClasses[colorIndex]!.split(' ') || ['', ''];
+              const [titleColor, contentColor, dotColor] = textColorClasses[colorIndex]!.split(' ') || ['', '', ''];
               
               return (
                 <motion.div

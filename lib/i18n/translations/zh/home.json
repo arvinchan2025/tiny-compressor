@@ -18,6 +18,23 @@
       "reliability": "99.9%可用性"
     }
   },
+  "directCompress": {
+    "title": "立即压缩图片",
+    "subtitle": "免费且完全在浏览器本地处理 — 您的文件绝不会离开您的设备",
+    "dropzone": {
+      "title": "将图片拖放到此处，或点击浏览",
+      "subtitle": "支持{formats} — 在您的浏览器中本地处理",
+      "browse": "浏览文件"
+    },
+    "emptyState": {
+      "title": "尚未选择图片",
+      "description": "选择一张图片即可立即开始压缩"
+    },
+    "freeLocal": {
+      "title": "100%免费",
+      "description": "所有处理都在您的浏览器中本地进行 — 不会上传到我们的服务器"
+    }
+  },
   "features": {
     "title": "为什么选择TinyCompressor？",
     "subtitle": "先进的图像处理技术与友好的用户体验",
@@ -62,7 +79,7 @@
       "button": "开始压缩",
       "features": [
         "支持PNG、JPG、WebP、AVIF、GIF、BMP",
-        "批量处理多个文件",
+        "单文件优化，暂不支持批量",
         "实时预览的高级质量控制",
         "无损和有损压缩选项",
         "元数据保存和移除",
@@ -79,15 +96,15 @@
       "description": "使用专业级算法在不同图像格式之间进行精确快速的转换",
       "button": "开始转换",
       "features": [
-        "10+种格式之间的格式转换",
+        "6 对格式组合（JPG/PNG/WebP）之间的转换",
         "质量保持算法",
-        "批量处理功能",
+        "单文件转换",
         "多种输出格式选项",
         "颜色空间转换",
         "透明度处理"
       ],
       "stats": {
-        "formats": "10+种格式",
+        "formats": "6 对格式组合",
         "quality": "无损",
         "speed": "即时"
       }
@@ -189,7 +206,7 @@
       "description": "在不同图像格式之间转换，确保完美兼容性",
       "icon": "🔄",
       "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
-      "stats": "10+种转换",
+      "stats": "6 种转换",
       "buttonText": "转换图像"
     },
     "pdf": {
@@ -209,6 +226,24 @@
       "features": ["MP4", "AVI", "MOV", "WebM"],
       "stats": "最高减小85%",
       "buttonText": "压缩视频"
+    },
+    "resize": {
+      "title": "图片调整工具",
+      "subtitle": "调整到最大尺寸",
+      "description": "在保持宽高比的同时将图片调整为最大尺寸。免费、快速，且在浏览器本地完成。",
+      "icon": "📐",
+      "features": ["最长边调整", "保持宽高比", "浏览器本地处理"],
+      "stats": "保持宽高比",
+      "buttonText": "调整图片"
+    },
+    "optimize": {
+      "title": "优化",
+      "subtitle": "即将推出",
+      "description": "优化功能暂不可用。将在未来的更新中添加。",
+      "icon": "✨",
+      "features": [],
+      "stats": "不可用",
+      "buttonText": "不可用"
     }
   },
   "benefits": [

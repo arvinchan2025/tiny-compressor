@@ -108,22 +108,104 @@ Object.defineProperty(window, 'matchMedia', {
 global.URL.createObjectURL = jest.fn(() => 'mock-object-url')
 global.URL.revokeObjectURL = jest.fn()
 
-// Mock File API
-global.File = class File {
-  constructor(parts, filename, options = {}) {
-    this.name = filename
-    this.size = parts.reduce((total, part) => total + part.length, 0)
+// Mock Blob/File API.
+// These stubs preserve the underlying byte content and implement enough of the
+// Blob interface (slice, arrayBuffer, text) for tests that read bytes — e.g.
+// the R-15 pre-decode header reader. Existing tests that only use size/type
+// continue to work.
+function toBytes(part) {
+  if (part == null) return new Uint8Array(0)
+  if (typeof part === 'string') {
+    const enc = new TextEncoder()
+    return enc.encode(part)
+  }
+  if (part instanceof Uint8Array) return new Uint8Array(part.buffer, part.byteOffset, part.byteLength)
+  if (ArrayBuffer.isView(part)) {
+    return new Uint8Array(part.buffer, part.byteOffset, part.byteLength)
+  }
+  if (part instanceof ArrayBuffer) return new Uint8Array(part)
+  // Nested Blob/File
+  if (typeof part.arrayBuffer === 'function') return part
+  return new Uint8Array(0)
+}
+
+class MockBlob {
+  constructor(parts = [], options = {}) {
+    this._chunks = []
+    for (const part of parts) this._chunks.push(part)
     this.type = options.type || ''
+    this.size = this._computeSize()
+  }
+
+  _computeSize() {
+    let total = 0
+    for (const c of this._chunks) {
+      if (c == null) continue
+      if (typeof c === 'string') total += c.length
+      else if (typeof c.arrayBuffer === 'function') total += c.size || 0
+      else if (typeof c.byteLength === 'number') total += c.byteLength
+    }
+    return total
+  }
+
+  slice(start = 0, end = this.size) {
+    const s = Math.max(0, start)
+    const e = Math.min(this.size, end)
+    const full = this._toByteArray()
+    const slice = full.slice(s, e)
+    return new MockBlob([slice], { type: this.type })
+  }
+
+  arrayBuffer() {
+    return Promise.resolve(this._toByteArray().buffer.slice(0))
+  }
+
+  text() {
+    return Promise.resolve(new TextDecoder().decode(this._toByteArray()))
+  }
+
+  stream() {
+    throw new Error('Blob.stream is not implemented in the test stub')
+  }
+
+  _toByteArray() {
+    const parts = []
+    for (const c of this._chunks) {
+      if (c == null) continue
+      if (c instanceof MockBlob) {
+        parts.push(c._toByteArray())
+      } else if (typeof c === 'string') {
+        parts.push(new TextEncoder().encode(c))
+      } else if (c instanceof Uint8Array) {
+        parts.push(new Uint8Array(c.buffer, c.byteOffset, c.byteLength))
+      } else if (ArrayBuffer.isView(c)) {
+        parts.push(new Uint8Array(c.buffer, c.byteOffset, c.byteLength))
+      } else if (c instanceof ArrayBuffer) {
+        parts.push(new Uint8Array(c))
+      }
+    }
+    const total = parts.reduce((n, p) => n + p.length, 0)
+    const out = new Uint8Array(total)
+    let o = 0
+    for (const p of parts) {
+      out.set(p, o)
+      o += p.length
+    }
+    return out
+  }
+}
+
+global.Blob = MockBlob
+
+class MockFile extends MockBlob {
+  constructor(parts, filename, options = {}) {
+    super(parts, options)
+    this.name = filename
     this.lastModified = options.lastModified || Date.now()
   }
 }
 
-global.Blob = class Blob {
-  constructor(parts, options = {}) {
-    this.size = parts.reduce((total, part) => total + part.length, 0)
-    this.type = options.type || ''
-  }
-}
+global.File = MockFile
 
 // Mock fetch
 global.fetch = jest.fn()

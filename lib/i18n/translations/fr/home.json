@@ -11,11 +11,28 @@
     },
     "stats": {
       "sizeReduction": "Jusqu'à 90% de Réduction",
-      "supportedFormats": "16+ Formats Supportés",
+      "supportedFormats": "16+ Formats Pris en Charge",
       "freeSecure": "100% Gratuit et Sécurisé",
       "processingSpeed": "Traitement Subseconde",
       "privacy": "Traitement Côté Client",
       "reliability": "99,9% de Disponibilité"
+    }
+  },
+  "directCompress": {
+    "title": "Compressez une image dès maintenant",
+    "subtitle": "Gratuit et local dans le navigateur — vos fichiers ne quittent jamais votre appareil",
+    "dropzone": {
+      "title": "Glissez-déposez une image ici ou cliquez pour parcourir",
+      "subtitle": "Prend en charge {formats} — traité localement dans votre navigateur",
+      "browse": "Parcourir les fichiers"
+    },
+    "emptyState": {
+      "title": "Aucune image sélectionnée pour le moment",
+      "description": "Choisissez une image pour commencer à compresser instantanément"
+    },
+    "freeLocal": {
+      "title": "100% gratuit",
+      "description": "Tout le traitement se fait localement dans votre navigateur — rien n'est envoyé sur nos serveurs"
     }
   },
   "features": {
@@ -62,7 +79,7 @@
       "button": "Commencer la Compression",
       "features": [
         "Support PNG, JPG, WebP, AVIF, GIF, BMP",
-        "Traitement par lots pour plusieurs fichiers",
+        "Traitement de fichier unique pour des résultats de qualité",
         "Contrôle de qualité avancé avec aperçu en temps réel",
         "Options de compression avec et sans perte",
         "Préservation et suppression des métadonnées",
@@ -79,15 +96,15 @@
       "description": "Convertissez entre différents formats d'image avec précision et rapidité",
       "button": "Commencer la Conversion",
       "features": [
-        "Conversion de format entre 10+ formats",
+        "Conversion entre 6 paires de formats fiables (JPG, PNG, WebP) ; AVIF et HEIC expérimentaux",
         "Algorithmes de préservation de la qualité",
-        "Capacités de traitement par lots",
+        "Capacités de traitement de fichier unique",
         "Plusieurs options de format de sortie",
         "Conversion de l'espace colorimétrique",
         "Gestion de la transparence"
       ],
       "stats": {
-        "formats": "10+ formats",
+        "formats": "6 paires",
         "quality": "Sans perte",
         "speed": "Instantané"
       }
@@ -169,7 +186,14 @@
       "subtitle": "Optimiser photos & graphiques",
       "description": "Réduire les tailles de fichiers tout en préservant la qualité pour le web, email et stockage",
       "icon": "🗜️",
-      "features": ["PNG", "JPEG", "WebP", "AVIF", "GIF", "BMP"],
+      "features": [
+        "PNG",
+        "JPEG",
+        "WebP",
+        "AVIF",
+        "GIF",
+        "BMP"
+      ],
       "stats": "Jusqu'à 95% de réduction",
       "buttonText": "Compresser les Images"
     },
@@ -178,8 +202,13 @@
       "subtitle": "Transformer les types de fichiers",
       "description": "Convertir entre différents formats d'images avec une compatibilité parfaite",
       "icon": "🔄",
-      "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
-      "stats": "10+ conversions",
+      "features": [
+        "PNG↔JPG",
+        "WebP↔PNG",
+        "HEIC↔JPG",
+        "AVIF↔PNG"
+      ],
+      "stats": "6 paires",
       "buttonText": "Convertir les Images"
     },
     "pdf": {
@@ -187,7 +216,11 @@
       "subtitle": "Réduire les documents",
       "description": "Réduire les tailles de fichiers PDF avec compression avancée et suppression de métadonnées",
       "icon": "📄",
-      "features": ["PDF", "Compression d'images", "Suppression métadonnées"],
+      "features": [
+        "PDF",
+        "Compression d'images",
+        "Suppression métadonnées"
+      ],
       "stats": "Jusqu'à 60% de réduction",
       "buttonText": "Compresser les PDFs"
     },
@@ -196,9 +229,36 @@
       "subtitle": "Optimiser les vidéos",
       "description": "Compresser les fichiers vidéo avec la technologie FFmpeg et préréglages de qualité",
       "icon": "🎬",
-      "features": ["MP4", "AVI", "MOV", "WebM"],
+      "features": [
+        "MP4",
+        "AVI",
+        "MOV",
+        "WebM"
+      ],
       "stats": "Jusqu'à 85% de réduction",
       "buttonText": "Compresser les Vidéos"
+    },
+    "resize": {
+      "title": "Redimensionneur d'images",
+      "subtitle": "Redimensionner à une dimension maximale",
+      "description": "Redimensionnez des images à une dimension maximale tout en conservant le rapport hauteur/largeur. Gratuit, rapide et local dans le navigateur.",
+      "icon": "📐",
+      "features": [
+        "Redimensionner le bord le plus long",
+        "Rapport hauteur/largeur conservé",
+        "Local dans le navigateur"
+      ],
+      "stats": "Rapport hauteur/largeur conservé",
+      "buttonText": "Redimensionner les images"
+    },
+    "optimize": {
+      "title": "Optimiser",
+      "subtitle": "Bientôt disponible",
+      "description": "Optimiser n'est pas encore disponible. Il sera ajouté dans une prochaine mise à jour.",
+      "icon": "✨",
+      "features": [],
+      "stats": "Indisponible",
+      "buttonText": "Indisponible"
     }
   },
   "benefits": [
@@ -227,7 +287,6 @@
       "color": "orange"
     }
   ],
-
   "heroStats": [
     {
       "number": "15M+",

@@ -148,7 +148,7 @@ export const transitions = {
     stiffness: 200,
     damping: 15
   }
-};
+} as const;
 
 // 加载动画
 export const loadingAnimations = {

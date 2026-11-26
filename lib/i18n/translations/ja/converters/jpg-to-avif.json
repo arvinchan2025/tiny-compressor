@@ -1,13 +1,13 @@
-﻿{
+{
   "seo": {
     "title": "JPG to AVIF変換 - JPG画像をオンラインで変換",
-    "description": "JPG画像をオンラインでAVIF形式に変換します。無料、高速、使いやすいJPG to AVIF変換ツール。",
+    "description": "JPG画像をオンラインでAVIF形式に変換します。※AVIFエンコードはブラウザのサポートに依存し、ブラウザによっては失敗する場合があります（試験運用）。",
     "keywords": "JPG to AVIF、JPG変換、画像変換ツール、オンラインツール"
   },
   "hero": {
     "title": "JPG to AVIF変換",
     "subtitle": "JPG画像をオンラインでAVIF形式に変換",
-    "description": "JPG画像を次世代AVIF形式に変換して、モダンブラウザサポートで優れた圧縮と卓越した品質を実現します。"
+    "description": "JPG画像を次世代AVIF形式に変換します。※AVIFエンコードはブラウザのサポートに依存する試験運用機能で、必ず動作するとは限りません。"
   },
   "features": {
     "title": "JPG to AVIF変換機能",
@@ -15,8 +15,8 @@
     "items": [
       {
         "icon": "🚀",
-        "title": "50-60%小さいファイル",
-        "description": "AVIFはJPGと比較して優れた圧縮を提供"
+        "title": "ブラウザ依存の圧縮向上",
+        "description": "ブラウザがAVIFエンコードをサポートする場合、JPGより小さいファイルが得られる可能性があります"
       },
       {
         "icon": "✨",

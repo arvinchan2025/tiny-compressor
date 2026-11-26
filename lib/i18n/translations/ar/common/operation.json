@@ -102,6 +102,122 @@
       "unsupportedFormat": "تنسيق الملف غير مدعوم: {fileName}",
       "conversionFailed": "فشل في التحويل",
       "processingFailed": "فشل في معالجة {fileName}"
+    },
+    "error": {
+      "title": "حدث خطأ ما",
+      "tip": "يرجى المحاولة مرة أخرى",
+      "unknownError": "حدث خطأ غير معروف",
+      "processingFailed": "فشل في معالجة {fileName}",
+      "compressionFailed": "فشل ضغط الفيديو. يرجى تجربة إعداد جودة مختلف أو ملف آخر"
+    },
+    "workspace": {
+      "title": "مساحة عمل الصور",
+      "addFiles": "إضافة ملفات",
+      "start": "بدء المعالجة ({{count}} ملف)",
+      "cancel": "إلغاء",
+      "running": "جارٍ المعالجة…",
+      "newBatch": "دفعة جديدة",
+      "clearBatch": "مسح الدفعة",
+      "clearWorkspace": "مسح مساحة العمل",
+      "download": "تحميل",
+      "downloadAll": "تحميل الكل",
+      "downloadZip": "تنزيل بصيغة ZIP",
+      "downloadRequested": "تم طلب التحميل",
+      "status": {
+        "queued": "في قائمة الانتظار",
+        "running": "جارٍ المعالجة",
+        "completed": "مكتمل",
+        "partiallyFailed": "اكتمل مع وجود أخطاء",
+        "fullyFailed": "فشل",
+        "cancelled": "ملغى",
+        "pending": "قيد الانتظار"
+      },
+      "files": {
+        "title": "الملفات الأصلية",
+        "empty": "لم تتم إضافة ملفات",
+        "count": "{{count}} ملف",
+        "invalid": "غير صالح",
+        "size": "الحجم",
+        "dimensions": "الأبعاد",
+        "remove": "إزالة",
+        "status": "الحالة"
+      },
+      "results": {
+        "title": "النتائج",
+        "empty": "لا توجد نتائج بعد",
+        "original": "الأصلي",
+        "output": "النتيجة",
+        "saved": "تم توفير {{bytes}}",
+        "increased": "أكبر بمقدار {{bytes}}",
+        "compressionRatio": "أصغر بنسبة {{percent}}%",
+        "increasedRatio": "أكبر بنسبة {{percent}}%",
+        "time": "{{ms}} مللي ثانية",
+        "download": "تحميل"
+      },
+      "settings": {
+        "title": "الإعدادات",
+        "globalDefaults": "الإعدادات الافتراضية العامة",
+        "perFileOverride": "لكل ملف",
+        "useGlobal": "استخدام الإعدادات العامة",
+        "overridden": "تم التجاوز",
+        "maxDimension": "الحد الأقصى للأبعاد"
+      },
+      "slider": {
+        "before": "قبل",
+        "after": "بعد",
+        "drag": "اسحب للمقارنة",
+        "differentDimensions": "أبعاد مختلفة"
+      },
+      "queue": {
+        "title": "قائمة الانتظار",
+        "active": "جارٍ المعالجة الآن",
+        "waiting": "{{count}} في الانتظار",
+        "none": "لا توجد دفعات في قائمة الانتظار",
+        "autoContinue": "تبدأ الدفعة التالية تلقائيًا"
+      },
+      "tool": {
+        "compress": "ضغط",
+        "convert": "تحويل"
+      },
+      "progress": {
+        "starting": "جارٍ البدء…",
+        "indeterminate": "جارٍ المعالجة…",
+        "completed": "{{done}} من {{total}} مكتمل"
+      },
+      "reprocess": {
+        "retryFailed": "إعادة محاولة الفاشلة",
+        "reprocessSelected": "إعادة معالجة المحدد",
+        "missingOriginal": "الملف الأصلي لم يعد متاحًا. يرجى إضافته مرة أخرى."
+      },
+      "warnings": {
+        "clearBatchTitle": "مسح هذه الدفعة؟",
+        "clearWorkspaceTitle": "مسح جميع الدفعات؟",
+        "undownloaded": "لم يتم تنزيل بعض النتائج بعد.",
+        "activeCancelled": "سيتم إلغاء المعالجة النشطة.",
+        "leaveTitle": "مغادرة الصفحة؟",
+        "leaveMessage": "لديك نتائج لم يتم تنزيلها. هل تريد المغادرة على أي حال؟",
+        "confirm": "تأكيد",
+        "cancel": "مواصلة العمل"
+      },
+      "errors": {
+        "intakeFailed": "تعذر قراءة هذا الملف",
+        "noValidFiles": "أضف ملفًا واحدًا صالحًا على الأقل للبدء",
+        "downloadFailed": "فشل التحميل"
+      },
+      "reuse": {
+        "open": "إعادة استخدام من مساحة العمل",
+        "title": "إعادة استخدام من مساحة العمل",
+        "empty": "لا توجد أصول قابلة لإعادة الاستخدام في دفعات أخرى",
+        "confirm": "إضافة المحدد",
+        "sourceMarker": "أعيد استخدامه من {batch}",
+        "batchLabel": "الدفعة {n}",
+        "groupHeading": "من {batch}",
+        "type": {
+          "original": "الأصلي",
+          "output": "النتيجة"
+        },
+        "count": "{count} أصول"
+      }
     }
   }
 }

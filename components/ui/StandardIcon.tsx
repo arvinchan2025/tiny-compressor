@@ -4,8 +4,8 @@ import { forwardRef } from 'react';
 
 interface StandardIconProps extends React.SVGAttributes<SVGElement> {
   name: string;
-  size: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  variant: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+  variant?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error';
 }
 
 const iconMap = {
@@ -187,7 +187,7 @@ const iconMap = {
     </svg>
   ),
   
-  'arrow-right': (props: React.SVGAttributes<SVGElement>) => (
+  'arrow-forward': (props: React.SVGAttributes<SVGElement>) => (
     <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
     </svg>

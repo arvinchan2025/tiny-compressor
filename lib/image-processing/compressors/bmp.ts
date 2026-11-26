@@ -1,11 +1,16 @@
 
-import { decode, encode } from '@nktkas/bmp';
+import { decode, encode, type RawImageData } from '@nktkas/bmp';
 
 import type {
   ImageFile,
   CompressionOptions,
   CompressionResult,
 } from '../types';
+
+import { checkDimensions } from '../dimension-guard';
+import { assertSafeToProcess } from '../safe-processing';
+import { applyMaxDimension } from '../options';
+import { scaleRawPixels } from '../resize-utils';
 
 type BmpCandidate = {
   data: Uint8Array;
@@ -41,6 +46,31 @@ function isBmpInput(
 }
 
 /**
+ * 校验 BMP 输出字节是否合法。
+ *
+ * BMP 文件必须以 'BM'（0x42 0x4D）魔数开头（DIB header 之后跟随像素数据），
+ * 且文件头内声明的文件大小不超过实际字节数。
+ */
+function isValidBmp(bytes: Uint8Array): boolean {
+  if (bytes.length < 2) return false;
+  if (bytes[0] !== 0x42 || bytes[1] !== 0x4d) return false;
+
+  if (bytes.length >= 6) {
+    const view = new DataView(
+      bytes.buffer,
+      bytes.byteOffset,
+      bytes.byteLength
+    );
+    const declaredSize = view.getUint32(2, true);
+    if (declaredSize > 0 && declaredSize > bytes.length) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/**
  * 将输入像素转换为 RGB。
  *
  * 1 channel: 灰度转 RGB
@@ -60,7 +90,7 @@ function normalizeToRgb(
 
   if (raw.channels === 1) {
     for (let i = 0; i < pixelCount; i++) {
-      const gray = raw.data[i];
+      const gray = raw.data[i] ?? 0;
       const offset = i * 3;
 
       rgb[offset] = gray;
@@ -77,21 +107,21 @@ function normalizeToRgb(
     const sourceOffset = i * 4;
     const targetOffset = i * 3;
 
-    const alpha = raw.data[sourceOffset + 3] / 255;
+    const alpha = (raw.data[sourceOffset + 3] ?? 0) / 255;
     const inverseAlpha = 1 - alpha;
 
     rgb[targetOffset] = Math.round(
-      raw.data[sourceOffset] * alpha +
+      (raw.data[sourceOffset] ?? 0) * alpha +
       255 * inverseAlpha
     );
 
     rgb[targetOffset + 1] = Math.round(
-      raw.data[sourceOffset + 1] * alpha +
+      (raw.data[sourceOffset + 1] ?? 0) * alpha +
       255 * inverseAlpha
     );
 
     rgb[targetOffset + 2] = Math.round(
-      raw.data[sourceOffset + 2] * alpha +
+      (raw.data[sourceOffset + 2] ?? 0) * alpha +
       255 * inverseAlpha
     );
   }
@@ -110,7 +140,7 @@ function hasTransparency(
   }
 
   for (let i = 3; i < raw.data.length; i += 4) {
-    if (raw.data[i] < 255) {
+    if ((raw.data[i] ?? 255) < 255) {
       return true;
     }
   }
@@ -204,6 +234,26 @@ function selectSmallestCandidate(
 }
 
 /**
+ * 将原始像素编码为 BMP Blob（复用候选选择 + 合法性校验）。
+ *
+ * 供 `compressBmp` 与统一 resize 原语（`resize.ts`）共用，保证 BMP 输出
+ * 始终走同一套编码逻辑（含透明检测、最小体积候选、BM 魔数校验）。
+ */
+export function encodeBmpBlob(raw: RawImageData): Blob {
+  const candidates = createBmpCandidates(raw);
+  const selected = selectSmallestCandidate(candidates);
+
+  // 校验生成的 BMP 输出字节合法（BM 魔数 + 声明文件大小）。
+  if (!isValidBmp(selected.data)) {
+    throw new Error('Invalid BMP output signature');
+  }
+
+  return new Blob([selected.data as unknown as BlobPart], {
+    type: BMP_MIME_TYPE,
+  });
+}
+
+/**
  * 创建统一的 CompressionResult。
  */
 function createResult(
@@ -215,7 +265,7 @@ function createResult(
 ): CompressionResult {
   const preview = URL.createObjectURL(outputBlob);
 
-  return {
+  const result: CompressionResult = {
     id: `result_${Date.now()}_${Math.random()
       .toString(36)
       .slice(2, 11)}`,
@@ -248,9 +298,13 @@ function createResult(
     settings: options,
 
     preview,
-
-    metadata: imageFile.metadata,
   };
+
+  if (imageFile.metadata) {
+    result.metadata = imageFile.metadata;
+  }
+
+  return result;
 }
 
 /**
@@ -285,6 +339,13 @@ export async function compressBmp(
   }
 
   try {
+    // A3 (R-15): reject over-limit / invalid images BEFORE the BMP decoder (or
+    // the browser decode) allocates a full pixel buffer. Unconditional.
+    const safeMetadata = await assertSafeToProcess(imageFile);
+    if (!imageFile.metadata) {
+      imageFile.metadata = safeMetadata;
+    }
+
     // 读取文件数据。
     const inputBytes = new Uint8Array(
       await imageFile.data.arrayBuffer()
@@ -304,26 +365,35 @@ export async function compressBmp(
       raw = await decodeImageBlob(imageFile.data);
     }
 
-    // 生成候选 BMP。
-    const candidates = createBmpCandidates(raw);
-
-    // 选择最小文件。
-    const selected = selectSmallestCandidate(candidates);
-
-    const compressedBlob = new Blob(
-      [selected.data],
-      { type: BMP_MIME_TYPE }
+    // R-6/R-8 fix: BMP now honors `maxDimension`. Compute the target longest
+    // edge via the shared `applyMaxDimension` semantics and scale the decoded
+    // raw pixels before encoding, so the output BMP is correctly dimensioned.
+    const target = applyMaxDimension(
+      raw.width,
+      raw.height,
+      options.maxDimension
     );
+    const resized =
+      target.width !== raw.width || target.height !== raw.height;
+
+    const rawForEncode = resized
+      ? scaleRawPixels(raw, target.width, target.height)
+      : raw;
+
+    const compressedBlob = encodeBmpBlob(rawForEncode);
 
     let finalBlob: Blob;
     let finalName: string;
 
-    if (bmpSource && compressedBlob.size >= imageFile.size) {
+    // 仅当未发生 resize 且 BMP 压缩没有收益时才保留原始文件。
+    // 一旦用户显式设置了 maxDimension 并发生缩放，必须产出缩放后的 BMP，
+    // 不能因体积未变小而回退为原始文件（否则输出尺寸与目标不符）。
+    if (bmpSource && !resized && compressedBlob.size >= imageFile.size) {
       // BMP 压缩没有收益，保留原始文件。
       finalBlob = imageFile.data;
       finalName = imageFile.name;
     } else {
-      // BMP 输入有压缩收益，或者这是其他格式转 BMP。
+      // BMP 输入有压缩收益、发生了 resize，或者这是其他格式转 BMP。
       finalBlob = compressedBlob;
       finalName = imageFile.name.replace(/\.[^/.]+$/, '') + '.bmp';
     }
@@ -367,6 +437,10 @@ async function decodeImageBlob(
 
       image.src = url;
     });
+
+    // A3 (R-15): reject over-limit images BEFORE allocating the full pixel
+    // buffer (canvas + getImageData below). Rejected images never allocate it.
+    checkDimensions(image.naturalWidth, image.naturalHeight, 'source image');
 
     const canvas = document.createElement('canvas');
 

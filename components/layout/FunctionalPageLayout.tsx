@@ -35,7 +35,7 @@ export default function FunctionalPageLayout({
         ease: 'easeOut'
       }
     }
-  };
+  } as const;
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -47,7 +47,7 @@ export default function FunctionalPageLayout({
         ease: 'easeOut'
       }
     }
-  };
+  } as const;
 
   // 根据页面类型设置不同的背景渐变
   const getBackgroundClass = () => {

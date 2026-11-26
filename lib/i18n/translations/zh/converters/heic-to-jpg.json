@@ -1,13 +1,13 @@
-﻿{
+{
   "seo": {
     "title": "HEIC 转 JPG - 在线转换 HEIC 图片",
-    "description": "在线将 HEIC 图片转换为 JPG 格式。免费、快速且易于使用的 HEIC 转 JPG 转换器。",
+    "description": "了解如何将 HEIC 转换为 JPG 以获得通用兼容性。注意：HEIC 转换功能为实验性，需要浏览器支持 HEIC 解码。",
     "keywords": "HEIC 转 JPG, 转换 HEIC, 图片转换器, 在线工具"
   },
   "hero": {
     "title": "HEIC 转 JPG 转换器",
     "subtitle": "在线将 HEIC 图片转换为 JPG 格式",
-    "description": "将 Apple HEIC/HEIF 图片转换为 JPG 格式，实现跨所有设备和平台的通用兼容性。"
+    "description": "将 Apple HEIC/HEIF 图片转换为 JPG 格式，实现跨所有设备和平台的通用兼容性。此功能为实验性，HEIC 解码取决于浏览器是否支持，不保证可用。"
   },
   "features": {
     "title": "HEIC 转 JPG 转换功能",
@@ -35,8 +35,8 @@
       },
       {
         "icon": "⚡",
-        "title": "批量转换",
-        "description": "同时将多个 HEIC 文件转换为 JPG"
+        "title": "实验性功能",
+        "description": "HEIC 解码依赖浏览器是否支持，当前为实验性功能，不保证可用"
       },
       {
         "icon": "🔐",
@@ -74,7 +74,7 @@
       {
         "icon": "🔄",
         "title": "HEVC 解压和 JPG 重新编码",
-        "description": "HEIC 的 HEVC（H.265）压缩数据被完全解压，然后使用 JPG 的 DCT 压缩重新编码，以实现跨所有平台的通用兼容性。",
+        "description": "HEIC 的 HEVC（H.265）压缩数据被完全解压，然后使用 JPG 的 DCT 压缩重新编码。注意：在本站点上 HEIC 解码为实验性功能，仅在浏览器支持 HEIC/HEVC 解码时才可用，否则无法完成转换。实现跨所有平台的通用兼容性。需要浏览器支持。",
         "benefits": [
           "HEVC 解压",
           "JPG DCT 重新编码",
@@ -165,7 +165,7 @@
     "items": [
       {
         "question": "为什么我的 iPhone 照片是 HEIC 而不是 JPG？",
-        "answer": "从 iOS 11（2017）开始，Apple 将 HEIC 作为默认照片格式，因为它提供了比 JPG 更好的压缩（40-50% 更小）和更高级的功能，如 HDR 和 16 位色彩。HEIC 使用先进的 HEVC（H.265）压缩，在更小的文件大小下提供卓越的质量。"
+        "answer": "从 iOS 11（2017）开始，Apple 将 HEIC 作为默认照片格式，因为它提供了比 JPG 更好的压缩（40-50% 更小）和更高级的功能，如 HDR 和 16 位色彩。若需自动转换 iPhone 照片为 JPG，请注意 HEIC 转换在此站点为实验性且依赖浏览器 HEIC 解码支持，可能不可用，建议使用支持 HEIC 解码的桌面软件或云服务。"
       },
       {
         "question": "将 HEIC 转换为 JPG 会降低图像质量吗？",
