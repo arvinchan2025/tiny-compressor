@@ -35,6 +35,7 @@ import {
   breadcrumbStructuredData,
 } from '@/lib/seo/structured-data';
 import { getToolByPath } from '@/config/tools';
+import { getPageRobots } from '@/lib/seo/page-robots';
 
 // 懒加载压缩管理器组件 - LCP优化版本
 
@@ -43,6 +44,7 @@ export async function getPageStaticProps(props: any) {
   const {locale} = params;
   const translations = await loadServerTranslations(i18nPath, locale)
   const {t} = createTranslator(translations)
+  const robots = getPageRobots(pathname);
 
   return {
     title: t('seo.title'),
@@ -68,6 +70,7 @@ export async function getPageStaticProps(props: any) {
       description: t('seo.description'),
       images: [`${cleanSiteUrl()}/og-image.jpg`],
     },
+    ...(robots !== undefined ? { robots } : {}),
     alternates: {
       canonical: buildCanonical(pathname, locale),
       languages: buildHreflangs(pathname),
