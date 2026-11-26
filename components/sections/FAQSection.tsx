@@ -7,7 +7,7 @@ export function FAQSection({ translator }: { translator: ServerTranslator }) {
   const { t, getRecords } = translator;
   const items = getRecords('faq.items');
   return (
-    <div className="section-subtle py-12">
+    <div id="faq" className="section-subtle py-12">
       <StandardContainer variant="content" size="lg" center>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">

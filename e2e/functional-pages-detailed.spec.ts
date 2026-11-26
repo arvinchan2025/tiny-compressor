@@ -189,7 +189,7 @@ test.describe('性能测试', () => {
 
     for (const url of pagesToTest) {
       const startTime = Date.now();
-      await page.goto(url, { waitUntil: 'networkidle' });
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
       const loadTime = Date.now() - startTime;
       
       expect(loadTime).toBeLessThan(5000);

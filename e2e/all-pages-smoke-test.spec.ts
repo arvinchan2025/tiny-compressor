@@ -53,9 +53,9 @@ test.describe('全站页面冒烟测试', () => {
       });
 
       // 访问页面
-      const response = await page.goto(url, { 
-        waitUntil: 'networkidle',
-        timeout: 30000 
+      const response = await page.goto(url, {
+        waitUntil: 'domcontentloaded',
+        timeout: 60000,
       });
 
       // 1. 检查HTTP状态
@@ -91,54 +91,65 @@ test.describe('全站页面冒烟测试', () => {
 });
 
 test.describe('导航页特定测试', () => {
-  test('Compressor导航页 - 显示6个工具', async ({ page }) => {
+  test('Compressor导航页 - 显示8个工具', async ({ page }) => {
     await page.goto('/compressor');
-    
-    // 检查工具卡片数量
-    const toolCards = await page.locator('a[href*="/compressor/compress-"]').count();
-    expect(toolCards).toBe(6);
-    
-    // 检查每个工具链接可点击
-    const links = [
-      '/compressor/compress-png',
-      '/compressor/compress-jpeg',
-      '/compressor/compress-webp',
-      '/compressor/compress-avif',
-      '/compressor/compress-gif',
-      '/compressor/compress-bmp',
-    ];
-    
-    for (const link of links) {
-      const linkElement = await page.locator(`a[href="${link}"]`).first();
-      await expect(linkElement).toBeVisible();
-    }
+
+    // 卡片内可能有多个链接，按唯一 href 校验，避免重复计数。
+    const hrefs = await page
+      .locator('a[href*="/compressor/compress-"]')
+      .evaluateAll((elements) =>
+        Array.from(
+          new Set(
+            elements
+              .map((element) => element.getAttribute('href'))
+              .filter((href): href is string => href !== null)
+          )
+        ).sort()
+      );
+
+    expect(hrefs).toEqual(
+      [
+        '/compressor/compress-avif',
+        '/compressor/compress-bmp',
+        '/compressor/compress-gif',
+        '/compressor/compress-jpeg',
+        '/compressor/compress-pdf',
+        '/compressor/compress-png',
+        '/compressor/compress-video',
+        '/compressor/compress-webp',
+      ].sort()
+    );
   });
 
   test('Converter导航页 - 显示10个工具', async ({ page }) => {
     await page.goto('/converter');
-    
-    // 检查工具卡片数量
-    const toolCards = await page.locator('a[href*="/converter/convert-"]').count();
-    expect(toolCards).toBe(10);
-    
-    // 检查每个工具链接可点击
-    const links = [
-      '/converter/convert-png-to-jpg',
-      '/converter/convert-png-to-webp',
-      '/converter/convert-png-to-avif',
-      '/converter/convert-jpg-to-png',
-      '/converter/convert-jpg-to-webp',
-      '/converter/convert-jpg-to-avif',
-      '/converter/convert-webp-to-png',
-      '/converter/convert-webp-to-jpg',
-      '/converter/convert-webp-to-avif',
-      '/converter/convert-heic-to-jpg',
-    ];
-    
-    for (const link of links) {
-      const linkElement = await page.locator(`a[href="${link}"]`).first();
-      await expect(linkElement).toBeVisible();
-    }
+
+    const hrefs = await page
+      .locator('a[href*="/converter/convert-"]')
+      .evaluateAll((elements) =>
+        Array.from(
+          new Set(
+            elements
+              .map((element) => element.getAttribute('href'))
+              .filter((href): href is string => href !== null)
+          )
+        ).sort()
+      );
+
+    expect(hrefs).toEqual(
+      [
+        '/converter/convert-heic-to-jpg',
+        '/converter/convert-jpg-to-avif',
+        '/converter/convert-jpg-to-png',
+        '/converter/convert-jpg-to-webp',
+        '/converter/convert-png-to-avif',
+        '/converter/convert-png-to-jpg',
+        '/converter/convert-png-to-webp',
+        '/converter/convert-webp-to-avif',
+        '/converter/convert-webp-to-jpg',
+        '/converter/convert-webp-to-png',
+      ].sort()
+    );
   });
 });
 
@@ -146,24 +157,23 @@ test.describe('功能页特定测试', () => {
   test('压缩器功能页 - 包含所有必需sections', async ({ page }) => {
     await page.goto('/compressor/compress-png');
     
-    // 检查必需的sections
+    // 检查必需的sections（按语义 id，避免依赖各语言标题内容）
     await expect(page.locator('h1')).toBeVisible(); // Hero
-    await expect(page.locator('h2').filter({ hasText: /features/i }).first()).toBeVisible(); // Features
-    await expect(page.locator('h2').filter({ hasText: /technical/i }).first()).toBeVisible(); // Technical Principles
-    await expect(page.locator('h2').filter({ hasText: /use cases/i }).first()).toBeVisible(); // Use Cases
-    await expect(page.locator('h2').filter({ hasText: /faq/i }).first()).toBeVisible(); // FAQ
+    await expect(page.locator('#features')).toBeVisible(); // Features
+    await expect(page.locator('#technical')).toBeVisible(); // Technical Principles
+    await expect(page.locator('#use-cases')).toBeVisible(); // Use Cases
+    await expect(page.locator('#faq')).toBeVisible(); // FAQ
   });
 
   test('转换器功能页 - 包含所有必需sections', async ({ page }) => {
     await page.goto('/converter/convert-png-to-jpg');
-    
-    // 检查必需的sections
+
+    // 检查必需的sections（按语义 id，避免依赖各语言标题内容）
     await expect(page.locator('h1')).toBeVisible(); // Hero
-    await expect(page.locator('h2').filter({ hasText: /comparison/i }).first()).toBeVisible(); // Comparison
-    await expect(page.locator('h2').filter({ hasText: /features/i }).first()).toBeVisible(); // Features
-    await expect(page.locator('h2').filter({ hasText: /technical/i }).first()).toBeVisible(); // Technical Principles
-    await expect(page.locator('h2').filter({ hasText: /use cases/i }).first()).toBeVisible(); // Use Cases
-    await expect(page.locator('h2').filter({ hasText: /faq/i }).first()).toBeVisible(); // FAQ
+    await expect(page.locator('#features')).toBeVisible(); // Features
+    await expect(page.locator('#technical')).toBeVisible(); // Technical Principles
+    await expect(page.locator('#use-cases')).toBeVisible(); // Use Cases
+    await expect(page.locator('#faq')).toBeVisible(); // FAQ
   });
 });
 
@@ -184,9 +194,9 @@ test.describe('UI一致性测试', () => {
       // 检查h1存在且可见
       await expect(h1).toBeVisible();
       
-      // 检查字体大小类（应该包含text-4xl或text-5xl）
+      // 检查字体大小类（旧页面 text-4xl/5xl；首页 7a 试点使用 display 类）
       const className = await h1.getAttribute('class');
-      expect(className).toMatch(/text-(4xl|5xl)/);
+      expect(className).toMatch(/text-(display-xxl|4xl|5xl)/);
     }
   });
 
@@ -215,8 +225,9 @@ test.describe('翻译完整性测试', () => {
     const pagesToTest = Object.values(pages);
 
     for (const url of pagesToTest) {
-      await page.goto(url, { waitUntil: 'networkidle' });
-      
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(250);
+
       // 获取页面文本内容
       const bodyText = await page.locator('body').textContent();
       

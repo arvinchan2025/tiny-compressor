@@ -7,7 +7,7 @@ export function UseCasesSection({ translator }: { translator: ServerTranslator }
   const { t, getRecords } = translator;
   const items = getRecords('useCases.items');
   return (
-    <div className="section-default py-12">
+    <div id="use-cases" className="section-default py-12">
       <StandardContainer variant="content" size="lg" center>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">

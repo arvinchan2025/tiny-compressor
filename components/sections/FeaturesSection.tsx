@@ -7,7 +7,7 @@ export function FeaturesSection({ translator }: { translator: ServerTranslator }
   const { t, getRecords } = translator;
   const features = getRecords('features.items');
   return (
-    <div className="section-default py-12">
+    <div id="features" className="section-default py-12">
       <StandardContainer variant="content" size="lg" center>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">

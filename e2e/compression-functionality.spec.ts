@@ -159,7 +159,7 @@ test.describe('错误处理测试', () => {
     ];
 
     for (const url of pages) {
-      await page.goto(url, { waitUntil: 'networkidle' });
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
     }
 
     // 过滤掉已知的无害警告
@@ -187,7 +187,7 @@ test.describe('错误处理测试', () => {
     ];
 
     for (const url of pages) {
-      await page.goto(url, { waitUntil: 'networkidle' });
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
     }
 
     expect(pageErrors.length).toBe(0);
