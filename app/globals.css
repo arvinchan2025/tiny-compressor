@@ -407,6 +407,13 @@
     letter-spacing: 0;
   }
 
+  .text-feature-title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
   .text-body-tabular {
     font-size: 0.875rem;
     font-weight: 500;

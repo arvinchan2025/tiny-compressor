@@ -5,15 +5,15 @@
  * - 延迟渲染，等待翻译加载完成
  * - 动画优化，减少渲染复杂度
  * - 按需加载，提升首屏性能
+ *
+ * 批次 7b：迁移到 DESIGN.md (Kraken) 的卡片、按钮与字号 token；
+ * 文案、链接与 Optimize 的不可用占位行为保持不变。
  */
 
-// 'use client';
-
 import React from 'react';
-import {motion} from 'framer-motion';
 import StandardContainer from '@/components/ui/StandardContainer';
-import {getLocalizedPath} from "@/lib/i18n";
-import {useTranslation} from "@/hooks/useTranslation";
+import { getLocalizedPath, type Locale } from '@/lib/i18n';
+import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
 interface Tool {
   id: string;
@@ -21,7 +21,6 @@ interface Tool {
   subtitle: string;
   description: string;
   icon: string;
-  gradient: string;
   /** Route for interactive cards. Absent => non-interactive placeholder. */
   href?: string;
   features: string[];
@@ -32,204 +31,208 @@ interface Tool {
 }
 
 interface ToolsSectionProps {
-  t: (key: string, options?: any) => string;
+  locale: Locale;
+  translator: ServerTranslator;
 }
 
-export default function ToolsSection({locale, translator}: any) {
-  const { t, getTranslation } = translator;
-  const tools = [
+export default function ToolsSection({ locale, translator }: ToolsSectionProps) {
+  const { t } = translator;
+
+  const featureList = (key: string, fallback: string[] = []): string[] => {
+    const value = translator.getTranslation(key);
+    const features = Array.isArray(value)
+      ? value.filter((item): item is string => typeof item === 'string')
+      : [];
+    return features.length > 0 ? features : fallback;
+  };
+
+  const tools: Tool[] = [
     {
       id: 'images',
       title: t('toolCategories.images.title'),
       subtitle: t('toolCategories.images.subtitle'),
       description: t('toolCategories.images.description'),
       icon: t('toolCategories.images.icon') || '🗜️',
-      gradient: 'from-blue-500 to-cyan-500',
       href: getLocalizedPath('/compressor', locale),
-      features: getTranslation('toolCategories.images.features'),
+      features: featureList('toolCategories.images.features'),
       stats: t('toolCategories.images.stats') || 'Up to 95% reduction',
-      popular: true
+      popular: true,
     },
     {
       id: 'conversion',
       title: t('toolCategories.conversion.title') || 'Format Conversion',
       subtitle: t('toolCategories.conversion.subtitle') || 'Transform file types',
-      description: t('toolCategories.conversion.description') || 'Convert between different image formats',
+      description:
+        t('toolCategories.conversion.description') ||
+        'Convert between different image formats',
       icon: t('toolCategories.conversion.icon') || '🔄',
-      gradient: 'from-purple-500 to-pink-500',
       href: getLocalizedPath('/converter', locale),
-      features: getTranslation('toolCategories.conversion.features'),
+      features: featureList('toolCategories.conversion.features'),
       stats: t('toolCategories.conversion.stats'),
-      popular: false
+      popular: false,
     },
     {
       id: 'pdf',
       title: t('toolCategories.pdf.title') || 'PDF Compression',
       subtitle: t('toolCategories.pdf.subtitle') || 'Reduce documents',
-      description: t('toolCategories.pdf.description') || 'Reduce PDF file sizes with advanced compression',
+      description:
+        t('toolCategories.pdf.description') ||
+        'Reduce PDF file sizes with advanced compression',
       icon: t('toolCategories.pdf.icon') || '📄',
-      gradient: 'from-emerald-500 to-teal-500',
       href: getLocalizedPath('/compressor/compress-pdf', locale),
-      features: getTranslation('toolCategories.pdf.features'),
+      features: featureList('toolCategories.pdf.features'),
       stats: t('toolCategories.pdf.stats'),
-      popular: false
+      popular: false,
     },
     {
       id: 'video',
       title: t('toolCategories.video.title') || 'Video Processing',
       subtitle: t('toolCategories.video.subtitle') || 'Optimize videos',
-      description: t('toolCategories.video.description') || 'Compress video files with FFmpeg technology',
+      description:
+        t('toolCategories.video.description') ||
+        'Compress video files with FFmpeg technology',
       icon: t('toolCategories.video.icon') || '🎬',
-      gradient: 'from-orange-500 to-red-500',
       href: getLocalizedPath('/compressor/compress-video', locale),
-      features: getTranslation('toolCategories.video.features'),
+      features: featureList('toolCategories.video.features'),
       stats: t('toolCategories.video.stats'),
-      popular: false
+      popular: false,
     },
     {
       id: 'resize',
       title: t('toolCategories.resize.title') || 'Image Resizer',
-      subtitle: t('toolCategories.resize.subtitle') || 'Resize to a max dimension',
-      description: t('toolCategories.resize.description') || 'Resize images to a maximum dimension while preserving aspect ratio. Free, fast, and browser-local.',
+      subtitle:
+        t('toolCategories.resize.subtitle') || 'Resize to a max dimension',
+      description:
+        t('toolCategories.resize.description') ||
+        'Resize images to a maximum dimension while preserving aspect ratio. Free, fast, and browser-local.',
       icon: t('toolCategories.resize.icon') || '📐',
-      gradient: 'from-cyan-500 to-blue-500',
       href: getLocalizedPath('/compressor/resize', locale),
-      features: getTranslation('toolCategories.resize.features') || ['Longest-edge resize','Aspect ratio preserved','Browser-local'],
+      features: featureList('toolCategories.resize.features', [
+        'Longest-edge resize',
+        'Aspect ratio preserved',
+        'Browser-local',
+      ]),
       stats: t('toolCategories.resize.stats') || 'Preserve aspect ratio',
-      popular: false
+      popular: false,
     },
     {
       id: 'optimize',
       title: t('toolCategories.optimize.title') || 'Optimize',
       subtitle: t('toolCategories.optimize.subtitle') || 'Coming later',
-      description: t('toolCategories.optimize.description') || 'Optimize is not available yet. It will be added in a future update.',
+      description:
+        t('toolCategories.optimize.description') ||
+        'Optimize is not available yet. It will be added in a future update.',
       icon: t('toolCategories.optimize.icon') || '✨',
-      gradient: 'from-slate-500 to-slate-700',
       // Intentionally NO href: Optimize is an unavailable, non-interactive
       // placeholder (D-PLAN-1 / decision D24). It must not link or route
       // anywhere, must not imply a defined behavior or launch date, and must
       // create no Registry entry.
-      features: getTranslation('toolCategories.optimize.features'),
+      features: featureList('toolCategories.optimize.features'),
       stats: t('toolCategories.optimize.stats') || 'Unavailable',
       popular: false,
-      buttonText: t('toolCategories.optimize.buttonText') || 'Unavailable'
-    }
+      buttonText: t('toolCategories.optimize.buttonText') || 'Unavailable',
+    },
   ];
 
   return (
-    <section className="py-24 bg-white dark:bg-slate-900">
+    <section className="bg-canvas py-20 dark:bg-gray-950 md:py-24">
       <StandardContainer variant="content" size="xl" center>
-        <div
-          // initial={{ opacity: 0, y: 20 }}
-          // whileInView={{ opacity: 1, y: 0 }}
-          // transition={{ duration: 0.6 }}
-          // viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">
+        <div className="mb-12 text-center md:mb-16">
+          <h2 className="text-display-xl mb-4 text-ink dark:text-white">
             {t('sections.chooseTool.title')}
           </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
+          <p className="text-body-lg mx-auto max-w-3xl text-ink-secondary dark:text-gray-300">
             {t('sections.chooseTool.subtitle')}
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {tools.map((tool, index) => (
+        <div className="grid gap-6 md:grid-cols-2">
+          {tools.map((tool) => (
             <div
               key={tool.id}
-              // initial={{opacity: 0, y: 30}}
-              // whileInView={{opacity: 1, y: 0}}
-              // transition={{duration: 0.6, delay: index * 0.1}}
-              // viewport={{once: true}}
-              className="group"
+              data-testid={`tool-card-${tool.id}`}
+              className="card-surface flex flex-col p-6 transition-shadow duration-300 hover:shadow-card-hover md:p-8"
             >
-              <div
-                className="relative bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-slate-200 dark:border-slate-700 overflow-hidden">
-                {/* Popular Badge */}
-                {tool.popular && (
-                  <div
-                    className="absolute top-6 right-6 bg-gradient-to-r from-yellow-400 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+              {tool.popular ? (
+                <div className="mb-4">
+                  <span className="inline-flex rounded-lg bg-brand-soft/15 px-2.5 py-1 text-xs font-semibold text-brand dark:bg-brand/20 dark:text-brand-soft">
                     {t('labels.mostPopular')}
+                  </span>
+                </div>
+              ) : null}
+
+              <div className="mb-5 flex items-center gap-4">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-surface border border-hairline bg-canvas-soft text-2xl dark:border-gray-700 dark:bg-gray-800">
+                  {tool.icon}
+                </div>
+                <div>
+                  <h3 className="text-feature-title mb-1 text-ink dark:text-white">
+                    {tool.title}
+                  </h3>
+                  <p className="text-sm font-medium text-ink-mute2 dark:text-gray-400">
+                    {tool.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-body-md mb-5 text-ink-secondary dark:text-gray-300">
+                {tool.description}
+              </p>
+
+              <div className="mb-5 flex flex-wrap gap-2">
+                {tool.features.map((feature, featureIndex) => (
+                  <span
+                    key={featureIndex}
+                    className="rounded-lg bg-ink-mute2/10 px-2.5 py-1 text-xs font-medium text-ink-secondary dark:bg-gray-800 dark:text-gray-300"
+                  >
+                    {feature}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mb-6">
+                <div className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-mute2 dark:text-gray-400">
+                  Performance
+                </div>
+                <div className="text-base font-semibold text-ink dark:text-white">
+                  {tool.stats}
+                </div>
+              </div>
+
+              <div className="mt-auto">
+                {tool.href ? (
+                  <a
+                    href={tool.href}
+                    className="group/btn btn-brand-outline gap-2"
+                  >
+                    <span>Get Started</span>
+                    <svg
+                      aria-hidden="true"
+                      focusable="false"
+                      className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 7l5 5m0 0l-5 5m5-5H6"
+                      />
+                    </svg>
+                  </a>
+                ) : (
+                  /* Non-interactive placeholder CTA (Optimize): NOT an
+                      <a href>, does not route anywhere, does not imply a
+                      defined behavior or launch date. */
+                  <div
+                    aria-disabled="true"
+                    className="inline-flex cursor-not-allowed select-none items-center justify-center rounded-surface border border-hairline bg-canvas-soft px-4 py-[13px] text-base font-medium text-ink-mute dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400"
+                  >
+                    {tool.buttonText || 'Unavailable'}
                   </div>
                 )}
-
-                {/* Background Gradient */}
-                <div
-                  className={`absolute inset-0 bg-gradient-to-br ${tool.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}/>
-
-                {/* Header */}
-                <div className="relative z-10">
-                  <div className="flex items-center mb-6">
-                    <div
-                      className={`w-16 h-16 bg-gradient-to-br ${tool.gradient} rounded-2xl flex items-center justify-center text-2xl mr-4 group-hover:scale-110 transition-transform duration-300`}>
-                      {tool.icon}
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">
-                        {tool.title}
-                      </h3>
-                      <p className="text-slate-600 dark:text-slate-400 font-medium">
-                        {tool.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-                    {tool.description}
-                  </p>
-
-                  {/* Features */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {tool.features.map((feature: string, featureIndex: number) => (
-                      <span
-                        key={featureIndex}
-                        className="px-3 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm rounded-lg"
-                      >
-                        {feature}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Stats */}
-                  <div className="mb-6">
-                    <div className="text-sm text-slate-500 dark:text-slate-400 mb-1">
-                      Performance
-                    </div>
-                    <div className="text-lg font-semibold text-slate-900 dark:text-white">
-                      {tool.stats}
-                    </div>
-                  </div>
-
-                  {/* CTA Button */}
-                  <div className="mt-6">
-                    {tool.href ? (
-                      <a
-                        href={tool.href}
-                        className="group/btn inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-                      >
-                        <span className="relative z-10">
-                          Get Started
-                        </span>
-                        <svg className="w-5 h-5 ml-2 group-hover/btn:translate-x-1 transition-transform duration-300"
-                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                                d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                        </svg>
-                      </a>
-                    ) : (
-                      /* Non-interactive placeholder CTA (Optimize): NOT an
-                          <a href>, does not route anywhere, does not imply a
-                          defined behavior or launch date. */
-                      <div
-                        aria-disabled="true"
-                        className="inline-flex items-center px-6 py-3 bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400 font-semibold rounded-xl cursor-not-allowed select-none"
-                      >
-                        {tool.buttonText || 'Unavailable'}
-                      </div>
-                    )}
-                  </div>
-                </div>
               </div>
             </div>
           ))}

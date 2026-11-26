@@ -1,62 +1,50 @@
 /**
  * CTASection - 行动号召区域组件
- * 
+ *
  * 性能优化版本：
  * - 延迟渲染，等待翻译加载完成
  * - 简化动画，减少渲染复杂度
  * - 按需加载，提升首屏性能
+ *
+ * 批次 7b：去掉旧蓝紫渐变，改为 Kraken 紫色实底 + 白色主按钮；
+ * 文案与两个目标链接保持不变。
  */
-
-// 'use client';
 
 import React from 'react';
 import StandardContainer from '@/components/ui/StandardContainer';
-import {getLocalizedPath} from "@/lib/i18n";
+import { getLocalizedPath, type Locale } from '@/lib/i18n';
+import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
 interface CTASectionProps {
-  locale: string;
-  t: (key: string, options?: any) => string;
-  getLocalizedUrl: (path: string) => string;
+  locale: Locale;
+  translator: ServerTranslator;
 }
 
-export default function CTASection({ locale, translator }: any) {
+export default function CTASection({ locale, translator }: CTASectionProps) {
   const { t } = translator;
+
   return (
-    <section className="py-24 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600">
+    <section className="bg-brand py-20 md:py-24">
       <StandardContainer variant="content" size="lg" center>
-        <div
-          // initial={{ opacity: 0, y: 20 }}
-          // whileInView={{ opacity: 1, y: 0 }}
-          // transition={{ duration: 0.6 }}
-          // viewport={{ once: true }}
-          className="text-center"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            {t('cta.title')}
-          </h2>
-          <p className="text-xl text-white/90 max-w-3xl mx-auto mb-12">
+        <div className="text-center">
+          <h2 className="text-display-xl mb-4 text-white">{t('cta.title')}</h2>
+          <p className="text-body-lg mx-auto mb-10 max-w-3xl text-white/85">
             {t('cta.description')}
           </p>
-          
-          <div className="flex flex-wrap justify-center gap-6">
+
+          <div className="flex flex-wrap justify-center gap-4">
             <a
               href={getLocalizedPath('/compressor', locale)}
-              className="group relative px-8 py-4 bg-white text-blue-600 font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              className="inline-flex items-center justify-center rounded-surface bg-white px-6 py-[13px] text-base font-semibold text-ink shadow-card transition-colors duration-200 hover:bg-canvas-soft focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-brand"
             >
-              <span className="relative z-10">
-                {t('cta.buttons.startCompression')}
-              </span>
-              <div className="absolute inset-0 bg-gray-50 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {t('cta.buttons.startCompression')}
             </a>
-            
+
             <a
               href={getLocalizedPath('/converter', locale)}
-              className="group relative px-8 py-4 bg-white/10 backdrop-blur-sm text-white font-bold rounded-xl border-2 border-white/20 hover:border-white/40 transition-all duration-300 hover:-translate-y-1"
+              className="inline-flex items-center justify-center rounded-surface border border-white/40 px-6 py-[13px] text-base font-semibold text-white transition-colors duration-200 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-brand"
             >
-              <span className="relative z-10">
-                {t('cta.buttons.convertFormats')}
-              </span>
-              <div className="absolute inset-0 bg-white/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {t('cta.buttons.convertFormats')}
             </a>
           </div>
         </div>

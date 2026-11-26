@@ -17,16 +17,14 @@ import ToolsSection from '@/components/home/ToolsSection';
 const translator = {
   t: (key: string) => key,
   getTranslation: () => [],
+  getRecords: () => [],
 };
 
 describe('ToolsSection', () => {
   it('renders a Resize card linking to /compressor/resize', () => {
     render(<ToolsSection locale="en" translator={translator} />);
 
-    const resizeCard = screen
-      .getByText('toolCategories.resize.title')
-      .closest('.group') as HTMLElement;
-    expect(resizeCard).not.toBeNull();
+    const resizeCard = screen.getByTestId('tool-card-resize');
 
     const link = within(resizeCard).getByRole('link');
     expect(link).toHaveAttribute('href', '/compressor/resize');
@@ -35,10 +33,7 @@ describe('ToolsSection', () => {
   it('renders the Optimize placeholder as non-interactive (no anchor)', () => {
     render(<ToolsSection locale="en" translator={translator} />);
 
-    const optimizeCard = screen
-      .getByText('toolCategories.optimize.title')
-      .closest('.group') as HTMLElement;
-    expect(optimizeCard).not.toBeNull();
+    const optimizeCard = screen.getByTestId('tool-card-optimize');
 
     // The Optimize card must contain NO anchor/link at all.
     expect(within(optimizeCard).queryByRole('link')).not.toBeInTheDocument();

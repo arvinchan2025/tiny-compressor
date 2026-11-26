@@ -16,29 +16,19 @@ import ToolsSection from './ToolsSection';
 import BenefitsSection from './BenefitsSection';
 import FAQSection from './FAQSection';
 import CTASection from './CTASection';
-import {createTranslator} from "@/lib/i18n/ssr-optimization";
+import {
+  createTranslator,
+  type Dictionary,
+} from '@/lib/i18n/ssr-optimization';
 import type { Locale } from '@/lib/i18n';
 
 interface ModernHomePageProps {
-  translations: any;
+  translations: Dictionary;
   locale: Locale;
 }
 
 export default function ModernHomePage({translations, locale}: ModernHomePageProps) {
-  // const { t, isLoading: translationLoading } = useTranslation('home', locale as any);
-  const translator = createTranslator(translations)
-
-  // Helper function to generate correct URLs based on locale
-  const getLocalizedUrl = (path: string) => {
-    return locale === 'en' ? path : `/${locale}${path}`;
-  };
-
-  // Tool categories with modern design - based on actual project capabilities
-  // Key benefits - based on actual project capabilities
-  const benefits = translator.getTranslation('benefits');
-
-  // FAQ items
-  const faqs = translator.getTranslation('faq.items');
+  const translator = createTranslator(translations);
 
   return (
     <div className="min-h-screen bg-canvas text-ink dark:bg-gray-950 dark:text-gray-100">
@@ -60,16 +50,10 @@ export default function ModernHomePage({translations, locale}: ModernHomePagePro
 
 
         {/* Benefits Section - 延迟渲染直到翻译加载完成 */}
-        <BenefitsSection
-          benefits={benefits}
-          translator={translator}
-        />
+        <BenefitsSection translator={translator} />
 
         {/* FAQ Section - 延迟渲染直到翻译加载完成 */}
-        <FAQSection
-          faqs={faqs}
-          translator={translator}
-        />
+        <FAQSection translator={translator} />
 
         {/* CTA Section - 延迟渲染直到翻译加载完成 */}
         <CTASection
