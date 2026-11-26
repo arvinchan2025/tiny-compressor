@@ -18,25 +18,21 @@ import {
 import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
 import { SITE_URL } from '@/lib/seo/seo-url';
 
-// const inter = Inter({
-//   subsets: ['latin'],
-//   display: 'swap',
-//   preload: true,
-//   variable: '--font-inter',
-//   weight: ['400', '500', '600', '700'],
-//   fallback: [
-//     'system-ui',
-//     '-apple-system',
-//     'BlinkMacSystemFont',
-//     'Segoe UI',
-//     'Roboto',
-//     'sans-serif',
-//   ],
-//   adjustFontFallback: true,
-// });
-const inter = {
-  className: 'font-sans',
-};
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  preload: true,
+  variable: '--font-inter',
+  fallback: [
+    'system-ui',
+    '-apple-system',
+    'BlinkMacSystemFont',
+    'Segoe UI',
+    'Roboto',
+    'sans-serif',
+  ],
+  adjustFontFallback: true,
+});
 
 const languageInfo = {
   en: {
@@ -194,6 +190,7 @@ export default function LocaleLayout({
     <html
       lang={locale}
       dir={langInfo.direction}
+      className={inter.variable}
       suppressHydrationWarning
     >
       <head>

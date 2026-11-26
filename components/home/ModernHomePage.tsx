@@ -17,10 +17,11 @@ import BenefitsSection from './BenefitsSection';
 import FAQSection from './FAQSection';
 import CTASection from './CTASection';
 import {createTranslator} from "@/lib/i18n/ssr-optimization";
+import type { Locale } from '@/lib/i18n';
 
 interface ModernHomePageProps {
   translations: any;
-  locale: string;
+  locale: Locale;
 }
 
 export default function ModernHomePage({translations, locale}: ModernHomePageProps) {
@@ -40,8 +41,7 @@ export default function ModernHomePage({translations, locale}: ModernHomePagePro
   const faqs = translator.getTranslation('faq.items');
 
   return (
-    <div
-        className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 dark:from-slate-900 dark:via-slate-800 dark:to-blue-900/10">
+    <div className="min-h-screen bg-canvas text-ink dark:bg-gray-950 dark:text-gray-100">
 
         {/* Hero Section - 关键内容优先渲染，不等待翻译 */}
         <HeroSection

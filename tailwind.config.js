@@ -9,6 +9,31 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // DESIGN.md (Stripi-inspired) tokens. Kept separate from the legacy
+        // `primary` blue palette so the migration can be page-by-page.
+        brand: {
+          DEFAULT: '#533afd',
+          deep: '#4434d4',
+          press: '#2e2b8c',
+          soft: '#665efd',
+          subdued: '#b9b9f9',
+          dark: '#1c1e54',
+        },
+        ink: {
+          DEFAULT: '#0d253d',
+          secondary: '#273951',
+          mute: '#64748d',
+          mute2: '#61718a',
+        },
+        canvas: {
+          DEFAULT: '#ffffff',
+          soft: '#f6f9fc',
+          cream: '#f5e9d4',
+        },
+        hairline: {
+          DEFAULT: '#e3e8ee',
+          input: '#a8c3de',
+        },
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',
@@ -100,7 +125,16 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        pill: '9999px',
+        surface: '12px',
+      },
+      boxShadow: {
+        card: '0 1px 3px rgba(0, 55, 112, 0.08)',
+        'card-hover':
+          '0 8px 24px rgba(0, 55, 112, 0.08), 0 2px 6px rgba(0, 55, 112, 0.04)',
       },
       animation: {
         // 淡入动画

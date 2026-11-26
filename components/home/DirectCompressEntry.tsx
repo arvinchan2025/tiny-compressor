@@ -117,10 +117,10 @@ export default function DirectCompressEntry({
   return (
     <div className="mx-auto mb-16 max-w-3xl">
       <div className="mb-6 text-center">
-        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">
+        <h2 className="text-display-lg mb-2 text-ink dark:text-white">
           {text.title}
         </h2>
-        <p className="text-slate-600 dark:text-slate-300">{text.subtitle}</p>
+        <p className="text-body-md text-ink-mute dark:text-gray-400">{text.subtitle}</p>
       </div>
 
       {mounted ? (
@@ -138,10 +138,10 @@ export default function DirectCompressEntry({
           onDrop={handleDrop}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
-          className={`cursor-pointer rounded-3xl border-2 border-dashed p-8 text-center transition-colors duration-300 ${
+          className={`cursor-pointer rounded-surface border border-dashed p-8 text-center transition-colors duration-300 ${
             isDragging
-              ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-              : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800'
+              ? 'border-brand bg-brand/5 dark:bg-brand/10'
+              : 'border-hairline-input bg-canvas/80 hover:border-brand/60 dark:bg-gray-900/60'
           }`}
         >
           <input
@@ -153,13 +153,13 @@ export default function DirectCompressEntry({
             onChange={handleInputChange}
           />
           <div className="mb-3 text-4xl">🖼️</div>
-          <p className="text-lg font-semibold text-slate-900 dark:text-white mb-1">
+          <p className="mb-1 text-lg font-normal text-ink dark:text-white">
             {text.dropzoneTitle}
           </p>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
+          <p className="text-body-md mb-4 text-ink-mute dark:text-gray-400">
             {text.dropzoneSubtitle}
           </p>
-          <span className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg">
+          <span className="btn-pill-primary">
             {isBridging ? text.emptyStateTitle : text.browse}
           </span>
         </div>
@@ -167,24 +167,24 @@ export default function DirectCompressEntry({
         /* No-JS / SSR fallback: static link to the compress page. */
         <a
           href={href}
-          className="block rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 p-8 text-center transition-colors duration-300 hover:border-blue-500"
+          className="block rounded-surface border border-dashed border-hairline-input bg-canvas/80 p-8 text-center transition-colors duration-300 hover:border-brand/60 dark:bg-gray-900/60"
         >
           <div className="mb-3 text-4xl">🖼️</div>
-          <p className="text-lg font-semibold text-slate-900 dark:text-white mb-1">
+          <p className="mb-1 text-lg font-normal text-ink dark:text-white">
             {text.dropzoneTitle}
           </p>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
+          <p className="text-body-md mb-4 text-ink-mute dark:text-gray-400">
             {text.dropzoneSubtitle}
           </p>
-          <span className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg">
+          <span className="btn-pill-primary">
             {text.browse}
           </span>
         </a>
       )}
 
       {/* Free / local reassurance */}
-      <div className="mt-6 flex items-center justify-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-        <span className="font-semibold text-slate-700 dark:text-slate-200">
+      <div className="mt-6 flex items-center justify-center gap-2 text-sm text-ink-mute dark:text-gray-400">
+        <span className="font-normal text-ink dark:text-gray-200">
           {text.freeLocalTitle}
         </span>
         <span>·</span>
