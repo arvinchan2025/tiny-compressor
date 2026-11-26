@@ -1,6 +1,5 @@
 import React from 'react';
 import {Locale} from '@/lib/i18n';
-import StandardHeader from '@/components/ui/StandardHeader';
 import {Header, Footer} from "@/components";
 
 interface StandardPageLayoutProps {

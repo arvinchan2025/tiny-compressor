@@ -26,13 +26,15 @@ test.describe('Homepage', () => {
     const languageSwitcher = page.getByRole('button', { name: /language/i });
     await languageSwitcher.click();
     
-    // Check if language options are visible
-    await expect(page.getByText('English')).toBeVisible();
-    await expect(page.getByText('中文')).toBeVisible();
-    await expect(page.getByText('Español')).toBeVisible();
-    await expect(page.getByText('Deutsch')).toBeVisible();
-    await expect(page.getByText('Français')).toBeVisible();
-    await expect(page.getByText('العربية')).toBeVisible();
+    // Scope assertions to the dropdown: the trigger also renders the current
+    // language name, so a page-wide text lookup would hit strict mode.
+    const languageMenu = page.getByRole('menu', { name: 'Language' });
+    await expect(languageMenu.getByText('English')).toBeVisible();
+    await expect(languageMenu.getByText('中文')).toBeVisible();
+    await expect(languageMenu.getByText('Español')).toBeVisible();
+    await expect(languageMenu.getByText('Deutsch')).toBeVisible();
+    await expect(languageMenu.getByText('Français')).toBeVisible();
+    await expect(languageMenu.getByText('العربية')).toBeVisible();
   });
 
   test('should display file upload area', async ({ page }) => {

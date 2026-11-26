@@ -97,13 +97,19 @@ export default function LanguageSwitcher({
   return (
     <div className="relative" ref={dropdownRef}>
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 space-x-2"
+        aria-label={`Language: ${currentLanguage.name}`}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        className="flex h-10 items-center gap-2 rounded-surface border border-hairline bg-canvas px-3 text-sm font-medium text-ink-secondary transition-colors hover:bg-canvas-soft hover:text-ink focus:outline-none focus:ring-2 focus:ring-brand/40 focus:ring-offset-2 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
       >
-        <span className="text-lg">{currentLanguage.flag}</span>
+        <span className="text-base leading-none">{currentLanguage.flag}</span>
         <span className="hidden sm:block">{currentLanguage.name}</span>
         <svg
-          className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+          focusable="false"
+          className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -113,25 +119,31 @@ export default function LanguageSwitcher({
       </button>
 
       {isOpen && (
-        <div
-          className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
-          <div className="py-1">
+        <div className="absolute right-0 z-50 mt-2 max-h-80 w-56 overflow-y-auto rounded-surface border border-hairline bg-canvas py-1 shadow-card-hover dark:border-gray-700 dark:bg-gray-850">
+          <div role="menu" aria-label="Language">
             {languages.map((language) => (
               <button
                 key={language.code}
+                type="button"
+                role="menuitem"
+                aria-current={language.code === currentLocale ? 'true' : undefined}
                 onClick={() => {
                   onLanguageChange(language.code);
                   setIsOpen(false);
                 }}
-                className={`w-full flex items-center px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors duration-150 space-x-3 ${
-                  language.code === currentLocale ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400' : ''
+                className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm transition-colors ${
+                  language.code === currentLocale
+                    ? 'bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-soft'
+                    : 'text-ink-secondary hover:bg-canvas-soft hover:text-ink dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white'
                 }`}
               >
                 <span className="text-lg">{language.flag}</span>
                 <span className="flex-1 text-left">{language.name}</span>
                 {language.code === currentLocale && (
                   <svg
-                    className="w-4 h-4 text-blue-600 dark:text-blue-400"
+                    aria-hidden="true"
+                    focusable="false"
+                    className="h-4 w-4 text-brand dark:text-brand-soft"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

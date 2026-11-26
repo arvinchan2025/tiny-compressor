@@ -1,27 +1,27 @@
 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- 主渐变 - 使用Tailwind primary色彩系统 -->
+    <!-- 主渐变 - DESIGN.md (Kraken) 品牌紫 -->
     <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
-      <stop offset="50%" style="stop-color:#0284c7;stop-opacity:0.95" />
-      <stop offset="100%" style="stop-color:#0369a1;stop-opacity:0.9" />
+      <stop offset="0%" style="stop-color:#855bfb;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#7132f5;stop-opacity:0.95" />
+      <stop offset="100%" style="stop-color:#5741d8;stop-opacity:0.9" />
     </linearGradient>
-    
-    <!-- 箭头渐变 - 更亮的蓝色调 -->
+
+    <!-- 箭头渐变 - 更亮的品牌紫 -->
     <linearGradient id="arrowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:1" />
+      <stop offset="0%" style="stop-color:#855bfb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7132f5;stop-opacity:1" />
     </linearGradient>
-    
+
     <!-- 背景光晕效果 -->
     <radialGradient id="glowGradient" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:0.1" />
-      <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:0" />
+      <stop offset="0%" style="stop-color:#7132f5;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#7132f5;stop-opacity:0" />
     </radialGradient>
-    
+
     <!-- 阴影效果 -->
     <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0ea5e9" flood-opacity="0.3"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#7132f5" flood-opacity="0.3"/>
     </filter>
   </defs>
   
