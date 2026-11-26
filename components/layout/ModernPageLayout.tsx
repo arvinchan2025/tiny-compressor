@@ -18,7 +18,6 @@ import {
   TechnicalSection,
   UseCasesSection
 } from "components/sections";
-import {CompressorOperationSection} from "@/components/operations"
 import {
   createTranslator,
   getTranslationArray,
@@ -83,7 +82,7 @@ export default async function ModernPageLayout(props: any) {
   const translations = await loadServerTranslations(i18nPath, locale)
   const operationTranslations = await loadServerTranslations('common/operation', locale)
   const translator = createTranslator(translations)
-  const Operation = operation ?? CompressorOperationSection
+  const Operation = operation
   // 关键内容优先渲染 - 不等待翻译加载
   // 翻译加载状态只影响非关键内容
 
@@ -144,12 +143,14 @@ export default async function ModernPageLayout(props: any) {
           <HeroSection translator={translator} experimentBadge={experimentBadge}/>
 
           {/* Compression Operation Section */}
-          <Operation
-            translations={translations}
-            operationTranslations={operationTranslations}
-            {...props}
-            {...operationProps}
-          />
+          {Operation ? (
+            <Operation
+              translations={translations}
+              operationTranslations={operationTranslations}
+              {...props}
+              {...operationProps}
+            />
+          ) : null}
 
           {/* Features Section - 延迟渲染直到翻译加载完成 */}
           <FeaturesSection translator={translator}/>

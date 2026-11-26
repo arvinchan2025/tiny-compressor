@@ -10,7 +10,6 @@
 
 import React from 'react';
 import {CompressionOptions, CompressionResult, ImageFile} from '@/lib/image-processing/types';
-import {CompressorOperationSection} from "components/operations";
 import ModernPageLayout, {getPageStaticProps} from "@/components/layout/ModernPageLayout";
 
 // 懒加载压缩管理器组件 - LCP优化版本
@@ -71,7 +70,6 @@ export default async function ModernCompressorLayout(props: any) {
   return (
     <ModernPageLayout
       category={category}
-      operation={CompressorOperationSection}
       i18nPath={i18nPath}
       pathname={`/compressor/compress-${props.format}`}
       {...props}
