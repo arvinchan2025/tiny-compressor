@@ -67,17 +67,23 @@ export async function compressVideo(
   
   // 4. Listen to progress
   let lastProgress = 0;
-  ffmpeg.on('progress', ({ progress, time }) => {
+  const handleProgress = ({
+    progress,
+    time,
+  }: {
+    progress: number;
+    time: number;
+  }) => {
     const currentProgress = Math.round(progress * 100);
     if (currentProgress > lastProgress) {
       lastProgress = currentProgress;
-      
+
       const duration = videoFile.metadata?.duration || 0;
       const currentTime = time / 1000000; // microseconds to seconds
       const elapsedTime = Date.now() - startTime;
       const estimatedTotal = currentProgress > 0 ? (elapsedTime / currentProgress) * 100 : 0;
       const estimatedTimeRemaining = Math.max(0, estimatedTotal - elapsedTime);
-      
+
       onProgress?.({
         stage: 'processing',
         progress: currentProgress,
@@ -86,14 +92,18 @@ export async function compressVideo(
         estimatedTimeRemaining,
       });
     }
-  });
-  
+  };
+  ffmpeg.on('progress', handleProgress);
+
   // 5. Execute compression
   try {
     await ffmpeg.exec(ffmpegArgs);
   } catch (error) {
     console.error('FFmpeg execution failed:', error);
     throw new Error('Video compression failed. Please try a different quality setting.');
+  } finally {
+    // Avoid accumulating one listener per compression run.
+    ffmpeg.off('progress', handleProgress);
   }
   
   // 6. Read output

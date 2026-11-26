@@ -4,12 +4,15 @@
  */
 
 import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { toBlobURL } from '@ffmpeg/util';
 import type { FFmpegLoadProgress } from './types';
 
 let ffmpegInstance: FFmpeg | null = null;
 let isLoading = false;
 let loadPromise: Promise<FFmpeg> | null = null;
+
+function getErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
 
 /**
  * Load FFmpeg.wasm with progress tracking
@@ -80,19 +83,24 @@ export async function loadFFmpeg(
         
         onProgress?.({ loaded: 90, total: 100, percentage: 90 });
         console.log('✅ FFmpeg.load() completed');
-      } catch (loadError: any) {
+      } catch (loadError: unknown) {
+        const message = getErrorMessage(loadError);
         console.error('❌ FFmpeg.load() failed:', loadError);
-        console.error('Error details:', loadError.message, loadError.stack);
-        
+        console.error(
+          'Error details:',
+          message,
+          loadError instanceof Error ? loadError.stack : undefined
+        );
+
         // 提供更详细的错误信息，特别针对代理环境
-        if (loadError.message.includes('timeout')) {
+        if (message.includes('timeout')) {
           throw new Error('FFmpeg 加载超时。如果您使用代理，请检查代理设置或尝试关闭代理后重试。');
-        } else if (loadError.message.includes('CORS') || loadError.message.includes('fetch') || loadError.message.includes('Failed to fetch')) {
+        } else if (message.includes('CORS') || message.includes('fetch') || message.includes('Failed to fetch')) {
           throw new Error('FFmpeg 文件下载失败。代理环境可能需要特殊配置，请尝试：1) 关闭代理 2) 配置代理白名单 3) 使用其他网络环境');
-        } else if (loadError.message.includes('network') || loadError.message.includes('ERR_NETWORK')) {
+        } else if (message.includes('network') || message.includes('ERR_NETWORK')) {
           throw new Error('网络连接失败。请检查代理设置或网络连接，然后重试。');
         } else {
-          throw new Error(`FFmpeg 初始化失败: ${loadError.message}。如果您使用代理，请尝试关闭代理后重试。`);
+          throw new Error(`FFmpeg 初始化失败: ${message}。如果您使用代理，请尝试关闭代理后重试。`);
         }
       }
       
@@ -105,6 +113,11 @@ export async function loadFFmpeg(
       return ffmpeg;
     } catch (error) {
       console.error('❌ Failed to load FFmpeg:', error);
+      // Preserve the detailed error from the inner catch instead of masking it
+      // with a generic message.
+      if (error instanceof Error) {
+        throw error;
+      }
       throw new Error('Failed to load FFmpeg. Please refresh and try again.');
     } finally {
       isLoading = false;
