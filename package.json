@@ -37,7 +37,6 @@
     "test:e2e:convert:real": "playwright test e2e/image-conversion-real.spec.ts",
     "test:e2e:functional": "playwright test e2e/image-compression-real.spec.ts e2e/image-conversion-real.spec.ts",
     "test:e2e:report": "playwright show-report",
-    "test:images:create": "node scripts/create-better-test-images.js",
     "test:all": "npm run test && npm run test:e2e",
     "deploy:local": "chmod +x scripts/deploy.sh && ./scripts/deploy.sh local",
     "deploy:docker": "chmod +x scripts/deploy.sh && ./scripts/deploy.sh docker",
@@ -55,7 +54,6 @@
     "fix:encoding": "powershell -ExecutionPolicy Bypass -File scripts/check-encoding.ps1 -AutoFix",
     "precommit": "npm run generate:llms && npm run lint && npm run type-check && npm run validate:seo && npm run test",
     "i18n:generate": "npm run generate:translations",
-    "i18n:watch": "npm run watch:translations",
     "i18n:clean": "rm -rf lib/i18n/generated"
   },
   "dependencies": {

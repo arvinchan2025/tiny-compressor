@@ -47,15 +47,6 @@ const nextConfig = {
       maxInactiveAge: 25 * 1000,
       pagesBufferLength: 2,
     },
-    // 禁用构建缓存
-    generateBuildId: async () => {
-      return `build-${Date.now()}`
-    },
-    // 禁用页面缓存
-    experimental: {
-      // 禁用静态优化
-      forceSwcTransforms: true,
-    },
   }),
 
         // Webpack配置 - 支持Worker和性能优化
@@ -92,8 +83,10 @@ const nextConfig = {
                 maxSize: 150000, // 移动端减小最大包大小
                 cacheGroups: {
                   // 关键翻译文件（移动端优先）
+                  // 实际目录：lib/i18n/translations/{locale}/common/*.json
+                  // 以及 lib/i18n/translations/{locale}/home.json
                   criticalTranslations: {
-                    test: /[\\/]lib[\\/]translations[\\/](common|home)[\\/]/,
+                    test: /[\\/]lib[\\/]i18n[\\/]translations[\\/][^\\/]+[\\/](?:common[\\/]|home\.json$)/,
                     name: 'critical-translations',
                     chunks: 'all',
                     priority: 25,
@@ -102,7 +95,7 @@ const nextConfig = {
                   },
                   // 其他翻译文件
                   translations: {
-                    test: /[\\/]lib[\\/]translations[\\/]/,
+                    test: /[\\/]lib[\\/]i18n[\\/]translations[\\/]/,
                     name: 'translations',
                     chunks: 'all',
                     priority: 20,
