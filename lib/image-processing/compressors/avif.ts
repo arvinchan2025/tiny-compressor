@@ -194,7 +194,9 @@ export const compressAvif = async (
       compressionRatio: Math.round(compressionRatio),
       processingTime: Date.now() - startTime,
       settings,
-      preview: URL.createObjectURL(blob),
+      ...(options.preview !== false
+        ? { preview: URL.createObjectURL(blob) }
+        : {}),
     };
 
     if (imageFile.metadata) {

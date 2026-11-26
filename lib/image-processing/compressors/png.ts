@@ -58,9 +58,10 @@ export async function compressPng(imageFile: ImageFile, options: CompressionOpti
     // 确保 finalFile 是 File 或 Blob
     const finalBlob = finalFile instanceof File ? finalFile : (finalFile instanceof Blob ? finalFile : new Blob([finalFile], { type: 'image/png' }));
     
-    // 创建预览
-    const preview = URL.createObjectURL(finalBlob);
-    
+    // 创建预览（workspace 路径通过 preview:false 跳过，避免创建无人回收的 URL）
+    const preview =
+      options.preview === false ? undefined : URL.createObjectURL(finalBlob);
+
     const result: CompressionResult = {
       id: `result_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
       originalFile: {
@@ -79,7 +80,7 @@ export async function compressPng(imageFile: ImageFile, options: CompressionOpti
       compressionRatio: Math.round(((originalSize - finalSize) / originalSize) * 100),
       processingTime: 0,
       settings: options,
-      preview
+      ...(preview !== undefined ? { preview } : {})
     };
 
     if (imageFile.metadata) {
@@ -170,13 +171,15 @@ export async function compressPngWithCanvas(imageFile: ImageFile, options: Compr
             { type: 'image/png' }
           );
           
-          // 创建预览
-          let preview: string;
-          try {
-            preview = URL.createObjectURL(blob);
-          } catch (error) {
-            reject(new Error(`Failed to create preview URL: ${error instanceof Error ? error.message : 'Unknown error'}`));
-            return;
+          // 创建预览（workspace 路径通过 preview:false 跳过）
+          let preview: string | undefined;
+          if (options.preview !== false) {
+            try {
+              preview = URL.createObjectURL(blob);
+            } catch (error) {
+              reject(new Error(`Failed to create preview URL: ${error instanceof Error ? error.message : 'Unknown error'}`));
+              return;
+            }
           }
           
           // 仅同格式压缩且 Canvas 重编码未变小时保留原文件
@@ -190,10 +193,14 @@ export async function compressPngWithCanvas(imageFile: ImageFile, options: Compr
             console.warn(`⚠️ Canvas re-encoding resulted in larger file (${blob.size} >= ${imageFile.size}). Using original file.`);
           }
 
-          // 如果使用原始文件，需要创建新的预览 URL
-          const finalPreview = keepOriginal
-            ? (imageFile.preview || URL.createObjectURL(imageFile.data))
-            : preview;
+          // 如果使用原始文件，需要创建新的预览 URL。
+          // preview:false 时完全不创建/返回预览。
+          const finalPreview =
+            options.preview === false
+              ? undefined
+              : keepOriginal
+                ? (imageFile.preview || URL.createObjectURL(imageFile.data))
+                : preview;
           
           const result: CompressionResult = {
             id: `result_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
@@ -213,7 +220,7 @@ export async function compressPngWithCanvas(imageFile: ImageFile, options: Compr
             compressionRatio: Math.round(((imageFile.size - finalSize) / imageFile.size) * 100),
             processingTime: 0,
             settings: options,
-            preview: finalPreview
+            ...(finalPreview !== undefined ? { preview: finalPreview } : {})
           };
 
           if (imageFile.metadata) {

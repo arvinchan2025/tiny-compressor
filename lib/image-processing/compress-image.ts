@@ -68,6 +68,22 @@ async function dispatch(
 }
 
 /**
+ * Revoke an intermediate result's preview URL.
+ *
+ * During target-size iteration only the final result is returned to the
+ * caller; previews created by superseded attempts would otherwise leak.
+ */
+function revokePreview(result: CompressionResult): void {
+  if (
+    result.preview !== undefined &&
+    typeof URL !== 'undefined' &&
+    typeof URL.revokeObjectURL === 'function'
+  ) {
+    URL.revokeObjectURL(result.preview);
+  }
+}
+
+/**
  * 根据目标格式分发到对应压缩器，并按需对 quality 驱动格式做“目标体积”迭代。
  */
 export async function compressImage(
@@ -114,6 +130,7 @@ export async function compressImage(
       ) {
         quality = nextTargetQuality(quality, result.compressedSize, targetSize);
         if (quality <= 0) break;
+        revokePreview(result);
         result = await dispatch(imageFile, { ...options, quality });
         attempt += 1;
       }

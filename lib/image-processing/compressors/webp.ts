@@ -33,7 +33,8 @@ export async function compressWebp(imageFile: ImageFile, options: CompressionOpt
     const imageCompression = await loadImageCompression();
     
     const compressedFile = await imageCompression(imageFile.data, compressionOptions);
-    const preview = URL.createObjectURL(compressedFile);
+    const preview =
+      options.preview === false ? undefined : URL.createObjectURL(compressedFile);
 
     // 仅同格式压缩且未变小时保留原文件；跨格式转换仍产出目标格式（对齐 bmp.ts 语义）
     const originalSize = imageFile.size;
@@ -63,7 +64,7 @@ export async function compressWebp(imageFile: ImageFile, options: CompressionOpt
       compressionRatio: Math.round(((originalSize - finalSize) / originalSize) * 100),
       processingTime: 0,
       settings: options,
-      preview
+      ...(preview !== undefined ? { preview } : {})
     };
 
     if (imageFile.metadata) {

@@ -68,8 +68,9 @@ export async function compressGif(imageFile: ImageFile, options: CompressionOpti
       }, 'image/gif', quality / 100);
     });
 
-    // 创建预览
-    const preview = URL.createObjectURL(blob);
+    // 创建预览（workspace 路径通过 preview:false 跳过）
+    const preview =
+      options.preview === false ? undefined : URL.createObjectURL(blob);
 
     const result: CompressionResult = {
       id: `result_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
@@ -89,7 +90,7 @@ export async function compressGif(imageFile: ImageFile, options: CompressionOpti
       compressionRatio: Math.round(((imageFile.size - blob.size) / imageFile.size) * 100),
       processingTime: 0,
       settings: options,
-      preview
+      ...(preview !== undefined ? { preview } : {})
     };
 
     if (imageFile.metadata) {

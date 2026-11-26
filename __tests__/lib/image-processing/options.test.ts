@@ -67,4 +67,11 @@ describe('normalizeCompressionOptions (format defaults)', () => {
   it('honors explicitly provided quality', () => {
     expect(normalizeCompressionOptions({ format: 'jpeg', quality: 50 }).quality).toBe(50);
   });
+
+  it('preserves an explicit preview flag and leaves it absent by default', () => {
+    expect(
+      normalizeCompressionOptions({ format: 'jpeg', preview: false }).preview
+    ).toBe(false);
+    expect(normalizeCompressionOptions({ format: 'jpeg' }).preview).toBeUndefined();
+  });
 });

@@ -127,6 +127,8 @@ describe('createCompressProcessFile', () => {
       format: 'png',
       quality: 85,
       keepMetadata: true,
+      // workspace must not create result preview object URLs
+      preview: false,
     });
   });
 
@@ -160,6 +162,7 @@ describe('createConvertProcessFile', () => {
     expect(target).toBe('jpg');
     expect(typeof options.quality).toBe('number');
     expect(options.keepMetadata).toBe(true);
+    expect(options.preview).toBe(false);
   });
 });
 

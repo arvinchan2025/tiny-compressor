@@ -263,7 +263,8 @@ function createResult(
   outputName: string,
   processingTime: number
 ): CompressionResult {
-  const preview = URL.createObjectURL(outputBlob);
+  const preview =
+    options.preview === false ? undefined : URL.createObjectURL(outputBlob);
 
   const result: CompressionResult = {
     id: `result_${Date.now()}_${Math.random()
@@ -297,7 +298,7 @@ function createResult(
 
     settings: options,
 
-    preview,
+    ...(preview !== undefined ? { preview } : {}),
   };
 
   if (imageFile.metadata) {

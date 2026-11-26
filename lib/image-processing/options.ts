@@ -149,6 +149,9 @@ export function normalizeCompressionOptions(
 
   const normalized: NormalizedCompressionOptions = {
     format,
+    // `preview` is not a per-format default: preserve an explicit false (used
+    // by the workspace batch path) and leave it absent for legacy callers.
+    ...(options.preview !== undefined ? { preview: options.preview } : {}),
     quality: pick('quality'),
     keepMetadata: pick('keepMetadata'),
     progressive: pick('progressive'),

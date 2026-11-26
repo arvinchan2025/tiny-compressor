@@ -87,6 +87,9 @@ export function createCompressProcessFile(format: string): ProcessFile {
       Pick<CompressionOptions, 'format'> = {
       format: format as CompressionOptions['format'],
       quality,
+      // The workspace never consumes result previews; skip creating the
+      // object URL so batch processing cannot leak one per file.
+      preview: false,
       ...(item.settings['keepMetadata'] !== undefined
         ? { keepMetadata: Boolean(item.settings['keepMetadata']) }
         : {}),
@@ -136,6 +139,8 @@ export function createConvertProcessFile(
 
     const r = await convertImage(libFile, sourceFormat, targetFormat, {
       quality: Number(item.settings['quality']) || 80,
+      // The workspace never consumes result previews.
+      preview: false,
       ...(item.settings['keepMetadata'] !== undefined
         ? { keepMetadata: Boolean(item.settings['keepMetadata']) }
         : {}),

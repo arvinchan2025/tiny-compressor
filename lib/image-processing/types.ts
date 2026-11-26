@@ -11,6 +11,11 @@ export interface CompressionOptions {
   maxDimension?: number;
   /** 目标文件体积（字节）。对 JPEG/WebP/AVIF 有效：结果超过该值时自动降低质量逼近目标。 */
   targetSize?: number;
+  /**
+   * 是否创建结果预览 object URL。
+   * 默认 true（保留旧 UI 行为）；workspace 批量路径传 false，避免创建后无人消费/回收。
+   */
+  preview?: boolean;
 
   
   // PNG 特定选项
