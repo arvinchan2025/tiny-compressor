@@ -32,15 +32,23 @@ export async function getPdfMetadata(file: File): Promise<PdfMetadata> {
     const pages = pdfDoc.getPages();
     const imageInfo = estimatePdfImages(pdfDoc, pages);
 
+    const title = pdfDoc.getTitle() || undefined;
+    const author = pdfDoc.getAuthor() || undefined;
+    const subject = pdfDoc.getSubject() || undefined;
+    const creator = pdfDoc.getCreator() || undefined;
+    const producer = pdfDoc.getProducer() || undefined;
+    const creationDate = pdfDoc.getCreationDate() || undefined;
+    const modificationDate = pdfDoc.getModificationDate() || undefined;
+
     return {
       pageCount: pdfDoc.getPageCount(),
-      title: pdfDoc.getTitle() || undefined,
-      author: pdfDoc.getAuthor() || undefined,
-      subject: pdfDoc.getSubject() || undefined,
-      creator: pdfDoc.getCreator() || undefined,
-      producer: pdfDoc.getProducer() || undefined,
-      creationDate: pdfDoc.getCreationDate() || undefined,
-      modificationDate: pdfDoc.getModificationDate() || undefined,
+      ...(title !== undefined ? { title } : {}),
+      ...(author !== undefined ? { author } : {}),
+      ...(subject !== undefined ? { subject } : {}),
+      ...(creator !== undefined ? { creator } : {}),
+      ...(producer !== undefined ? { producer } : {}),
+      ...(creationDate !== undefined ? { creationDate } : {}),
+      ...(modificationDate !== undefined ? { modificationDate } : {}),
       hasImages: imageInfo.hasImages,
       estimatedImageCount: imageInfo.count,
     };

@@ -110,6 +110,16 @@ const nextConfig = {
                     priority: 18,
                     maxSize: 60000,
                   },
+                  // PDF 库只应随 PDF 工具异步加载，避免被全局 vendor 分包
+                  pdfLib: {
+                    test: /[\\/]node_modules[\\/](pdf-lib|@pdf-lib)[\\/]/,
+                    name: 'pdf-lib',
+                    chunks: 'async',
+                    priority: 30,
+                    enforce: true,
+                    minSize: 0,
+                    maxSize: 200000,
+                  },
                   // 图片处理库（按需加载）
                   imageProcessing: {
                     test: /[\\/](browser-image-compression)[\\/]/,
