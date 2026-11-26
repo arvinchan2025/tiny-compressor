@@ -23,6 +23,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import StandardIcon from '@/components/ui/StandardIcon';
 import { bridgeFilesToCompressBatch } from './bridgeCompressFiles';
 
 /** Pre-resolved, serializable copy resolved server-side from home.json. */
@@ -152,7 +153,14 @@ export default function DirectCompressEntry({
             className="sr-only"
             onChange={handleInputChange}
           />
-          <div className="mb-3 text-4xl">🖼️</div>
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-surface bg-brand/5 text-brand dark:bg-brand/10 dark:text-brand-soft">
+            <StandardIcon
+              name="image"
+              size="xl"
+              variant="brand"
+              aria-hidden="true"
+            />
+          </div>
           <p className="mb-1 text-lg font-normal text-ink dark:text-white">
             {text.dropzoneTitle}
           </p>
@@ -169,7 +177,14 @@ export default function DirectCompressEntry({
           href={href}
           className="block rounded-surface border border-dashed border-hairline-input bg-canvas/80 p-8 text-center transition-colors duration-300 hover:border-brand/60 dark:border-gray-700 dark:bg-gray-900/60"
         >
-          <div className="mb-3 text-4xl">🖼️</div>
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-surface bg-brand/5 text-brand dark:bg-brand/10 dark:text-brand-soft">
+            <StandardIcon
+              name="image"
+              size="xl"
+              variant="brand"
+              aria-hidden="true"
+            />
+          </div>
           <p className="mb-1 text-lg font-normal text-ink dark:text-white">
             {text.dropzoneTitle}
           </p>

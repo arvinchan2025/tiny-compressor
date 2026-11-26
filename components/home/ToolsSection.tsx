@@ -12,6 +12,7 @@
 
 import React from 'react';
 import StandardContainer from '@/components/ui/StandardContainer';
+import StandardIcon from '@/components/ui/StandardIcon';
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
@@ -20,7 +21,9 @@ interface Tool {
   title: string;
   subtitle: string;
   description: string;
+  /** Legacy emoji, used only when the SVG icon name is unknown. */
   icon: string;
+  iconName: string;
   /** Route for interactive cards. Absent => non-interactive placeholder. */
   href?: string;
   features: string[];
@@ -53,6 +56,7 @@ export default function ToolsSection({ locale, translator }: ToolsSectionProps) 
       subtitle: t('toolCategories.images.subtitle'),
       description: t('toolCategories.images.description'),
       icon: t('toolCategories.images.icon') || '🗜️',
+      iconName: 'image',
       href: getLocalizedPath('/compressor', locale),
       features: featureList('toolCategories.images.features'),
       stats: t('toolCategories.images.stats') || 'Up to 95% reduction',
@@ -66,6 +70,7 @@ export default function ToolsSection({ locale, translator }: ToolsSectionProps) 
         t('toolCategories.conversion.description') ||
         'Convert between different image formats',
       icon: t('toolCategories.conversion.icon') || '🔄',
+      iconName: 'convert',
       href: getLocalizedPath('/converter', locale),
       features: featureList('toolCategories.conversion.features'),
       stats: t('toolCategories.conversion.stats'),
@@ -79,6 +84,7 @@ export default function ToolsSection({ locale, translator }: ToolsSectionProps) 
         t('toolCategories.pdf.description') ||
         'Reduce PDF file sizes with advanced compression',
       icon: t('toolCategories.pdf.icon') || '📄',
+      iconName: 'file',
       href: getLocalizedPath('/compressor/compress-pdf', locale),
       features: featureList('toolCategories.pdf.features'),
       stats: t('toolCategories.pdf.stats'),
@@ -92,6 +98,7 @@ export default function ToolsSection({ locale, translator }: ToolsSectionProps) 
         t('toolCategories.video.description') ||
         'Compress video files with FFmpeg technology',
       icon: t('toolCategories.video.icon') || '🎬',
+      iconName: 'video',
       href: getLocalizedPath('/compressor/compress-video', locale),
       features: featureList('toolCategories.video.features'),
       stats: t('toolCategories.video.stats'),
@@ -106,6 +113,7 @@ export default function ToolsSection({ locale, translator }: ToolsSectionProps) 
         t('toolCategories.resize.description') ||
         'Resize images to a maximum dimension while preserving aspect ratio. Free, fast, and browser-local.',
       icon: t('toolCategories.resize.icon') || '📐',
+      iconName: 'resize',
       href: getLocalizedPath('/compressor/resize', locale),
       features: featureList('toolCategories.resize.features', [
         'Longest-edge resize',
@@ -123,6 +131,7 @@ export default function ToolsSection({ locale, translator }: ToolsSectionProps) 
         t('toolCategories.optimize.description') ||
         'Optimize is not available yet. It will be added in a future update.',
       icon: t('toolCategories.optimize.icon') || '✨',
+      iconName: 'sparkles',
       // Intentionally NO href: Optimize is an unavailable, non-interactive
       // placeholder (D-PLAN-1 / decision D24). It must not link or route
       // anywhere, must not imply a defined behavior or launch date, and must
@@ -163,7 +172,13 @@ export default function ToolsSection({ locale, translator }: ToolsSectionProps) 
 
               <div className="mb-5 flex items-center gap-4">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-surface border border-hairline bg-canvas-soft text-2xl dark:border-gray-700 dark:bg-gray-800">
-                  {tool.icon}
+                  <StandardIcon
+                    name={tool.iconName}
+                    size="xl"
+                    variant="brand"
+                    aria-hidden="true"
+                    fallback={tool.icon}
+                  />
                 </div>
                 <div>
                   <h3 className="text-feature-title mb-1 text-ink dark:text-white">

@@ -5,7 +5,9 @@ import { forwardRef } from 'react';
 interface StandardIconProps extends React.SVGAttributes<SVGElement> {
   name: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  variant?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error';
+  variant?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'brand';
+  /** Rendered when the icon name is not in the map (e.g. legacy emoji). */
+  fallback?: React.ReactNode;
 }
 
 const iconMap = {
@@ -199,6 +201,37 @@ const iconMap = {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
     </svg>
   ),
+
+  // 视频相关图标
+  video: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" strokeWidth={2} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m10 9 5 3-5 3V9Z" />
+    </svg>
+  ),
+
+  // 尺寸调整相关图标
+  resize: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" />
+    </svg>
+  ),
+
+  // 智能优化相关图标
+  sparkles: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" />
+    </svg>
+  ),
+
+  // 免费/赠送相关图标
+  gift: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <rect x="3" y="8" width="18" height="13" rx="2" strokeWidth={2} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+    </svg>
+  ),
 } as const;
 
 const StandardIcon = forwardRef<SVGSVGElement, StandardIconProps>(
@@ -207,6 +240,7 @@ const StandardIcon = forwardRef<SVGSVGElement, StandardIconProps>(
     size = 'md',
     variant = 'default',
     className = '',
+    fallback,
     ...props
   }, ref) => {
     // 尺寸样式
@@ -226,6 +260,7 @@ const StandardIcon = forwardRef<SVGSVGElement, StandardIconProps>(
       success: 'text-green-600',
       warning: 'text-yellow-600',
       error: 'text-red-600',
+      brand: 'text-brand',
     };
 
     const iconClasses = `
@@ -238,7 +273,7 @@ const StandardIcon = forwardRef<SVGSVGElement, StandardIconProps>(
 
     if (!IconComponent) {
       console.warn(`Icon "${name}" not found in iconMap`);
-      return null;
+      return fallback ? <>{fallback}</> : null;
     }
 
     return (

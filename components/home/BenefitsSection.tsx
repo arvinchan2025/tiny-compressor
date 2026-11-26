@@ -12,11 +12,14 @@
 
 import React from 'react';
 import StandardContainer from '@/components/ui/StandardContainer';
+import StandardIcon from '@/components/ui/StandardIcon';
 import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
 interface BenefitsSectionProps {
   translator: ServerTranslator;
 }
+
+const benefitIconNames = ['security', 'speed', 'gift', 'quality'];
 
 export default function BenefitsSection({ translator }: BenefitsSectionProps) {
   const { t } = translator;
@@ -37,7 +40,15 @@ export default function BenefitsSection({ translator }: BenefitsSectionProps) {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit, index) => (
             <div key={index} className="card-surface h-full p-6 text-center">
-              <div className="mb-4 text-3xl">{benefit['icon']}</div>
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-surface bg-brand/5 text-brand dark:bg-brand/10 dark:text-brand-soft">
+                <StandardIcon
+                  name={benefitIconNames[index] ?? 'sparkles'}
+                  size="xl"
+                  variant="brand"
+                  aria-hidden="true"
+                  fallback={benefit['icon']}
+                />
+              </div>
               <h3 className="mb-2 text-lg font-semibold text-ink dark:text-white">
                 {benefit['title']}
               </h3>
