@@ -1,10 +1,11 @@
 import StandardContainer from "@/components/ui/StandardContainer";
 import React from "react";
+import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
 
-export function TechnicalSection({translator}: any){
-  const {t, getTranslation} = translator
-  const items = getTranslation('technicalPrinciples.items')
+export function TechnicalSection({ translator }: { translator: ServerTranslator }) {
+  const { t, getRecords } = translator;
+  const items = getRecords('technicalPrinciples.items');
   return (
     <div className="section-subtle py-12">
       <StandardContainer variant="content" size="lg" center>
@@ -19,14 +20,14 @@ export function TechnicalSection({translator}: any){
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {items.map((item: any, index: number) => {
+            {items.map((item, index) => {
               return (
                 <div key={index} className="card-glass p-6">
                   <h3 className="text-xl font-semibold text-text-primary mb-3">
-                    {item.title}
+                    {item['title']}
                   </h3>
                   <p className="text-text-secondary">
-                    {item.description}
+                    {item['description']}
                   </p>
                 </div>
               );

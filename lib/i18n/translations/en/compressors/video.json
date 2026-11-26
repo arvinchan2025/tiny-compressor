@@ -23,6 +23,7 @@
   "features": {
     "title": "Powerful Features",
     "subtitle": "Everything you need for video compression",
+    "description": "Compress videos in your browser without uploading them to a server.",
     "items": [
       {
         "icon": "⚡",

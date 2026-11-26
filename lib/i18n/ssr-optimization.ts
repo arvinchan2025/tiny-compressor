@@ -98,6 +98,51 @@ export function getTranslationArray(
   return Array.isArray(value) ? value : undefined;
 }
 
+export type TranslationRecord = { [key: string]: string };
+
+/**
+ * Convert a translation array item into a flat record of its string fields.
+ * Non-object items and non-string fields are ignored so section components can
+ * render safely even when a locale is missing or has malformed data.
+ */
+function toTranslationRecord(
+  value: TranslationValue
+): TranslationRecord | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return null;
+  }
+
+  const record: TranslationRecord = {};
+
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === 'string') {
+      record[key] = entry;
+    }
+  }
+
+  return record;
+}
+
+/**
+ * Read a nested translation array as string records.
+ * Missing/non-array values return an empty array (never undefined).
+ */
+export function getTranslationRecords(
+  dictionary: Dictionary,
+  key: string
+): TranslationRecord[] {
+  const value = getValue(dictionary, key);
+
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value.flatMap((item) => {
+    const record = toTranslationRecord(item);
+    return record ? [record] : [];
+  });
+}
+
 export type FaqTranslationItem = {
   question: string;
   answer: string;
@@ -158,5 +203,9 @@ export function createTranslator(dictionary: Dictionary) {
   return {
     t,
     getTranslation,
+    getRecords: (key: string): TranslationRecord[] =>
+      getTranslationRecords(dictionary, key),
   };
 }
+
+export type ServerTranslator = ReturnType<typeof createTranslator>;

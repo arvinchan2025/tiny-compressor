@@ -1,10 +1,11 @@
 import StandardContainer from "@/components/ui/StandardContainer";
 import React from "react";
+import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
 
-export function UseCasesSection({translator}: any){
-  const {t, getTranslation} = translator
-  const items = getTranslation('useCases.items')
+export function UseCasesSection({ translator }: { translator: ServerTranslator }) {
+  const { t, getRecords } = translator;
+  const items = getRecords('useCases.items');
   return (
     <div className="section-default py-12">
       <StandardContainer variant="content" size="lg" center>
@@ -19,18 +20,18 @@ export function UseCasesSection({translator}: any){
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {items.map((item: any, index: number) => {
+            {items.map((item, index) => {
               return (
                 <div key={index} className="card-glass p-6 hover:scale-105 transition-transform">
-                  <div className="text-4xl mb-4">{item.icon || '📁'}</div>
+                  <div className="text-4xl mb-4">{item['icon'] || '📁'}</div>
                   <h3 className="text-lg font-semibold text-text-primary mb-2">
-                    {item.title}
+                    {item['title']}
                   </h3>
                   <p className="text-sm text-text-secondary mb-3">
-                    {item.description}
+                    {item['description']}
                   </p>
                   <p className="text-sm text-text-secondary">
-                    {item.content}
+                    {item['content']}
                   </p>
                 </div>
               );

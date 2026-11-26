@@ -199,6 +199,7 @@
   },
   "quickLinks": {
     "title": "Explore More Tools",
+    "description": "Explore more image compression and conversion tools",
     "items": [
       {
         "title": "WebP Compressor",

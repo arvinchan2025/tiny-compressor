@@ -1,6 +1,7 @@
 import {
   createTranslator,
   getTranslationArray,
+  getTranslationRecords,
   getTranslationString,
   isFaqTranslationItem,
   type Dictionary,
@@ -33,6 +34,26 @@ describe('ssr-optimization translation helpers', () => {
     expect(getTranslationArray(dictionary, 'faq.items')).toHaveLength(2);
     expect(getTranslationArray(dictionary, 'seo.title')).toBeUndefined();
     expect(getTranslationArray(dictionary, 'missing')).toBeUndefined();
+  });
+
+  it('reads nested records and filters malformed items', () => {
+    const withMalformed: Dictionary = {
+      faq: {
+        items: [
+          { question: 'Q1', answer: 'A1' },
+          'not-an-object',
+          { question: 'Q2' },
+          null,
+        ],
+      },
+    };
+
+    expect(getTranslationRecords(withMalformed, 'faq.items')).toEqual([
+      { question: 'Q1', answer: 'A1' },
+      { question: 'Q2' },
+    ]);
+    expect(getTranslationRecords(withMalformed, 'missing')).toEqual([]);
+    expect(getTranslationRecords(withMalformed, 'seo.title')).toEqual([]);
   });
 
   it('guards FAQ translation items', () => {
