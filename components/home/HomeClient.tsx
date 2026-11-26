@@ -12,7 +12,12 @@ import {
   faqStructuredData,
   breadcrumbStructuredData,
 } from '@/lib/seo/structured-data';
-import {loadServerTranslations} from "@/lib/i18n/ssr-optimization";
+import {
+  getTranslationArray,
+  getTranslationString,
+  isFaqTranslationItem,
+  loadServerTranslations,
+} from "@/lib/i18n/ssr-optimization";
 
 interface HomeClientProps {
   locale: Locale;
@@ -20,33 +25,31 @@ interface HomeClientProps {
 
 export default async function HomeClient({ locale }: HomeClientProps) {
   const translations = await loadServerTranslations('home', locale);
-  const faqs = translations?.['faq']?.['items'];
+  const faqs = getTranslationArray(translations, 'faq.items');
   const blocks = [
     organizationStructuredData(),
     websiteStructuredData(),
     webPageStructuredData({
       name: 'TinyCompressor',
-      description: translations?.['hero']?.['description'],
+      description: getTranslationString(translations, 'hero.description') ?? '',
       path: '/',
       locale,
     }),
     breadcrumbStructuredData([{ name: 'Home', path: '/' }], locale),
     softwareApplicationStructuredData({
       name: 'TinyCompressor',
-      description: translations?.['hero']?.['description'],
+      description: getTranslationString(translations, 'hero.description') ?? '',
       path: '/',
       locale,
     }),
   ];
-  if (Array.isArray(faqs) && faqs.length) {
+  if (faqs !== undefined && faqs.length > 0) {
     blocks.push(
       faqStructuredData(
-        faqs
-          .filter((item) => item?.question && item?.answer)
-          .map((item) => ({
-            question: item.question,
-            answer: item.answer,
-          })),
+        faqs.filter(isFaqTranslationItem).map((item) => ({
+          question: item.question,
+          answer: item.answer,
+        })),
       ),
     );
   }

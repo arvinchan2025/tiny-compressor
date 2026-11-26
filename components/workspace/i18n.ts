@@ -25,3 +25,32 @@ export function translateWithFallback(
   const value = t(key, params);
   return value === key ? fallback : value;
 }
+
+/**
+ * Read a nested string from a translation-like object without using `any`.
+ * Returns undefined when the path is missing or the leaf is not a string.
+ */
+export function getNestedTranslationString(
+  translations: Record<string, unknown> | undefined,
+  key: string
+): string | undefined {
+  if (translations === undefined) {
+    return undefined;
+  }
+
+  let current: unknown = translations;
+
+  for (const part of key.split('.')) {
+    if (
+      typeof current !== 'object' ||
+      current === null ||
+      Array.isArray(current)
+    ) {
+      return undefined;
+    }
+
+    current = (current as Record<string, unknown>)[part];
+  }
+
+  return typeof current === 'string' ? current : undefined;
+}

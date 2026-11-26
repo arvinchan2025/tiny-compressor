@@ -17,7 +17,11 @@ import StandardPageLayout from '@/components/layout/StandardPageLayout';
 // import BestPracticesSection from './BestPracticesSection';
 // import FAQSection from './FAQSection';
 // import CTASection from './CTASection';
-import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
+import {
+  createTranslator,
+  getTranslationString,
+  loadServerTranslations,
+} from "@/lib/i18n/ssr-optimization";
 import HeroSection from "@/components/navigation/HeroSection";
 import ToolsSection from "@/components/navigation/ToolsSection";
 import TechniquesSection from "@/components/navigation/TechniquesSection";
@@ -192,8 +196,8 @@ export default async function ModernCompressorNavigation({locale}: ModernCompres
   // the navigation card label since `common/navigation` has no resize entry.
   const resizeTranslations = await loadServerTranslations('resize', locale);
   const resizeLabel =
-    resizeTranslations?.['hero']?.['title'] ??
-    resizeTranslations?.['seo']?.['title'] ??
+    getTranslationString(resizeTranslations, 'hero.title') ??
+    getTranslationString(resizeTranslations, 'seo.title') ??
     'Image Resizer';
   const tools = getCompressorTools(translator, locale, resizeLabel)
   return (

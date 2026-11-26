@@ -19,7 +19,13 @@ import {
   UseCasesSection
 } from "components/sections";
 import {CompressorOperationSection} from "@/components/operations"
-import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
+import {
+  createTranslator,
+  getTranslationArray,
+  getTranslationString,
+  isFaqTranslationItem,
+  loadServerTranslations,
+} from "@/lib/i18n/ssr-optimization";
 import {buildCanonical, buildHreflangs, cleanSiteUrl} from "@/lib/seo/seo-url";
 import StructuredData from '@/components/seo/StructuredData';
 import {
@@ -78,10 +84,10 @@ export default async function ModernPageLayout(props: any) {
   // 关键内容优先渲染 - 不等待翻译加载
   // 翻译加载状态只影响非关键内容
 
-  const seoTitle = translations?.['seo']?.['title'];
-  const heroTitle = translations?.['hero']?.['title'];
-  const seoDescription = translations?.['seo']?.['description'];
-  const faqs = translations?.['faq']?.['items'];
+  const seoTitle = getTranslationString(translations, 'seo.title');
+  const heroTitle = getTranslationString(translations, 'hero.title');
+  const seoDescription = getTranslationString(translations, 'seo.description');
+  const faqs = getTranslationArray(translations, 'faq.items');
   const breadcrumbName = heroTitle ?? seoTitle ?? format;
   const breadcrumbs = [
     { name: 'TinyCompressor', path: '/' },
@@ -92,34 +98,34 @@ export default async function ModernPageLayout(props: any) {
   let experimentBadge: string | undefined;
   if (tool && !tool.indexable) {
     const navTranslations = await loadServerTranslations('common/navigation', locale);
-    experimentBadge =
-      navTranslations?.['compressorNavigation']?.['labels']?.['experimental'];
+    experimentBadge = getTranslationString(
+      navTranslations,
+      'compressorNavigation.labels.experimental'
+    );
   }
 
   const blocks = [
     webPageStructuredData({
       name: seoTitle ?? format,
-      description: seoDescription,
+      description: seoDescription ?? '',
       path: pathname,
       locale,
     }),
     softwareApplicationStructuredData({
       name: seoTitle ?? format,
-      description: seoDescription,
+      description: seoDescription ?? '',
       path: pathname,
       locale,
     }),
     breadcrumbStructuredData(breadcrumbs, locale),
   ];
-  if (Array.isArray(faqs) && faqs.length) {
+  if (faqs !== undefined && faqs.length > 0) {
     blocks.push(
       faqStructuredData(
-        faqs
-          .filter((item) => item?.question && item?.answer)
-          .map((item) => ({
-            question: item.question,
-            answer: item.answer,
-          })),
+        faqs.filter(isFaqTranslationItem).map((item) => ({
+          question: item.question,
+          answer: item.answer,
+        })),
         buildCanonical(pathname, locale),
       ),
     );

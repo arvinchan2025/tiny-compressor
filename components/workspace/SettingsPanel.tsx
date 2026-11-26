@@ -3,7 +3,7 @@
 import type { Batch } from '@/lib/image-processing/workspace/types';
 import { effectiveFileSettings } from '@/lib/image-processing/workspace/settings';
 
-import { translateWithFallback } from './i18n';
+import { getNestedTranslationString, translateWithFallback } from './i18n';
 import { useWorkspaceStore } from './store';
 
 export interface SettingsPanelProps {
@@ -55,15 +55,19 @@ export default function SettingsPanel({
   // (`operation.settings.maxDimension` / `maxDimensionDesc`); otherwise fall
   // back to the shared `common/operation` key with a literal fallback.
   const maxDimensionLabel =
-    (translations as any)?.['operation']?.['settings']?.['maxDimension'] ??
+    getNestedTranslationString(
+      translations,
+      'operation.settings.maxDimension'
+    ) ??
     translateWithFallback(
       t,
       'operation.workspace.settings.maxDimension',
       'Max dimension'
     );
-  const maxDimensionDesc = (translations as any)?.['operation']?.['settings']?.[
-    'maxDimensionDesc'
-  ] as string | undefined;
+  const maxDimensionDesc = getNestedTranslationString(
+    translations,
+    'operation.settings.maxDimensionDesc'
+  );
 
   return (
     <section

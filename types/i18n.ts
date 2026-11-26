@@ -375,9 +375,29 @@ export interface TranslationKeys {
   };
 }
 
-// 翻译参数类型
-export type TranslationParams = Record<string, string | number>;
+// 运行时翻译树。
+// 这里不使用 `any`：翻译文件是递归的 JSON 结构，所有叶子节点都必须是
+// string / number / boolean / null，数组与嵌套对象也由同一联合类型描述。
+export type TranslationPrimitive = string | number | boolean | null;
+export type TranslationValue =
+  | TranslationPrimitive
+  | TranslationValue[]
+  | { [key: string]: TranslationValue };
+export type TranslationDictionary = { [key: string]: TranslationValue };
 
-// 翻译函数类型
-export type TranslationFunction = (key: string, params?: TranslationParams) => string;
+// 翻译参数类型（returnObjects 用于取回数组/对象节点）
+export type TranslationParams = Record<string, string | number | boolean> & {
+  returnObjects?: boolean;
+};
+
+// 翻译函数类型：
+// - 默认返回 string（缺失键时返回键本身，保持既有行为）
+// - 显式 returnObjects: true 时返回原始 TranslationValue
+export type TranslationFunction = {
+  (key: string, params?: TranslationParams): string;
+  (
+    key: string,
+    params: TranslationParams & { returnObjects: true }
+  ): TranslationValue;
+};
 

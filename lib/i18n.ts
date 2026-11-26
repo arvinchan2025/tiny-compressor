@@ -1,10 +1,11 @@
 // Simplified internationalization system - based on color-block-jam
 export type Locale = 'en' | 'zh' | 'es' | 'de' | 'fr' | 'ar' | 'ja' | 'ko' | 'pt' | 'ru' | 'it'
-export type TranslationModule = 
+export type TranslationModule =
   | 'common/ui'           // 通用UI组件翻译
   | 'common/navigation'   // 导航翻译
   | 'common/messages'     // 通用消息翻译
-  | 'home' 
+  | 'common/operation'    // 工具操作 / workspace 翻译
+  | 'home'
   | 'footer' 
   | 'privacy' 
   | 'terms'

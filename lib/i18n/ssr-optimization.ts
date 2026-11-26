@@ -3,51 +3,55 @@
  * 在服务端预加载翻译，避免水合错误
  */
 
-import { Locale } from "../i18n";
+import type { Locale } from '../i18n';
+import type {
+  TranslationDictionary,
+  TranslationValue,
+} from '@/types/i18n';
 
-export type TranslationValue =
-  | string
-  | number
-  | boolean
-  | null
-  | TranslationValue[]
-  | {
-      [key: string]: TranslationValue;
-    };
-
-export type Dictionary = Record<string, TranslationValue>;
+export type Dictionary = TranslationDictionary;
+export type { TranslationValue };
 
 // 服务端翻译缓存
-const serverTranslationsCache = new Map<string, Record<string, any>>()
+const serverTranslationsCache = new Map<string, Dictionary>();
 
 // 服务端加载翻译
-export async function loadServerTranslations(module: string, locale: Locale): Promise<Record<string, any>> {
-  const cacheKey = `${locale}/${module}`
-  
+export async function loadServerTranslations(
+  module: string,
+  locale: Locale
+): Promise<Dictionary> {
+  const cacheKey = `${locale}/${module}`;
+
   if (serverTranslationsCache.has(cacheKey)) {
-    return serverTranslationsCache.get(cacheKey)!
+    return serverTranslationsCache.get(cacheKey)!;
   }
-  
+
   try {
-    const data = await import(`@/lib/i18n/translations/${locale}/${module}.json`)
-    const translations = data.default || data
-    serverTranslationsCache.set(cacheKey, translations)
-    return translations
+    const data = await import(
+      `@/lib/i18n/translations/${locale}/${module}.json`
+    );
+    // JSON 模块的类型是具体对象字面量，不带索引签名；统一收敛为 Dictionary。
+    const translations = (data.default ?? data) as Dictionary;
+    serverTranslationsCache.set(cacheKey, translations);
+    return translations;
   } catch (error) {
-    console.warn(`Failed to load server translations for ${cacheKey}:`, error)
-    return {}
+    console.warn(`Failed to load server translations for ${cacheKey}:`, error);
+    return {};
   }
 }
 
 // 获取服务端翻译
-export function getServerTranslations(locale: Locale, module: string): Record<string, any> {
-  const cacheKey = `${locale}/${module}`
-  return serverTranslationsCache.get(cacheKey) || {}
+export function getServerTranslations(
+  locale: Locale,
+  module: string
+): Dictionary {
+  const cacheKey = `${locale}/${module}`;
+  return serverTranslationsCache.get(cacheKey) ?? {};
 }
 
 // 清理缓存
-export function clearServerTranslationsCache() {
-  serverTranslationsCache.clear()
+export function clearServerTranslationsCache(): void {
+  serverTranslationsCache.clear();
 }
 
 function getValue(
@@ -67,6 +71,51 @@ function getValue(
       return current[part];
     },
     dictionary
+  );
+}
+
+/**
+ * 读取嵌套字符串；缺失或非字符串时返回 undefined。
+ * 用于页面/结构化数据中需要 string 的字段，避免把 TranslationValue
+ * 直接传给只接受 string 的 API。
+ */
+export function getTranslationString(
+  dictionary: Dictionary,
+  key: string
+): string | undefined {
+  const value = getValue(dictionary, key);
+  return typeof value === 'string' ? value : undefined;
+}
+
+/**
+ * 读取嵌套数组；缺失或非数组时返回 undefined。
+ */
+export function getTranslationArray(
+  dictionary: Dictionary,
+  key: string
+): TranslationValue[] | undefined {
+  const value = getValue(dictionary, key);
+  return Array.isArray(value) ? value : undefined;
+}
+
+export type FaqTranslationItem = {
+  question: string;
+  answer: string;
+} & { [key: string]: TranslationValue };
+
+/**
+ * FAQ 翻译节点守卫：只接受同时含 string question/answer 的对象。
+ */
+export function isFaqTranslationItem(
+  value: TranslationValue
+): value is FaqTranslationItem {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return false;
+  }
+
+  return (
+    typeof value['question'] === 'string' &&
+    typeof value['answer'] === 'string'
   );
 }
 

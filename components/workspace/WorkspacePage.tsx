@@ -63,7 +63,7 @@ export default function WorkspacePage({
   defaultGlobals,
   translations,
 }: WorkspacePageProps) {
-  const { t, isLoading } = useTranslation('common/operation' as any, locale);
+  const { t, isLoading } = useTranslation('common/operation', locale);
 
   const [previewResult, setPreviewResult] = useState<FileResult | null>(null);
   const [previewOriginalUrl, setPreviewOriginalUrl] = useState<string | null>(
