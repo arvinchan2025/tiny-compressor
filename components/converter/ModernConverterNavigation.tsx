@@ -17,9 +17,17 @@ import StandardPageLayout from '@/components/layout/StandardPageLayout';
 // import BestPracticesSection from './BestPracticesSection';
 // import FAQSection from './FAQSection';
 // import CTASection from './CTASection';
-import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
-import {getFunctionalPagePath} from "@/lib/i18n/path-utils";
+import {
+  createTranslator,
+  loadServerTranslations,
+  type ServerTranslator,
+} from "@/lib/i18n/ssr-optimization";
 import { getToolById } from "@/config/tools";
+import type {
+  NavigationStat,
+  NavigationTool,
+  NavigationToolLabels,
+} from "@/components/navigation/types";
 import HeroSection from "@/components/navigation/HeroSection";
 import ToolsSection from "@/components/navigation/ToolsSection";
 import TechniquesSection from "@/components/navigation/TechniquesSection";
@@ -32,33 +40,78 @@ interface ModernConverterNavigationProps {
   locale: Locale;
 }
 
-function getConverterTools(translator: any, locale: Locale) {
-  const {t, getTranslation} = translator
-  const tools= getTranslation('converterNavigation.tools')
-  return tools.map((tool: any) => {
-    const registryTool = getToolById(`convert-${tool.id}`);
-    return {
-      ...tool,
-      href: getLocalizedPath(`/converter/convert-${tool.id}`, locale),
-      indexable: registryTool ? registryTool.indexable : false,
+function getConverterTools(
+  translator: ServerTranslator,
+  locale: Locale
+): NavigationTool[] {
+  const rawTools = translator.getTranslation('converterNavigation.tools');
+  if (!Array.isArray(rawTools)) {
+    return [];
+  }
+
+  return rawTools.flatMap((entry) => {
+    if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
+      return [];
     }
-  })
+
+    const id = typeof entry['id'] === 'string' ? entry['id'] : '';
+    const title = typeof entry['title'] === 'string' ? entry['title'] : '';
+    if (!id || !title) {
+      return [];
+    }
+
+    const featureValues = entry['features'];
+    const features = Array.isArray(featureValues)
+      ? featureValues.filter((item): item is string => typeof item === 'string')
+      : [];
+    const registryTool = getToolById(`convert-${id}`);
+    const buttonText = entry['buttonText'];
+
+    return [
+      {
+        id,
+        title,
+        subtitle:
+          typeof entry['subtitle'] === 'string' ? entry['subtitle'] : '',
+        description:
+          typeof entry['description'] === 'string' ? entry['description'] : '',
+        icon: typeof entry['icon'] === 'string' ? entry['icon'] : '🔄',
+        href: getLocalizedPath(`/converter/convert-${id}`, locale),
+        features,
+        stats: typeof entry['stats'] === 'string' ? entry['stats'] : '',
+        ...(typeof buttonText === 'string' ? { buttonText } : {}),
+        popular: entry['popular'] === true,
+        indexable: registryTool ? registryTool.indexable : false,
+      },
+    ];
+  });
 }
+
 export default async function ModernConverterNavigation({locale}: ModernConverterNavigationProps) {
   const translations = await loadServerTranslations('common/navigation', locale);
   const translator = createTranslator(translations);
   const {t, getTranslation} = translator
   const tools = getConverterTools(translator, locale)
+  const heroStats: NavigationStat[] = translator
+    .getRecords('converterNavigation.heroStats')
+    .map((stat) => ({
+      number: stat['number'] ?? '',
+      label: stat['label'] ?? '',
+    }));
+  const toolLabels: NavigationToolLabels = {
+    popular: t('converterNavigation.labels.popular'),
+    experimental: t('converterNavigation.labels.experimental'),
+    keyFeatures: t('converterNavigation.labels.keyFeatures'),
+  };
 
   return (
     <StandardPageLayout locale={locale}>
-      <div
-        className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-purple-50/30 dark:from-slate-900 dark:via-slate-800 dark:to-purple-900/10">
+      <div className="min-h-screen bg-canvas dark:bg-gray-950">
         {/* Hero Section - 立即渲染，LCP优化 */}
         <HeroSection
           title={t('converter.title')}
           subtitle={t('converterNavigation.sections.hero.subtitle')}
-          heroStats={getTranslation('converterNavigation.heroStats')}
+          heroStats={heroStats}
         />
 
         {/* Tools Section - 延迟渲染，等待翻译加载完成 */}
@@ -66,7 +119,7 @@ export default async function ModernConverterNavigation({locale}: ModernConverte
           title={t('converterNavigation.sections.toolsSection.title')}
           subtitle={t('converterNavigation.sections.toolsSection.subtitle')}
           tools={tools}
-          translator={translator}
+          labels={toolLabels}
         />
 
         {/* Technologies Section - 延迟渲染 */}

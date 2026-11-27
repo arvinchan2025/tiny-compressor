@@ -1,119 +1,131 @@
 /**
- * ToolsSection - 压缩器工具选择区域组件
- * 
- * 性能优化版本：
- * - 延迟渲染，等待翻译加载完成
- * - 简化动画，减少渲染复杂度
- * - 按需加载，提升首屏性能
+ * ToolsSection - 压缩器/转换器 hub 页的工具选择区域
+ *
+ * 批次 7g：迁移到 Kraken 的卡片、按钮与字号 token；工具链接、数量、
+ * 标签与 Registry 驱动的 Experimental 标记保持不变。
  */
 
-// 'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
-import { useTranslation } from '@/hooks/useTranslation';
-import StandardContainer from '@/components/ui/StandardContainer';
 import Link from 'next/link';
-import { getFunctionalPagePath } from '@/lib/i18n/path-utils';
+import StandardContainer from '@/components/ui/StandardContainer';
+import StandardIcon from '@/components/ui/StandardIcon';
+import { resolveIconName } from '@/components/ui/icon-from-emoji';
+import type { NavigationTool, NavigationToolLabels } from './types';
 
-interface CompressorToolsSectionProps {
+interface ToolsSectionProps {
   title: string;
   subtitle: string;
-  tools: any;
-  translator: any;
+  tools: NavigationTool[];
+  labels: NavigationToolLabels;
 }
 
-export default function ToolsSection({ title, subtitle, tools, translator }: CompressorToolsSectionProps) {
-  const {t, getTranslation} = translator
-  const experimentalLabel = getTranslation('compressorNavigation.labels.experimental') ?? 'Experimental'
-
+export default function ToolsSection({
+  title,
+  subtitle,
+  tools,
+  labels,
+}: ToolsSectionProps) {
   return (
-    <section className="py-20 bg-slate-50 dark:bg-slate-900">
+    <section className="border-y border-hairline bg-canvas-soft py-20 dark:border-gray-800 dark:bg-gray-900 md:py-24">
       <StandardContainer variant="content" size="xl" center>
-        <div
-          // initial={{ opacity: 0, y: 20 }}
-          // whileInView={{ opacity: 1, y: 0 }}
-          // transition={{ duration: 0.6 }}
-          // viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">
+        <div className="mb-12 text-center md:mb-16">
+          <h2 className="text-display-xl mb-4 text-ink dark:text-white">
             {title}
           </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
+          <p className="text-body-lg mx-auto max-w-3xl text-ink-secondary dark:text-gray-300">
             {subtitle}
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {tools.map((tool: any, index: number) => (
-            <div
-              key={tool.id}
-              // initial={{ opacity: 0, y: 30 }}
-              // whileInView={{ opacity: 1, y: 0 }}
-              // transition={{ duration: 0.6, delay: index * 0.1 }}
-              // viewport={{ once: true }}
-              className="group relative bg-white/70 dark:bg-slate-800/70 backdrop-blur-md rounded-3xl border border-white/30 dark:border-slate-700/50 p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col"
-            >
-              {tool.popular && (
-                <span className="absolute top-4 right-4 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-                  {t('compressorNavigation.labels.popular')}
-                </span>
-              )}
-              {tool.indexable === false && (
-                <span className="absolute top-4 right-4 bg-slate-400 text-white text-xs font-bold px-3 py-1 rounded-full">
-                  {experimentalLabel}
-                </span>
-              )}
-              <header className="text-center mb-6 flex-shrink-0">
-                <div className={`inline-flex w-20 h-20 bg-gradient-to-br ${tool.gradient} rounded-full items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                  <span className="text-4xl">{tool.icon}</span>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {tools.map((tool) => {
+            const iconName = resolveIconName(tool.icon);
+            return (
+              <article
+                key={tool.id}
+                className="card-surface relative flex h-full flex-col p-6"
+              >
+                {tool.popular || tool.indexable === false ? (
+                  <div className="absolute right-4 top-4 flex max-w-[55%] flex-wrap justify-end gap-2">
+                    {tool.popular ? (
+                      <span className="rounded-lg bg-brand-soft/15 px-2.5 py-1 text-xs font-semibold text-brand dark:bg-brand/20 dark:text-brand-soft">
+                        {labels.popular}
+                      </span>
+                    ) : null}
+                    {tool.indexable === false ? (
+                      <span className="rounded-lg bg-ink-mute2/10 px-2.5 py-1 text-xs font-medium text-ink-secondary dark:bg-gray-800 dark:text-gray-300">
+                        {labels.experimental}
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                <div
+                  className={`mb-5 flex items-center gap-3 ${
+                    tool.popular || tool.indexable === false ? 'pr-24' : ''
+                  }`}
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-surface border border-hairline bg-canvas text-2xl dark:border-gray-700 dark:bg-gray-800">
+                    {iconName ? (
+                      <StandardIcon
+                        name={iconName}
+                        size="lg"
+                        variant="brand"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <span>{tool.icon}</span>
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-ink dark:text-white">
+                      {tool.title}
+                    </h3>
+                    <p className="text-sm font-medium text-ink-mute2 dark:text-gray-400">
+                      {tool.subtitle}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
-                  {tool.title}
-                </h3>
-                <p className="text-slate-600 dark:text-slate-300 text-sm mb-3">
-                  {tool.subtitle}
-                </p>
-                <p className="text-slate-700 dark:text-slate-400 text-base leading-relaxed">
+
+                <p className="text-body-md mb-5 text-ink-secondary dark:text-gray-300">
                   {tool.description}
                 </p>
-              </header>
 
-              <div className="flex-grow flex flex-col justify-between">
-                {/* Features */}
-                <div className="mb-6 text-center">
-                  <h4 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
-                    {t('compressorNavigation.labels.keyFeatures')}
-                  </h4>
-                  <div className="flex flex-wrap gap-2 justify-center">
-                    {(tool.features || []).map((feature: any, featureIndex: number) => (
-                      <span
-                        key={featureIndex}
-                        className="px-3 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs rounded-full"
-                      >
-                        {feature}
-                      </span>
-                    ))}
+                {tool.features.length > 0 ? (
+                  <div className="mb-5">
+                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-mute2 dark:text-gray-400">
+                      {labels.keyFeatures}
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {tool.features.map((feature, index) => (
+                        <span
+                          key={index}
+                          className="rounded-lg bg-ink-mute2/10 px-2.5 py-1 text-xs font-medium text-ink-secondary dark:bg-gray-800 dark:text-gray-300"
+                        >
+                          {feature}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                ) : null}
 
-                {/* Stats */}
-                <div className="text-center mb-6">
-                  <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                <div className="mb-5">
+                  <div className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-mute2 dark:text-gray-400">
+                    Performance
+                  </div>
+                  <div className="text-base font-semibold text-ink dark:text-white">
                     {tool.stats}
-                  </p>
+                  </div>
                 </div>
 
-                {/* CTA Button */}
-                <Link href={tool.href} className="block">
-                  <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold text-center hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                <div className="mt-auto">
+                  <Link href={tool.href} className="btn-brand-outline w-full">
                     {tool.buttonText || 'Get Started'}
-                  </div>
-                </Link>
-              </div>
-            </div>
-          ))}
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </StandardContainer>
     </section>

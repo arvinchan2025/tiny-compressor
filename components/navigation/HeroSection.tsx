@@ -1,99 +1,50 @@
 /**
- * HeroSection - 压缩器导航页Hero区域组件
+ * HeroSection - 压缩器/转换器 hub 页 Hero 区域
  *
- * 性能优化版本：
- * - 立即渲染关键内容，不等待翻译加载
- * - 简化动画，减少渲染复杂度
- * - 按需加载，提升首屏性能
+ * 批次 7g：迁移到 Kraken 的白色画布、display 字号与统计卡片；
+ * 标题、副标题与统计文案仍由页面翻译数据提供。
  */
 
-// 'use client';
-
 import React from 'react';
-import {motion} from 'framer-motion';
-import {useTranslation} from '@/hooks/useTranslation';
 import StandardContainer from '@/components/ui/StandardContainer';
-import {createTranslator} from "@/lib/i18n/ssr-optimization";
+import type { NavigationStat } from './types';
 
-interface CompressorHeroSectionProps {
+interface HeroSectionProps {
   title: string;
   subtitle: string;
-  heroStats: any;
+  heroStats: NavigationStat[];
 }
 
-function HeroStats({heroStats}: any) {
-  return heroStats.map((stat: any, index: number) => (
-    <div key={index} className="group">
-      <div
-        className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-white/20 dark:border-slate-700/50">
-        <div className={`text-3xl font-bold mb-2 ${
-          stat.color === 'blue' ? 'text-blue-600 dark:text-blue-400' :
-            stat.color === 'green' ? 'text-green-600 dark:text-green-400' :
-              stat.color === 'purple' ? 'text-purple-600 dark:text-purple-400' :
-                'text-orange-600 dark:text-orange-400'
-        }`}>
-          {stat.number}
-        </div>
-        <div className="text-sm text-slate-600 dark:text-slate-400 font-medium">
-          {stat.label}
-        </div>
-      </div>
-    </div>))
-}
-
-export default function HeroSection({title, subtitle, heroStats}: CompressorHeroSectionProps) {
-  // const { t } = useTranslation('common/navigation' as any, locale as any);
-  const heroVariants = {
-    hidden: {opacity: 0, scale: 0.95},
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.8,
-        ease: 'easeOut',
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: {opacity: 0, y: 20},
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: 'easeOut',
-      },
-    },
-  };
-
+export default function HeroSection({
+  title,
+  subtitle,
+  heroStats,
+}: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden">
-      {/* Background Elements */}
-      <div
-        className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-purple-600/5 to-pink-600/5 dark:from-blue-400/10 dark:via-purple-400/10 dark:to-pink-400/10"/>
-      <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl"/>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl"/>
+    <section className="bg-canvas dark:bg-gray-950">
+      <StandardContainer variant="content" size="xl" center>
+        <div className="pb-16 pt-20 text-center">
+          <h1 className="text-display-xxl mx-auto mb-6 max-w-4xl text-ink dark:text-white">
+            {title}
+          </h1>
+          <p className="text-body-lg mx-auto max-w-3xl text-ink-secondary dark:text-gray-300">
+            {subtitle}
+          </p>
 
-      <StandardContainer variant="content" size="xl" center className="relative z-10">
-        <div className="text-center pt-20 pb-16">
-          {/* Main Headline */}
-          <div className="mb-12">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                {title}
-              </span>
-            </h1>
-
-            <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 max-w-4xl mx-auto leading-relaxed">
-              {subtitle}
-            </p>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            <HeroStats heroStats={heroStats}/>
-          </div>
+          {heroStats.length > 0 ? (
+            <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-4">
+              {heroStats.map((stat, index) => (
+                <div key={index} className="card-surface p-6 text-center">
+                  <div className="mb-2 text-2xl font-bold tabular-nums text-ink dark:text-white">
+                    {stat.number}
+                  </div>
+                  <div className="text-sm text-ink-mute2 dark:text-gray-400">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : null}
         </div>
       </StandardContainer>
     </section>

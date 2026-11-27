@@ -21,7 +21,13 @@ import {
   createTranslator,
   getTranslationString,
   loadServerTranslations,
+  type ServerTranslator,
 } from "@/lib/i18n/ssr-optimization";
+import type {
+  NavigationStat,
+  NavigationTool,
+  NavigationToolLabels,
+} from "@/components/navigation/types";
 import HeroSection from "@/components/navigation/HeroSection";
 import ToolsSection from "@/components/navigation/ToolsSection";
 import TechniquesSection from "@/components/navigation/TechniquesSection";
@@ -31,8 +37,22 @@ import FAQSection from "@/components/navigation/FAQSection";
 import CTASection from "@/components/navigation/CTASection";
 import {getFunctionalPagePath} from "@/lib/i18n/path-utils";
 
-function getCompressorTools(translator: any, locale: Locale, resizeLabel: string) {
+function getCompressorTools(
+  translator: ServerTranslator,
+  locale: Locale,
+  resizeLabel: string
+): NavigationTool[] {
   const {t, getTranslation} = translator
+  const featureList = (key: string, fallback: string[] = []): string[] => {
+    const value = getTranslation(key);
+    if (!Array.isArray(value)) {
+      return fallback;
+    }
+    const features = value.filter(
+      (item): item is string => typeof item === 'string'
+    );
+    return features.length > 0 ? features : fallback;
+  };
   return [
     {
       id: 'resize',
@@ -48,13 +68,12 @@ function getCompressorTools(translator: any, locale: Locale, resizeLabel: string
           ? 'Set a maximum dimension for the longest edge while preserving aspect ratio.'
           : t('compressorNavigation.tools.resize.description'),
       icon: '📐',
-      gradient: 'from-sky-500 to-blue-500',
-      href: getFunctionalPagePath('compressor', 'resize', locale as any),
-      features: getTranslation('compressorNavigation.tools.resize.features') || [
+      href: getFunctionalPagePath('compressor', 'resize', locale),
+      features: featureList('compressorNavigation.tools.resize.features', [
         'Longest-edge resize',
         'Aspect ratio preserved',
         'Browser-local',
-      ],
+      ]),
       stats:
         t('compressorNavigation.tools.resize.stats') ===
         'compressorNavigation.tools.resize.stats'
@@ -74,9 +93,8 @@ function getCompressorTools(translator: any, locale: Locale, resizeLabel: string
       subtitle: t('compressorNavigation.tools.png.subtitle'),
       description: t('compressorNavigation.tools.png.description'),
       icon: '🖼️',
-      gradient: 'from-blue-500 to-cyan-500',
-      href: getFunctionalPagePath('compressor', 'compress-png', locale as any),
-      features: getTranslation('compressorNavigation.tools.png.features'),
+      href: getFunctionalPagePath('compressor', 'compress-png', locale),
+      features: featureList('compressorNavigation.tools.png.features'),
       stats: t('compressorNavigation.tools.png.stats'),
       buttonText: t('compressorNavigation.tools.png.buttonText'),
       popular: true,
@@ -88,9 +106,8 @@ function getCompressorTools(translator: any, locale: Locale, resizeLabel: string
       subtitle: t('compressorNavigation.tools.jpeg.subtitle'),
       description: t('compressorNavigation.tools.jpeg.description'),
       icon: '📷',
-      gradient: 'from-green-500 to-emerald-500',
-      href: getFunctionalPagePath('compressor', 'compress-jpeg', locale as any),
-      features: getTranslation('compressorNavigation.tools.jpeg.features'),
+      href: getFunctionalPagePath('compressor', 'compress-jpeg', locale),
+      features: featureList('compressorNavigation.tools.jpeg.features'),
       stats: t('compressorNavigation.tools.jpeg.stats'),
       buttonText: t('compressorNavigation.tools.jpeg.buttonText'),
       popular: false,
@@ -102,9 +119,8 @@ function getCompressorTools(translator: any, locale: Locale, resizeLabel: string
       subtitle: t('compressorNavigation.tools.webp.subtitle'),
       description: t('compressorNavigation.tools.webp.description'),
       icon: '🌐',
-      gradient: 'from-purple-500 to-pink-500',
-      href: getFunctionalPagePath('compressor', 'compress-webp', locale as any),
-      features: getTranslation('compressorNavigation.tools.webp.features'),
+      href: getFunctionalPagePath('compressor', 'compress-webp', locale),
+      features: featureList('compressorNavigation.tools.webp.features'),
       stats: t('compressorNavigation.tools.webp.stats'),
       buttonText: t('compressorNavigation.tools.webp.buttonText'),
       popular: false,
@@ -116,9 +132,8 @@ function getCompressorTools(translator: any, locale: Locale, resizeLabel: string
       subtitle: t('compressorNavigation.tools.avif.subtitle'),
       description: t('compressorNavigation.tools.avif.description'),
       icon: '🚀',
-      gradient: 'from-orange-500 to-red-500',
-      href: getFunctionalPagePath('compressor', 'compress-avif', locale as any),
-      features: getTranslation('compressorNavigation.tools.avif.features', ['AVIF compression', 'Next-gen format', 'Ultra efficient']),
+      href: getFunctionalPagePath('compressor', 'compress-avif', locale),
+      features: featureList('compressorNavigation.tools.avif.features', ['AVIF compression', 'Next-gen format', 'Ultra efficient']),
       stats: t('compressorNavigation.tools.avif.stats'),
       buttonText: t('compressorNavigation.tools.avif.buttonText'),
       popular: false,
@@ -130,9 +145,8 @@ function getCompressorTools(translator: any, locale: Locale, resizeLabel: string
       subtitle: t('compressorNavigation.tools.gif.subtitle'),
       description: t('compressorNavigation.tools.gif.description'),
       icon: '🎬',
-      gradient: 'from-teal-500 to-cyan-500',
-      href: getFunctionalPagePath('compressor', 'compress-gif', locale as any),
-      features: getTranslation('compressorNavigation.tools.gif.features'),
+      href: getFunctionalPagePath('compressor', 'compress-gif', locale),
+      features: featureList('compressorNavigation.tools.gif.features'),
       stats: t('compressorNavigation.tools.gif.stats'),
       buttonText: t('compressorNavigation.tools.gif.buttonText'),
       popular: false,
@@ -144,9 +158,8 @@ function getCompressorTools(translator: any, locale: Locale, resizeLabel: string
       subtitle: t('compressorNavigation.tools.bmp.subtitle'),
       description: t('compressorNavigation.tools.bmp.description'),
       icon: '🖼️',
-      gradient: 'from-indigo-500 to-purple-500',
-      href: getFunctionalPagePath('compressor', 'compress-bmp', locale as any),
-      features: getTranslation('compressorNavigation.tools.bmp.features'),
+      href: getFunctionalPagePath('compressor', 'compress-bmp', locale),
+      features: featureList('compressorNavigation.tools.bmp.features'),
       stats: t('compressorNavigation.tools.bmp.stats'),
       buttonText: t('compressorNavigation.tools.bmp.buttonText'),
       popular: false,
@@ -158,9 +171,8 @@ function getCompressorTools(translator: any, locale: Locale, resizeLabel: string
       subtitle: t('compressorNavigation.tools.pdf.subtitle'),
       description: t('compressorNavigation.tools.pdf.description'),
       icon: '📄',
-      gradient: 'from-red-500 to-pink-500',
-      href: getFunctionalPagePath('compressor', 'compress-pdf', locale as any),
-      features: getTranslation('compressorNavigation.tools.pdf.features'),
+      href: getFunctionalPagePath('compressor', 'compress-pdf', locale),
+      features: featureList('compressorNavigation.tools.pdf.features'),
       stats: t('compressorNavigation.tools.pdf.stats'),
       buttonText: t('compressorNavigation.tools.pdf.buttonText'),
       popular: false,
@@ -172,9 +184,8 @@ function getCompressorTools(translator: any, locale: Locale, resizeLabel: string
       subtitle: t('compressorNavigation.tools.video.subtitle'),
       description: t('compressorNavigation.tools.video.description'),
       icon: '🎥',
-      gradient: 'from-yellow-500 to-orange-500',
-      href: getFunctionalPagePath('compressor', 'compress-video', locale as any),
-      features: getTranslation('compressorNavigation.tools.video.features'),
+      href: getFunctionalPagePath('compressor', 'compress-video', locale),
+      features: featureList('compressorNavigation.tools.video.features'),
       stats: t('compressorNavigation.tools.video.stats'),
       buttonText: t('compressorNavigation.tools.video.buttonText'),
       popular: false,
@@ -188,7 +199,6 @@ interface ModernCompressorNavigationProps {
 }
 
 export default async function ModernCompressorNavigation({locale}: ModernCompressorNavigationProps) {
-  // const { isLoading: translationLoading } = useTranslation('common/navigation' as any, locale as any);
   const translations = await loadServerTranslations('common/navigation', locale);
   const translator = createTranslator(translations);
   const {t, getTranslation} = translator
@@ -200,22 +210,33 @@ export default async function ModernCompressorNavigation({locale}: ModernCompres
     getTranslationString(resizeTranslations, 'seo.title') ??
     'Image Resizer';
   const tools = getCompressorTools(translator, locale, resizeLabel)
+  const heroStats: NavigationStat[] = translator
+    .getRecords('compressorNavigation.heroStats')
+    .map((stat) => ({
+      number: stat['number'] ?? '',
+      label: stat['label'] ?? '',
+    }));
+  const toolLabels: NavigationToolLabels = {
+    popular: t('compressorNavigation.labels.popular'),
+    experimental: t('compressorNavigation.labels.experimental'),
+    keyFeatures: t('compressorNavigation.labels.keyFeatures'),
+  };
+
   return (
     <StandardPageLayout locale={locale}>
-      <div
-        className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 dark:from-slate-900 dark:via-slate-800 dark:to-blue-900/10">
+      <div className="min-h-screen bg-canvas dark:bg-gray-950">
         <HeroSection
           title={t('compressor.title')}
           subtitle={t('compressorNavigation.sections.hero.subtitle')}
-          heroStats={getTranslation('compressorNavigation.heroStats')}
+          heroStats={heroStats}
         />
 
         {/* Tools Section - 延迟渲染，等待翻译加载完成 */}
         <ToolsSection
           title={t('compressorNavigation.toolsSection.title')}
-          subtitle={t('compressorNavigation.toolsSection.title')}
+          subtitle={t('compressorNavigation.toolsSection.subtitle')}
           tools={tools}
-          translator={translator}
+          labels={toolLabels}
         />
 
         {/* Technologies Section - 延迟渲染 */}
