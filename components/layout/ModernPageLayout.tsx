@@ -10,6 +10,7 @@
 
 import React from 'react';
 import StandardPageLayout from '@/components/layout/StandardPageLayout';
+import StandardContainer from '@/components/ui/StandardContainer';
 import {
   CTASection,
   FAQSection,
@@ -144,12 +145,19 @@ export default async function ModernPageLayout(props: any) {
 
           {/* Compression Operation Section */}
           {Operation ? (
-            <Operation
-              translations={translations}
-              operationTranslations={operationTranslations}
-              {...props}
-              {...operationProps}
-            />
+            <StandardContainer
+              variant="content"
+              size="xl"
+              center
+              className="relative z-10 py-12"
+            >
+              <Operation
+                translations={translations}
+                operationTranslations={operationTranslations}
+                {...props}
+                {...operationProps}
+              />
+            </StandardContainer>
           ) : null}
 
           {/* Features Section - 延迟渲染直到翻译加载完成 */}

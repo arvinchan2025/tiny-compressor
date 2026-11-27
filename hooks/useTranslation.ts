@@ -15,6 +15,7 @@ import type {
   TranslationParams,
   TranslationValue,
 } from '@/types/i18n'
+import { interpolate } from '@/lib/i18n/interpolate'
 
 // Translation Hook return type
 interface UseTranslationReturn {
@@ -84,13 +85,7 @@ function createTranslationFunction(
     }
 
     if (typeof value === 'string') {
-      // Replace parameters
-      if (params) {
-        return value.replace(/\{(\w+)\}/g, (match: string, paramKey: string) => {
-          return params[paramKey]?.toString() || match
-        })
-      }
-      return value
+      return interpolate(value, params)
     }
 
     // If the found value is an array or other type, return directly

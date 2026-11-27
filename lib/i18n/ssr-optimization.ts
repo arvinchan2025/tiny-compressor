@@ -8,6 +8,7 @@ import type {
   TranslationDictionary,
   TranslationValue,
 } from '@/types/i18n';
+import { interpolate } from './interpolate';
 
 export type Dictionary = TranslationDictionary;
 export type { TranslationValue };
@@ -176,21 +177,7 @@ export function createTranslator(dictionary: Dictionary) {
       return key;
     }
 
-    let result = value;
-
-    if (params) {
-      Object.entries(params).forEach(([name, replacement]) => {
-        result = result.replace(
-          new RegExp(
-            `{{${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}}}`,
-            'g'
-          ),
-          String(replacement)
-        );
-      });
-    }
-
-    return result;
+    return interpolate(value, params);
   };
 
   // 获取数组、对象、数字、布尔值等
