@@ -29,7 +29,7 @@
     "twitter": "Twitter에서 팔로우",
     "github": "GitHub 보기"
   },
-  "copyright": "© {year} TinyCompressor. 모든 권리 보유.",
+  "copyright": "© {{year}} TinyCompressor. 모든 권리 보유.",
   "madeWith": "로 제작됨",
   "by": "제작자:",
   "author": "TinyCompressor 팀"

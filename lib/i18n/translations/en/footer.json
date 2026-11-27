@@ -29,7 +29,7 @@
     "twitter": "Follow us on Twitter",
     "github": "View our GitHub"
   },
-  "copyright": "© {year} TinyCompressor. All rights reserved.",
+  "copyright": "© {{year}} TinyCompressor. All rights reserved.",
   "madeWith": "Made with",
   "by": "by",
   "author": "TinyCompressor Team"
