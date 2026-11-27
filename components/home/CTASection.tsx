@@ -34,14 +34,14 @@ export default function CTASection({ locale, translator }: CTASectionProps) {
 
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href={getLocalizedPath('/compressor', locale)}
+              href={`${getLocalizedPath('/tools', locale)}#compress`}
               className="inline-flex items-center justify-center rounded-surface bg-white px-6 py-[13px] text-base font-semibold text-ink shadow-card transition-colors duration-200 hover:bg-canvas-soft focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-brand"
             >
               {t('cta.buttons.startCompression')}
             </a>
 
             <a
-              href={getLocalizedPath('/converter', locale)}
+              href={`${getLocalizedPath('/tools', locale)}#convert`}
               className="inline-flex items-center justify-center rounded-surface border border-white/40 px-6 py-[13px] text-base font-semibold text-white transition-colors duration-200 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-brand"
             >
               {t('cta.buttons.convertFormats')}

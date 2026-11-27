@@ -47,13 +47,13 @@ export default function HeroSection({
           {/* Quick Actions - 关键内容优先渲染 */}
           <div className="mb-16 flex flex-wrap justify-center gap-4">
             <a
-              href={getLocalizedPath('/compressor', locale)}
+              href={`${getLocalizedPath('/tools', locale)}#compress`}
               className="btn-brand-primary"
             >
               {translator.t('hero.quickActions.compressFiles')}
             </a>
             <a
-              href={getLocalizedPath('/converter', locale)}
+              href={`${getLocalizedPath('/tools', locale)}#convert`}
               className="btn-brand-outline"
             >
               {translator.t('hero.quickActions.convertFormats')}

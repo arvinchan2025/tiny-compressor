@@ -54,14 +54,14 @@ describe('ToolsSection', () => {
     expect(hrefs).not.toContain('/compressor/optimize');
   });
 
-  it('keeps the existing interactive cards linking to their routes', () => {
+  it('keeps the existing interactive cards linking to their tools', () => {
     render(<ToolsSection locale="en" translator={translator} />);
 
     const hrefs = screen
       .getAllByRole('link')
       .map((l) => l.getAttribute('href'));
-    expect(hrefs).toContain('/compressor');
-    expect(hrefs).toContain('/converter');
+    expect(hrefs).toContain('/compressor/compress-jpeg');
+    expect(hrefs).toContain('/converter/convert-png-to-jpg');
     expect(hrefs).toContain('/compressor/compress-pdf');
     expect(hrefs).toContain('/compressor/compress-video');
   });

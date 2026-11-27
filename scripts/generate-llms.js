@@ -84,7 +84,9 @@ TinyCompressor's public website is ${site}. English pages use the root URL witho
 ## Main pages
 
 - [Home](${site}/)
+- [All tools](${site}/tools)
 - [Image and file compressors](${site}/compressor)
+- [Format converters](${site}/converter)
 - [Privacy policy](${site}/privacy)
 - [Terms of service](${site}/terms)
 - [XML sitemap](${site}/sitemap.xml): discoverable public URLs and language alternates.
@@ -181,8 +183,9 @@ Canonical site: ${site}. English pages use root URLs; other locales use language
 ## Canonical references
 
 - Home: ${site}/
-- Compressor hub: ${site}/compressor
-- Converter hub: ${site}/converter
+- Tools directory: ${site}/tools
+- Compressor category: ${site}/compressor
+- Converter category: ${site}/converter
 - Sitemap: ${site}/sitemap.xml
 - Privacy policy: ${site}/privacy
 - Tool pages are authoritative for current options; localized pages share the same behavior.

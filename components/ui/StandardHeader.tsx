@@ -1,59 +1,89 @@
 'use client';
 
-import {useState} from 'react';
-import {usePathname} from 'next/navigation';
-import {Locale} from '@/lib/i18n';
+import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { Locale } from '@/lib/i18n';
 import ThemeSwitcher from '../ThemeSwitcher';
 import StandardIcon from './StandardIcon';
 import StandardContainer from './StandardContainer';
 import Image from 'next/image';
-import {getNavigationPath} from '@/lib/i18n/path-utils';
+import { getNavigationPath } from '@/lib/i18n/path-utils';
 import {
   createTranslator,
   type Dictionary,
 } from '@/lib/i18n/ssr-optimization';
+import type { ToolMenu } from '@/lib/navigation/tool-menu';
 import LanguageSwitcher from '../LanguageSwitcher';
 
 interface StandardHeaderProps {
   translations: Dictionary;
   currentLocale: Locale;
+  toolMenu: ToolMenu;
 }
 
 export default function StandardHeader({
   translations,
   currentLocale,
+  toolMenu,
 }: StandardHeaderProps) {
   const pathname = usePathname();
-  const {t} = createTranslator(translations);
+  const { t } = createTranslator(translations);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isToolsOpen, setIsToolsOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
-  // 页面状态检测
   const isHomePage =
     pathname === `/${currentLocale}` ||
     (currentLocale === 'en' && pathname === '/');
-  const isCompressorPage = pathname.includes('/compressor');
-  const isConverterPage = pathname.includes('/converter');
+  const isToolsPage =
+    pathname.startsWith('/tools') ||
+    pathname.includes('/compressor') ||
+    pathname.includes('/converter');
+  const toolsHref = getNavigationPath('/tools', currentLocale);
+  const experimentalLabel = t('compressorNavigation.labels.experimental');
 
-  const navigationItems = [
-    {
-      name: t('nav.home'),
-      path: '/',
-      isActive: isHomePage,
-    },
-    {
-      name: t('nav.compressor'),
-      path: '/compressor',
-      isActive: isCompressorPage,
-    },
-    {
-      name: t('nav.converter'),
-      path: '/converter',
-      isActive: isConverterPage,
-    },
-  ];
+  useEffect(() => {
+    setIsToolsOpen(false);
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isToolsOpen) {
+      return undefined;
+    }
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        setIsToolsOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsToolsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isToolsOpen]);
+
+  const closeMenus = () => {
+    setIsToolsOpen(false);
+    setIsMobileMenuOpen(false);
+  };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-white/95 backdrop-blur-sm transition-colors dark:border-gray-800 dark:bg-gray-950/95">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 border-b border-hairline bg-white/95 backdrop-blur-sm transition-colors dark:border-gray-800 dark:bg-gray-950/95"
+    >
       <StandardContainer variant="content" size="lg" center>
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
@@ -76,20 +106,50 @@ export default function StandardHeader({
 
           {/* Desktop Navigation */}
           <nav className="hidden h-16 items-center gap-8 md:flex">
-            {navigationItems.map((item) => (
-              <a
-                key={item.path}
-                href={getNavigationPath(item.path, currentLocale)}
-                aria-current={item.isActive ? 'page' : undefined}
-                className={`flex h-full items-center border-b-2 px-1 text-sm font-medium transition-colors ${
-                  item.isActive
-                    ? 'border-brand text-brand'
-                    : 'border-transparent text-ink-secondary hover:text-ink dark:text-gray-300 dark:hover:text-white'
+            <a
+              href={getNavigationPath('/', currentLocale)}
+              aria-current={isHomePage ? 'page' : undefined}
+              onClick={closeMenus}
+              className={`flex h-full items-center border-b-2 px-1 text-sm font-medium transition-colors ${
+                isHomePage
+                  ? 'border-brand text-brand'
+                  : 'border-transparent text-ink-secondary hover:text-ink dark:text-gray-300 dark:hover:text-white'
+              }`}
+            >
+              {t('nav.home')}
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setIsToolsOpen((open) => !open)}
+              aria-expanded={isToolsOpen}
+              aria-haspopup="menu"
+              aria-controls="tools-menu"
+              className={`flex h-full items-center gap-1.5 border-b-2 px-1 text-sm font-medium transition-colors ${
+                isToolsPage
+                  ? 'border-brand text-brand'
+                  : 'border-transparent text-ink-secondary hover:text-ink dark:text-gray-300 dark:hover:text-white'
+              }`}
+            >
+              {toolMenu.label}
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                className={`h-4 w-4 transition-transform ${
+                  isToolsOpen ? 'rotate-180' : ''
                 }`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
               >
-                {item.name}
-              </a>
-            ))}
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
           </nav>
 
           {/* Right Side Actions */}
@@ -117,33 +177,130 @@ export default function StandardHeader({
             </button>
           </div>
         </div>
-
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen ? (
-          <div
-            id="mobile-navigation"
-            className="border-t border-hairline dark:border-gray-800 md:hidden"
-          >
-            <nav className="space-y-1 py-3">
-              {navigationItems.map((item) => (
-                <a
-                  key={item.path}
-                  href={getNavigationPath(item.path, currentLocale)}
-                  aria-current={item.isActive ? 'page' : undefined}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`flex w-full items-center rounded-lg px-4 py-3 text-left text-sm font-medium transition-colors ${
-                    item.isActive
-                      ? 'bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-soft'
-                      : 'text-ink-secondary hover:bg-canvas-soft hover:text-ink dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white'
-                  }`}
-                >
-                  {item.name}
-                </a>
-              ))}
-            </nav>
-          </div>
-        ) : null}
       </StandardContainer>
+
+      {/* Desktop Tools menu */}
+      {isToolsOpen ? (
+        <div
+          id="tools-menu"
+          className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-hairline bg-canvas shadow-card-hover dark:border-gray-800 dark:bg-gray-950"
+        >
+          <StandardContainer variant="content" size="lg" center>
+            <div className="grid gap-8 py-6 lg:grid-cols-2">
+              {toolMenu.groups.map((group) => (
+                <div key={group.id}>
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-gray-500">
+                      {group.label}
+                    </h2>
+                    <a
+                      href={group.categoryHref}
+                      onClick={closeMenus}
+                      className="text-xs font-medium text-brand hover:text-brand-deep dark:text-brand-soft"
+                    >
+                      {group.label} →
+                    </a>
+                  </div>
+                  <ul className="grid gap-1 sm:grid-cols-2">
+                    {group.items.map((item) => (
+                      <li key={item.href}>
+                        <a
+                          href={item.href}
+                          onClick={closeMenus}
+                          className="group block rounded-lg px-3 py-2 transition-colors hover:bg-canvas-soft dark:hover:bg-gray-900"
+                        >
+                          <span className="flex items-center gap-2 text-sm font-medium text-ink group-hover:text-brand dark:text-white dark:group-hover:text-brand-soft">
+                            {item.label}
+                            {item.experimental ? (
+                              <span className="rounded-md bg-ink-mute2/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-ink-secondary dark:bg-gray-800 dark:text-gray-300">
+                                {experimentalLabel}
+                              </span>
+                            ) : null}
+                          </span>
+                          {item.description ? (
+                            <span className="mt-0.5 line-clamp-1 block text-xs text-ink-mute2 dark:text-gray-400">
+                              {item.description}
+                            </span>
+                          ) : null}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center justify-between border-t border-hairline py-3 dark:border-gray-800">
+              <p className="text-xs text-ink-mute2 dark:text-gray-400">
+                {toolMenu.label}
+              </p>
+              <a
+                href={toolsHref}
+                onClick={closeMenus}
+                className="text-sm font-medium text-brand hover:text-brand-deep dark:text-brand-soft"
+              >
+                {toolMenu.label} →
+              </a>
+            </div>
+          </StandardContainer>
+        </div>
+      ) : null}
+
+      {/* Mobile Navigation */}
+      {isMobileMenuOpen ? (
+        <div
+          id="mobile-navigation"
+          className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-hairline bg-canvas dark:border-gray-800 dark:bg-gray-950 md:hidden"
+        >
+          <nav className="space-y-4 py-3">
+            <a
+              href={getNavigationPath('/', currentLocale)}
+              aria-current={isHomePage ? 'page' : undefined}
+              onClick={closeMenus}
+              className={`mx-2 flex w-[calc(100%-1rem)] items-center rounded-lg px-3 py-3 text-left text-sm font-medium transition-colors ${
+                isHomePage
+                  ? 'bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-soft'
+                  : 'text-ink-secondary hover:bg-canvas-soft hover:text-ink dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white'
+              }`}
+            >
+              {t('nav.home')}
+            </a>
+
+            {toolMenu.groups.map((group) => (
+              <div key={group.id}>
+                <p className="px-4 text-xs font-semibold uppercase tracking-[0.08em] text-gray-500">
+                  {group.label}
+                </p>
+                <div className="mt-1 space-y-1">
+                  {group.items.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeMenus}
+                      className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-canvas-soft hover:text-ink dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
+                    >
+                      {item.label}
+                      {item.experimental ? (
+                        <span className="rounded-md bg-ink-mute2/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-ink-secondary dark:bg-gray-800 dark:text-gray-300">
+                          {experimentalLabel}
+                        </span>
+                      ) : null}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <a
+              href={toolsHref}
+              onClick={closeMenus}
+              className="mx-2 flex w-[calc(100%-1rem)] items-center justify-between rounded-lg border border-hairline px-3 py-3 text-sm font-medium text-brand dark:border-gray-700 dark:text-brand-soft"
+            >
+              {toolMenu.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }

@@ -28,18 +28,8 @@ import type {
   NavigationTool,
   NavigationToolLabels,
 } from "@/components/navigation/types";
-import {
-  toBestPractices,
-  toFaqs,
-  toSteps,
-  toTechniques,
-} from "@/components/navigation/section-data";
 import HeroSection from "@/components/navigation/HeroSection";
 import ToolsSection from "@/components/navigation/ToolsSection";
-import TechniquesSection from "@/components/navigation/TechniquesSection";
-import HowItWorksSection from "@/components/navigation/HowItWorksSection";
-import BestPracticesSection from "@/components/navigation/BestPracticesSection";
-import FAQSection from "@/components/navigation/FAQSection";
 import CTASection from "@/components/navigation/CTASection";
 
 interface ModernConverterNavigationProps {
@@ -96,7 +86,7 @@ function getConverterTools(
 export default async function ModernConverterNavigation({locale}: ModernConverterNavigationProps) {
   const translations = await loadServerTranslations('common/navigation', locale);
   const translator = createTranslator(translations);
-  const {t, getTranslation} = translator
+  const {t} = translator
   const tools = getConverterTools(translator, locale)
   const heroStats: NavigationStat[] = translator
     .getRecords('converterNavigation.heroStats')
@@ -109,16 +99,6 @@ export default async function ModernConverterNavigation({locale}: ModernConverte
     experimental: t('converterNavigation.labels.experimental'),
     keyFeatures: t('converterNavigation.labels.keyFeatures'),
   };
-  const techniques = toTechniques(
-    translator.getRecords('converterNavigation.conversionTechnologies')
-  );
-  const steps = toSteps(
-    translator.getRecords('converterNavigation.howItWorks')
-  );
-  const bestPractices = toBestPractices(
-    getTranslation('converterNavigation.bestPractices')
-  );
-  const faqs = toFaqs(translator.getRecords('converterNavigation.faq'));
 
   return (
     <StandardPageLayout locale={locale}>
@@ -136,34 +116,6 @@ export default async function ModernConverterNavigation({locale}: ModernConverte
           subtitle={t('converterNavigation.sections.toolsSection.subtitle')}
           tools={tools}
           labels={toolLabels}
-        />
-
-        {/* Technologies Section - 延迟渲染 */}
-        <TechniquesSection
-          title={t('converterNavigation.sections.conversionTechnologies.title')}
-          subtitle={t('converterNavigation.sections.conversionTechnologies.subtitle')}
-          techniques={techniques}
-        />
-
-        {/* How It Works Section - 延迟渲染 */}
-        <HowItWorksSection
-          title={t('converterNavigation.sections.howItWorks.title')}
-          subtitle={t('converterNavigation.sections.howItWorks.subtitle')}
-          steps={steps}
-        />
-
-        {/* Best Practices Section - 延迟渲染 */}
-        <BestPracticesSection
-          title={t('converterNavigation.sections.bestPractices.title')}
-          subtitle={t('converterNavigation.sections.bestPractices.subtitle')}
-          bestPractices={bestPractices}
-        />
-
-        {/* FAQ Section - 延迟渲染 */}
-        <FAQSection
-          title={t('converterNavigation.sections.faq.title')}
-          subtitle={t('converterNavigation.sections.faq.subtitle')}
-          faqs={faqs}
         />
 
         {/* CTA Section - 延迟渲染 */}

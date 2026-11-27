@@ -59,8 +59,9 @@ Canonical site: https://tinycompressor.com. English pages use root URLs; other l
 ## Canonical references
 
 - Home: https://tinycompressor.com/
-- Compressor hub: https://tinycompressor.com/compressor
-- Converter hub: https://tinycompressor.com/converter
+- Tools directory: https://tinycompressor.com/tools
+- Compressor category: https://tinycompressor.com/compressor
+- Converter category: https://tinycompressor.com/converter
 - Sitemap: https://tinycompressor.com/sitemap.xml
 - Privacy policy: https://tinycompressor.com/privacy
 - Tool pages are authoritative for current options; localized pages share the same behavior.

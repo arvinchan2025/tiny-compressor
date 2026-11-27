@@ -1,9 +1,9 @@
 // 'use client';
 
 import { SupportedLanguage } from '@/types/i18n';
-import { useTranslation } from '@/hooks/useTranslation';
 import StandardHeader from './ui/StandardHeader';
 import {loadServerTranslations} from "@/lib/i18n/ssr-optimization";
+import { getToolMenu } from '@/lib/navigation/tool-menu';
 
 interface HeaderProps {
   currentLocale: SupportedLanguage;
@@ -11,11 +11,15 @@ interface HeaderProps {
 }
 
 export default async function Header({ currentLocale }: HeaderProps) {
-  const translations = await loadServerTranslations('common/navigation', currentLocale);
+  const [translations, toolMenu] = await Promise.all([
+    loadServerTranslations('common/navigation', currentLocale),
+    getToolMenu(currentLocale),
+  ]);
   return (
-    <StandardHeader 
+    <StandardHeader
       translations={translations}
       currentLocale={currentLocale}
+      toolMenu={toolMenu}
       // onLanguageChange={onLanguageChange || (() => {})}
     />
   );

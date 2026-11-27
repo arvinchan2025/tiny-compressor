@@ -64,8 +64,9 @@ export interface SitemapPage {
 }
 
 const FUNCTIONAL_HOME_PAGES: { path: string; priority: number; changefreq: SitemapPage['changefreq'] }[] = [
-  { path: '/compressor', priority: 0.95, changefreq: 'weekly' },
-  { path: '/converter', priority: 0.95, changefreq: 'weekly' },
+  { path: '/tools', priority: 0.95, changefreq: 'weekly' },
+  { path: '/compressor', priority: 0.9, changefreq: 'weekly' },
+  { path: '/converter', priority: 0.9, changefreq: 'weekly' },
 ];
 
 const STATIC_PAGES: { path: string; priority: number; changefreq: SitemapPage['changefreq'] }[] = [

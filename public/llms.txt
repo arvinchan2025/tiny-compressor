@@ -7,7 +7,9 @@ TinyCompressor's public website is https://tinycompressor.com. English pages use
 ## Main pages
 
 - [Home](https://tinycompressor.com/)
+- [All tools](https://tinycompressor.com/tools)
 - [Image and file compressors](https://tinycompressor.com/compressor)
+- [Format converters](https://tinycompressor.com/converter)
 - [Privacy policy](https://tinycompressor.com/privacy)
 - [Terms of service](https://tinycompressor.com/terms)
 - [XML sitemap](https://tinycompressor.com/sitemap.xml): discoverable public URLs and language alternates.

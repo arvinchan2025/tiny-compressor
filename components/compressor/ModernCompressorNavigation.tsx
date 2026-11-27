@@ -28,18 +28,8 @@ import type {
   NavigationTool,
   NavigationToolLabels,
 } from "@/components/navigation/types";
-import {
-  toBestPractices,
-  toFaqs,
-  toSteps,
-  toTechniques,
-} from "@/components/navigation/section-data";
 import HeroSection from "@/components/navigation/HeroSection";
 import ToolsSection from "@/components/navigation/ToolsSection";
-import TechniquesSection from "@/components/navigation/TechniquesSection";
-import HowItWorksSection from "@/components/navigation/HowItWorksSection";
-import BestPracticesSection from "@/components/navigation/BestPracticesSection";
-import FAQSection from "@/components/navigation/FAQSection";
 import CTASection from "@/components/navigation/CTASection";
 import {getFunctionalPagePath} from "@/lib/i18n/path-utils";
 
@@ -207,7 +197,7 @@ interface ModernCompressorNavigationProps {
 export default async function ModernCompressorNavigation({locale}: ModernCompressorNavigationProps) {
   const translations = await loadServerTranslations('common/navigation', locale);
   const translator = createTranslator(translations);
-  const {t, getTranslation} = translator
+  const {t} = translator
   // The Resize tool has its own i18n module (`resize`); use its hero title as
   // the navigation card label since `common/navigation` has no resize entry.
   const resizeTranslations = await loadServerTranslations('resize', locale);
@@ -227,16 +217,6 @@ export default async function ModernCompressorNavigation({locale}: ModernCompres
     experimental: t('compressorNavigation.labels.experimental'),
     keyFeatures: t('compressorNavigation.labels.keyFeatures'),
   };
-  const techniques = toTechniques(
-    translator.getRecords('compressorNavigation.compressionTechniques')
-  );
-  const steps = toSteps(
-    translator.getRecords('compressorNavigation.howItWorks')
-  );
-  const bestPractices = toBestPractices(
-    getTranslation('compressorNavigation.bestPractices')
-  );
-  const faqs = toFaqs(translator.getRecords('compressorNavigation.faq'));
 
   return (
     <StandardPageLayout locale={locale}>
@@ -253,34 +233,6 @@ export default async function ModernCompressorNavigation({locale}: ModernCompres
           subtitle={t('compressorNavigation.toolsSection.subtitle')}
           tools={tools}
           labels={toolLabels}
-        />
-
-        {/* Technologies Section - 延迟渲染 */}
-        <TechniquesSection
-          title={t('compressorNavigation.sections.compressionTechniques.title')}
-          subtitle={t('compressorNavigation.sections.compressionTechniques.subtitle')}
-          techniques={techniques}
-        />
-
-        {/* How It Works Section - 延迟渲染 */}
-        <HowItWorksSection
-          title={t('compressorNavigation.sections.howItWorks.title')}
-          subtitle={t('compressorNavigation.sections.howItWorks.subtitle')}
-          steps={steps}
-        />
-
-        {/* Best Practices Section - 延迟渲染 */}
-        <BestPracticesSection
-          title={t('compressorNavigation.sections.bestPractices.title')}
-          subtitle={t('compressorNavigation.sections.bestPractices.subtitle')}
-          bestPractices={bestPractices}
-        />
-
-        {/* FAQ Section - 延迟渲染 */}
-        <FAQSection
-          title={t('compressorNavigation.sections.faq.title')}
-          subtitle={t('compressorNavigation.sections.faq.subtitle')}
-          faqs={faqs}
         />
 
         {/* CTA Section - 延迟渲染 */}
