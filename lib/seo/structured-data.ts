@@ -67,8 +67,10 @@ export function softwareApplicationStructuredData(
       description: meta.description,
       url,
       applicationCategory: 'MultimediaApplication',
-      operatingSystem: 'Web Browser',
+      applicationSubCategory: 'File Compression and Conversion',
+      operatingSystem: 'Any',
       browserRequirements: 'Requires JavaScript. Requires HTML5.',
+      isAccessibleForFree: true,
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -93,6 +95,7 @@ export function webPageStructuredData(meta: ToolMeta): { script: string } {
       url,
       name: meta.name,
       description: meta.description,
+      inLanguage: meta.locale,
       isPartOf: {
         '@id': `${cleanSiteUrl()}/#website`,
       },

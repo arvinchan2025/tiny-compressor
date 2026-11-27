@@ -22,6 +22,13 @@ export default function HeroSection({
   locale: Locale;
   translator: ServerTranslator;
 }) {
+  // English-first rollout for the new direct-entry messages: locales without
+  // the key keep the previous UX instead of rendering a raw translation key.
+  const directText = (key: string, fallback: string): string => {
+    const value = translator.t(key);
+    return value === key ? fallback : value;
+  };
+
   return (
     <section className="relative overflow-hidden bg-canvas dark:bg-gray-950">
       <StandardContainer variant="content" size="xl" center className="relative z-10">
@@ -65,7 +72,22 @@ export default function HeroSection({
                 .t('directCompress.dropzone.subtitle')
                 .replace('{formats}', 'JPG, PNG, WebP, AVIF, GIF, BMP'),
               browse: translator.t('directCompress.dropzone.browse'),
-              emptyStateTitle: translator.t('directCompress.emptyState.title'),
+              adding: directText(
+                'directCompress.dropzone.adding',
+                'Adding files…'
+              ),
+              mixedFormats: directText(
+                'directCompress.errors.mixedFormats',
+                'Please select images of the same format. Compress different formats in separate batches.'
+              ),
+              unsupported: directText(
+                'directCompress.errors.unsupported',
+                'Unsupported format. Choose JPG, PNG, WebP, AVIF, GIF, or BMP.'
+              ),
+              failed: directText(
+                'directCompress.errors.failed',
+                'Could not add the selected files. Please try again.'
+              ),
               freeLocalTitle: translator.t('directCompress.freeLocal.title'),
               freeLocalDescription: translator.t(
                 'directCompress.freeLocal.description'

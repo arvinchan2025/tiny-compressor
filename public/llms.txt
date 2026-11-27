@@ -47,3 +47,7 @@ TinyCompressor's public website is https://tinycompressor.com. English pages use
 
 - [robots.txt](https://tinycompressor.com/robots.txt): crawler preferences.
 - [sitemap.xml](https://tinycompressor.com/sitemap.xml): public page inventory and language alternates.
+
+## Full specification
+
+- [llms-full.txt](https://tinycompressor.com/llms-full.txt): detailed processing model, supported formats, limits and caveats for AI retrieval.

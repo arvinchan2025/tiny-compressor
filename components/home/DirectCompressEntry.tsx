@@ -4,14 +4,14 @@
  * D3-1 — Above-the-fold direct compress entry.
  *
  * Lets a user select/drop image files directly on the home page (above the
- * fold) and be taken to the Compress tool page (`/compressor/compress-jpeg`)
- * with those files already queued in a compress batch. No auto-processing —
- * the user still presses Start in the workspace (Manual Start D05). Fully
- * browser-local; no server upload.
+ * fold) and be taken to the matching Compress tool page
+ * (`/compressor/compress-{format}`) with those files already queued in a
+ * compress batch. No auto-processing — the user still presses Start in the
+ * workspace (Manual Start D05). Fully browser-local; no server upload.
  *
  * This is a Client Component that receives ONLY serializable props (locale,
- * the localized href, and pre-resolved strings computed server-side) — never a
- * function, so it is statically prerenderable.
+ * the localized fallback href, and pre-resolved strings computed server-side) —
+ * never a function, so it is statically prerenderable.
  *
  * SSR-safe / no-JS fallback: the initial (server + first client) render shows
  * a static link to the compress page (the same pattern the HeroSection quick
@@ -24,6 +24,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import StandardIcon from '@/components/ui/StandardIcon';
+import { getLocalizedPath, type Locale } from '@/lib/i18n';
+import { resolveCompressFormat } from '@/lib/image-processing/workspace/compress-pages';
 import { bridgeFilesToCompressBatch } from './bridgeCompressFiles';
 
 /** Pre-resolved, serializable copy resolved server-side from home.json. */
@@ -33,14 +35,19 @@ export interface DirectCompressText {
   dropzoneTitle: string;
   dropzoneSubtitle: string;
   browse: string;
-  emptyStateTitle: string;
+  adding: string;
+  mixedFormats: string;
+  unsupported: string;
+  failed: string;
   freeLocalTitle: string;
   freeLocalDescription: string;
 }
 
+type DirectCompressError = 'mixed' | 'unsupported' | 'failed';
+
 interface DirectCompressEntryProps {
-  locale: string;
-  /** Localized path to the compress page (precomputed server-side). */
+  locale: Locale;
+  /** Localized fallback path used by the no-JS / SSR link. */
   href: string;
   text: DirectCompressText;
 }
@@ -55,6 +62,7 @@ export default function DirectCompressEntry({
   const [mounted, setMounted] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isBridging, setIsBridging] = useState(false);
+  const [error, setError] = useState<DirectCompressError | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -66,18 +74,31 @@ export default function DirectCompressEntry({
       if (list.length === 0) {
         return;
       }
+
+      setError(null);
       setIsBridging(true);
+
+      const resolution = resolveCompressFormat(list);
+      if (!resolution.ok) {
+        setError(resolution.reason);
+        setIsBridging(false);
+        return;
+      }
+
       try {
-        await bridgeFilesToCompressBatch(list);
+        await bridgeFilesToCompressBatch(list, resolution.format);
         // Client-side navigation so the session-scoped store singleton
         // survives the transition (a full page reload would reset it).
-        router.push(href);
-      } catch (error) {
-        console.error('Failed to bridge files to compress batch', error);
+        router.push(
+          getLocalizedPath(`/compressor/compress-${resolution.format}`, locale)
+        );
+      } catch (bridgeError) {
+        console.error('Failed to bridge files to compress batch', bridgeError);
+        setError('failed');
         setIsBridging(false);
       }
     },
-    [router, href]
+    [router, locale]
   );
 
   const handleInputChange = useCallback(
@@ -94,11 +115,14 @@ export default function DirectCompressEntry({
     (e: React.DragEvent) => {
       e.preventDefault();
       setIsDragging(false);
+      if (isBridging) {
+        return;
+      }
       if (e.dataTransfer.files) {
         void handleFiles(e.dataTransfer.files);
       }
     },
-    [handleFiles]
+    [handleFiles, isBridging]
   );
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
@@ -112,8 +136,20 @@ export default function DirectCompressEntry({
   }, []);
 
   const openPicker = useCallback(() => {
+    if (isBridging) {
+      return;
+    }
     inputRef.current?.click();
-  }, []);
+  }, [isBridging]);
+
+  const errorMessage =
+    error === 'mixed'
+      ? text.mixedFormats
+      : error === 'unsupported'
+        ? text.unsupported
+        : error === 'failed'
+          ? text.failed
+          : null;
 
   return (
     <div className="mx-auto mb-16 max-w-3xl">
@@ -129,6 +165,8 @@ export default function DirectCompressEntry({
           role="button"
           tabIndex={0}
           aria-label={text.dropzoneTitle}
+          aria-busy={isBridging}
+          aria-disabled={isBridging}
           onClick={openPicker}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -150,6 +188,7 @@ export default function DirectCompressEntry({
             type="file"
             accept="image/*"
             multiple
+            disabled={isBridging}
             className="sr-only"
             onChange={handleInputChange}
           />
@@ -167,8 +206,22 @@ export default function DirectCompressEntry({
           <p className="text-body-md mb-4 text-ink-mute dark:text-gray-400">
             {text.dropzoneSubtitle}
           </p>
-          <span className="btn-brand-primary">
-            {isBridging ? text.emptyStateTitle : text.browse}
+          <span
+            className={`btn-brand-primary gap-2 ${
+              isBridging ? 'cursor-wait opacity-80' : ''
+            }`}
+          >
+            {isBridging ? (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+                />
+                {text.adding}
+              </>
+            ) : (
+              text.browse
+            )}
           </span>
         </div>
       ) : (
@@ -191,11 +244,18 @@ export default function DirectCompressEntry({
           <p className="text-body-md mb-4 text-ink-mute dark:text-gray-400">
             {text.dropzoneSubtitle}
           </p>
-          <span className="btn-brand-primary">
-            {text.browse}
-          </span>
+          <span className="btn-brand-primary">{text.browse}</span>
         </a>
       )}
+
+      {errorMessage !== null ? (
+        <p
+          role="alert"
+          className="mt-3 text-center text-sm font-medium text-red-600 dark:text-red-400"
+        >
+          {errorMessage}
+        </p>
+      ) : null}
 
       {/* Free / local reassurance */}
       <div className="mt-6 flex items-center justify-center gap-2 text-sm text-ink-mute dark:text-gray-400">

@@ -3,6 +3,7 @@ import {SupportedLanguage} from '@/types/i18n';
 import {getCompressorStaticProps} from "@/components/compressor/ModernCompressorLayout";
 import ModernPageLayout from "@/components/layout/ModernPageLayout";
 import {WorkspaceOperation} from "@/components/workspace";
+import { COMPRESS_DEFAULT_GLOBALS } from '@/lib/image-processing/workspace/compress-pages';
 // 强制动态渲染
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -30,7 +31,7 @@ export default function CompressPage({params}: any) {
         locale: params.locale,
         toolId: 'compress',
         format,
-        defaultGlobals: { optimizationLevel: 9 }
+        defaultGlobals: COMPRESS_DEFAULT_GLOBALS.gif
       }}
       i18nPath={`compressors/${format}`}
       pathname={`/compressor/compress-${format}`}

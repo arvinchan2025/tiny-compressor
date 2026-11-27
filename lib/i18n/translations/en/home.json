@@ -24,7 +24,13 @@
     "dropzone": {
       "title": "Drag & drop an image here or click to browse",
       "subtitle": "Supports {formats} — processed locally in your browser",
-      "browse": "Browse files"
+      "browse": "Browse files",
+      "adding": "Adding files…"
+    },
+    "errors": {
+      "mixedFormats": "Please select images of the same format. Compress different formats in separate batches.",
+      "unsupported": "Unsupported format. Choose JPG, PNG, WebP, AVIF, GIF, or BMP.",
+      "failed": "Could not add the selected files. Please try again."
     },
     "emptyState": {
       "title": "No image selected yet",
@@ -337,7 +343,19 @@
       },
       {
         "question": "Is TinyCompressor really free to use?",
-        "answer": "Yes! TinyCompressor is 100% free forever with no hidden costs, subscriptions, or file size limits. No registration required and no watermarks added to your files."
+        "answer": "Yes. TinyCompressor is free to use with no subscriptions, registration, or watermarks. Processing happens in your browser, so very large files may still be limited by your device's memory and CPU."
+      },
+      {
+        "question": "Does browser-local processing work with very large files?",
+        "answer": "Processing runs on your device, so large images and videos can be constrained by available browser memory and device performance. If a file fails, try a smaller file, close other tabs, or process files in smaller batches."
+      },
+      {
+        "question": "How do I balance image quality and file size?",
+        "answer": "Use the quality control and, where available, target-size or maximum-dimension settings. Lower quality or smaller dimensions usually produce smaller files, while higher quality preserves more detail. JPEG suits photos, PNG suits transparency and lossless graphics, and WebP or AVIF are aimed at modern web delivery."
+      },
+      {
+        "question": "Does converting HEIC, WebP or AVIF lose quality or metadata?",
+        "answer": "HEIC input is not currently supported. WebP conversion re-encodes the image, so some quality loss is possible depending on the selected settings. AVIF output depends on browser support. Metadata handling depends on the tool and whether the Keep Metadata option is enabled."
       }
     ]
   }

@@ -1,11 +1,13 @@
 /**
- * DirectCompressEntry tests (D3-1).
+ * DirectCompressEntry tests (D3-1 / batch 7i).
  *
  * Verifies:
  *  - SSR-safe / no-JS fallback: the initial render shows a static link to the
  *    Compress page (no interactive dropzone), so home SSR is never broken.
- *  - After mount, the interactive dropzone appears and selecting files bridges
- *    them into the compress workspace batch and navigates to the Compress page.
+ *  - After mount, the interactive dropzone appears and selecting same-format
+ *    files bridges them into the matching compressor page.
+ *  - Mixed or unsupported formats are rejected with a visible alert instead of
+ *    silently landing on the wrong compressor.
  */
 
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
@@ -35,7 +37,10 @@ const text = {
   dropzoneTitle: 'directCompress.dropzone.title',
   dropzoneSubtitle: 'Supports {formats} — processed locally in your browser',
   browse: 'directCompress.dropzone.browse',
-  emptyStateTitle: 'directCompress.emptyState.title',
+  adding: 'Adding files…',
+  mixedFormats: 'Please select images of the same format.',
+  unsupported: 'Unsupported format.',
+  failed: 'Could not add the selected files.',
   freeLocalTitle: 'directCompress.freeLocal.title',
   freeLocalDescription: 'directCompress.freeLocal.description',
 };
@@ -59,25 +64,87 @@ describe('DirectCompressEntry', () => {
     expect(html).not.toContain('role="button"');
   });
 
-  it('bridges selected files and navigates to the compress page after mount', async () => {
+  it('shows an adding label instead of the empty-state copy while bridging', async () => {
+    bridgeMock.mockReturnValue(new Promise(() => {}));
+    render(<DirectCompressEntry {...baseProps} />);
+    const dropzone = await screen.findByRole('button');
+    const file = new File(['x'], 'photo.jpg', { type: 'image/jpeg' });
+    const input = dropzone.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
+
+    fireEvent.change(input, { target: { files: [file] } });
+
+    expect(await screen.findByText('Adding files…')).toBeVisible();
+  });
+
+  it('routes a PNG selection to the PNG compressor', async () => {
     render(<DirectCompressEntry {...baseProps} />);
 
-    // After mount the interactive dropzone appears.
     const dropzone = await screen.findByRole('button');
-
     const file = new File(['x'], 'a.png', { type: 'image/png' });
     const input = dropzone.querySelector(
       'input[type="file"]'
     ) as HTMLInputElement;
-    expect(input).not.toBeNull();
 
     fireEvent.change(input, { target: { files: [file] } });
 
     await waitFor(() => expect(bridgeMock).toHaveBeenCalledTimes(1));
-    expect(bridgeMock).toHaveBeenCalledWith([file]);
+    expect(bridgeMock).toHaveBeenCalledWith([file], 'png');
+    await waitFor(() =>
+      expect(pushMock).toHaveBeenCalledWith('/compressor/compress-png')
+    );
+  });
+
+  it('routes a JPEG selection to the JPEG compressor', async () => {
+    render(<DirectCompressEntry {...baseProps} />);
+    const dropzone = await screen.findByRole('button');
+    const file = new File(['x'], 'photo.jpg', { type: 'image/jpeg' });
+    const input = dropzone.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
+
+    fireEvent.change(input, { target: { files: [file] } });
+
+    await waitFor(() => expect(bridgeMock).toHaveBeenCalledWith([file], 'jpeg'));
     await waitFor(() =>
       expect(pushMock).toHaveBeenCalledWith('/compressor/compress-jpeg')
     );
+  });
+
+  it('rejects mixed formats without bridging or navigating', async () => {
+    render(<DirectCompressEntry {...baseProps} />);
+    const dropzone = await screen.findByRole('button');
+    const png = new File(['x'], 'a.png', { type: 'image/png' });
+    const jpg = new File(['x'], 'b.jpg', { type: 'image/jpeg' });
+    const input = dropzone.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
+
+    fireEvent.change(input, { target: { files: [png, jpg] } });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Please select images of the same format.'
+    );
+    expect(bridgeMock).not.toHaveBeenCalled();
+    expect(pushMock).not.toHaveBeenCalled();
+  });
+
+  it('rejects unsupported formats without bridging or navigating', async () => {
+    render(<DirectCompressEntry {...baseProps} />);
+    const dropzone = await screen.findByRole('button');
+    const heic = new File(['x'], 'photo.heic', { type: 'image/heic' });
+    const input = dropzone.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
+
+    fireEvent.change(input, { target: { files: [heic] } });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Unsupported format.'
+    );
+    expect(bridgeMock).not.toHaveBeenCalled();
+    expect(pushMock).not.toHaveBeenCalled();
   });
 
   it('does not bridge or navigate when no files are selected', async () => {

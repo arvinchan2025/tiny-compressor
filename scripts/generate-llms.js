@@ -12,6 +12,7 @@ const path = require('path');
 const root = process.cwd();
 const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://tinycompressor.com').replace(/\/+$/, '');
 const out = path.join(root, 'public', 'llms.txt');
+const outFull = path.join(root, 'public', 'llms-full.txt');
 
 function indexablePaths(file) {
   const src = fs.readFileSync(path.join(root, 'config/tools/definitions', file), 'utf8');
@@ -113,8 +114,82 @@ ${converterList(converterTools) || '- (none listed yet)'}
 
 - [robots.txt](${site}/robots.txt): crawler preferences.
 - [sitemap.xml](${site}/sitemap.xml): public page inventory and language alternates.
+
+## Full specification
+
+- [llms-full.txt](${site}/llms-full.txt): detailed processing model, supported formats, limits and caveats for AI retrieval.
+`;
+
+const fullContent = `# TinyCompressor — Full Specification
+
+> TinyCompressor provides browser-based image, PDF and video processing tools. Image and PDF files are processed locally in the browser and are not uploaded to a server. Video processing uses FFmpeg.wasm; its runtime may be downloaded from a CDN, while the file itself is decoded and encoded in the browser.
+
+Canonical site: ${site}. English pages use root URLs; other locales use language-prefixed routes. The public page inventory is listed in ${site}/sitemap.xml.
+
+## Processing model
+
+- Image and PDF tools run in the browser; no account or file upload is required.
+- Video processing uses a browser FFmpeg.wasm runtime that may be fetched from a CDN before processing. Source files are processed locally.
+- Adding files does not automatically process them; the user starts a batch manually.
+- Results are offered as downloads. The site does not store user files on a server.
+- Actual speed and success depend on device memory/CPU, input size and browser capabilities. No fixed processing time, compression ratio or maximum file size is guaranteed.
+- HEIC decoding is not supported. AVIF-target conversion and the GIF/BMP compressor routes are experimental and excluded from indexing until verified.
+
+## Image compression
+
+- JPEG: quality and progressive options.
+- PNG: lossless compression and optimization level.
+- WebP: quality and lossless toggle.
+- AVIF: quality and speed settings; browser AVIF support is required.
+- Resize: longest-edge maximum dimension, preserving aspect ratio.
+- GIF/BMP: routes exist but are not advertised as verified/indexable compressors; GIF animated-frame preservation is not demonstrated.
+
+## PDF
+
+- Recompresses embedded images and removes document metadata; outputs a PDF.
+- Does not perform OCR or text extraction.
+
+## Video
+
+- Video compression uses FFmpeg.wasm with a simple fallback engine.
+- For some already-compressed or short inputs, the output can be larger than the source. Results vary by input and settings.
+
+## Format conversion
+
+- Verified/indexed pairs: JPG↔PNG, JPG↔WebP, PNG↔WebP.
+- HEIC input is unsupported because no HEIC decoder is bundled.
+- AVIF-target pairs are not indexed; output depends on browser AVIF encoding and has not been verified for every source pair.
+- Conversion re-encodes the image; quality and metadata handling depend on the tool and selected settings.
+
+## Format guidance
+
+- JPEG: photographs and broad compatibility; lossy.
+- PNG: transparency, screenshots and line art; lossless and usually larger.
+- WebP: modern web delivery with lossy or lossless options.
+- AVIF: modern compression; browser support and encoding vary.
+- PDF: document recompression and metadata removal, not OCR.
+- Video: MP4/WebM-oriented workflows; device and browser limits apply.
+
+## Limits and metadata
+
+- No fixed maximum file size is advertised; browser and device memory are the practical constraints.
+- Image intake validates dimensions from file headers before decoding; malformed or over-limit images may be rejected.
+- PDF processing removes document metadata.
+- Image metadata retention depends on the Keep Metadata option where available.
+- Do not claim a specific reduction percentage for a format without checking the tool and the input file.
+
+## Canonical references
+
+- Home: ${site}/
+- Compressor hub: ${site}/compressor
+- Converter hub: ${site}/converter
+- Sitemap: ${site}/sitemap.xml
+- Privacy policy: ${site}/privacy
+- Tool pages are authoritative for current options; localized pages share the same behavior.
 `;
 
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, content, 'utf8');
+fs.writeFileSync(outFull, fullContent, 'utf8');
 console.log(`Wrote ${out}`);
+console.log(`Wrote ${outFull}`);
