@@ -1,4 +1,6 @@
 import StandardContainer from "@/components/ui/StandardContainer";
+import StandardIcon from "@/components/ui/StandardIcon";
+import { resolveIconName } from "@/components/ui/icon-from-emoji";
 import React from "react";
 import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
@@ -21,9 +23,22 @@ export function UseCasesSection({ translator }: { translator: ServerTranslator }
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {items.map((item, index) => {
+              const iconName = resolveIconName(item['icon']);
               return (
                 <div key={index} className="card-glass p-6 hover:scale-105 transition-transform">
-                  <div className="text-4xl mb-4">{item['icon'] || '📁'}</div>
+                  <div className="mb-4">
+                    {iconName ? (
+                      <StandardIcon
+                        name={iconName}
+                        size="xl"
+                        variant="primary"
+                        className="dark:text-blue-400"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <span className="text-4xl">{item['icon'] || '📁'}</span>
+                    )}
+                  </div>
                   <h3 className="text-lg font-semibold text-text-primary mb-2">
                     {item['title']}
                   </h3>

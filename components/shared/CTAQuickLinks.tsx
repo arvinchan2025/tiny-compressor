@@ -2,6 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
+import StandardIcon from '@/components/ui/StandardIcon';
+import { resolveIconName } from '@/components/ui/icon-from-emoji';
 
 interface CTAQuickLinksProps {
   title: string;
@@ -49,7 +51,9 @@ export default function CTAQuickLinks({
         </div>
         
         <div className="grid md:grid-cols-3 gap-4 max-w-4xl mx-auto">
-          {displayItems.map((item, index) => (
+          {displayItems.map((item, index) => {
+            const iconName = resolveIconName(item.icon);
+            return (
             <Link key={index} href={(item.url ?? item.path ?? '/')} className="group block h-full">
               <div className="relative bg-white/20 backdrop-blur-xl border border-white/30 rounded-xl p-4 shadow-2xl hover:scale-105 hover:-translate-y-1 transition-all duration-300 overflow-hidden h-full flex flex-col">
                 {/* 强制卡片背景 */}
@@ -59,7 +63,14 @@ export default function CTAQuickLinks({
                   {/* Icon - 变小 */}
                   <div className="flex-shrink-0">
                     <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-                      {item.icon ? (
+                      {iconName ? (
+                        <StandardIcon
+                          name={iconName}
+                          size="sm"
+                          variant="inverse"
+                          aria-hidden="true"
+                        />
+                      ) : item.icon ? (
                         <span className="text-sm text-white">{item.icon}</span>
                       ) : (
                         <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -88,7 +99,8 @@ export default function CTAQuickLinks({
                 </div>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

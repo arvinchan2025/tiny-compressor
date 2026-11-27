@@ -5,7 +5,7 @@ import { forwardRef } from 'react';
 interface StandardIconProps extends React.SVGAttributes<SVGElement> {
   name: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  variant?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'brand';
+  variant?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'brand' | 'inverse';
   /** Rendered when the icon name is not in the map (e.g. legacy emoji). */
   fallback?: React.ReactNode;
 }
@@ -232,6 +232,141 @@ const iconMap = {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
     </svg>
   ),
+
+  // 调色板 / 图像质量
+  palette: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.6h2c3 0 5.6-2.5 5.6-5.6C22 6 17.5 2 12 2Z" />
+      <circle cx="7.5" cy="10.5" r="1" strokeWidth={2} />
+      <circle cx="10.5" cy="6.5" r="1" strokeWidth={2} />
+      <circle cx="15" cy="7" r="1" strokeWidth={2} />
+      <circle cx="17.5" cy="11" r="1" strokeWidth={2} />
+    </svg>
+  ),
+
+  // 手机 / 移动端
+  smartphone: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <rect x="7" y="2" width="10" height="20" rx="2" strokeWidth={2} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 18h2" />
+    </svg>
+  ),
+
+  // 全球 / 网络
+  globe: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" strokeWidth={2} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z" />
+    </svg>
+  ),
+
+  // 邮件
+  mail: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" strokeWidth={2} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m3 7 9 6 9-6" />
+    </svg>
+  ),
+
+  // 保存 / 存储
+  save: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3h11l3 3v15H5V3Z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 3v6h8V3M8 21v-7h8v7" />
+    </svg>
+  ),
+
+  // 目标 / 精准
+  target: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" strokeWidth={2} />
+      <circle cx="12" cy="12" r="5" strokeWidth={2} />
+      <circle cx="12" cy="12" r="1" strokeWidth={2} />
+    </svg>
+  ),
+
+  // 相机 / 照片
+  camera: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10H3V9a1 1 0 0 1 1-1Z" />
+      <circle cx="12" cy="13" r="3.5" strokeWidth={2} />
+    </svg>
+  ),
+
+  // 显示器 / 桌面端
+  monitor: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="12" rx="2" strokeWidth={2} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 20h8M12 16v4" />
+    </svg>
+  ),
+
+  // 包裹 / 文件包
+  package: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 12v9M4 7.5l8 4.5 8-4.5" />
+    </svg>
+  ),
+
+  // 游戏手柄
+  gamepad: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 8h12a4 4 0 0 1 3.9 4.9l-.8 3.4A2.5 2.5 0 0 1 16.3 17l-1.2-1.7H8.9L7.7 17a2.5 2.5 0 0 1-4.8-.7l-.8-3.4A4 4 0 0 1 6 8Z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 11v4M6 13h4M15 12h.01M18 14h.01" />
+    </svg>
+  ),
+
+  // 购物车 / 电商
+  'shopping-cart': (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <circle cx="9" cy="20" r="1" strokeWidth={2} />
+      <circle cx="18" cy="20" r="1" strokeWidth={2} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h2l2.4 11h10.2l2-8H6" />
+    </svg>
+  ),
+
+  // 体积下降 / 压缩率
+  'trending-down': (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m3 7 6 6 4-4 8 8" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21v-6h-6" />
+    </svg>
+  ),
+
+  // 参数调节 / 质量控制
+  sliders: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3" />
+      <circle cx="15" cy="6" r="2" strokeWidth={2} />
+      <circle cx="9" cy="12" r="2" strokeWidth={2} />
+      <circle cx="15" cy="18" r="2" strokeWidth={2} />
+    </svg>
+  ),
+
+  // 打印
+  printer: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8V3h10v5" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
+      <rect x="7" y="14" width="10" height="7" rx="1" strokeWidth={2} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 11h.01" />
+    </svg>
+  ),
+
+  // 图表 / 统计
+  'bar-chart': (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 20V11M10 20V5M16 20v-6M3 20h18" />
+    </svg>
+  ),
+
+  // 文件夹 / 归档
+  folder: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z" />
+    </svg>
+  ),
 } as const;
 
 const StandardIcon = forwardRef<SVGSVGElement, StandardIconProps>(
@@ -261,6 +396,7 @@ const StandardIcon = forwardRef<SVGSVGElement, StandardIconProps>(
       warning: 'text-yellow-600',
       error: 'text-red-600',
       brand: 'text-brand',
+      inverse: 'text-white',
     };
 
     const iconClasses = `
