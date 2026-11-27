@@ -200,22 +200,22 @@ test.describe('UI一致性测试', () => {
     }
   });
 
-  test('所有导航页CTA Section使用渐变背景', async ({ page }) => {
+  test('所有导航页CTA Section使用品牌背景', async ({ page }) => {
     const navPages = ['/compressor', '/converter'];
 
     for (const url of navPages) {
       await page.goto(url);
-      
+
       // 检查CTA section存在
-      const ctaSection = await page.locator('section').filter({ 
+      const ctaSection = await page.locator('section').filter({
         has: page.locator('h2').filter({ hasText: /ready|start|get/i })
       }).first();
-      
+
       await expect(ctaSection).toBeVisible();
-      
-      // 检查渐变背景类
+
+      // 7h: hub CTA 已由蓝紫渐变迁移为 Kraken 品牌紫实底
       const className = await ctaSection.getAttribute('class');
-      expect(className).toContain('bg-gradient-to-r');
+      expect(className).toContain('bg-brand');
     }
   });
 });

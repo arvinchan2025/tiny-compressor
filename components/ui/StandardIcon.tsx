@@ -367,6 +367,14 @@ const iconMap = {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z" />
     </svg>
   ),
+
+  // 搜索 / 分析
+  search: (props: React.SVGAttributes<SVGElement>) => (
+    <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" strokeWidth={2} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m20 20-4-4" />
+    </svg>
+  ),
 } as const;
 
 const StandardIcon = forwardRef<SVGSVGElement, StandardIconProps>(

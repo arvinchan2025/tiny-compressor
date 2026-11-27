@@ -28,6 +28,12 @@ import type {
   NavigationTool,
   NavigationToolLabels,
 } from "@/components/navigation/types";
+import {
+  toBestPractices,
+  toFaqs,
+  toSteps,
+  toTechniques,
+} from "@/components/navigation/section-data";
 import HeroSection from "@/components/navigation/HeroSection";
 import ToolsSection from "@/components/navigation/ToolsSection";
 import TechniquesSection from "@/components/navigation/TechniquesSection";
@@ -221,6 +227,16 @@ export default async function ModernCompressorNavigation({locale}: ModernCompres
     experimental: t('compressorNavigation.labels.experimental'),
     keyFeatures: t('compressorNavigation.labels.keyFeatures'),
   };
+  const techniques = toTechniques(
+    translator.getRecords('compressorNavigation.compressionTechniques')
+  );
+  const steps = toSteps(
+    translator.getRecords('compressorNavigation.howItWorks')
+  );
+  const bestPractices = toBestPractices(
+    getTranslation('compressorNavigation.bestPractices')
+  );
+  const faqs = toFaqs(translator.getRecords('compressorNavigation.faq'));
 
   return (
     <StandardPageLayout locale={locale}>
@@ -243,32 +259,28 @@ export default async function ModernCompressorNavigation({locale}: ModernCompres
         <TechniquesSection
           title={t('compressorNavigation.sections.compressionTechniques.title')}
           subtitle={t('compressorNavigation.sections.compressionTechniques.subtitle')}
-          techniques={getTranslation('compressorNavigation.compressionTechniques')}
-          translator={translator}
+          techniques={techniques}
         />
 
         {/* How It Works Section - 延迟渲染 */}
         <HowItWorksSection
           title={t('compressorNavigation.sections.howItWorks.title')}
           subtitle={t('compressorNavigation.sections.howItWorks.subtitle')}
-          steps={getTranslation('compressorNavigation.howItWorks')}
-          translator={translator}
+          steps={steps}
         />
 
         {/* Best Practices Section - 延迟渲染 */}
         <BestPracticesSection
           title={t('compressorNavigation.sections.bestPractices.title')}
           subtitle={t('compressorNavigation.sections.bestPractices.subtitle')}
-          bestPractices={getTranslation('compressorNavigation.bestPractices')}
-          translator={translator}
+          bestPractices={bestPractices}
         />
 
         {/* FAQ Section - 延迟渲染 */}
         <FAQSection
           title={t('compressorNavigation.sections.faq.title')}
           subtitle={t('compressorNavigation.sections.faq.subtitle')}
-          faqs={getTranslation('compressorNavigation.faq')}
-          translator={translator}
+          faqs={faqs}
         />
 
         {/* CTA Section - 延迟渲染 */}
@@ -277,7 +289,12 @@ export default async function ModernCompressorNavigation({locale}: ModernCompres
           description={t('compressorNavigation.sections.cta.description')}
           navigationPath={getLocalizedPath('/compressor/compress-png', locale)}
           homePath={getLocalizedPath('/', locale)}
-          translator={translator}
+          primaryLabel={t(
+            'compressorNavigation.sections.cta.buttons.startCompression'
+          )}
+          secondaryLabel={t(
+            'compressorNavigation.sections.cta.buttons.backToHome'
+          )}
         />
       </div>
     </StandardPageLayout>

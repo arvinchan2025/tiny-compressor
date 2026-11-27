@@ -1,4 +1,9 @@
-// 'use client';
+/**
+ * CTASection - hub 页底部行动号召
+ *
+ * 批次 7h：改为 Kraken 紫色实底 + 白色主按钮；目标链接不变，
+ * 主/次按钮文案由调用方按 hub 命名空间传入。
+ */
 
 import React from 'react';
 import StandardContainer from '@/components/ui/StandardContainer';
@@ -8,51 +13,40 @@ interface CTASectionProps {
   description: string;
   navigationPath: string;
   homePath: string;
-  translator: any;
+  primaryLabel: string;
+  secondaryLabel: string;
 }
 
-export default function CTASection({title, description, navigationPath, homePath, translator}: CTASectionProps) {
-  // const { t } = useTranslation('common/navigation' as any, locale as any);
-  const {t, getTranslation} = translator
-
+export default function CTASection({
+  title,
+  description,
+  navigationPath,
+  homePath,
+  primaryLabel,
+  secondaryLabel,
+}: CTASectionProps) {
   return (
-    <section className="py-20 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 relative overflow-hidden">
-      <div className="absolute inset-0 bg-black/10"/>
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white/10 to-transparent"/>
-        <div className="absolute bottom-0 right-0 w-full h-full bg-gradient-to-tl from-white/10 to-transparent"/>
-      </div>
-
-      <StandardContainer variant="content" size="xl" center className="relative z-10">
-        <div
-          // initial={{ opacity: 0, y: 20 }}
-          // whileInView={{ opacity: 1, y: 0 }}
-          // transition={{ duration: 0.5 }}
-          // viewport={{ once: true }}
-          className="text-center"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            {title}
-          </h2>
-          <p className="text-xl text-blue-100 mb-12 max-w-3xl mx-auto">
+    <section className="bg-brand py-20 md:py-24">
+      <StandardContainer variant="content" size="xl" center>
+        <div className="text-center">
+          <h2 className="text-display-xl mb-4 text-white">{title}</h2>
+          <p className="text-body-lg mx-auto mb-10 max-w-3xl text-white/85">
             {description}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+          <div className="flex flex-wrap justify-center gap-4">
             <a
-              href={navigationPath ?? '/'}
-              className="group relative px-10 py-5 bg-white text-blue-600 font-bold text-lg rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+              href={navigationPath}
+              className="inline-flex items-center justify-center rounded-surface bg-white px-6 py-[13px] text-base font-semibold text-ink shadow-card transition-colors duration-200 hover:bg-canvas-soft focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-brand"
             >
-              <span className="relative z-10">{t('compressorNavigation.sections.cta.buttons.startCompression')}</span>
-              <div
-                className="absolute inset-0 bg-blue-50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"/>
+              {primaryLabel}
             </a>
 
             <a
-              href={homePath ?? '/'}
-              className="group relative px-10 py-5 border-2 border-white text-white font-bold text-lg rounded-2xl hover:bg-white hover:text-blue-600 transition-all duration-300 hover:-translate-y-1"
+              href={homePath}
+              className="inline-flex items-center justify-center rounded-surface border border-white/40 px-6 py-[13px] text-base font-semibold text-white transition-colors duration-200 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-brand"
             >
-              <span className="relative z-10">{t('cta.backToHome')}</span>
+              {secondaryLabel}
             </a>
           </div>
         </div>
@@ -60,6 +54,3 @@ export default function CTASection({title, description, navigationPath, homePath
     </section>
   );
 }
-
-
-

@@ -26,3 +26,25 @@ export interface NavigationToolLabels {
   experimental: string;
   keyFeatures: string;
 }
+
+export interface NavigationTechnique {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface NavigationStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface NavigationBestPractice {
+  category: string;
+  tips: string[];
+}
+
+export interface NavigationFaq {
+  question: string;
+  answer: string;
+}

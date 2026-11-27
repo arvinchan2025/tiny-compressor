@@ -8,6 +8,8 @@ describe('resolveIconName', () => {
     expect(resolveIconName('🔄')).toBe('convert');
     expect(resolveIconName('🎬')).toBe('video');
     expect(resolveIconName('📦')).toBe('package');
+    expect(resolveIconName('🧠')).toBe('sparkles');
+    expect(resolveIconName('🔍')).toBe('search');
   });
 
   it('trims surrounding whitespace', () => {

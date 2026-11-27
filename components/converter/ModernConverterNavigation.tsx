@@ -28,6 +28,12 @@ import type {
   NavigationTool,
   NavigationToolLabels,
 } from "@/components/navigation/types";
+import {
+  toBestPractices,
+  toFaqs,
+  toSteps,
+  toTechniques,
+} from "@/components/navigation/section-data";
 import HeroSection from "@/components/navigation/HeroSection";
 import ToolsSection from "@/components/navigation/ToolsSection";
 import TechniquesSection from "@/components/navigation/TechniquesSection";
@@ -103,6 +109,16 @@ export default async function ModernConverterNavigation({locale}: ModernConverte
     experimental: t('converterNavigation.labels.experimental'),
     keyFeatures: t('converterNavigation.labels.keyFeatures'),
   };
+  const techniques = toTechniques(
+    translator.getRecords('converterNavigation.conversionTechnologies')
+  );
+  const steps = toSteps(
+    translator.getRecords('converterNavigation.howItWorks')
+  );
+  const bestPractices = toBestPractices(
+    getTranslation('converterNavigation.bestPractices')
+  );
+  const faqs = toFaqs(translator.getRecords('converterNavigation.faq'));
 
   return (
     <StandardPageLayout locale={locale}>
@@ -126,32 +142,28 @@ export default async function ModernConverterNavigation({locale}: ModernConverte
         <TechniquesSection
           title={t('converterNavigation.sections.conversionTechnologies.title')}
           subtitle={t('converterNavigation.sections.conversionTechnologies.subtitle')}
-          techniques={getTranslation('converterNavigation.conversionTechnologies')}
-          translator={translator}
+          techniques={techniques}
         />
 
         {/* How It Works Section - 延迟渲染 */}
         <HowItWorksSection
           title={t('converterNavigation.sections.howItWorks.title')}
           subtitle={t('converterNavigation.sections.howItWorks.subtitle')}
-          steps={getTranslation('converterNavigation.howItWorks')}
-          translator={translator}
+          steps={steps}
         />
 
         {/* Best Practices Section - 延迟渲染 */}
         <BestPracticesSection
           title={t('converterNavigation.sections.bestPractices.title')}
           subtitle={t('converterNavigation.sections.bestPractices.subtitle')}
-          bestPractices={getTranslation('converterNavigation.bestPractices')}
-          translator={translator}
+          bestPractices={bestPractices}
         />
 
         {/* FAQ Section - 延迟渲染 */}
         <FAQSection
           title={t('converterNavigation.sections.faq.title')}
           subtitle={t('converterNavigation.sections.faq.subtitle')}
-          faqs={getTranslation('converterNavigation.faq')}
-          translator={translator}
+          faqs={faqs}
         />
 
         {/* CTA Section - 延迟渲染 */}
@@ -160,7 +172,12 @@ export default async function ModernConverterNavigation({locale}: ModernConverte
           description={t('converterNavigation.sections.cta.description')}
           navigationPath={getLocalizedPath('/converter/convert-png-to-jpg', locale)}
           homePath={getLocalizedPath('/', locale)}
-          translator={translator}
+          primaryLabel={t(
+            'converterNavigation.sections.cta.buttons.startConversion'
+          )}
+          secondaryLabel={t(
+            'converterNavigation.sections.cta.buttons.backToHome'
+          )}
         />
       </div>
     </StandardPageLayout>
