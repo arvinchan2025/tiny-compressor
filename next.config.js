@@ -76,12 +76,24 @@ const nextConfig = {
 
             // 性能优化配置
             if (!dev) {
-              // 移动端优化的代码分割
+              // 在 Next 默认 splitChunks 之上追加业务分包。
+              // 不能整体替换默认值：全局 chunks:'all' 会把 layout 的 CSS
+              // 并入 main-app 的 rootMainFiles，随后被当作 <script> 预加载。
+              const defaultSplitChunks = config.optimization.splitChunks;
+              const defaultCacheGroups =
+                defaultSplitChunks &&
+                typeof defaultSplitChunks === 'object' &&
+                defaultSplitChunks.cacheGroups
+                  ? defaultSplitChunks.cacheGroups
+                  : {};
+
               config.optimization.splitChunks = {
-                chunks: 'all',
-                minSize: 10000, // 移动端减小最小包大小
-                maxSize: 150000, // 移动端减小最大包大小
+                ...(defaultSplitChunks &&
+                typeof defaultSplitChunks === 'object'
+                  ? defaultSplitChunks
+                  : {}),
                 cacheGroups: {
+                  ...defaultCacheGroups,
                   // 关键翻译文件（移动端优先）
                   // 实际目录：lib/i18n/translations/{locale}/common/*.json
                   // 以及 lib/i18n/translations/{locale}/home.json
@@ -124,7 +136,7 @@ const nextConfig = {
                   imageProcessing: {
                     test: /[\\/](browser-image-compression)[\\/]/,
                     name: 'image-processing',
-                    chunks: 'async', // 移动端异步加载
+                    chunks: 'async',
                     priority: 15,
                     maxSize: 100000,
                   },
@@ -136,17 +148,24 @@ const nextConfig = {
                     priority: 12,
                     maxSize: 80000,
                   },
-                  // 第三方库分包
+                  // 第三方库分包（排除 CSS，避免污染脚本入口）
                   vendor: {
-                    test: /[\\/]node_modules[\\/]/,
+                    test: (module) => {
+                      const resource = module.nameForCondition?.() ?? '';
+                      return (
+                        /[\\/]node_modules[\\/]/.test(resource) &&
+                        !/(^|[\\/])[^\\/]+\.css($|\?)/.test(resource)
+                      );
+                    },
                     name: 'vendors',
                     chunks: 'all',
                     priority: 10,
                     minSize: 0,
                     maxSize: 120000,
                   },
-                  // 公共代码分包
+                  // 公共代码分包（仅 JS/TS，CSS 交给 Next 的 CSS chunking）
                   common: {
+                    test: /\.(js|mjs|cjs|jsx|ts|tsx)$/,
                     name: 'common',
                     minChunks: 2,
                     chunks: 'all',

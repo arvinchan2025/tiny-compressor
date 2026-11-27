@@ -178,6 +178,27 @@ test.describe('功能页特定测试', () => {
 });
 
 test.describe('UI一致性测试', () => {
+  test('页面不会把 CSS 当作脚本加载', async ({ page }) => {
+    const consoleErrors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        consoleErrors.push(msg.text());
+      }
+    });
+
+    await page.goto('/');
+    await expect(page.locator('h1')).toBeVisible();
+
+    // R-17 回归：构建分包不能把 CSS 并入 rootMainFiles。
+    expect(await page.locator('script[src*=".css"]').count()).toBe(0);
+    expect(
+      consoleErrors.filter(
+        (message) =>
+          message.includes('MIME type') || message.includes('text/css')
+      )
+    ).toHaveLength(0);
+  });
+
   test('所有页面使用统一的Hero字体大小', async ({ page }) => {
     const pagesToTest = [
       '/',
