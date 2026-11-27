@@ -49,14 +49,14 @@ export default function FileIntakePanel({
   };
 
   return (
-    <div className="card-glass p-6">
+    <div className="card-surface p-6">
       <div className="flex flex-wrap items-center gap-3">
         {/* a11y: the file input is visually hidden with `sr-only` (NOT
             `display:none`) so it stays in the tab order and the accessibility
             tree. The wrapping label remains the visual button; `focus-within`
             surfaces a visible focus ring when the input is focused so keyboard
             users can see where focus is. */}
-        <label className="btn-secondary inline-flex cursor-pointer items-center gap-2 focus-within:ring-2 focus-within:ring-blue-500/50 focus-within:ring-offset-2">
+        <label className="btn-brand-outline cursor-pointer gap-2 focus-within:ring-2 focus-within:ring-brand/40 focus-within:ring-offset-2">
           <StandardIcon name="upload" size="sm" />
           {t('operation.workspace.addFiles')}
           <input
@@ -70,7 +70,7 @@ export default function FileIntakePanel({
 
         <button
           type="button"
-          className="btn-secondary inline-flex items-center gap-2"
+          className="btn-brand-outline gap-2"
           onClick={() => setPickerOpen(true)}
         >
           <StandardIcon name="refresh" size="sm" />
@@ -81,7 +81,7 @@ export default function FileIntakePanel({
       {invalidCount > 0 ? (
         <p
           role="status"
-          className="mt-3 text-sm text-red-600 dark:text-red-400"
+          className="mt-3 text-sm text-error-600 dark:text-error-400"
         >
           {t('operation.workspace.files.invalid')} ({invalidCount})
         </p>

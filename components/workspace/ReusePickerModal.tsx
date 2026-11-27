@@ -25,9 +25,9 @@ export interface ReusePickerModalProps {
 /** Badge styling per asset kind, consistent with OriginalFilesPanel's STATUS_BADGE. */
 const TYPE_BADGE: Record<ReusableAsset['kind'], string> = {
   original:
-    'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
+    'bg-canvas-soft text-ink-secondary dark:bg-gray-800 dark:text-gray-300',
   output:
-    'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
+    'bg-success-100 text-success-700 dark:bg-success-900/40 dark:text-success-300',
 };
 
 /**
@@ -126,7 +126,7 @@ export default function ReusePickerModal({
     >
       {assets.length === 0 ? (
         <div className="space-y-4">
-          <p className="py-6 text-center text-sm text-secondary">
+          <p className="py-6 text-center text-sm text-ink-secondary dark:text-gray-300">
             {t('operation.workspace.reuse.empty')}
           </p>
           <div className="flex justify-end">
@@ -139,12 +139,12 @@ export default function ReusePickerModal({
         <div className="space-y-4">
           {groups.map(([seq, groupAssets]) => (
             <div key={seq}>
-              <h3 className="mb-2 text-sm font-semibold text-primary">
+              <h3 className="mb-2 text-sm font-semibold text-ink dark:text-white">
                 {t('operation.workspace.reuse.groupHeading', {
                   batch: batchLabel(seq),
                 })}
               </h3>
-              <ul className="divide-y divide-gray-200 dark:divide-gray-700">
+              <ul className="divide-y divide-hairline dark:divide-gray-800">
                 {groupAssets.map((asset) => (
                   <li key={asset.id} className="flex items-center gap-3 py-2">
                     <input
@@ -152,13 +152,13 @@ export default function ReusePickerModal({
                       id={`reuse-asset-${asset.id}`}
                       checked={selected.has(asset.id)}
                       onChange={() => toggle(asset.id)}
-                      className="h-4 w-4 shrink-0"
+                      className="h-4 w-4 shrink-0 accent-brand"
                     />
                     <label
                       htmlFor={`reuse-asset-${asset.id}`}
                       className="min-w-0 flex-1 cursor-pointer"
                     >
-                      <span className="block truncate text-sm font-medium text-primary">
+                      <span className="block truncate text-sm font-medium text-ink dark:text-white">
                         {asset.name}
                       </span>
                     </label>
@@ -177,8 +177,8 @@ export default function ReusePickerModal({
             </div>
           ))}
 
-          <div className="flex items-center justify-between gap-3 border-t border-gray-200 pt-3 dark:border-gray-700">
-            <span className="text-sm text-muted">
+          <div className="flex items-center justify-between gap-3 border-t border-hairline pt-3 dark:border-gray-800">
+            <span className="text-sm text-ink-mute2 dark:text-gray-400">
               {t('operation.workspace.reuse.count', { count: selected.size })}
             </span>
             <div className="flex gap-2">

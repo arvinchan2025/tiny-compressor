@@ -67,43 +67,43 @@ export default function QueuePanel({ t }: QueuePanelProps) {
   return (
     <section
       aria-labelledby="workspace-queue-title"
-      className="card-glass p-6"
+      className="card-surface p-6"
     >
       <h3
         id="workspace-queue-title"
-        className="text-lg font-semibold text-primary"
+        className="text-lg font-semibold text-ink dark:text-white"
       >
         {t('operation.workspace.queue.title')}
       </h3>
 
       {!hasQueue ? (
-        <p className="py-4 text-sm text-muted">
+        <p className="py-4 text-sm text-ink-mute2 dark:text-gray-400">
           {t('operation.workspace.queue.none')}
         </p>
       ) : (
         <div className="mt-4 space-y-4">
           {activeBatch ? (
-            <div className="rounded-lg border border-surface p-4">
+            <div className="rounded-lg border border-hairline bg-canvas-soft/50 p-4 dark:border-gray-800 dark:bg-gray-900/40">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-primary">
+                  <p className="truncate text-sm font-medium text-ink dark:text-white">
                     {toolLabel(activeBatch.toolId)}
-                    <span className="mx-2 text-muted">·</span>
-                    <span className="text-xs text-muted">
+                    <span className="mx-2 text-ink-mute2 dark:text-gray-500">·</span>
+                    <span className="text-xs text-ink-mute2 dark:text-gray-400">
                       {activeBatch.id}
                     </span>
                   </p>
-                  <p className="mt-1 text-xs text-muted">
+                  <p className="mt-1 text-xs text-ink-mute2 dark:text-gray-400">
                     {statusLabel(activeBatch.status)}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                  <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand dark:bg-brand/20 dark:text-brand-soft">
                     {t('operation.workspace.queue.active')}
                   </span>
                   {activeBatch.status === 'running' ? (
                     <StandardButton
-                      variant="danger"
+                      variant="danger-outline"
                       size="sm"
                       onClick={() => cancelActive()}
                     >
@@ -117,7 +117,7 @@ export default function QueuePanel({ t }: QueuePanelProps) {
 
           {waitingBatchIds.length > 0 ? (
             <div>
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">
+              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-ink-mute2 dark:text-gray-400">
                 {t('operation.workspace.queue.waiting', {
                   count: waitingBatchIds.length,
                 })}
@@ -131,18 +131,18 @@ export default function QueuePanel({ t }: QueuePanelProps) {
                   return (
                     <li
                       key={id}
-                      className="rounded-lg border border-surface-subtle p-3"
+                      className="rounded-lg border border-hairline p-3 dark:border-gray-800"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-sm text-primary">
+                          <p className="truncate text-sm text-ink dark:text-white">
                             {toolLabel(batch.toolId)}
-                            <span className="mx-2 text-muted">·</span>
-                            <span className="text-xs text-muted">
+                            <span className="mx-2 text-ink-mute2 dark:text-gray-500">·</span>
+                            <span className="text-xs text-ink-mute2 dark:text-gray-400">
                               {batch.id}
                             </span>
                           </p>
-                          <p className="mt-0.5 text-xs text-muted">
+                          <p className="mt-0.5 text-xs text-ink-mute2 dark:text-gray-400">
                             {statusLabel(batch.status)}
                           </p>
                         </div>
@@ -162,7 +162,7 @@ export default function QueuePanel({ t }: QueuePanelProps) {
           ) : null}
 
           {waitingBatchIds.length > 0 ? (
-            <p className="text-xs text-muted">
+            <p className="text-xs text-ink-mute2 dark:text-gray-400">
               {translateWithFallback(
                 t,
                 'operation.workspace.queue.autoContinue',

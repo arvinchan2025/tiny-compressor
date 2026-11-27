@@ -72,15 +72,15 @@ export default function SettingsPanel({
   return (
     <section
       aria-labelledby="workspace-settings-title"
-      className="card-glass p-6"
+      className="card-surface p-6"
     >
       <h3
         id="workspace-settings-title"
-        className="text-lg font-semibold text-primary"
+        className="text-lg font-semibold text-ink dark:text-white"
       >
         {t('operation.workspace.settings.title')}
       </h3>
-      <p className="mb-4 mt-1 text-sm text-muted">
+      <p className="mb-4 mt-1 text-sm text-ink-mute2 dark:text-gray-400">
         {t('operation.workspace.settings.globalDefaults')}
       </p>
 
@@ -89,10 +89,10 @@ export default function SettingsPanel({
           <div>
             <label
               htmlFor="workspace-quality"
-              className="flex items-center justify-between text-sm text-secondary"
+              className="flex items-center justify-between text-sm text-ink-secondary dark:text-gray-300"
             >
               <span>{t('operation.settings.quality')}</span>
-              <span className="text-muted">{quality}</span>
+              <span className="text-ink-mute2 dark:text-gray-400">{quality}</span>
             </label>
             <input
               id="workspace-quality"
@@ -109,14 +109,14 @@ export default function SettingsPanel({
         ) : null}
 
         {showKeepMetadata ? (
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-secondary">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-secondary dark:text-gray-300">
             <input
               type="checkbox"
               checked={keepMetadata}
               onChange={(e) =>
                 setGlobals(batch.id, { keepMetadata: e.target.checked })
               }
-              className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:border-gray-600"
+              className="h-4 w-4 accent-brand"
             />
             {t('operation.settings.keepMetadata')}
           </label>
@@ -126,12 +126,12 @@ export default function SettingsPanel({
           <div>
             <label
               htmlFor="workspace-max-dimension"
-              className="block text-sm text-secondary"
+              className="block text-sm text-ink-secondary dark:text-gray-300"
             >
               {maxDimensionLabel}
             </label>
             {maxDimensionDesc ? (
-              <p className="mt-1 text-xs text-muted">{maxDimensionDesc}</p>
+              <p className="mt-1 text-xs text-ink-mute2 dark:text-gray-400">{maxDimensionDesc}</p>
             ) : null}
             <input
               id="workspace-max-dimension"
@@ -141,15 +141,15 @@ export default function SettingsPanel({
               onChange={(e) =>
                 setGlobals(batch.id, { maxDimension: Number(e.target.value) })
               }
-              className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-primary focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:border-gray-600 dark:bg-gray-800"
+              className="mt-1 w-full rounded-surface border border-hairline bg-canvas px-3 py-2 text-sm text-ink transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
             />
           </div>
         ) : null}
       </div>
 
       {batch.files.length > 0 ? (
-        <div className="mt-6 border-t border-surface pt-4">
-          <h3 className="mb-3 text-sm font-medium text-secondary">
+        <div className="mt-6 border-t border-hairline pt-4 dark:border-gray-800">
+          <h3 className="mb-3 text-sm font-medium text-ink-secondary dark:text-gray-300">
             {t('operation.workspace.settings.perFileOverride')}
           </h3>
           <ul className="space-y-3">
@@ -164,10 +164,10 @@ export default function SettingsPanel({
               return (
                 <li
                   key={file.id}
-                  className="rounded-lg border border-surface-subtle p-3"
+                  className="rounded-lg border border-hairline p-3 dark:border-gray-800"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="min-w-0 truncate text-sm text-primary">
+                    <span className="min-w-0 truncate text-sm text-ink dark:text-white">
                       {file.name}
                     </span>
                     <button
@@ -184,8 +184,8 @@ export default function SettingsPanel({
                       }}
                       className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                         overridden
-                          ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'
-                          : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'
+                          ? 'bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-soft'
+                          : 'bg-canvas-soft text-ink-secondary dark:bg-gray-800 dark:text-gray-300'
                       }`}
                     >
                       {t('operation.workspace.settings.useGlobal')}
@@ -194,7 +194,7 @@ export default function SettingsPanel({
 
                   {overridden ? (
                     <div className="mt-3 flex items-center gap-3">
-                      <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
+                      <span className="shrink-0 rounded-lg bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand dark:bg-brand/20 dark:text-brand-soft">
                         {t('operation.workspace.settings.overridden')}
                       </span>
                       <input
@@ -212,19 +212,19 @@ export default function SettingsPanel({
                         )}`}
                         className="slider min-w-0 flex-1"
                       />
-                      <span className="w-8 shrink-0 text-right text-xs text-muted">
+                      <span className="w-8 shrink-0 text-right text-xs text-ink-mute2 dark:text-gray-400">
                         {overrideQuality}
                       </span>
                       <button
                         type="button"
                         onClick={() => resetFileOverride(batch.id, file.id)}
-                        className="shrink-0 text-xs text-blue-600 hover:underline dark:text-blue-400"
+                        className="shrink-0 text-xs font-medium text-brand hover:text-brand-deep hover:underline dark:text-brand-soft"
                       >
                         {t('operation.workspace.settings.useGlobal')}
                       </button>
                     </div>
                   ) : (
-                    <p className="mt-1 text-xs text-muted">
+                    <p className="mt-1 text-xs text-ink-mute2 dark:text-gray-400">
                       {t('operation.settings.quality')}: {effectiveQuality}
                     </p>
                   )}

@@ -97,6 +97,8 @@ export default function WorkspaceHost({
     queueStatus = t('operation.workspace.queue.waiting', {
       count: waitingBatchIds.length,
     });
+  } else if (batch !== undefined) {
+    queueStatus = t('operation.workspace.status.queued');
   } else {
     queueStatus = t('operation.workspace.queue.none');
   }
@@ -104,7 +106,7 @@ export default function WorkspaceHost({
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-bold text-primary">
+        <h2 className="text-2xl font-bold tracking-tight text-ink dark:text-white">
           {t('operation.workspace.title')}
         </h2>
         <div className="flex items-center gap-2">
@@ -117,7 +119,7 @@ export default function WorkspaceHost({
             {t('operation.workspace.newBatch')}
           </StandardButton>
           <StandardButton
-            variant="danger"
+            variant="danger-outline"
             size="md"
             icon={<StandardIcon name="delete" size="sm" />}
             onClick={handleClearClick}
@@ -132,15 +134,15 @@ export default function WorkspaceHost({
           role="alertdialog"
           aria-modal="true"
           aria-labelledby="workspace-clear-title"
-          className="card-glass border-red-500/50 p-6"
+          className="card-surface border-error-300 p-6 dark:border-error-800"
         >
           <h2
             id="workspace-clear-title"
-            className="text-lg font-semibold text-primary"
+            className="text-lg font-semibold text-ink dark:text-white"
           >
             {t('operation.workspace.warnings.clearWorkspaceTitle')}
           </h2>
-          <p className="mt-2 text-sm text-secondary">
+          <p className="mt-2 text-sm text-ink-secondary dark:text-gray-300">
             {t('operation.workspace.warnings.undownloaded')}
           </p>
           <div className="mt-4 flex gap-2">
@@ -162,7 +164,14 @@ export default function WorkspaceHost({
         </div>
       ) : null}
 
-      <p aria-live="polite" className="text-sm text-muted">
+      <p
+        aria-live="polite"
+        className="inline-flex items-center gap-2 rounded-lg bg-canvas-soft px-3 py-1.5 text-sm text-ink-secondary dark:bg-gray-900 dark:text-gray-300"
+      >
+        <span
+          aria-hidden="true"
+          className="h-1.5 w-1.5 rounded-full bg-brand"
+        />
         {queueStatus}
       </p>
 

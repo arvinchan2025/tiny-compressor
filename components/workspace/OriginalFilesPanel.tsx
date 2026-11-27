@@ -22,14 +22,14 @@ const STATUS_KEY: Record<FileStatus, string> = {
 
 const STATUS_BADGE: Record<FileStatus, string> = {
   pending:
-    'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
+    'bg-canvas-soft text-ink-secondary dark:bg-gray-800 dark:text-gray-300',
   running:
-    'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
+    'bg-brand/10 text-brand dark:bg-brand/20 dark:text-brand-soft',
   completed:
-    'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
-  failed: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
+    'bg-success-100 text-success-700 dark:bg-success-900/40 dark:text-success-300',
+  failed: 'bg-error-100 text-error-700 dark:bg-error-900/40 dark:text-error-300',
   cancelled:
-    'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300',
+    'bg-warning-100 text-warning-700 dark:bg-warning-900/40 dark:text-warning-300',
 };
 
 /**
@@ -49,47 +49,47 @@ export default function OriginalFilesPanel({ batch, t }: OriginalFilesPanelProps
   return (
     <section
       aria-labelledby="workspace-original-files-title"
-      className="card-glass p-6"
+      className="card-surface p-6"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <h3
           id="workspace-original-files-title"
-          className="text-lg font-semibold text-primary"
+          className="text-lg font-semibold text-ink dark:text-white"
         >
           {t('operation.workspace.files.title')}
         </h3>
-        <span className="text-sm text-muted">
+        <span className="text-sm text-ink-mute2 dark:text-gray-400">
           {t('operation.workspace.files.count', { count: batch.files.length })}
         </span>
       </div>
 
       {batch.files.length === 0 ? (
-        <p className="py-6 text-center text-sm text-secondary">
+        <p className="py-6 text-center text-sm text-ink-secondary dark:text-gray-300">
           {t('operation.workspace.files.empty')}
         </p>
       ) : (
-        <ul className="divide-y divide-gray-200 dark:divide-gray-700">
+        <ul className="divide-y divide-hairline dark:divide-gray-800">
           {batch.files.map((file) => {
             const status = statusFor(file);
             const invalid =
               file.intakeErrors !== undefined && file.intakeErrors.length > 0;
             const marker = reuseSourceByEntry[file.id];
             return (
-              <li key={file.id} className="flex items-center gap-3 py-3">
+              <li key={file.id} className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-canvas-soft dark:hover:bg-gray-900">
                 <StandardIcon
                   name="file"
                   size="sm"
-                  className="shrink-0 text-muted"
+                  className="shrink-0 text-ink-mute2 dark:text-gray-400"
                 />
                 <div className="min-w-0 flex-1">
                   <p
                     id={`workspace-original-name-${file.id}`}
-                    className="truncate text-sm font-medium text-primary"
+                    className="truncate text-sm font-medium text-ink dark:text-white"
                   >
                     {file.name}
                   </p>
                   {marker ? (
-                    <p className="mt-0.5 flex items-center gap-1 text-xs text-secondary">
+                    <p className="mt-0.5 flex items-center gap-1 text-xs text-ink-secondary dark:text-gray-300">
                       <StandardIcon
                         name="refresh"
                         size="xs"
@@ -102,14 +102,14 @@ export default function OriginalFilesPanel({ batch, t }: OriginalFilesPanelProps
                       })}
                     </p>
                   ) : null}
-                  <p className="text-xs text-muted">
+                  <p className="text-xs text-ink-mute2 dark:text-gray-400">
                     {humanBytes(file.size)}
                     {file.metadata !== undefined
                       ? ` · ${file.metadata.width}×${file.metadata.height}`
                       : ' · —'}
                   </p>
                   {invalid ? (
-                    <p className="mt-0.5 text-xs text-red-600 dark:text-red-400">
+                    <p className="mt-0.5 text-xs text-error-600 dark:text-error-400">
                       <StandardIcon
                         name="error"
                         size="xs"
@@ -124,9 +124,9 @@ export default function OriginalFilesPanel({ batch, t }: OriginalFilesPanelProps
                 </div>
 
                 <span
-                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                  className={`shrink-0 rounded-lg px-2.5 py-0.5 text-xs font-medium ${
                     invalid
-                      ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
+                      ? 'bg-error-100 text-error-700 dark:bg-error-900/40 dark:text-error-300'
                       : STATUS_BADGE[status]
                   }`}
                 >
@@ -141,7 +141,7 @@ export default function OriginalFilesPanel({ batch, t }: OriginalFilesPanelProps
                   disabled={isRunning}
                   aria-label={t('operation.workspace.files.remove')}
                   title={t('operation.workspace.files.remove')}
-                  className="shrink-0 rounded-md p-1.5 text-muted transition-colors hover:bg-gray-100 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-gray-800 dark:hover:text-red-400"
+                  className="shrink-0 rounded-md p-1.5 text-ink-mute2 transition-colors hover:bg-error-50 hover:text-error-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-error-900/20 dark:hover:text-error-400"
                 >
                   <StandardIcon name="delete" size="sm" />
                 </button>

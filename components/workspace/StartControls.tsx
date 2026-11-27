@@ -42,12 +42,12 @@ export default function StartControls({
 
   if (isRunning) {
     return (
-      <div className="card-glass flex flex-wrap items-center justify-between gap-3 p-6">
-        <p className="flex items-center gap-2 text-sm text-secondary">
+      <div className="card-surface flex flex-wrap items-center justify-between gap-3 p-6">
+        <p className="flex items-center gap-2 text-sm text-ink-secondary dark:text-gray-300">
           <StandardIcon
             name="loading"
             size="sm"
-            className="animate-spin text-blue-600 dark:text-blue-400"
+            className="animate-spin text-brand"
           />
           {t('operation.workspace.running')}
         </p>
@@ -65,7 +65,7 @@ export default function StartControls({
   }
 
   return (
-    <div className="card-glass flex flex-col items-start gap-3 p-6">
+    <div className="card-surface flex flex-col items-start gap-3 p-6">
       <StandardButton
         variant="primary"
         size="lg"
@@ -76,13 +76,13 @@ export default function StartControls({
       </StandardButton>
 
       {validCount === 0 ? (
-        <p className="text-sm text-red-600 dark:text-red-400">
+        <p className="text-sm text-error-600 dark:text-error-400">
           {t('operation.workspace.errors.noValidFiles')}
         </p>
       ) : null}
 
       {isTerminal ? (
-        <p className="flex items-center gap-1.5 text-sm text-muted">
+        <p className="flex items-center gap-1.5 text-sm text-ink-mute2 dark:text-gray-400">
           <StandardIcon name="info" size="sm" />
           {t('operation.workspace.newBatch')}
         </p>

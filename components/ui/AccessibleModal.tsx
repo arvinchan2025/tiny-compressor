@@ -130,12 +130,12 @@ export default function AccessibleModal({
           onClick={handleOverlayClick}
         >
           {/* 背景遮罩 */}
-          <div className="absolute inset-0 bg-black bg-opacity-50" />
+          <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" />
           
           {/* 模态框内容 */}
           <motion.div
             ref={modalRef}
-            className={`relative bg-white rounded-lg shadow-xl w-full ${sizeStyles[size]} ${className}`}
+            className={`relative w-full rounded-surface border border-hairline bg-canvas shadow-card-hover dark:border-gray-700 dark:bg-gray-900 ${sizeStyles[size]} ${className}`}
             initial={modalAnimations.content.initial}
             animate={modalAnimations.content.animate}
             exit={modalAnimations.content.exit}
@@ -147,10 +147,10 @@ export default function AccessibleModal({
             {...ariaLabels.dialog(title, { modal: true })}
           >
             {/* 标题*/}
-            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+            <div className="flex items-center justify-between border-b border-hairline p-6 dark:border-gray-800">
               <h2
                 id="modal-title"
-                className="text-lg font-semibold text-gray-900"
+                className="text-lg font-semibold text-ink dark:text-white"
               >
                 {title}
               </h2>

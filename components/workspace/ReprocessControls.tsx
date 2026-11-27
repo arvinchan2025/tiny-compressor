@@ -112,10 +112,10 @@ export default function ReprocessControls({
   };
 
   return (
-    <div className="card-glass space-y-4 p-6">
+    <div className="card-surface space-y-4 p-6">
       {failedCount > 0 ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-secondary">
+          <p className="text-sm text-ink-secondary dark:text-gray-300">
             {t('operation.workspace.reprocess.retryFailed')} ({failedCount})
           </p>
           <StandardButton
@@ -128,7 +128,7 @@ export default function ReprocessControls({
         </div>
       ) : null}
 
-      <div className="border-t border-surface pt-4">
+      <div className="border-t border-hairline pt-4 dark:border-gray-800">
         <ul className="space-y-2">
           {batch.results.map((result) => {
             const file = batch.files.find((f) => f.id === result.fileId);
@@ -140,15 +140,15 @@ export default function ReprocessControls({
                   id={`reprocess-${result.id}`}
                   checked={checked}
                   onChange={() => toggleFile(result.fileId)}
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:border-gray-600"
+                  className="h-4 w-4 accent-brand"
                 />
                 <label
                   htmlFor={`reprocess-${result.id}`}
-                  className="min-w-0 flex-1 truncate text-sm text-primary"
+                  className="min-w-0 flex-1 truncate text-sm text-ink dark:text-white"
                 >
                   {file?.name ?? result.fileId}
                 </label>
-                <span className="shrink-0 text-xs text-muted">
+                <span className="shrink-0 text-xs text-ink-mute2 dark:text-gray-400">
                   {fileStatusLabel(t, result.status)}
                 </span>
               </li>
@@ -170,7 +170,7 @@ export default function ReprocessControls({
         {hasMissingOriginal ? (
           <p
             role="status"
-            className="mt-2 text-sm text-red-600 dark:text-red-400"
+            className="mt-2 text-sm text-error-600 dark:text-error-400"
           >
             {t('operation.workspace.reprocess.missingOriginal')}
           </p>

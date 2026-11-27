@@ -158,7 +158,7 @@ export default function BeforeAfterSlider({
 
   if (!originalUrl) {
     return (
-      <div className="card-glass flex h-40 items-center justify-center text-sm text-muted">
+      <div className="card-surface flex h-40 items-center justify-center text-sm text-ink-mute2 dark:text-gray-400">
         —
       </div>
     );
@@ -166,7 +166,7 @@ export default function BeforeAfterSlider({
 
   if (dimsDiffer) {
     return (
-      <div className="card-glass flex h-40 items-center justify-center px-6 text-center text-sm text-muted">
+      <div className="card-surface flex h-40 items-center justify-center px-6 text-center text-sm text-ink-mute2 dark:text-gray-400">
         {translateWithFallback(
           t,
           'operation.workspace.slider.differentDimensions',
@@ -179,7 +179,7 @@ export default function BeforeAfterSlider({
   return (
     <div
       ref={containerRef}
-      className="relative h-80 w-full select-none overflow-hidden rounded-lg border border-surface bg-gray-100 dark:bg-gray-800"
+      className="relative h-80 w-full select-none overflow-hidden rounded-surface border border-hairline bg-canvas-soft dark:border-gray-700 dark:bg-gray-800"
       style={{ touchAction: 'none' }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -207,10 +207,10 @@ export default function BeforeAfterSlider({
       ) : null}
 
       {/* Labels */}
-      <span className="pointer-events-none absolute left-2 top-2 rounded bg-black/60 px-2 py-0.5 text-xs font-medium text-white">
+      <span className="pointer-events-none absolute left-2 top-2 rounded-md bg-ink/70 px-2 py-0.5 text-xs font-medium text-white">
         {t('operation.workspace.slider.before')}
       </span>
-      <span className="pointer-events-none absolute right-2 top-2 rounded bg-black/60 px-2 py-0.5 text-xs font-medium text-white">
+      <span className="pointer-events-none absolute right-2 top-2 rounded-md bg-ink/70 px-2 py-0.5 text-xs font-medium text-white">
         {t('operation.workspace.slider.after')}
       </span>
 
@@ -229,7 +229,7 @@ export default function BeforeAfterSlider({
         aria-valuenow={Math.round(pos)}
         aria-label={t('operation.workspace.slider.drag')}
         onKeyDown={handleKeyDown}
-        className="pointer-events-auto absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-full border-2 border-white bg-blue-600 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+        className="pointer-events-auto absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-full border-2 border-white bg-brand shadow-md focus:outline-none focus:ring-2 focus:ring-brand/40 focus:ring-offset-2"
         style={{ left: `${pos}%` }}
       />
     </div>

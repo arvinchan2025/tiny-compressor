@@ -78,22 +78,22 @@ export default function ResultsPanel({ batch, t, onPreview }: ResultsPanelProps)
   return (
     <section
       aria-labelledby="workspace-results-title"
-      className="rounded-xl border border-surface bg-white/40 p-6 backdrop-blur-sm dark:bg-gray-900/40"
+      className="card-surface p-6"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <h3
           id="workspace-results-title"
-          className="text-lg font-semibold text-primary"
+          className="text-lg font-semibold text-ink dark:text-white"
         >
           {t('operation.workspace.results.title')}
         </h3>
-        <span className="text-sm text-muted">
+        <span className="text-sm text-ink-mute2 dark:text-gray-400">
           {t('operation.workspace.files.count', { count: completed.length })}
         </span>
       </div>
 
       {completed.length === 0 ? (
-        <p className="py-6 text-center text-sm text-secondary">
+        <p className="py-6 text-center text-sm text-ink-secondary dark:text-gray-300">
           {t('operation.workspace.results.empty')}
         </p>
       ) : (
@@ -111,18 +111,18 @@ export default function ResultsPanel({ batch, t, onPreview }: ResultsPanelProps)
               <li
                 key={result.id}
                 aria-describedby={`workspace-original-name-${result.fileId}`}
-                className="card-glass p-4"
+                className="rounded-lg border border-hairline bg-canvas-soft/50 p-4 dark:border-gray-800 dark:bg-gray-900/40"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-primary">
+                    <p className="truncate text-sm font-medium text-ink dark:text-white">
                       {originalNameFor(result)}
-                      <span className="mx-2 text-muted">→</span>
-                      <span className="text-blue-600 dark:text-blue-400">
+                      <span className="mx-2 text-ink-mute2 dark:text-gray-500">→</span>
+                      <span className="text-brand dark:text-brand-soft">
                         {result.output.name}
                       </span>
                     </p>
-                    <p className="mt-1 text-xs text-muted">
+                    <p className="mt-1 text-xs text-ink-mute2 dark:text-gray-400">
                       {humanBytes(result.originalSize)} →{' '}
                       {humanBytes(result.outputSize)}
                     </p>
@@ -131,12 +131,12 @@ export default function ResultsPanel({ batch, t, onPreview }: ResultsPanelProps)
                   <div className="flex flex-col items-end gap-1">
                     {isSaved ? (
                       <>
-                        <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:bg-green-900/40 dark:text-green-300">
+                        <span className="rounded-lg bg-success-100 px-2.5 py-0.5 text-xs font-medium text-success-700 dark:bg-success-900/40 dark:text-success-300">
                           {t('operation.workspace.results.saved', {
                             bytes: humanBytes(savedBytes),
                           })}
                         </span>
-                        <span className="text-xs text-muted">
+                        <span className="text-xs text-ink-mute2 dark:text-gray-400">
                           {t('operation.workspace.results.compressionRatio', {
                             percent,
                           })}
@@ -144,12 +144,12 @@ export default function ResultsPanel({ batch, t, onPreview }: ResultsPanelProps)
                       </>
                     ) : (
                       <>
-                        <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/40 dark:text-red-300">
+                        <span className="rounded-lg bg-error-100 px-2.5 py-0.5 text-xs font-medium text-error-700 dark:bg-error-900/40 dark:text-error-300">
                           {t('operation.workspace.results.increased', {
                             bytes: humanBytes(-savedBytes),
                           })}
                         </span>
-                        <span className="text-xs text-muted">
+                        <span className="text-xs text-ink-mute2 dark:text-gray-400">
                           {t('operation.workspace.results.increasedRatio', {
                             // `percent` is negative for a larger output; the
                             // ratio label is cosmetic, so show the magnitude.
@@ -162,7 +162,7 @@ export default function ResultsPanel({ batch, t, onPreview }: ResultsPanelProps)
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="text-xs text-muted">
+                  <span className="text-xs text-ink-mute2 dark:text-gray-400">
                     {t('operation.workspace.results.time', {
                       ms: String(result.processingTime ?? 0),
                     })}
@@ -190,7 +190,7 @@ export default function ResultsPanel({ batch, t, onPreview }: ResultsPanelProps)
                 {requested ? (
                   <p
                     role="status"
-                    className="mt-2 text-xs text-blue-600 dark:text-blue-400"
+                    className="mt-2 text-xs text-brand dark:text-brand-soft"
                   >
                     {t('operation.workspace.downloadRequested')}
                   </p>
@@ -201,7 +201,7 @@ export default function ResultsPanel({ batch, t, onPreview }: ResultsPanelProps)
         </ul>
       )}
 
-      <div className="mt-5 flex items-center justify-end gap-3 border-t border-surface pt-4">
+      <div className="mt-5 flex items-center justify-end gap-3 border-t border-hairline pt-4 dark:border-gray-800">
         <StandardButton
           variant="secondary"
           size="md"

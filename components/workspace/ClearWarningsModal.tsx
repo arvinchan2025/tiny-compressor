@@ -78,12 +78,12 @@ export default function ClearWarningsModal({
     >
       <div className="space-y-3">
         {showUndownloaded ? (
-          <p className="text-sm text-secondary">
+          <p className="text-sm text-ink-secondary dark:text-gray-300">
             {t('operation.workspace.warnings.undownloaded')}
           </p>
         ) : null}
         {showActiveCancelled ? (
-          <p className="text-sm text-secondary">
+          <p className="text-sm text-ink-secondary dark:text-gray-300">
             {t('operation.workspace.warnings.activeCancelled')}
           </p>
         ) : null}
