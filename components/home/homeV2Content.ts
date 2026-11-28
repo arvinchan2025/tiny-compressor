@@ -240,7 +240,7 @@ export const HOME_PROOF = {
   title: 'This is the actual tool.',
   subtitle:
     'Batch queue, per-file quality, and before/after preview — captured from the live workspace.',
-  caption: 'test-image.png · 1.1 MB → 254.6 KB · 77% smaller',
+  caption: 'marketing-landscape.jpg · 612.0 KB → 72.7 KB · 88% smaller',
   callouts: [
     {
       title: 'Batch queue',
@@ -262,14 +262,14 @@ export const HOME_PROOF = {
   desktopImage: {
     src: '/design/home-workspace-desktop.webp',
     width: 1600,
-    height: 1217,
-    alt: 'TinyCompressor workspace showing a completed PNG compression with original and result sizes',
+    height: 1201,
+    alt: 'TinyCompressor workspace showing a completed JPEG compression with original and result sizes',
   },
   mobileImage: {
     src: '/design/home-workspace-mobile.webp',
     width: 716,
-    height: 1920,
-    alt: 'TinyCompressor mobile workspace showing a completed PNG compression',
+    height: 2010,
+    alt: 'TinyCompressor mobile workspace showing a completed JPEG compression',
   },
 } as const;
 

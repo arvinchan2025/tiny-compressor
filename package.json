@@ -16,6 +16,7 @@
     "build:no-sitemap": "next build",
     "prebuild": "npm run generate-brand-assets && npm run generate:llms && npm run validate:seo",
     "generate-brand-assets": "node scripts/generate-brand-assets.js",
+    "capture:design-assets": "node scripts/capture-design-assets.js",
     "generate:llms": "node scripts/generate-llms.js",
     "validate:seo": "node scripts/validate-seo.js",
     "start": "next start",
