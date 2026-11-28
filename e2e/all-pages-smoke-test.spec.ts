@@ -159,6 +159,8 @@ test.describe('功能页特定测试', () => {
     
     // 检查必需的sections（按语义 id，避免依赖各语言标题内容）
     await expect(page.locator('h1')).toBeVisible(); // Hero
+    await expect(page.locator('#tool')).toBeVisible(); // Interactive tool
+    await expect(page.locator('#how-to')).toBeVisible(); // How-to steps
     await expect(page.locator('#features')).toBeVisible(); // Features
     await expect(page.locator('#technical')).toBeVisible(); // Technical Principles
     await expect(page.locator('#use-cases')).toBeVisible(); // Use Cases
@@ -170,6 +172,8 @@ test.describe('功能页特定测试', () => {
 
     // 检查必需的sections（按语义 id，避免依赖各语言标题内容）
     await expect(page.locator('h1')).toBeVisible(); // Hero
+    await expect(page.locator('#tool')).toBeVisible(); // Interactive tool
+    await expect(page.locator('#how-to')).toBeVisible(); // How-to steps
     await expect(page.locator('#features')).toBeVisible(); // Features
     await expect(page.locator('#technical')).toBeVisible(); // Technical Principles
     await expect(page.locator('#use-cases')).toBeVisible(); // Use Cases
@@ -217,7 +221,7 @@ test.describe('UI一致性测试', () => {
       
       // 检查字体大小类（旧页面 text-4xl/5xl；首页使用 display-hero/xxl）
       const className = await h1.getAttribute('class');
-      expect(className).toMatch(/text-(display-hero|display-xxl|4xl|5xl)/);
+      expect(className).toMatch(/text-(display-hero|display-section|display-xxl|4xl|5xl)/);
     }
   });
 

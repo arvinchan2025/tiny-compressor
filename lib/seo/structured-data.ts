@@ -16,6 +16,11 @@ export interface ToolMeta {
   faq?: StructuredFaqItem[];
 }
 
+export interface StructuredHowToStep {
+  name: string;
+  text: string;
+}
+
 function jsonLd(l: Record<string, unknown>): string {
   return JSON.stringify({ '@context': 'https://schema.org', ...l });
 }
@@ -121,6 +126,26 @@ export function faqStructuredData(
           '@type': 'Answer',
           text: item.answer,
         },
+      })),
+    }),
+  };
+}
+
+export function howToStructuredData(
+  name: string,
+  steps: StructuredHowToStep[],
+  mainEntityOfPage?: string,
+): { script: string } {
+  return {
+    script: jsonLd({
+      '@type': 'HowTo',
+      name,
+      ...(mainEntityOfPage !== undefined ? { mainEntityOfPage } : {}),
+      step: steps.map((step, index) => ({
+        '@type': 'HowToStep',
+        position: index + 1,
+        name: step.name,
+        text: step.text,
       })),
     }),
   };

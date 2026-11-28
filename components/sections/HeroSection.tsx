@@ -1,86 +1,73 @@
-import StandardContainer from "@/components/ui/StandardContainer";
-import React from "react";
+import StandardContainer from '@/components/ui/StandardContainer';
+import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
+interface HeroSectionProps {
+  translator: ServerTranslator;
+  category?: string | undefined;
+  experimentBadge?: string | undefined;
+}
 
-export function HeroSection(props: any) {
-  const {translator: {t}, experimentBadge} = props
+const TRUST_ITEMS = ['No upload', 'No sign-up', 'No watermark'];
+
+export function HeroSection({
+  translator,
+  category,
+  experimentBadge,
+}: HeroSectionProps) {
+  const { t } = translator;
+  const title = t('hero.title');
+  const subtitle = t('hero.subtitle');
+  const description = subtitle === 'hero.subtitle' ? t('hero.description') : subtitle;
+  const badge = t('hero.badge');
+  const badgeFallback = category === 'converters' ? 'Converter' : 'Compressor';
+
   return (
-    <section className="relative">
-      {/* 极简背景 - 减少渲染复杂度 */}
-      <div
-        className="absolute inset-0 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:to-blue-950"/>
-
-      <StandardContainer variant="content" size="xl" center className="relative z-10">
-        <div className="text-center pt-20 pb-16">
-          {/* Main Headline - 关键内容优先渲染 */}
-          <div className="mb-12">
-            {experimentBadge && (
-              <span className="inline-block mb-4 bg-slate-400 text-white text-xs font-bold px-3 py-1 rounded-full">
+    <section className="border-b border-hairline bg-paper">
+      <StandardContainer variant="content" size="xl" center className="py-14 md:py-20">
+        <div className="max-w-4xl">
+          <div className="flex flex-wrap items-center gap-2">
+            {experimentBadge ? (
+              <span className="rounded-md border border-warning-200 bg-warning-50 px-2 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-warning-800">
                 {experimentBadge}
               </span>
-            )}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                    <span
-                      className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                      {t('hero.title')}
-                    </span>
-            </h1>
-
-            <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 max-w-4xl mx-auto leading-relaxed">
-              {t('hero.subtitle')
-              }
-            </p>
+            ) : null}
+            <span className="text-mono-label text-brand-deep">
+              {badge === 'hero.badge' ? badgeFallback : badge}
+            </span>
           </div>
 
-          {/* Stats Badge */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            <div className="group">
-              <div
-                className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-white/20 dark:border-slate-700/50">
-                <div className="text-3xl font-bold mb-2 text-blue-600 dark:text-blue-400">
-                  90%
-                </div>
-                <div className="text-sm text-slate-600 dark:text-slate-400 font-medium">
-                  Size Reduction
-                </div>
-              </div>
-            </div>
-            <div className="group">
-              <div
-                className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-white/20 dark:border-slate-700/50">
-                <div className="text-3xl font-bold mb-2 text-green-600 dark:text-green-400">
-                  6+
-                </div>
-                <div className="text-sm text-slate-600 dark:text-slate-400 font-medium">
-                  Formats
-                </div>
-              </div>
-            </div>
-            <div className="group">
-              <div
-                className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-white/20 dark:border-slate-700/50">
-                <div className="text-3xl font-bold mb-2 text-purple-600 dark:text-purple-400">
-                  100%
-                </div>
-                <div className="text-sm text-slate-600 dark:text-slate-400 font-medium">
-                  Free
-                </div>
-              </div>
-            </div>
-            <div className="group">
-              <div
-                className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-white/20 dark:border-slate-700/50">
-                <div className="text-3xl font-bold mb-2 text-orange-600 dark:text-orange-400">
-                  &lt;3s
-                </div>
-                <div className="text-sm text-slate-600 dark:text-slate-400 font-medium">
-                  Processing
-                </div>
-              </div>
-            </div>
-          </div>
+          <h1 className="text-display-section mt-4 max-w-4xl text-ink [text-wrap:balance]">
+            {title}
+          </h1>
+
+          <p className="mt-5 max-w-3xl text-[17px] leading-[1.55] text-ink-secondary">
+            {description}
+          </p>
+
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2.5 text-[13px] text-ink-secondary">
+            {TRUST_ITEMS.map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="flex-none text-brand"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8 12 2.5 2.5L16 9" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </StandardContainer>
     </section>
-  )
+  );
 }

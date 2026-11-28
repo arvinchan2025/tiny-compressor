@@ -1,5 +1,6 @@
 import {
   faqStructuredData,
+  howToStructuredData,
   softwareApplicationStructuredData,
   webPageStructuredData,
 } from '@/lib/seo/structured-data';
@@ -39,6 +40,35 @@ describe('structured data', () => {
     expect(data['mainEntity']).toMatchObject({
       '@id': expect.stringContaining('#softwareapplication'),
     });
+  });
+
+  it('renders visible how-to steps with positions', () => {
+    const data = parse(
+      howToStructuredData(
+        'How to compress a PNG',
+        [
+          { name: 'Add a file', text: 'Drop a PNG.' },
+          { name: 'Download', text: 'Save the result.' },
+        ],
+        'https://example.com/compressor/compress-png'
+      ).script
+    );
+    expect(data['@type']).toBe('HowTo');
+    expect(data['name']).toBe('How to compress a PNG');
+    expect(data['step']).toEqual([
+      {
+        '@type': 'HowToStep',
+        position: 1,
+        name: 'Add a file',
+        text: 'Drop a PNG.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 2,
+        name: 'Download',
+        text: 'Save the result.',
+      },
+    ]);
   });
 
   it('keeps FAQ questions and answers aligned', () => {

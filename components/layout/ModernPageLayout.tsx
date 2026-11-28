@@ -16,9 +16,11 @@ import {
   FAQSection,
   FeaturesSection,
   HeroSection,
+  HowToSection,
   TechnicalSection,
   UseCasesSection
 } from "components/sections";
+import { getToolHowTo } from "components/sections/howToContent";
 import {
   createTranslator,
   getTranslationArray,
@@ -32,6 +34,7 @@ import {
   softwareApplicationStructuredData,
   webPageStructuredData,
   faqStructuredData,
+  howToStructuredData,
   breadcrumbStructuredData,
 } from '@/lib/seo/structured-data';
 import { getToolByPath } from '@/config/tools';
@@ -80,6 +83,7 @@ export async function getPageStaticProps(props: any) {
 
 export default async function ModernPageLayout(props: any) {
   const {locale, category, format, targetFormat, operation, operationProps, i18nPath, pathname} = props
+  const howTo = getToolHowTo({ category, format, targetFormat });
   const translations = await loadServerTranslations(i18nPath, locale)
   const operationTranslations = await loadServerTranslations('common/operation', locale)
   const translator = createTranslator(translations)
@@ -121,6 +125,11 @@ export default async function ModernPageLayout(props: any) {
       locale,
     }),
     breadcrumbStructuredData(breadcrumbs, locale),
+    howToStructuredData(
+      howTo.title,
+      howTo.steps,
+      buildCanonical(pathname, locale),
+    ),
   ];
   if (faqs !== undefined && faqs.length > 0) {
     blocks.push(
@@ -141,11 +150,16 @@ export default async function ModernPageLayout(props: any) {
       <StandardPageLayout locale={locale}>
         <div className="page-base min-h-screen">
           {/* Hero Section - LCP优化版本 */}
-          <HeroSection translator={translator} experimentBadge={experimentBadge}/>
+          <HeroSection
+            translator={translator}
+            category={category}
+            experimentBadge={experimentBadge}
+          />
 
           {/* Compression Operation Section */}
           {Operation ? (
             <StandardContainer
+              id="tool"
               variant="content"
               size="xl"
               center
@@ -159,6 +173,13 @@ export default async function ModernPageLayout(props: any) {
               />
             </StandardContainer>
           ) : null}
+
+          {/* How-to steps - visible content shared with HowTo JSON-LD */}
+          <HowToSection
+            category={category}
+            format={format}
+            targetFormat={targetFormat}
+          />
 
           {/* Features Section - 延迟渲染直到翻译加载完成 */}
           <FeaturesSection translator={translator}/>

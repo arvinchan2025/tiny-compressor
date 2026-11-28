@@ -1,0 +1,197 @@
+/**
+ * Shared, factual how-to copy for tool pages.
+ *
+ * English-first: the tool page sections keep their localized headings/FAQ,
+ * while the step-by-step block is written once here and mirrored in HowTo
+ * JSON-LD. Do not add compression percentages or timings that are not measured.
+ */
+
+export interface HowToStep {
+  name: string;
+  text: string;
+}
+
+export interface ToolHowTo {
+  title: string;
+  description: string;
+  steps: HowToStep[];
+}
+
+const FORMAT_LABEL: Record<string, string> = {
+  jpeg: 'JPEG',
+  jpg: 'JPG',
+  png: 'PNG',
+  webp: 'WebP',
+  avif: 'AVIF',
+  gif: 'GIF',
+  bmp: 'BMP',
+  pdf: 'PDF',
+  video: 'video',
+  resize: 'image',
+};
+
+const CONVERSION_NOTE: Record<string, string> = {
+  'png-to-jpg':
+    'JPG does not support transparency, so the transparent areas will not survive the conversion.',
+  'jpg-to-png':
+    'PNG is lossless and usually produces a larger file than the original JPG.',
+  'jpg-to-webp':
+    'WebP is supported by modern browsers; keep a JPG fallback if you need older-browser support.',
+  'png-to-webp':
+    'WebP can preserve transparency and often produces a smaller file than PNG.',
+  'webp-to-jpg':
+    'JPG does not support transparency; check the preview before downloading.',
+  'webp-to-png':
+    'PNG is lossless and may produce a larger file than the original WebP.',
+  'jpg-to-avif':
+    'AVIF output depends on browser encoding support; verify the result before publishing it.',
+  'png-to-avif':
+    'AVIF output depends on browser encoding support; verify the result before publishing it.',
+  'webp-to-avif':
+    'AVIF output depends on browser encoding support; verify the result before publishing it.',
+  'heic-to-jpg':
+    'HEIC decoding is not available in the current browser pipeline. This route is not verified.',
+};
+
+function label(value: string | undefined): string {
+  if (!value) {
+    return 'file';
+  }
+  return FORMAT_LABEL[value] ?? value.toUpperCase();
+}
+
+export interface GetToolHowToParams {
+  category: string;
+  format: string;
+  targetFormat?: string | undefined;
+}
+
+export function getToolHowTo({
+  category,
+  format,
+  targetFormat,
+}: GetToolHowToParams): ToolHowTo {
+  if (category === 'converters') {
+    const source = label(format);
+    const target = label(targetFormat);
+    const note =
+      CONVERSION_NOTE[`${format}-to-${targetFormat ?? ''}`] ??
+      'Check the preview before downloading the converted file.';
+
+    return {
+      title: `How to convert ${source} to ${target}`,
+      description:
+        'The converter re-encodes the image in your browser. Add a file, start the conversion, and download the result.',
+      steps: [
+        {
+          name: `Add a ${source} file`,
+          text: `Drop your ${source} image into the workspace. Files stay on your device.`,
+        },
+        {
+          name: 'Start the conversion',
+          text: `The converter re-encodes the image to ${target}. ${note}`,
+        },
+        {
+          name: 'Download the result',
+          text: 'Compare the preview and download the converted file when it looks right.',
+        },
+      ],
+    };
+  }
+
+  if (format === 'resize') {
+    return {
+      title: 'How to resize an image',
+      description:
+        'Set the longest edge you need and keep the original aspect ratio. The resize runs in your browser.',
+      steps: [
+        {
+          name: 'Add an image',
+          text: 'Drop a JPG, PNG, WebP, AVIF, GIF, or BMP file into the workspace.',
+        },
+        {
+          name: 'Set the longest edge',
+          text: 'Enter the maximum dimension in pixels. The tool scales the longest edge and preserves the aspect ratio.',
+        },
+        {
+          name: 'Download the result',
+          text: 'Start processing, compare the output dimensions, and download the resized image.',
+        },
+      ],
+    };
+  }
+
+  if (format === 'pdf') {
+    return {
+      title: 'How to compress a PDF',
+      description:
+        'Recompress embedded images and remove document metadata. Results depend on the PDF contents.',
+      steps: [
+        {
+          name: 'Add your PDF',
+          text: 'Drop a PDF into the workspace. The file is processed in your browser.',
+        },
+        {
+          name: 'Start compression',
+          text: 'Run the compression job and wait for the PDF to be rebuilt. No OCR or text extraction is performed.',
+        },
+        {
+          name: 'Download the result',
+          text: 'Check the output size and download the compressed PDF.',
+        },
+      ],
+    };
+  }
+
+  if (format === 'video') {
+    return {
+      title: 'How to compress a video',
+      description:
+        'The video tool re-encodes in the browser. Results depend on the input codec, length, and device performance.',
+      steps: [
+        {
+          name: 'Add your video',
+          text: 'Drop an MP4 or WebM file into the workspace. Other containers work only when your browser can decode them.',
+        },
+        {
+          name: 'Choose the settings',
+          text: 'Set the available video options. Source files are processed locally; the FFmpeg runtime may be fetched from a CDN.',
+        },
+        {
+          name: 'Start and download',
+          text: 'Run the job and check the real output size. Some already-compressed videos can produce a larger file; keep the original if that happens.',
+        },
+      ],
+    };
+  }
+
+  const formatLabel = label(format);
+  const experimental = format === 'gif' || format === 'bmp';
+  const qualityNote =
+    format === 'png'
+      ? 'PNG compression is lossless; the quality slider does not apply.'
+      : 'Choose a quality level. Lower values shrink more but remove detail.';
+
+  return {
+    title: experimental
+      ? `How to use the ${formatLabel} compressor`
+      : `How to compress a ${formatLabel} image`,
+    description: experimental
+      ? `${formatLabel} compression is experimental. Converting to a modern format is usually the safer path.`
+      : 'Add one or more images, set the quality or dimensions, then start the batch and download the results.',
+    steps: [
+      {
+        name: `Add your ${formatLabel} file`,
+        text: `Drop one or more ${formatLabel} images into the workspace. Files stay in your browser.`,
+      },
+      {
+        name: 'Set quality or dimensions',
+        text: `${qualityNote} Use per-file settings when a batch needs different treatment.`,
+      },
+      {
+        name: 'Start and download',
+        text: 'Press Start Processing, check the real before/after size, and download the result.',
+      },
+    ],
+  };
+}

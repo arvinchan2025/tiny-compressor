@@ -1,40 +1,52 @@
-import StandardContainer from "@/components/ui/StandardContainer";
-import React from "react";
+import StandardContainer from '@/components/ui/StandardContainer';
 import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
+interface FAQSectionProps {
+  translator: ServerTranslator;
+}
 
-export function FAQSection({ translator }: { translator: ServerTranslator }) {
+export function FAQSection({ translator }: FAQSectionProps) {
   const { t, getRecords } = translator;
   const items = getRecords('faq.items');
+
   return (
-    <div id="faq" className="section-subtle py-12">
-      <StandardContainer variant="content" size="lg" center>
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+    <section id="faq" className="border-b border-hairline bg-white py-14 md:py-[80px]">
+      <StandardContainer variant="content" size="xl" center>
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-24">
+            <p className="text-mono-label text-brand-deep">FAQ</p>
+            <h2 className="text-display-section mt-2.5 text-ink">
               {t('faq.title')}
             </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            <p className="mt-4 max-w-[340px] text-[14px] leading-[1.55] text-ink-secondary">
               {t('faq.description')}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {items.map((item, index) => {
-              return (
-                <div key={index} className="card-glass p-6">
-                  <h3 className="text-xl font-semibold text-text-primary mb-3">
-                    {item['question']}
-                  </h3>
-                  <p className="text-text-secondary">
-                    {item['answer']}
-                  </p>
-                </div>
-              );
-            })}
+          <div className="border-t border-hairline">
+            {items.map((item, index) => (
+              <details
+                key={index}
+                open={index === 0}
+                className="group border-b border-hairline"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-[17px] text-[15px] font-semibold tracking-[-0.01em] text-ink [&::-webkit-details-marker]:hidden">
+                  {item['question']}
+                  <span
+                    aria-hidden="true"
+                    className="flex-none text-[19px] font-normal leading-none text-ink-mute transition-transform group-open:rotate-45 group-open:text-brand"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="max-w-[680px] pb-5 pr-7 text-[14px] leading-[1.6] text-ink-secondary">
+                  {item['answer']}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </StandardContainer>
-    </div>
-  )
+    </section>
+  );
 }
