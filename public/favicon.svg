@@ -1,6 +1,48 @@
-<svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="40" height="40" rx="10" fill="#7132f5"/>
-  <path d="M12 7h11l6 6v20H12V7Z" fill="#ffffff"/>
-  <path d="M23 7v6h6" fill="#7132f5"/>
-  <path d="M20 17v10m-4.5-4.5L20 27l4.5-4.5" fill="none" stroke="#7132f5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#f3eeff"/>
+  <svg x="9.6" y="6" width="44.8" height="52" viewBox="105 25 405 470">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#855bfb"/>
+      <stop offset=".48" stop-color="#7132f5"/>
+      <stop offset="1" stop-color="#5741d8"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#855bfb"/>
+      <stop offset=".5" stop-color="#7132f5"/>
+      <stop offset="1" stop-color="#5741d8"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f3eeff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Document -->
+  <g transform="rotate(-7 285 250)">
+    <rect x="150" y="57" width="300" height="405" rx="38" fill="url(#blue)"/>
+    <path d="M190 75 H365 L430 143 V425 Q430 445 410 445 H190 Q170 445 170 425 V95 Q170 75 190 75Z"
+          fill="url(#paper)"/>
+    <path d="M365 75 V125 Q365 148 390 148 H430Z" fill="#7132f5"/>
+  </g>
+
+  <!-- Compression band -->
+  <g>
+    <rect x="142" y="217" width="333" height="100" rx="27" fill="url(#band)"/>
+    <path d="M165 221 H445" stroke="#d8ccff" stroke-width="5" opacity=".35" stroke-linecap="round"/>
+    <path d="M165 310 H445" stroke="#5b1ecf" stroke-width="4" opacity=".25" stroke-linecap="round"/>
+  </g>
+
+  <!-- Zipper pull -->
+  <path d="M256 227
+           Q256 216 270 216
+           H345 Q359 216 359 231
+           L347 267 L359 303
+           Q359 318 345 318
+           H270 Q256 318 256 303
+           L268 267Z"
+        fill="#ffffff"/>
+  <path d="M283 240 H332 L322 267 L332 294 H283 L293 267Z"
+        fill="#5741d8"/>
+</svg>
 </svg>

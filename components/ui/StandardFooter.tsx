@@ -83,7 +83,7 @@ export default function StandardFooter({
               >
                 <span className="relative h-8 w-8">
                   <Image
-                    src="/logo.svg"
+                    src="/logo-mark.svg"
                     alt=""
                     fill
                     className="object-contain"

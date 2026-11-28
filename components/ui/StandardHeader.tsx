@@ -93,7 +93,7 @@ export default function StandardHeader({
           >
             <span className="relative h-8 w-8">
               <Image
-                src="/logo.svg"
+                src="/logo-mark.svg"
                 alt="TinyCompressor"
                 fill
                 className="object-contain"

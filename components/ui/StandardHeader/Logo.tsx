@@ -15,7 +15,7 @@ export default function Logo() {
     >
       <div className="relative w-8 h-8">
         <Image
-          src="/logo.svg"
+          src="/logo-mark.svg"
           alt={'TinyCompressor'}
           fill
           className="object-contain"
