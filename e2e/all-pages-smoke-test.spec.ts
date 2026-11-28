@@ -215,9 +215,9 @@ test.describe('UI一致性测试', () => {
       // 检查h1存在且可见
       await expect(h1).toBeVisible();
       
-      // 检查字体大小类（旧页面 text-4xl/5xl；首页 7a 试点使用 display 类）
+      // 检查字体大小类（旧页面 text-4xl/5xl；首页使用 display-hero/xxl）
       const className = await h1.getAttribute('class');
-      expect(className).toMatch(/text-(display-xxl|4xl|5xl)/);
+      expect(className).toMatch(/text-(display-hero|display-xxl|4xl|5xl)/);
     }
   });
 

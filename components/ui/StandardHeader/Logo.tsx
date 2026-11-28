@@ -18,6 +18,7 @@ export default function Logo() {
           src="/logo-mark.svg"
           alt={'TinyCompressor'}
           fill
+          unoptimized
           className="object-contain"
         />
       </div>

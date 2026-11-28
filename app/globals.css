@@ -372,6 +372,29 @@
 
 /* ==================== DESIGN.md foundation (batch 7a) ==================== */
 @layer components {
+  .text-display-hero {
+    font-size: clamp(2.5rem, 4.75vw, 4.25rem);
+    font-weight: 700;
+    line-height: 0.99;
+    letter-spacing: -0.048em;
+  }
+
+  .text-display-section {
+    font-size: clamp(2rem, 3.35vw, 2.875rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+  }
+
+  .text-mono-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.656rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
   .text-display-xxl {
     font-size: clamp(2.5rem, 5vw, 3rem);
     font-weight: 700;

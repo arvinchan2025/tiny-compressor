@@ -96,6 +96,7 @@ export default function StandardHeader({
                 src="/logo-mark.svg"
                 alt="TinyCompressor"
                 fill
+                unoptimized
                 className="object-contain"
               />
             </span>

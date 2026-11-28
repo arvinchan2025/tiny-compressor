@@ -39,6 +39,15 @@ Canonical site: https://tinycompressor.com. English pages use root URLs; other l
 - AVIF-target pairs are not indexed; output depends on browser AVIF encoding and has not been verified for every source pair.
 - Conversion re-encodes the image; quality and metadata handling depend on the tool and selected settings.
 
+## Common tasks
+
+- Compress a JPEG for the web: open https://tinycompressor.com/compressor/compress-jpeg, upload a JPEG, set quality, compare the preview, download. JPEG is lossy; lower quality removes more detail.
+- Reduce a PNG without losing transparency: open https://tinycompressor.com/compressor/compress-png. PNG compression is lossless and the quality slider does not apply; convert to WebP when a smaller file is needed.
+- Convert PNG to JPG: open https://tinycompressor.com/converter/convert-png-to-jpg. JPG does not support transparency; check the preview before downloading.
+- Convert JPG to WebP: open https://tinycompressor.com/converter/convert-jpg-to-webp. Keep a JPG fallback for older browser support.
+- Resize an image for a website: open https://tinycompressor.com/compressor/resize; set the longest edge and the tool preserves aspect ratio.
+- Compress several images at once: open a compressor page, add files to a batch, set global quality, override individual files, then start one run.
+
 ## Format guidance
 
 - JPEG: photographs and broad compatibility; lossy.

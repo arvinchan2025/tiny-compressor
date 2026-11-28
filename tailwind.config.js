@@ -30,9 +30,18 @@ module.exports = {
           soft: '#f7f8fa',
           cream: '#f5e9d4',
         },
+        paper: {
+          DEFAULT: '#fbfaf7',
+          deep: '#f6f4ee',
+        },
+        lavender: {
+          DEFAULT: '#f3eeff',
+          line: '#e2d8f7',
+        },
         hairline: {
           DEFAULT: '#dedee5',
           input: '#dedee5',
+          soft: '#e7e1f2',
         },
         primary: {
           50: '#f0f9ff',

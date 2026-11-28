@@ -6,9 +6,9 @@ test.describe('Tools directory navigation', () => {
 
     // Wait until the home client island has hydrated before clicking the
     // header's client-side Tools button.
-    await expect(
-      page.locator('div[role="button"] input[type="file"]')
-    ).toBeAttached();
+    await page
+      .locator('#quick-compress[data-hydrated="true"]')
+      .waitFor({ timeout: 30_000 });
 
     await page.getByRole('button', { name: 'Tools' }).click();
     const menu = page.locator('#tools-menu');

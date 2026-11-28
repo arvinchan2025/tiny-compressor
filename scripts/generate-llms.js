@@ -91,6 +91,15 @@ TinyCompressor's public website is ${site}. English pages use the root URL witho
 - [Terms of service](${site}/terms)
 - [XML sitemap](${site}/sitemap.xml): discoverable public URLs and language alternates.
 
+## Common tasks
+
+- Compress a JPEG for the web: ${site}/compressor/compress-jpeg
+- Reduce a PNG without losing transparency: ${site}/compressor/compress-png
+- Convert PNG to JPG: ${site}/converter/convert-png-to-jpg
+- Convert JPG to WebP: ${site}/converter/convert-jpg-to-webp
+- Resize an image for a website: ${site}/compressor/resize
+- Compress several images at once: ${site}/compressor/compress-jpeg
+
 ## Image compression tools
 
 ${toolList(imageTools)}
@@ -106,6 +115,8 @@ ${converterList(converterTools) || '- (none listed yet)'}
 ## Product and content guidance
 
 - Use each tool page as the authoritative source for its current supported inputs, options, limitations, and instructions. Do not infer support for additional formats from the tool's name.
+- PNG compression is lossless; a quality slider does not change PNG output in the same way it changes JPEG/WebP/AVIF output.
+- The homepage quick compressor accepts one verified image at a time and does not offer an exact target-size (KB) input. Multi-file work is handed to the full compressor workspace.
 - The BMP and GIF compressor routes are not listed as indexable tools because their current processing implementations need review. The GIF route does not demonstrate animated-frame preservation or a GIF-specific encoder.
 - The AVIF-target converter routes (jpg/png/webp → avif) are excluded from indexing: their output depends on the browser AVIF encoder and each pair still requires browser-level verification of its actual output MIME type. HEIC-to-JPG remains unsupported because no HEIC decoder is bundled. Do not describe these excluded converter routes as verified working converters until those checks pass.
 - Do not assume a specific compression ratio, processing time, maximum file size, or output quality; results depend on the input file and tool settings.
@@ -162,6 +173,15 @@ Canonical site: ${site}. English pages use root URLs; other locales use language
 - HEIC input is unsupported because no HEIC decoder is bundled.
 - AVIF-target pairs are not indexed; output depends on browser AVIF encoding and has not been verified for every source pair.
 - Conversion re-encodes the image; quality and metadata handling depend on the tool and selected settings.
+
+## Common tasks
+
+- Compress a JPEG for the web: open ${site}/compressor/compress-jpeg, upload a JPEG, set quality, compare the preview, download. JPEG is lossy; lower quality removes more detail.
+- Reduce a PNG without losing transparency: open ${site}/compressor/compress-png. PNG compression is lossless and the quality slider does not apply; convert to WebP when a smaller file is needed.
+- Convert PNG to JPG: open ${site}/converter/convert-png-to-jpg. JPG does not support transparency; check the preview before downloading.
+- Convert JPG to WebP: open ${site}/converter/convert-jpg-to-webp. Keep a JPG fallback for older browser support.
+- Resize an image for a website: open ${site}/compressor/resize; set the longest edge and the tool preserves aspect ratio.
+- Compress several images at once: open a compressor page, add files to a batch, set global quality, override individual files, then start one run.
 
 ## Format guidance
 

@@ -1,7 +1,4 @@
-// 'use client';
-
-import React from 'react';
-import { Locale } from '@/lib/i18n';
+import type { Locale } from '@/lib/i18n';
 import ModernHomePage from './ModernHomePage';
 import StructuredData from '@/components/seo/StructuredData';
 import {
@@ -12,54 +9,41 @@ import {
   faqStructuredData,
   breadcrumbStructuredData,
 } from '@/lib/seo/structured-data';
-import {
-  getTranslationArray,
-  getTranslationString,
-  isFaqTranslationItem,
-  loadServerTranslations,
-} from "@/lib/i18n/ssr-optimization";
+import { HOME_FAQ, HOME_SEO } from './homeV2Content';
 
 interface HomeClientProps {
   locale: Locale;
 }
 
-export default async function HomeClient({ locale }: HomeClientProps) {
-  const translations = await loadServerTranslations('home', locale);
-  const faqs = getTranslationArray(translations, 'faq.items');
+export default function HomeClient({ locale }: HomeClientProps) {
   const blocks = [
     organizationStructuredData(),
     websiteStructuredData(),
     webPageStructuredData({
       name: 'TinyCompressor',
-      description: getTranslationString(translations, 'hero.description') ?? '',
+      description: HOME_SEO.description,
       path: '/',
       locale,
     }),
     breadcrumbStructuredData([{ name: 'Home', path: '/' }], locale),
     softwareApplicationStructuredData({
       name: 'TinyCompressor',
-      description: getTranslationString(translations, 'hero.description') ?? '',
+      description: HOME_SEO.description,
       path: '/',
       locale,
     }),
+    faqStructuredData(
+      HOME_FAQ.items.map((item) => ({
+        question: item.question,
+        answer: item.answer,
+      }))
+    ),
   ];
-  if (faqs !== undefined && faqs.length > 0) {
-    blocks.push(
-      faqStructuredData(
-        faqs.filter(isFaqTranslationItem).map((item) => ({
-          question: item.question,
-          answer: item.answer,
-        })),
-      ),
-    );
-  }
+
   return (
     <>
       <StructuredData blocks={blocks} />
-      <ModernHomePage
-        translations={translations}
-        locale={locale}
-      />
+      <ModernHomePage locale={locale} />
     </>
   );
 }

@@ -86,6 +86,7 @@ export default function StandardFooter({
                     src="/logo-mark.svg"
                     alt=""
                     fill
+                    unoptimized
                     className="object-contain"
                   />
                 </span>
