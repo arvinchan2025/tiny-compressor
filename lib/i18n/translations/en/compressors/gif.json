@@ -28,7 +28,7 @@
       {
         "icon": "🌍",
         "title": "Universal Compatibility",
-        "description": "100% support across all browsers, devices, and email clients - even legacy systems"
+        "description": "broad support across all browsers, devices, and email clients - even legacy systems"
       },
       {
         "icon": "🎨",
@@ -255,7 +255,7 @@
       },
       {
         "question": "How much can GIF files be compressed?",
-        "answer": "GIF compression depends on image complexity. Simple graphics with limited colors can achieve 50-80% size reduction, while complex images or photographs may only see 20-40% reduction due to the 256-color limitation."
+        "answer": "GIF compression depends on image complexity. Simple graphics with limited colors usually compress more; complex images or photographs usually compress less because of the 256-color limitation."
       },
       {
         "question": "Should I use GIF for photos?",
@@ -289,7 +289,3 @@
     ]
   }
 }
-
-
-
-

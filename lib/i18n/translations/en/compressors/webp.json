@@ -20,7 +20,7 @@
       {
         "icon": "🚀",
         "title": "Superior Compression",
-        "description": "25-35% smaller than JPEG, 25% smaller than PNG with same quality"
+        "description": "often smaller than JPEG, often smaller than PNG with same quality"
       },
       {
         "icon": "🔄",
@@ -35,11 +35,11 @@
       {
         "icon": "🎬",
         "title": "Animation Support",
-        "description": "Animated WebP files 30-50% smaller than GIF with better quality"
+        "description": "Animated WebP files often smaller than GIF with better quality"
       },
       {
         "icon": "🌐",
-        "title": "95%+ Browser Support",
+        "title": "Broad support",
         "description": "Supported by Chrome, Firefox, Safari, Edge - all modern browsers since 2020"
       },
       {
@@ -134,7 +134,7 @@
       {
         "title": "Content Delivery Networks",
         "description": "Ideal for CDN-optimized content delivery requiring minimal bandwidth usage.",
-        "content": "WebP reduces CDN costs by 25-35% compared to JPEG/PNG while maintaining visual quality. Its widespread browser support (95%+) makes it perfect for global content delivery with automatic format negotiation.",
+        "content": "WebP reduces CDN costs compared to JPEG/PNG while maintaining visual quality. Its widespread browser support makes it perfect for global content delivery with automatic format negotiation.",
         "icon": "🌍"
       }
     ]
@@ -171,7 +171,7 @@
     "items": [
       {
         "question": "Is WebP better than JPEG?",
-        "answer": "WebP typically provides 25-35% better compression than JPEG with similar or better quality, plus transparency support."
+        "answer": "WebP typically provides more efficient compression than JPEG with similar or better quality, plus transparency support."
       },
       {
         "question": "Do all browsers support WebP?",

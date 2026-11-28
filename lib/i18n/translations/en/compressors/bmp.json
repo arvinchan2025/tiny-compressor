@@ -48,7 +48,7 @@
       {
         "icon": "🔄",
         "title": "Format Conversion Source",
-        "description": "Ideal source for converting to modern formats (PNG/WebP) for 50-90% size reduction"
+        "description": "Ideal source for converting to modern formats (PNG/WebP) for smaller files"
       }
     ]
   },
@@ -80,7 +80,7 @@
       },
       {
         "title": "Format Conversion",
-        "description": "Converting BMP to modern formats like PNG or WebP can achieve 50-90% size reduction while maintaining or improving quality.",
+        "description": "Converting BMP to modern formats like PNG or WebP can produce smaller files while maintaining or improving quality.",
         "icon": "🔄",
         "benefits": [
           "Dramatic size reduction",
@@ -186,7 +186,7 @@
       {
         "title": "Format Conversion Source",
         "description": "Convert BMP to modern formats for significant size reduction.",
-        "content": "Use BMP as a source format for conversion to PNG, WebP, or AVIF to achieve 50-90% file size reduction while maintaining or improving quality.",
+        "content": "Use BMP as a source format for conversion to PNG, WebP, or AVIF to produce smaller files while maintaining or improving quality.",
         "icon": "🔄"
       },
       {
@@ -233,7 +233,7 @@
       },
       {
         "question": "How much can BMP files be compressed?",
-        "answer": "Native BMP compression (RLE) typically achieves 20-50% size reduction for simple graphics. However, converting BMP to modern formats like PNG can achieve 50-70% reduction, while conversion to WebP can achieve 70-90% reduction."
+        "answer": "Native BMP compression (RLE) can produce smaller files for simple graphics. Converting to a modern format such as PNG or WebP usually produces a smaller file still."
       },
       {
         "question": "Should I use BMP for photos or web images?",
@@ -241,7 +241,7 @@
       },
       {
         "question": "What's the difference between BMP and PNG?",
-        "answer": "PNG offers far superior compression (typically 50-70% smaller) while being completely lossless like BMP. PNG also supports transparency, has better color management, and is optimized for web use. BMP's main advantage is universal legacy compatibility."
+        "answer": "PNG offers far superior compression and typically produces smaller files while being completely lossless like BMP. PNG also supports transparency, has better color management, and is optimized for web use. BMP's main advantage is universal legacy compatibility."
       }
     ]
   },

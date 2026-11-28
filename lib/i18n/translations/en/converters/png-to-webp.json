@@ -15,7 +15,7 @@
     "items": [
       {
         "icon": "🚀",
-        "title": "25-35% Better Compression",
+        "title": "More efficient compression",
         "description": "WebP provides superior compression compared to PNG while maintaining quality"
       },
       {
@@ -30,7 +30,7 @@
       },
       {
         "icon": "🌐",
-        "title": "95%+ Browser Support",
+        "title": "Broad support",
         "description": "Supported by all modern browsers since 2020"
       },
       {
@@ -40,7 +40,7 @@
       },
       {
         "icon": "🔐",
-        "title": "100% Secure",
+        "title": "Browser-local",
         "description": "All conversion happens locally in your browser"
       }
     ]
@@ -74,10 +74,10 @@
       {
         "icon": "🔄",
         "title": "Advanced Compression Algorithm",
-        "description": "WebP uses VP8/VP9 predictive coding (from video compression) instead of PNG's DEFLATE, achieving 25-35% better compression while maintaining quality.",
+        "description": "WebP uses VP8/VP9 predictive coding (from video compression) instead of PNG's DEFLATE, achieving more efficient compression while maintaining quality.",
         "benefits": [
           "VP8/VP9 predictive coding",
-          "25-35% smaller than PNG",
+          "Often smaller than PNG",
           "Lossless or lossy modes available",
           "Optimized for web delivery"
         ]
@@ -90,16 +90,16 @@
           "Better alpha compression than PNG",
           "Ideal for soft shadows and gradients",
           "Maintains transparency quality",
-          "Reduces file size by 30-40%"
+          "Reduces file size"
         ]
       },
       {
         "icon": "🎯",
         "title": "Dual Compression Modes",
-        "description": "Choose lossless mode (perfect quality, 25% smaller than PNG) or lossy mode (60-80% smaller, minimal visible loss) based on your needs.",
+        "description": "Choose lossless mode (perfect quality, often smaller than PNG) or lossy mode (smaller, minimal visible loss) based on your needs.",
         "benefits": [
-          "Lossless: perfect quality, 25% smaller",
-          "Lossy: 60-80% smaller, good quality",
+          "Lossless: perfect quality, smaller",
+          "Lossy: smaller, good quality",
           "Flexible quality control (0-100)",
           "Best of both PNG and JPEG worlds"
         ]
@@ -111,7 +111,7 @@
         "benefits": [
           "Fast browser decoding",
           "Sharpness parameter (0-7)",
-          "95%+ browser support",
+          "Broad support",
           "Ideal for responsive images"
         ]
       }
@@ -125,25 +125,25 @@
         "icon": "🌐",
         "title": "Website Performance Optimization",
         "description": "Modernize your website with better image compression.",
-        "content": "Convert PNG graphics to WebP for 25-35% smaller files with same quality. Use lossless WebP for logos and UI elements, lossy WebP (quality 85-90) for photos with transparency. Implement <picture> element with WebP primary and PNG fallback for 95%+ browser support. Prioritize conversion for large images (>100KB)."
+        "content": "Convert PNG graphics to WebP for smaller files at comparable quality. Use lossless WebP for logos and UI elements, lossy WebP (quality 85-90) for photos with transparency. Implement <picture> element with WebP primary and PNG fallback for broad support. Prioritize conversion for large images (>100KB)."
       },
       {
         "icon": "📱",
         "title": "Mobile App & PWA",
         "description": "Reduce app size and improve mobile performance.",
-        "content": "WebP reduces mobile app size by 25-35% compared to PNG. Essential for Progressive Web Apps where every KB matters. Use lossless WebP for UI assets, lossy for content images. Test on actual devices - WebP decoding is hardware-accelerated on modern mobile processors."
+        "content": "WebP reduces mobile app size compared to PNG. Essential for Progressive Web Apps where every KB matters. Use lossless WebP for UI assets, lossy for content images. Test on actual devices - WebP decoding is hardware-accelerated on modern mobile processors."
       },
       {
         "icon": "✨",
         "title": "Graphics with Transparency",
         "description": "Better compression for images with alpha channels.",
-        "content": "WebP's alpha compression is far superior to PNG, especially for soft shadows, glows, and gradual transparency. Use lossless WebP for graphics requiring perfect quality. Use lossy WebP (quality 85-90) for decorative elements where minor quality loss is acceptable. Can achieve 30-50% smaller files than PNG while maintaining transparency."
+        "content": "WebP's alpha compression is far superior to PNG, especially for soft shadows, glows, and gradual transparency. Use lossless WebP for graphics requiring perfect quality. Use lossy WebP (quality 85-90) for decorative elements where minor quality loss is acceptable. Can produce smaller files than PNG while maintaining transparency."
       },
       {
         "icon": "💾",
         "title": "Cloud Storage & CDN",
         "description": "Reduce storage costs and bandwidth usage.",
-        "content": "Converting PNG to WebP reduces cloud storage and CDN costs by 25-35%. Batch convert entire image libraries for consistent savings. Use lossless for brand assets, lossy (quality 80-85) for content images. Monitor visual quality across different devices and browsers."
+        "content": "Converting PNG to WebP reduces cloud storage and CDN costs. Batch convert entire image libraries for consistent savings. Use lossless for brand assets, lossy (quality 80-85) for content images. Monitor visual quality across different devices and browsers."
       },
       {
         "icon": "🎨",
@@ -155,7 +155,7 @@
         "icon": "⚠️",
         "title": "When to Keep PNG",
         "description": "Scenarios where PNG is still the better choice.",
-        "content": "Keep PNG if: 1) Need universal compatibility (emails, older systems), 2) Working with design tools that don't support WebP, 3) Require lossless quality and file is already small (<50KB), 4) Targeting Safari <14 or IE users. WebP excels for modern web applications with 95%+ browser support."
+        "content": "Keep PNG if: 1) Need universal compatibility (emails, older systems), 2) Working with design tools that don't support WebP, 3) Require lossless quality and file is already small (<50KB), 4) Targeting Safari <14 or IE users. WebP excels for modern web applications with broad support."
       }
     ]
   },
@@ -165,19 +165,19 @@
     "items": [
       {
         "question": "Does WebP support transparency like PNG?",
-        "answer": "Yes, WebP fully supports alpha channel transparency with both lossless and lossy modes. WebP's transparency compression is actually more efficient than PNG, especially for images with gradual alpha transitions like soft shadows and glows. You can achieve 30-50% smaller file sizes while maintaining the same transparency quality."
+        "answer": "Yes, WebP fully supports alpha channel transparency with both lossless and lossy modes. WebP's transparency compression is actually more efficient than PNG, especially for images with gradual alpha transitions like soft shadows and glows. You can achieve smaller file sizes while maintaining the same transparency quality."
       },
       {
         "question": "Which browsers support WebP format?",
-        "answer": "WebP has 95%+ browser support as of 2024. It's supported by Chrome (since 2010), Firefox (since 2019), Edge (since 2018), Safari (since 14.0/2020), and Opera. For older browsers, implement the <picture> element with PNG fallback. Mobile support is excellent - iOS 14+, Android 4.0+ (Chrome), and all modern mobile browsers."
+        "answer": "WebP has broad support as of 2024. It's supported by Chrome (since 2010), Firefox (since 2019), Edge (since 2018), Safari (since 14.0/2020), and Opera. For older browsers, implement the <picture> element with PNG fallback. Mobile support is excellent - iOS 14+, Android 4.0+ (Chrome), and all modern mobile browsers."
       },
       {
         "question": "How much smaller are WebP files compared to PNG?",
-        "answer": "WebP provides 25-35% better compression than PNG in lossless mode with identical quality. In lossy mode, WebP can be 60-80% smaller than PNG while maintaining good visual quality. The exact savings depend on image content - graphics with transparency typically see 30-40% reduction, while complex images can achieve even higher compression ratios."
+        "answer": "WebP provides more efficient compression than PNG in lossless mode with identical quality. In lossy mode, WebP can be smaller than PNG while maintaining good visual quality. The exact savings depend on image content; graphics with transparency often shrink more than complex images."
       },
       {
         "question": "Should I use lossless or lossy WebP for PNG conversion?",
-        "answer": "Use lossless WebP for logos, UI elements, screenshots, and graphics requiring perfect quality (25-35% smaller than PNG). Use lossy WebP (quality 85-90) for photos, decorative graphics, and content images where minor quality loss is acceptable (60-80% smaller). Test both modes to find the best balance between file size and quality for your use case."
+        "answer": "Use lossless WebP for logos, UI elements, screenshots, and graphics requiring perfect quality (often smaller than PNG). Use lossy WebP (quality 85-90) for photos, decorative graphics, and content images where minor quality loss is acceptable (smaller). Test both modes to find the best balance between file size and quality for your use case."
       },
       {
         "question": "Can I convert WebP back to PNG without quality loss?",
@@ -185,7 +185,7 @@
       },
       {
         "question": "Is PNG to WebP conversion free and secure?",
-        "answer": "Yes, our PNG to WebP converter is completely free with no registration or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. This ensures 100% privacy and security, with no server uploads or data collection."
+        "answer": "Yes, our PNG to WebP converter is completely free with no registration or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. Your files stay in your browser, with no server uploads or data collection."
       }
     ]
   },
@@ -263,11 +263,11 @@
       "metadata": "Preserve Metadata",
       "optimize": "Optimize for Web",
       "presetLossless": "Lossless",
-      "presetLosslessDesc": "Perfect quality, 25-35% smaller than PNG",
+      "presetLosslessDesc": "Perfect quality, lossless",
       "presetBalanced": "Balanced",
-      "presetBalancedDesc": "Good quality, 50-60% smaller",
+      "presetBalancedDesc": "Good quality, smaller file",
       "presetSmall": "Maximum Compression",
-      "presetSmallDesc": "Smallest file, 70-80% smaller"
+      "presetSmallDesc": "Smallest file"
     },
     "downloadAll": "Download All WebP Files",
     "results": {

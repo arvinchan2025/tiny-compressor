@@ -21,7 +21,7 @@
       {
         "icon": "✨",
         "title": "Superior Quality",
-        "description": "Better quality at smaller sizes with advanced AV1 codec technology"
+        "description": "Better quality at a smaller sizes with advanced AV1 codec technology"
       },
       {
         "icon": "🎨",
@@ -40,7 +40,7 @@
       },
       {
         "icon": "🔐",
-        "title": "100% Secure",
+        "title": "Browser-local",
         "description": "All conversion happens locally in your browser"
       }
     ]
@@ -74,10 +74,10 @@
       {
         "icon": "🎬",
         "title": "AV1 Video Codec Technology",
-        "description": "AVIF leverages AV1 video codec's intra-frame compression, achieving 50-70% better compression than PNG while maintaining or improving quality.",
+        "description": "AVIF leverages AV1 video codec's intra-frame compression, achieving more efficient compression than PNG while maintaining or improving quality.",
         "benefits": [
           "AV1 intra-frame compression",
-          "50-70% smaller than PNG",
+          "Often smaller than PNG",
           "Perceptual optimization",
           "Royalty-free codec"
         ]
@@ -100,17 +100,17 @@
         "benefits": [
           "Separate alpha compression",
           "Advanced prediction modes",
-          "50-60% smaller alpha data",
+          "Smaller alpha data",
           "Maintains transparency quality"
         ]
       },
       {
         "icon": "⚙️",
         "title": "Flexible Compression Modes",
-        "description": "AVIF offers both lossless (perfect quality, 30-50% smaller than PNG) and lossy modes (70-80% smaller, excellent quality) with fine-grained control.",
+        "description": "AVIF offers both lossless (perfect quality, often smaller than PNG) and lossy modes (smaller, excellent quality) with fine-grained control.",
         "benefits": [
-          "Lossless: 30-50% smaller than PNG",
-          "Lossy: 70-80% smaller, great quality",
+          "Lossless: often smaller than PNG",
+          "Lossy: smaller, great quality",
           "Quality range 0-63",
           "Speed vs quality tradeoffs"
         ]
@@ -125,13 +125,13 @@
         "icon": "🌐",
         "title": "Modern Web Performance",
         "description": "Next-generation web optimization for cutting-edge sites.",
-        "content": "Convert PNG to AVIF for 50-70% smaller files with same or better quality. Essential for modern web apps prioritizing performance. Use lossless AVIF for graphics/logos (30-50% smaller than PNG), lossy AVIF (quality 50-60) for photos with transparency (70-80% smaller). Implement <picture> element with AVIF primary, WebP fallback, PNG final. 92%+ browser support as of 2024 (Chrome 85+, Firefox 93+, Safari 16+)."
+        "content": "Convert PNG to AVIF for smaller files at comparable or better quality. Essential for modern web apps prioritizing performance. Use lossless AVIF for graphics/logos (often smaller than PNG), lossy AVIF (quality 50-60) for photos with transparency (smaller). Implement <picture> element with AVIF primary, WebP fallback, PNG final. Broad support as of 2024 (Chrome 85+, Firefox 93+, Safari 16+)."
       },
       {
         "icon": "📱",
         "title": "Mobile & PWA Optimization",
         "description": "Reduce app size and improve mobile performance.",
-        "content": "AVIF is ideal for mobile apps and PWAs where every KB matters. 50-70% smaller files mean faster loads on cellular networks. Use lossless for UI assets, lossy (quality 50-55) for content images. Hardware decoding support on modern mobile devices ensures fast rendering. Critical for emerging markets with limited bandwidth."
+        "content": "AVIF is ideal for mobile apps and PWAs where every KB matters. Smaller files mean faster loads on cellular networks. Use lossless for UI assets, lossy (quality 50-55) for content images. Hardware decoding support on modern mobile devices ensures fast rendering. Critical for emerging markets with limited bandwidth."
       },
       {
         "icon": "🎨",
@@ -143,19 +143,19 @@
         "icon": "💾",
         "title": "Cloud Storage & CDN",
         "description": "Dramatically reduce storage and bandwidth costs.",
-        "content": "AVIF's 50-70% size reduction translates to massive savings in cloud storage and CDN costs. Convert entire PNG libraries to AVIF for immediate cost reduction. Use lossless for archival quality, lossy for delivery. Monitor browser support and serve AVIF to supported browsers, PNG to legacy. ROI is significant for high-traffic sites."
+        "content": "Smaller AVIF files can translate to savings in cloud storage and CDN costs. Convert entire PNG libraries to AVIF for immediate cost reduction. Use lossless for archival quality, lossy for delivery. Monitor browser support and serve AVIF to supported browsers, PNG to legacy. ROI is significant for high-traffic sites."
       },
       {
         "icon": "🎮",
         "title": "Game Assets & UI",
         "description": "Optimize game textures and UI elements.",
-        "content": "AVIF reduces game asset sizes by 50-70%, crucial for web games and downloadable content. Use lossless for UI elements and sprites requiring perfect quality. Use lossy (quality 55-60) for textures and backgrounds. AVIF's HDR support enables realistic lighting in modern games. Faster downloads mean better user retention."
+        "content": "AVIF can reduce game asset sizes, which matters for web games and downloadable content. Use lossless for UI elements and sprites requiring perfect quality. Use lossy (quality 55-60) for textures and backgrounds. AVIF's HDR support enables realistic lighting in modern games. Faster downloads mean better user retention."
       },
       {
         "icon": "⚠️",
         "title": "When to Keep PNG",
         "description": "Scenarios where PNG is still the better choice.",
-        "content": "Keep PNG if: 1) Need universal compatibility (emails, older systems), 2) Working with design tools lacking AVIF support, 3) Targeting Safari <16 or Chrome <85 users, 4) File is already small (<50KB) and conversion savings are minimal. AVIF excels for modern web apps with 92%+ browser support. Use progressive enhancement: AVIF → WebP → PNG."
+        "content": "Keep PNG if: 1) Need universal compatibility (emails, older systems), 2) Working with design tools lacking AVIF support, 3) Targeting Safari <16 or Chrome <85 users, 4) File is already small (<50KB) and conversion savings are minimal. AVIF excels for modern web apps with broad support. Use progressive enhancement: AVIF → WebP → PNG."
       }
     ]
   },
@@ -165,27 +165,27 @@
     "items": [
       {
         "question": "What is AVIF and why is it better than PNG?",
-        "answer": "AVIF (AV1 Image File Format) is a next-generation image format based on the AV1 video codec. It provides 50-70% better compression than PNG while maintaining or improving quality. AVIF supports HDR, wide color gamut (10-bit/12-bit), and more efficient alpha channel compression. It's royalty-free and designed for modern web performance."
+        "answer": "AVIF (AV1 Image File Format) is a next-generation image format based on the AV1 video codec. It provides more efficient compression than PNG while maintaining or improving quality. AVIF supports HDR, wide color gamut (10-bit/12-bit), and more efficient alpha channel compression. It's royalty-free and designed for modern web performance."
       },
       {
         "question": "Which browsers support AVIF format?",
-        "answer": "AVIF has 92%+ browser support as of 2024. Supported by Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024), and Opera 71+ (2020). Mobile support includes Chrome Android, Safari iOS 16+, and Samsung Internet 14+. For older browsers, implement progressive enhancement with <picture> element: AVIF → WebP → PNG fallback."
+        "answer": "AVIF has broad support as of 2024. Supported by Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024), and Opera 71+ (2020). Mobile support includes Chrome Android, Safari iOS 16+, and Samsung Internet 14+. For older browsers, implement progressive enhancement with <picture> element: AVIF → WebP → PNG fallback."
       },
       {
         "question": "How much smaller are AVIF files compared to PNG?",
-        "answer": "AVIF provides 50-70% better compression than PNG on average. Lossless AVIF is 30-50% smaller than PNG with identical quality. Lossy AVIF (quality 50-60) can be 70-80% smaller while maintaining excellent visual quality. For example, a 1MB PNG might become 300-500KB in lossless AVIF, or 200-300KB in lossy AVIF. Actual savings depend on image content and complexity."
+        "answer": "AVIF provides more efficient compression than PNG on average. Lossless AVIF is often smaller than PNG with identical quality, and lossy AVIF (quality 50-60) can be smaller while maintaining excellent visual quality. Actual savings depend on image content and complexity."
       },
       {
         "question": "Does AVIF support transparency like PNG?",
-        "answer": "Yes, AVIF fully supports alpha channel transparency with both lossless and lossy modes. AVIF's alpha compression is actually more efficient than PNG, achieving 50-60% smaller alpha data. It supports 8-bit alpha (256 levels) like PNG, plus advanced prediction modes for better compression. Transparency quality is maintained or improved compared to PNG."
+        "answer": "Yes, AVIF fully supports alpha channel transparency with both lossless and lossy modes. AVIF's alpha compression is actually more efficient than PNG, achieving smaller alpha data. It supports 8-bit alpha (256 levels) like PNG, plus advanced prediction modes for better compression. Transparency quality is maintained or improved compared to PNG."
       },
       {
         "question": "Should I convert all PNG images to AVIF?",
-        "answer": "For modern web applications, yes - AVIF provides significant performance benefits. However, consider: 1) Implement progressive enhancement (AVIF → WebP → PNG) for older browsers, 2) Keep PNG for emails and universal compatibility needs, 3) Use lossless AVIF for graphics/logos, lossy for photos, 4) Monitor your audience's browser support. AVIF is ideal for sites prioritizing performance with 92%+ browser support."
+        "answer": "For modern web applications, yes - AVIF provides significant performance benefits. However, consider: 1) Implement progressive enhancement (AVIF → WebP → PNG) for older browsers, 2) Keep PNG for emails and universal compatibility needs, 3) Use lossless AVIF for graphics/logos, lossy for photos, 4) Monitor your audience's browser support. AVIF is ideal for sites prioritizing performance with broad support."
       },
       {
         "question": "Is PNG to AVIF conversion free and secure?",
-        "answer": "Yes, our PNG to AVIF converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. This ensures 100% privacy and security, with no server uploads, data collection, or third-party access. AVIF encoding is performed entirely client-side."
+        "answer": "Yes, our PNG to AVIF converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. AVIF encoding is performed entirely client-side."
       }
     ]
   },
@@ -244,8 +244,8 @@
       "qualityMedium": "Balanced (Quality 50)",
       "qualityLow": "Small Size (Quality 45)",
       "compressionMode": "Compression Mode",
-      "compressionLossless": "Lossless (30-50% smaller)",
-      "compressionLossy": "Lossy (70-80% smaller)",
+      "compressionLossless": "Lossless",
+      "compressionLossy": "Lossy, smaller file",
       "speed": "Encoding Speed",
       "speedFastest": "Fastest (Speed 8)",
       "speedBalanced": "Balanced (Speed 6)",
@@ -257,11 +257,11 @@
       "metadata": "Preserve Metadata",
       "optimize": "Optimize for Web",
       "presetLossless": "Lossless",
-      "presetLosslessDesc": "Perfect quality, 30-50% smaller than PNG",
+      "presetLosslessDesc": "Perfect quality, lossless",
       "presetBalanced": "Balanced",
-      "presetBalancedDesc": "Excellent quality, 60-70% smaller",
+      "presetBalancedDesc": "Excellent quality, smaller file",
       "presetSmall": "Maximum Compression",
-      "presetSmallDesc": "Good quality, 70-80% smaller"
+      "presetSmallDesc": "Good quality, smaller file"
     },
     "downloadAll": "Download All AVIF Files",
     "results": {

@@ -80,7 +80,7 @@
         "description": "All compression happens entirely in your browser using JavaScript. Your PDF never leaves your device, so there is no upload, no server-side storage, and no third-party access to your documents.",
         "icon": "🔒",
         "benefits": [
-          "Process 100% locally in the browser",
+          "Processed locally in the browser",
           "No upload, transmission, or server storage",
           "Suitable for sensitive or confidential documents",
           "Works offline once the library is loaded"
@@ -171,7 +171,7 @@
       },
       {
         "question": "How long does PDF compression take with your tool?",
-        "answer": "Compression speed depends on file size and complexity. Typical PDFs (1-10MB) process quickly, while larger files (10-50MB) may take longer. Processing happens entirely on your device, so performance varies with your computer's CPU. Real-time progress is shown throughout."
+        "answer": "Processing time depends on file size, complexity, and device. Processing happens entirely on your device, and real-time progress is shown throughout."
       },
       {
         "question": "What's the difference between lossless and lossy PDF compression?",
@@ -187,7 +187,7 @@
       },
       {
         "question": "What's the maximum PDF file size I can compress?",
-        "answer": "Our tool currently supports PDF files up to 50MB in size. This covers most common use cases - documents, presentations, reports, and moderate-resolution scanned files. For larger files, consider splitting them into smaller sections or using dedicated desktop PDF software for optimal results."
+        "answer": "Our tool supports PDF files up to 100MB in size. For larger files, consider splitting them into smaller sections or using dedicated desktop PDF software."
       },
       {
         "question": "Can I use the compressed PDF files commercially?",

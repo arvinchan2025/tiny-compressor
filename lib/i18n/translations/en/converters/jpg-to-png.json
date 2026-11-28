@@ -40,7 +40,7 @@
       },
       {
         "icon": "🔐",
-        "title": "100% Secure",
+        "title": "Browser-local",
         "description": "All conversion happens locally in your browser"
       }
     ]
@@ -79,7 +79,7 @@
           "Full JPEG decompression",
           "PNG DEFLATE re-encoding",
           "No additional quality loss",
-          "Larger file size (2-5x)"
+          "Larger file size"
         ]
       },
       {
@@ -112,7 +112,7 @@
           "YCbCr to RGB conversion",
           "8-bit per channel maintained",
           "24-bit RGB or 32-bit RGBA",
-          "sRGB color space standard"
+          "SRGB color space standard"
         ]
       }
     ]
@@ -131,7 +131,7 @@
         "icon": "🖨️",
         "title": "Print & Professional Use",
         "description": "Prepare images for print or professional applications.",
-        "content": "Convert to PNG for print workflows requiring lossless formats. PNG prevents further quality degradation during editing and proofing. Expect 2-5x larger file sizes. For best print results, start with highest quality JPEG available. PNG is preferred over JPEG for print proofs, design mockups, and archival purposes."
+        "content": "Convert to PNG for print workflows requiring lossless formats. PNG prevents further quality degradation during editing and proofing. Expect larger file sizes. For best print results, start with highest quality JPEG available. PNG is preferred over JPEG for print proofs, design mockups, and archival purposes."
       },
       {
         "icon": "✂️",
@@ -155,7 +155,7 @@
         "icon": "⚠️",
         "title": "When NOT to Convert",
         "description": "Scenarios where keeping JPEG is better.",
-        "content": "Don't convert if: 1) Image is a photo for web use (JPEG is smaller), 2) No further editing needed (conversion won't improve quality), 3) File size is critical (PNG is 2-5x larger), 4) Image will be re-compressed to JPEG anyway. Converting JPEG → PNG → JPEG causes double quality loss. Keep JPEG for photos, use PNG for graphics."
+        "content": "Don't convert if: 1) Image is a photo for web use (JPEG is smaller), 2) No further editing needed (conversion won't improve quality), 3) File size is critical (PNG is often larger), 4) Image will be re-compressed to JPEG anyway. Converting JPEG → PNG → JPEG causes double quality loss. Keep JPEG for photos, use PNG for graphics."
       }
     ]
   },
@@ -173,7 +173,7 @@
       },
       {
         "question": "How much larger will PNG files be compared to JPEG?",
-        "answer": "PNG files are typically 2-5x larger than JPEG files. For example, a 1MB JPEG photo might become 3-5MB as PNG. The exact size depends on image complexity - photos with gradients expand more, while graphics with solid colors compress better. This size increase is the tradeoff for lossless quality and transparency support."
+        "answer": "PNG files are often larger than JPEG files. The exact size depends on image complexity - photos with gradients expand more, while graphics with solid colors compress better. This size increase is the tradeoff for lossless quality and transparency support."
       },
       {
         "question": "Can I add transparency after converting JPEG to PNG?",
@@ -181,11 +181,11 @@
       },
       {
         "question": "Should I convert all my JPEG photos to PNG?",
-        "answer": "No, keep photos as JPEG for web use. JPEG's lossy compression is ideal for photos where 2-5x smaller file sizes matter more than perfect quality. Only convert JPEG to PNG if: 1) You need to add transparency, 2) Image requires further editing, 3) Working with graphics/text (not photos), or 4) File size isn't a concern. For web photos, use JPEG or modern formats like WebP."
+        "answer": "No, keep photos as JPEG for web use. JPEG's lossy compression is ideal for photos where smaller file sizes matter more than perfect quality. Only convert JPEG to PNG if: 1) You need to add transparency, 2) Image requires further editing, 3) Working with graphics/text (not photos), or 4) File size isn't a concern. For web photos, use JPEG or modern formats like WebP."
       },
       {
         "question": "Is JPEG to PNG conversion free and secure?",
-        "answer": "Yes, our JPEG to PNG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. This ensures 100% privacy and security, with no server uploads, data collection, or third-party access to your files."
+        "answer": "Yes, our JPEG to PNG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access to your files."
       }
     ]
   },

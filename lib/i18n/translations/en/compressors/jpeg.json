@@ -20,7 +20,7 @@
       {
         "icon": "📉",
         "title": "High Compression",
-        "description": "50-90% file size reduction using DCT and quantization algorithms"
+        "description": "smaller files using DCT and quantization algorithms"
       },
       {
         "icon": "📸",
@@ -58,7 +58,7 @@
         "description": "JPEG uses a sophisticated lossy compression algorithm that strategically removes imperceptible visual details to achieve high compression ratios. The algorithm analyzes the image and discards information that the human eye cannot easily detect, balancing file size with visual quality.",
         "icon": "📉",
         "benefits": [
-          "50-90% file size reduction",
+          "Smaller files",
           "Maintains perceptual quality",
           "Ideal for photographs and complex images",
           "Configurable compression levels"
@@ -173,7 +173,7 @@
     "items": [
       {
         "question": "What is JPEG compression and how does it work?",
-        "answer": "JPEG compression is a lossy compression method that reduces file size by removing visually imperceptible details. It uses Discrete Cosine Transform (DCT) and quantization to achieve 50-90% file size reduction while maintaining good visual quality for photographs."
+        "answer": "JPEG compression is a lossy compression method that reduces file size by removing visually imperceptible details. It uses Discrete Cosine Transform (DCT) and quantization to produce smaller files while maintaining good visual quality for photographs."
       },
       {
         "question": "What quality setting should I use for JPEG compression?",
@@ -185,7 +185,7 @@
       },
       {
         "question": "When should I use JPEG instead of PNG?",
-        "answer": "Use JPEG for photographs, realistic images, and complex scenes with many colors. Use PNG for graphics, logos, screenshots, and images requiring transparency or perfect pixel-level accuracy. JPEG typically provides 10x better compression for photos."
+        "answer": "Use JPEG for photographs, realistic images, and complex scenes with many colors. Use PNG for graphics, logos, screenshots, and images requiring transparency or perfect pixel-level accuracy. JPEG usually produces much smaller files for photos."
       },
       {
         "question": "What is progressive JPEG and should I use it?",
@@ -197,7 +197,7 @@
       },
       {
         "question": "How much can I compress a JPEG without losing quality?",
-        "answer": "You can typically compress JPEG by 50-70% with minimal visible quality loss using 85-90% quality settings. Beyond that, artifacts may become noticeable depending on the image content and viewing conditions."
+        "answer": "You can usually reduce JPEG file size with 85-90% quality settings; beyond that, artifacts may become noticeable depending on the image content and viewing conditions. Beyond that, artifacts may become noticeable depending on the image content and viewing conditions."
       },
       {
         "question": "Will compressing an already compressed JPEG reduce quality further?",

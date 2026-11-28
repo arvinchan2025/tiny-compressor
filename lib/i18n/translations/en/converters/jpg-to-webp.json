@@ -15,7 +15,7 @@
     "items": [
       {
         "icon": "📉",
-        "title": "25-35% Smaller Files",
+        "title": "Smaller files",
         "description": "WebP provides better compression than JPG with same quality"
       },
       {
@@ -30,7 +30,7 @@
       },
       {
         "icon": "🌐",
-        "title": "95%+ Browser Support",
+        "title": "Broad support",
         "description": "Supported by all modern browsers since 2020"
       },
       {
@@ -40,7 +40,7 @@
       },
       {
         "icon": "🔐",
-        "title": "100% Secure",
+        "title": "Browser-local",
         "description": "All conversion happens locally in your browser"
       }
     ]
@@ -74,10 +74,10 @@
       {
         "icon": "🔄",
         "title": "Advanced Compression Technology",
-        "description": "WebP uses VP8/VP9 predictive coding instead of JPG's DCT, achieving 25-35% better compression at same quality through advanced block prediction and entropy coding.",
+        "description": "WebP uses VP8/VP9 predictive coding instead of JPG's DCT, achieving more efficient compression at same quality through advanced block prediction and entropy coding.",
         "benefits": [
           "VP8/VP9 vs DCT compression",
-          "25-35% smaller at same quality",
+          "Smaller at comparable quality",
           "Better block prediction",
           "Efficient entropy coding"
         ]
@@ -107,7 +107,7 @@
       {
         "icon": "⚙️",
         "title": "Flexible Quality Control",
-        "description": "WebP offers fine-grained quality control (0-100) with better quality-to-size ratio than JPG. Same quality as JPG at 25-35% smaller size, or better quality at same size.",
+        "description": "WebP offers fine-grained quality control (0-100) with better quality-to-size ratio than JPG. Comparable quality at a smaller size, or better quality at same size.",
         "benefits": [
           "Quality range 0-100",
           "Better quality/size ratio",
@@ -125,37 +125,37 @@
         "icon": "🌐",
         "title": "Website Performance Optimization",
         "description": "Modernize your website with better image compression.",
-        "content": "Convert JPG photos to WebP for 25-35% smaller files with same quality. Essential for image-heavy websites, blogs, and portfolios. Use quality 80-85 for photos (matches JPG quality 85-90). Implement <picture> element with WebP primary, JPG fallback for 95%+ browser support. Prioritize hero images, product photos, and above-the-fold content for maximum impact."
+        "content": "Convert JPG photos to WebP for smaller files at comparable quality. Essential for image-heavy websites, blogs, and portfolios. Use quality 80-85 for photos (matches JPG quality 85-90). Implement <picture> element with WebP primary, JPG fallback for broad support. Prioritize hero images, product photos, and above-the-fold content for maximum impact."
       },
       {
         "icon": "📱",
         "title": "Mobile & E-commerce",
         "description": "Improve mobile experience and conversion rates.",
-        "content": "WebP's 25-35% size reduction dramatically improves mobile load times. Critical for e-commerce where 1-second delay = 7% conversion loss. Convert product photos to WebP (quality 80-85). Use lossy WebP for catalog images, lossless for hero products. Test on actual mobile devices - WebP decoding is hardware-accelerated on modern phones."
+        "content": "Smaller WebP files can improve mobile load times. Convert product photos to WebP (quality 80-85). Use lossy WebP for catalog images, lossless for hero products. Test on actual mobile devices - WebP decoding is hardware-accelerated on modern phones."
       },
       {
         "icon": "📸",
         "title": "Photography & Portfolio Sites",
         "description": "Showcase photos with better quality and smaller sizes.",
-        "content": "WebP maintains photo quality while reducing bandwidth. Use quality 85-90 for portfolio photos (better than JPG 90-95 at smaller size). Convert gallery images to WebP for faster browsing. Provide JPG downloads for clients needing universal compatibility. WebP's better gradient handling reduces banding in skies and smooth surfaces."
+        "content": "WebP maintains photo quality while reducing bandwidth. Use quality 85-90 for portfolio photos (better than JPG 90-95 at a smaller size). Convert gallery images to WebP for faster browsing. Provide JPG downloads for clients needing universal compatibility. WebP's better gradient handling reduces banding in skies and smooth surfaces."
       },
       {
         "icon": "💾",
         "title": "Cloud Storage & CDN",
         "description": "Reduce storage and bandwidth costs.",
-        "content": "Converting JPG to WebP reduces cloud storage and CDN costs by 25-35%. Batch convert entire photo libraries for immediate savings. Use quality 80-85 for general content, 85-90 for premium content. Monitor browser support (95%+) and serve WebP to supported browsers, JPG to legacy. ROI is significant for high-traffic sites."
+        "content": "Converting JPG to WebP reduces cloud storage and CDN costs. Batch convert entire photo libraries for immediate savings. Use quality 80-85 for general content, 85-90 for premium content. Monitor browser support and serve WebP to supported browsers, JPG to legacy. ROI is significant for high-traffic sites."
       },
       {
         "icon": "📰",
         "title": "News & Content Sites",
         "description": "Improve page load speed and user engagement.",
-        "content": "WebP reduces article image sizes by 25-35%, improving page load speed and SEO rankings. Convert featured images and inline photos to WebP (quality 80-85). Use lazy loading with WebP for below-the-fold images. Faster load times = better engagement and lower bounce rates. Essential for ad-supported sites where speed affects revenue."
+        "content": "WebP reduces article image sizes, improving page load speed and SEO rankings. Convert featured images and inline photos to WebP (quality 80-85). Use lazy loading with WebP for below-the-fold images. Faster load times = better engagement and lower bounce rates. Essential for ad-supported sites where speed affects revenue."
       },
       {
         "icon": "⚠️",
         "title": "When to Keep JPG",
         "description": "Scenarios where JPG is still the better choice.",
-        "content": "Keep JPG if: 1) Need universal compatibility (emails, older systems), 2) Targeting Safari <14 or Chrome <85 users (check analytics), 3) Working with print workflows, 4) Client deliverables requiring JPG format. WebP excels for modern web apps with 95%+ browser support. Use progressive enhancement: WebP → JPG fallback."
+        "content": "Keep JPG if: 1) Need universal compatibility (emails, older systems), 2) Targeting Safari <14 or Chrome <85 users (check analytics), 3) Working with print workflows, 4) Client deliverables requiring JPG format. WebP excels for modern web apps with broad support. Use progressive enhancement: WebP → JPG fallback."
       }
     ]
   },
@@ -169,11 +169,11 @@
       },
       {
         "question": "How much smaller are WebP files compared to JPG?",
-        "answer": "WebP provides 25-35% better compression than JPG at equivalent quality. For example, a 1MB JPG photo might become 650-750KB as WebP with same visual quality. Actual savings depend on image content - photos with gradients and textures see better compression. You can also choose better quality at same size, or same quality at smaller size."
+        "answer": "WebP provides more efficient compression than JPG at equivalent quality. Actual savings depend on image content - photos with gradients and textures see better compression. You can also choose better quality at same size, or same quality at a smaller size."
       },
       {
         "question": "Which browsers support WebP format?",
-        "answer": "WebP has 95%+ browser support as of 2024. Supported by Chrome 23+ (2012), Firefox 65+ (2019), Edge 18+ (2018), Safari 14+ (2020), and Opera 12.1+ (2012). Mobile support includes Chrome Android, Safari iOS 14+, and Samsung Internet 4+. For older browsers, implement <picture> element with WebP primary and JPG fallback."
+        "answer": "WebP has broad support as of 2024. Supported by Chrome 23+ (2012), Firefox 65+ (2019), Edge 18+ (2018), Safari 14+ (2020), and Opera 12.1+ (2012). Mobile support includes Chrome Android, Safari iOS 14+, and Samsung Internet 4+. For older browsers, implement <picture> element with WebP primary and JPG fallback."
       },
       {
         "question": "Can I convert JPG to WebP without quality loss?",
@@ -181,11 +181,11 @@
       },
       {
         "question": "Should I convert all JPG images to WebP?",
-        "answer": "For modern websites, yes - WebP provides significant performance benefits with 95%+ browser support. However: 1) Implement progressive enhancement (WebP → JPG fallback), 2) Keep JPG for emails and universal compatibility, 3) Monitor your audience's browser support, 4) Use quality 80-85 for general content. WebP is ideal for sites prioritizing performance and modern browser support."
+        "answer": "For modern websites, yes - WebP provides significant performance benefits with broad support. However: 1) Implement progressive enhancement (WebP → JPG fallback), 2) Keep JPG for emails and universal compatibility, 3) Monitor your audience's browser support, 4) Use quality 80-85 for general content. WebP is ideal for sites prioritizing performance and modern browser support."
       },
       {
         "question": "Is JPG to WebP conversion free and secure?",
-        "answer": "Yes, our JPG to WebP converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. This ensures 100% privacy and security, with no server uploads, data collection, or third-party access. WebP encoding is performed entirely client-side."
+        "answer": "Yes, our JPG to WebP converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. WebP encoding is performed entirely client-side."
       }
     ]
   },

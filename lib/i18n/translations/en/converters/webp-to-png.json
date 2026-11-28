@@ -40,7 +40,7 @@
       },
       {
         "icon": "🔐",
-        "title": "100% Secure",
+        "title": "Browser-local",
         "description": "All conversion happens locally in your browser"
       }
     ]
@@ -79,7 +79,7 @@
           "Full WebP decompression",
           "PNG DEFLATE re-encoding",
           "Quality preserved",
-          "File size increases 2-4x"
+          "File may get larger"
         ]
       },
       {
@@ -107,9 +107,9 @@
       {
         "icon": "🌍",
         "title": "Universal Compatibility Gain",
-        "description": "PNG has 100% browser support (since IE6/2001) and works with all image software, making it ideal for maximum compatibility despite larger file sizes.",
+        "description": "PNG has broad support (since IE6/2001) and works with all image software, making it ideal for maximum compatibility despite larger file sizes.",
         "benefits": [
-          "100% browser support",
+          "Broad support",
           "All design tools supported",
           "Email-safe format",
           "Print-ready compatibility"
@@ -125,13 +125,13 @@
         "icon": "📧",
         "title": "Email & Newsletter Images",
         "description": "Ensure images display correctly in all email clients.",
-        "content": "Convert WebP to PNG for email marketing and newsletters. Many email clients (Outlook, Apple Mail) don't support WebP. PNG ensures universal display across all email clients and devices. Expect 2-4x larger files but guaranteed compatibility. Essential for transactional emails, newsletters, and email signatures where reliability matters more than file size."
+        "content": "Convert WebP to PNG for email marketing and newsletters. Many email clients (Outlook, Apple Mail) don't support WebP. PNG ensures universal display across all email clients and devices. Expect larger files but broad compatibility. Essential for transactional emails, newsletters, and email signatures where reliability matters more than file size."
       },
       {
         "icon": "🖥️",
         "title": "Legacy System Support",
         "description": "Compatibility with older browsers and software.",
-        "content": "Convert WebP to PNG for systems running older browsers (IE11, Safari <14, Chrome <85). Essential for enterprise environments with legacy systems, government websites with broad compatibility requirements, and applications targeting older devices. PNG has 100% browser support since 2001. Check your analytics - if >5% users on old browsers, provide PNG fallbacks."
+        "content": "Convert WebP to PNG for systems running older browsers (IE11, Safari <14, Chrome <85). Essential for enterprise environments with legacy systems, government websites with broad compatibility requirements, and applications targeting older devices. PNG has broad support since 2001. Check your analytics - if a meaningful share of users on old browsers, provide PNG fallbacks."
       },
       {
         "icon": "🎨",
@@ -155,7 +155,7 @@
         "icon": "⚠️",
         "title": "When to Keep WebP",
         "description": "Scenarios where WebP is the better choice.",
-        "content": "Keep WebP if: 1) Targeting modern browsers only (95%+ support), 2) Web performance is critical (25-35% smaller than PNG), 3) Users are on mobile/cellular networks, 4) Using progressive enhancement (WebP → PNG fallback). WebP excels for modern web apps. Use PNG for emails, legacy systems, print, and universal compatibility needs."
+        "content": "Keep WebP if: 1) Targeting modern browsers, 2) Web performance is critical (often smaller than PNG), 3) Users are on mobile/cellular networks, 4) Using progressive enhancement (WebP → PNG fallback). WebP excels for modern web apps. Use PNG for emails, legacy systems, print, and universal compatibility needs."
       }
     ]
   },
@@ -165,19 +165,19 @@
     "items": [
       {
         "question": "Why convert WebP to PNG if WebP is better?",
-        "answer": "Convert WebP to PNG for universal compatibility. While WebP has 95%+ browser support, PNG has 100% support across all browsers, email clients, design tools, and legacy systems. PNG is essential for emails, print workflows, older browsers (IE11, Safari <14), and enterprise environments with legacy systems. Choose PNG when compatibility matters more than file size."
+        "answer": "Convert WebP to PNG for universal compatibility. While WebP has broad support, PNG has broad support across all browsers, email clients, design tools, and legacy systems. PNG is essential for emails, print workflows, older browsers (IE11, Safari <14), and enterprise environments with legacy systems. Choose PNG when compatibility matters more than file size."
       },
       {
         "question": "Will converting WebP to PNG affect image quality?",
-        "answer": "Quality depends on the original WebP: 1) Lossless WebP → PNG: Perfect quality preservation, no data loss. 2) Lossy WebP → PNG: Current quality is preserved but cannot restore data lost in original WebP compression. Converting to PNG prevents further quality loss and ensures compatibility. File size will increase 2-4x due to PNG's less efficient compression."
+        "answer": "Quality depends on the original WebP: 1) Lossless WebP → PNG: Perfect quality preservation, no data loss. 2) Lossy WebP → PNG: Current quality is preserved but cannot restore data lost in original WebP compression. Converting to PNG prevents further quality loss and ensures compatibility. File size may increase due to PNG's less efficient compression."
       },
       {
         "question": "How much larger will PNG files be compared to WebP?",
-        "answer": "PNG files are typically 2-4x larger than WebP. For example, a 500KB WebP might become 1-2MB as PNG. Lossless WebP converts to similar-sized PNG, while lossy WebP results in larger PNG. This size increase is the tradeoff for universal compatibility. PNG's larger size is acceptable for emails, print, and scenarios where compatibility is critical."
+        "answer": "PNG files are often larger than WebP. Lossless WebP converts to a similar-sized PNG, while lossy WebP results in a larger PNG. This size increase is the tradeoff for universal compatibility. PNG's larger size is acceptable for emails, print, and scenarios where compatibility is critical."
       },
       {
         "question": "Which browsers and software support PNG format?",
-        "answer": "PNG has 100% universal support. Supported by all browsers since IE6 (2001), all email clients, all design software (Photoshop, GIMP, Figma, Sketch), all operating systems, and all image viewers. PNG is the most compatible image format for web, print, and software. It's the safe choice when you need guaranteed compatibility across all platforms and devices."
+        "answer": "PNG has broad support. Supported by all browsers since IE6 (2001), all email clients, all design software (Photoshop, GIMP, Figma, Sketch), all operating systems, and all image viewers. PNG is the most compatible image format for web, print, and software. It's the safe choice when you need guaranteed compatibility across all platforms and devices."
       },
       {
         "question": "Can I convert lossy WebP to PNG without quality loss?",
@@ -185,7 +185,7 @@
       },
       {
         "question": "Is WebP to PNG conversion free and secure?",
-        "answer": "Yes, our WebP to PNG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. This ensures 100% privacy and security, with no server uploads, data collection, or third-party access. WebP decoding and PNG encoding are performed entirely client-side."
+        "answer": "Yes, our WebP to PNG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. WebP decoding and PNG encoding are performed entirely client-side."
       }
     ]
   },

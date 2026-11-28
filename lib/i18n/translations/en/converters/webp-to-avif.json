@@ -40,7 +40,7 @@
       },
       {
         "icon": "🔐",
-        "title": "100% Secure",
+        "title": "Browser-local",
         "description": "All conversion happens locally in your browser"
       }
     ]
@@ -74,10 +74,10 @@
       {
         "icon": "🎬",
         "title": "AV1 vs VP8/VP9 Compression",
-        "description": "AVIF uses AV1 codec which is 20-30% more efficient than WebP's VP8/VP9, achieving better compression through advanced prediction and modern encoding techniques.",
+        "description": "AVIF uses the AV1 codec, which is more efficient than WebP's VP8/VP9, achieving better compression through advanced prediction and modern encoding techniques.",
         "benefits": [
           "AV1 vs VP8/VP9",
-          "20-30% better compression",
+          "More efficient compression",
           "Superior perceptual quality",
           "Next-generation codec"
         ]
@@ -99,7 +99,7 @@
         "description": "AVIF's alpha channel compression is more efficient than WebP's, achieving 15-25% better transparency compression with maintained quality.",
         "benefits": [
           "Better alpha compression",
-          "15-25% smaller alpha data",
+          "Smaller alpha data",
           "Maintains transparency quality",
           "Advanced prediction modes"
         ]
@@ -125,13 +125,13 @@
         "icon": "🌐",
         "title": "Cutting-Edge Web Performance",
         "description": "Push web performance to the next level.",
-        "content": "Convert WebP to AVIF for 20-30% additional size reduction beyond WebP. Essential for performance-critical sites. Use quality 50-55 for photos. Implement triple fallback: AVIF → WebP → JPG for maximum compatibility (92%+ get AVIF, 95%+ get WebP, 100% get JPG). Prioritize high-traffic pages and large images for maximum impact."
+        "content": "Convert WebP to AVIF for additional size savings beyond WebP. Essential for performance-critical sites. Use quality 50-55 for photos. Implement triple fallback: AVIF → WebP → JPG for maximum compatibility (modern browsers get AVIF, more browsers get WebP, and JPG remains the fallback). Prioritize high-traffic pages and large images for maximum impact."
       },
       {
         "icon": "📱",
         "title": "Mobile-First Applications",
         "description": "Optimize for mobile bandwidth and performance.",
-        "content": "AVIF's 20-30% improvement over WebP is significant for mobile users on cellular networks. Convert WebP to AVIF for PWAs and mobile-first sites. Use quality 50-55 for content images. Hardware-accelerated AVIF decoding on modern mobile devices ensures fast rendering. Essential for emerging markets with limited bandwidth."
+        "content": "AVIF's meaningful improvement over WebP is significant for mobile users on cellular networks. Convert WebP to AVIF for PWAs and mobile-first sites. Use quality 50-55 for content images. Hardware-accelerated AVIF decoding on modern mobile devices ensures fast rendering. Essential for emerging markets with limited bandwidth."
       },
       {
         "icon": "🎨",
@@ -142,20 +142,20 @@
       {
         "icon": "💾",
         "title": "Further Cost Optimization",
-        "description": "Additional 20-30% savings on top of WebP.",
-        "content": "If you're already using WebP, converting to AVIF provides additional 20-30% cost savings in storage and CDN. Batch convert WebP libraries to AVIF for incremental savings. Use quality 50-55 for optimal balance. Monitor browser support (92%+) and serve AVIF → WebP → JPG cascade. Incremental savings add up for high-traffic sites."
+        "description": "Additional savings on top of WebP.",
+        "content": "If you're already using WebP, converting to AVIF can provide additional savings in storage and CDN. Batch convert WebP libraries to AVIF for incremental savings. Use quality 50-55 for optimal balance. Monitor browser support and serve AVIF → WebP → JPG cascade. Incremental savings add up for high-traffic sites."
       },
       {
         "icon": "🔮",
         "title": "Future-Proofing",
         "description": "Adopt next-generation format as standard.",
-        "content": "AVIF is the future of web images with 92%+ browser support and growing. Convert WebP to AVIF to future-proof your image library. AVIF's superior compression and HDR support make it ideal for long-term use. Browser support continues expanding. Early adoption positions your site for optimal performance as AVIF becomes the standard."
+        "content": "AVIF is the future of web images with broad support and growing. Convert WebP to AVIF to future-proof your image library. AVIF's superior compression and HDR support make it ideal for long-term use. Browser support continues expanding. Early adoption positions your site for optimal performance as AVIF becomes the standard."
       },
       {
         "icon": "⚠️",
         "title": "When to Keep WebP",
         "description": "Scenarios where WebP is sufficient.",
-        "content": "Keep WebP if: 1) Already achieving performance goals (20-30% improvement may not justify effort), 2) Targeting Safari <16 or Chrome <85 users (check analytics), 3) AVIF encoding time is concern (slower than WebP), 4) WebP's 95%+ support is sufficient. WebP is excellent for modern web. Upgrade to AVIF for cutting-edge performance and HDR content."
+        "content": "Keep WebP if: 1) Already achieving performance goals (meaningful improvement may not justify effort), 2) Targeting Safari <16 or Chrome <85 users (check analytics), 3) AVIF encoding time is concern (slower than WebP), 4) WebP's broad support is sufficient. WebP is excellent for modern web. Upgrade to AVIF for cutting-edge performance and HDR content."
       }
     ]
   },
@@ -165,27 +165,27 @@
     "items": [
       {
         "question": "Why convert WebP to AVIF if WebP is already good?",
-        "answer": "AVIF provides 20-30% better compression than WebP with same or better quality. While WebP is excellent, AVIF is the next evolution with AV1 codec technology, HDR support, and 10-bit/12-bit color depth. For performance-critical sites and premium content, AVIF's additional compression and quality benefits are significant. AVIF is the future of web images with 92%+ browser support."
+        "answer": "AVIF provides more efficient compression than WebP with same or better quality. While WebP is excellent, AVIF is the next evolution with AV1 codec technology, HDR support, and 10-bit/12-bit color depth. For performance-critical sites and premium content, AVIF's additional compression and quality benefits are significant. AVIF is the future of web images with broad support."
       },
       {
         "question": "How much smaller are AVIF files compared to WebP?",
-        "answer": "AVIF provides 20-30% better compression than WebP at equivalent quality. For example, a 500KB WebP might become 350-400KB as AVIF with same or better visual quality. This is in addition to WebP's 25-35% improvement over JPG, making AVIF 50-70% smaller than original JPG. Actual savings depend on image content - photos with complex textures see excellent compression."
+        "answer": "AVIF provides more efficient compression than WebP at equivalent quality. It can also be smaller than the original JPG. Actual savings depend on image content - photos with complex textures see excellent compression."
       },
       {
         "question": "Which browsers support AVIF format?",
-        "answer": "AVIF has 92%+ browser support as of 2024. Supported by Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024), and Opera 71+ (2020). Mobile support includes Chrome Android, Safari iOS 16+, and Samsung Internet 14+. Implement triple fallback: AVIF → WebP → JPG for universal compatibility. WebP already has 95%+ support, so adding AVIF targets the most modern browsers."
+        "answer": "AVIF has broad support as of 2024. Supported by Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024), and Opera 71+ (2020). Mobile support includes Chrome Android, Safari iOS 16+, and Samsung Internet 14+. Implement triple fallback: AVIF → WebP → JPG for universal compatibility. WebP already has broad support, so adding AVIF targets the most modern browsers."
       },
       {
         "question": "Will converting WebP to AVIF affect image quality?",
-        "answer": "Quality depends on original WebP: 1) Lossless WebP → AVIF: Quality preserved, 20-30% smaller. 2) Lossy WebP → AVIF: Current quality preserved but cannot restore lost data. AVIF can match WebP quality at 20-30% smaller size or provide better quality at same size. Use AVIF quality 50-55 to match WebP quality 80-85. Compare visually before deploying."
+        "answer": "Quality depends on original WebP: 1) Lossless WebP → AVIF: Quality preserved, smaller. 2) Lossy WebP → AVIF: Current quality preserved but cannot restore lost data. AVIF can match WebP quality at a smaller size or provide better quality at same size. Use AVIF quality 50-55 to match WebP quality 80-85. Compare visually before deploying."
       },
       {
         "question": "Should I upgrade all WebP images to AVIF?",
-        "answer": "For modern, performance-critical websites, yes - AVIF's additional 20-30% compression is valuable. However: 1) Implement triple fallback (AVIF → WebP → JPG), 2) Monitor browser support (92%+ for AVIF vs 95%+ for WebP), 3) Consider encoding time (AVIF is slower), 4) Use quality 50-55 for optimal balance. AVIF is ideal for sites prioritizing cutting-edge performance with modern browser support."
+        "answer": "For modern, performance-critical websites, yes - AVIF's additional 20-30% compression is valuable. However: 1) Implement triple fallback (AVIF → WebP → JPG), 2) Monitor browser support (broad support for AVIF vs broad support for WebP), 3) Consider encoding time (AVIF is slower), 4) Use quality 50-55 for optimal balance. AVIF is ideal for sites prioritizing cutting-edge performance with modern browser support."
       },
       {
         "question": "Is WebP to AVIF conversion free and secure?",
-        "answer": "Yes, our WebP to AVIF converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. This ensures 100% privacy and security, with no server uploads, data collection, or third-party access. WebP decoding and AVIF encoding are performed entirely client-side."
+        "answer": "Yes, our WebP to AVIF converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. WebP decoding and AVIF encoding are performed entirely client-side."
       }
     ]
   },
@@ -262,7 +262,7 @@
       "metadata": "Preserve Metadata",
       "optimize": "Optimize for Web",
       "presetWeb": "Web Optimized",
-      "presetWebDesc": "Quality 50, 20-30% smaller than WebP",
+      "presetWebDesc": "Quality 50, smaller file",
       "presetBalanced": "Balanced",
       "presetBalancedDesc": "Quality 55, excellent quality",
       "presetQuality": "High Quality",

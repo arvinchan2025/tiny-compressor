@@ -15,7 +15,7 @@
     "items": [
       {
         "icon": "📉",
-        "title": "50-80% Size Reduction",
+        "title": "Smaller files",
         "description": "Dramatically reduce file size by converting lossless PNG to efficient JPG"
       },
       {
@@ -40,7 +40,7 @@
       },
       {
         "icon": "🔐",
-        "title": "100% Secure",
+        "title": "Browser-local",
         "description": "All conversion happens locally in your browser"
       }
     ]
@@ -85,10 +85,10 @@
       {
         "icon": "📐",
         "title": "Compression Algorithm Conversion",
-        "description": "Switches from PNG's lossless DEFLATE compression to JPG's lossy DCT (Discrete Cosine Transform) compression, achieving 50-80% file size reduction.",
+        "description": "Switches from PNG's lossless DEFLATE compression to JPG's lossy DCT (Discrete Cosine Transform) compression, producing smaller files.",
         "benefits": [
           "DEFLATE (lossless) → DCT (lossy)",
-          "50-80% file size reduction typical",
+          "Smaller files typical",
           "Optimized for photographic content",
           "Adjustable quality trade-off (1-100%)"
         ]
@@ -100,19 +100,19 @@
         "benefits": [
           "RGB → YCbCr color space conversion",
           "Chroma subsampling (4:2:0)",
-          "30% additional compression",
+          "Additional compression",
           "Minimal perceptual quality loss"
         ]
       },
       {
         "icon": "📦",
         "title": "Metadata & EXIF Handling",
-        "description": "Optionally transfers EXIF data (camera settings, date, location) and color profiles from PNG to JPG, or removes them to reduce file size by 5-15%.",
+        "description": "Optionally transfers EXIF data (camera settings, date, location) and color profiles from PNG to JPG, or removes them to reduce file size.",
         "benefits": [
           "Selective metadata preservation",
           "EXIF data transfer (camera info, GPS)",
           "ICC color profile embedding",
-          "5-15% size savings if removed"
+          "Size savings if removed"
         ]
       }
     ]
@@ -125,7 +125,7 @@
         "icon": "🌐",
         "title": "Website Performance Optimization",
         "description": "Reduce page load times and improve SEO rankings.",
-        "content": "Convert PNG photographs to JPG (quality 85-90) for 50-80% file size reduction. Essential for blogs, portfolios, and content-heavy sites. Use quality 85 for general web images, 90 for hero images. Avoid converting logos or graphics with text - keep those as PNG."
+        "content": "Convert PNG photographs to JPG (quality 85-90) for smaller files. Essential for blogs, portfolios, and content-heavy sites. Use quality 85 for general web images, 90 for hero images. Avoid converting logos or graphics with text - keep those as PNG."
       },
       {
         "icon": "📱",
@@ -137,7 +137,7 @@
         "icon": "💾",
         "title": "Cloud Storage & Backup",
         "description": "Save storage space and reduce costs.",
-        "content": "Convert PNG photos to JPG (quality 85-90) to reduce cloud storage by 60-85%. Particularly effective for screenshots mistakenly saved as PNG. Keep originals if you might need lossless quality later - JPG conversion is not reversible."
+        "content": "Convert PNG photos to JPG (quality 85-90) to reduce cloud storage. Particularly effective for screenshots mistakenly saved as PNG. Keep originals if you might need lossless quality later - JPG conversion is not reversible."
       },
       {
         "icon": "📧",
@@ -173,7 +173,7 @@
       },
       {
         "question": "What quality setting should I use for PNG to JPG conversion?",
-        "answer": "Quality 85 is the sweet spot for web use - provides 60-70% file size reduction with minimal visible quality loss. Use 90-95 for professional photography or client work. Use 80 for general web content. Avoid going below 75 as compression artifacts become noticeable."
+        "answer": "Quality 85 is the sweet spot for web use - provides smaller files with minimal visible quality loss. Use 90-95 for professional photography or client work. Use 80 for general web content. Avoid going below 75 as compression artifacts become noticeable."
       },
       {
         "question": "Can I convert PNG screenshots to JPG?",
@@ -185,7 +185,7 @@
       },
       {
         "question": "How much smaller will my files be after converting PNG to JPG?",
-        "answer": "File size reduction varies by content: photographs typically see 60-80% reduction, complex graphics 40-60%, and simple graphics 30-50%. The exact reduction depends on image complexity, color count, and chosen quality setting. More complex images compress better in JPG."
+        "answer": "File size reduction varies by content: photographs usually see the largest reduction, followed by complex graphics; simple graphics often change less. The exact reduction depends on image complexity, color count, and chosen quality setting."
       }
     ]
   },

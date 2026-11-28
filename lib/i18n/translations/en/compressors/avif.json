@@ -20,7 +20,7 @@
       {
         "icon": "🏆",
         "title": "Best-in-Class Compression",
-        "description": "30-50% smaller than WebP, 50-70% smaller than JPEG at same quality"
+        "description": "often produces smaller files than WebP or JPEG at comparable quality"
       },
       {
         "icon": "🎬",
@@ -136,7 +136,7 @@
       {
         "title": "E-commerce Product Images",
         "description": "Optimal for online stores requiring high-quality product photography at minimal file sizes.",
-        "content": "AVIF allows e-commerce sites to display detailed product images with fast loading times, improving conversion rates and user experience while reducing CDN costs by 40-60% compared to JPEG.",
+        "content": "AVIF allows e-commerce sites to display detailed product images with fast loading times, improving conversion rates and user experience while reducing CDN costs compared to JPEG.",
         "icon": "🛒"
       }
     ]
@@ -177,7 +177,7 @@
       },
       {
         "question": "How does AVIF compare to JPEG and WebP?",
-        "answer": "AVIF typically provides 50% better compression than JPEG and 20-30% better than WebP while maintaining exceptional image quality."
+        "answer": "AVIF typically provides more efficient compression than JPEG or WebP while maintaining exceptional image quality."
       },
       {
         "question": "Do all browsers support AVIF?",

@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "Video Compressor - Free Online Video Compression Tool",
-    "description": "Compress video files online for free! Reduce file size by up to 85% while maintaining quality. Support MP4 and WebM formats (AVI, MOV, MKV depend on browser codec support). 100% client-side processing, no upload required.",
+    "description": "Compress video files online for free! Reduce file size while maintaining quality. Support MP4 and WebM formats (AVI, MOV, MKV depend on browser codec support). 100% client-side processing, no upload required.",
     "keywords": "video compressor, compress video, video compression, reduce video size, MP4 compressor, video optimizer, online video tool, free video compression"
   },
   "hero": {
     "title": "Video Compressor",
-    "subtitle": "Compress videos with advanced FFmpeg technology, 100% in your browser",
+    "subtitle": "Compress videos with FFmpeg technology, entirely in your browser",
     "badge": "Client-Side Processing"
   },
   "formatInfo": {
@@ -32,7 +32,7 @@
       },
       {
         "icon": "🛡️",
-        "title": "100% Private",
+        "title": "Browser-local",
         "description": "All processing happens locally in your browser. Your videos never leave your device"
       },
       {
@@ -135,7 +135,7 @@
     "items": [
       {
         "question": "How much can I compress my video?",
-        "answer": "Compression ratio depends on the original video and quality preset. Low quality can achieve up to 85% reduction, medium quality around 65%, and high quality around 45%. Higher compression means smaller file size but may reduce quality."
+        "answer": "Compression ratio depends on the original video and quality preset. Lower quality usually produces a smaller file but may reduce quality; the tool reports the actual result."
       },
       {
         "question": "Will compression affect video quality?",
@@ -147,7 +147,7 @@
       },
       {
         "question": "How long does compression take?",
-        "answer": "Compression time depends on video length, resolution, and quality preset. As a rough estimate: a 100MB video takes about 1-3 minutes on modern computers. Low quality is fastest, high quality is slowest."
+        "answer": "Compression time depends on video length, resolution, preset, and device. Processing happens locally in your browser."
       },
       {
         "question": "Is my video uploaded to your servers?",
@@ -232,7 +232,7 @@
       "simpleCompressionDesc": "Browser-native compression. Fast and no downloads required.",
       "ffmpegCompression": "FFmpeg Compression",
       "ffmpegCompressionDesc": "FFmpeg-powered compression with higher quality and more options.",
-      "ffmpegWarning": "FFmpeg compression requires downloading the engine (~31MB). First use may take 2-10 minutes.",
+      "ffmpegWarning": "FFmpeg compression requires downloading the engine (~31MB). First use may take longer.",
       "presets": "Presets",
       "custom": "Custom",
       "quality": "Compression Quality",
@@ -261,13 +261,13 @@
       "highDesc": "Best quality with larger file size",
       "estimatedReduction": "Estimated size reduction: {ratio}%",
       "simpleMode": "Using Simple Compression (browser-native) - Switch to Advanced mode to customize",
-      "ffmpegDownloadNote": "FFmpeg will be downloaded (~31MB) when you start compression. First-time use may take 2-10 minutes."
+      "ffmpegDownloadNote": "FFmpeg will be downloaded (~31MB) when you start compression. First-time use may take longer."
     },
     "progress": {
       "loadingEngine": "Loading video processing engine...",
       "compressing": "Compressing video...",
       "finalizing": "Finalizing compressed video...",
-      "engineInfo": "FFmpeg.wasm is loading with default configuration. First-time initialization may take 2-10 minutes and only happens once. If you're using a proxy, this may take longer.",
+      "engineInfo": "FFmpeg.wasm is loading with default configuration. First-time initialization may take longer and only happens once. If you're using a proxy, this may take longer.",
       "processingInfo": "Processing your video. This may take several minutes depending on video size and quality settings."
     },
     "status": {

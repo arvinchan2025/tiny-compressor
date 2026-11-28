@@ -40,7 +40,7 @@
       {
         "icon": "🎯",
         "title": "Palette Optimization",
-        "description": "Intelligent color reduction to 8-bit indexed mode for 50-70% smaller files"
+        "description": "Intelligent color reduction to 8-bit indexed mode for smaller files"
       },
       {
         "icon": "📦",
@@ -69,7 +69,7 @@
         "description": "PNG employs a sophisticated filtering system that preprocesses image data before compression. The filter predicts pixel values based on neighboring pixels, which significantly improves compression efficiency by reducing redundancy in the data stream.",
         "icon": "⚡",
         "benefits": [
-          "Up to 30% better compression ratios",
+          "Up to more efficient compression ratios",
           "Adaptive filtering for different image types",
           "Optimized for both photographic and graphic content",
           "Industry-standard implementation"
@@ -106,7 +106,7 @@
       {
         "title": "Web Graphics & UI Design",
         "description": "Logos, icons, and interface elements with transparency.",
-        "content": "PNG is the gold standard for web graphics. Use PNG-32 for logos and UI elements with alpha transparency (aim for <200KB). Use PNG-8 for simple icons with limited colors (2-256 colors) - can achieve 50-70% smaller files. Avoid PNG for photos without transparency - use JPEG or WebP instead for 50-80% smaller files.",
+        "content": "PNG is the gold standard for web graphics. Use PNG-32 for logos and UI elements with alpha transparency (aim for <200KB). Use PNG-8 for simple icons with limited colors (2-256 colors) - can produce smaller files. Avoid PNG for photos without transparency - use JPEG or WebP instead for smaller files.",
         "icon": "🌐"
       },
       {
@@ -118,7 +118,7 @@
       {
         "title": "Digital Art & Illustration",
         "description": "Artwork, vector-style illustrations, and flat design.",
-        "content": "PNG maintains artwork integrity while reducing file size. Use PNG-8 for illustrations with limited colors (up to 256) - achieves 60-80% reduction. Use PNG-24 for complex artwork with gradients. For artwork without transparency, consider WebP for 25-35% better compression with lossless quality.",
+        "content": "PNG maintains artwork integrity while reducing file size. Use PNG-8 for illustrations with limited colors (up to 256) - produces smaller files. Use PNG-24 for complex artwork with gradients. For artwork without transparency, consider WebP for more efficient compression with lossless quality.",
         "icon": "🎨"
       },
       {
@@ -136,7 +136,7 @@
       {
         "title": "E-commerce Product Images",
         "description": "Product photos with transparent backgrounds.",
-        "content": "PNG enables product images to work on any background color. Use PNG-32 for products with soft shadows or gradual transparency. Aim for under 200KB per product image for fast page loads. For photos without transparency, use JPEG (50-80% smaller) or WebP (25-35% smaller) for better performance and conversion rates.",
+        "content": "PNG enables product images to work on any background color. Use PNG-32 for products with soft shadows or gradual transparency. Aim for under 200KB per product image for fast page loads. For photos without transparency, use JPEG (smaller) or WebP (smaller) for better performance and conversion rates.",
         "icon": "🛒"
       }
     ]
@@ -151,7 +151,7 @@
       },
       {
         "question": "How much can I compress a PNG file?",
-        "answer": "Compression ratios vary significantly depending on image content and complexity. Simple graphics with limited colors can achieve 70-90% size reduction, while complex photographs may see 10-30% reduction. Images with transparency typically compress less than solid backgrounds due to the additional alpha channel data."
+        "answer": "Compression ratios vary significantly depending on image content and complexity. Simple graphics with limited colors usually compress more; complex photographs usually compress less. Images with transparency typically compress less than solid backgrounds due to the additional alpha channel data."
       },
       {
         "question": "Does PNG compression affect image quality or transparency?",
@@ -167,7 +167,7 @@
       },
       {
         "question": "How long does PNG compression take with your tool?",
-        "answer": "Our PNG compressor typically processes images in under 3 seconds, even for large files up to 10MB. Processing time depends on file size, complexity, and your device's processing power. All compression happens locally in your browser for maximum privacy and speed."
+        "answer": "Processing time depends on file size, complexity, and your device. All compression happens locally in your browser. All compression happens locally in your browser for maximum privacy and speed."
       },
       {
         "question": "What are the best practices for PNG compression?",
@@ -175,7 +175,7 @@
       },
       {
         "question": "Is there a limit to the number of PNG files I can compress?",
-        "answer": "Our tool supports batch processing of multiple PNG files simultaneously. While there's no strict limit, we recommend processing files in batches of 20-50 for optimal performance. Each file can be up to 10MB in size, and all processing happens locally in your browser."
+        "answer": "You can process multiple PNG files in one batch. Very large batches may be limited by device memory; all processing happens locally in your browser."
       },
       {
         "question": "How does PNG compression compare to other image formats?",

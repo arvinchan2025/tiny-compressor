@@ -16,7 +16,7 @@
       {
         "icon": "🌍",
         "title": "Universal Compatibility",
-        "description": "JPG works everywhere - 100% browser and device support"
+        "description": "JPG works across browsers and devices"
       },
       {
         "icon": "📧",
@@ -40,7 +40,7 @@
       },
       {
         "icon": "🔐",
-        "title": "100% Secure",
+        "title": "Browser-local",
         "description": "All conversion happens locally in your browser"
       }
     ]
@@ -107,9 +107,9 @@
       {
         "icon": "🌍",
         "title": "Maximum Compatibility",
-        "description": "JPG has 100% universal support across all browsers (since 1995), email clients, social media, print software, and devices. The safest format for guaranteed compatibility.",
+        "description": "JPG has broad support across browsers (since 1995), email clients, social media, print software, and devices. The safest format for guaranteed compatibility.",
         "benefits": [
-          "100% browser support",
+          "Broad support",
           "All email clients",
           "Social media compatible",
           "Print-ready format"
@@ -137,7 +137,7 @@
         "icon": "🖥️",
         "title": "Legacy System Support",
         "description": "Compatibility with older browsers and software.",
-        "content": "Convert WebP to JPG for systems running older browsers (IE11, Safari <14, Chrome <85). Essential for enterprise environments, government websites, and applications targeting older devices. JPG has 100% browser support since 1995. If your analytics show >5% users on old browsers, provide JPG instead of WebP."
+        "content": "Convert WebP to JPG for systems running older browsers (IE11, Safari <14, Chrome <85). Essential for enterprise environments, government websites, and applications targeting older devices. JPG has broad support since 1995. If your analytics show a meaningful share of users on old browsers, provide JPG instead of WebP."
       },
       {
         "icon": "🖨️",
@@ -155,7 +155,7 @@
         "icon": "⚠️",
         "title": "When to Keep WebP",
         "description": "Scenarios where WebP is the better choice.",
-        "content": "Keep WebP if: 1) Targeting modern browsers only (95%+ support), 2) Web performance is critical (25-35% smaller than JPG), 3) Need transparency (JPG doesn't support it), 4) Using progressive enhancement (WebP → JPG fallback). WebP excels for modern web apps. Use JPG for emails, print, legacy systems, and universal compatibility."
+        "content": "Keep WebP if: 1) Targeting modern browsers, 2) Web performance is critical (often smaller than JPG), 3) Need transparency (JPG doesn't support it), 4) Using progressive enhancement (WebP → JPG fallback). WebP excels for modern web apps. Use JPG for emails, print, legacy systems, and universal compatibility."
       }
     ]
   },
@@ -165,7 +165,7 @@
     "items": [
       {
         "question": "Why convert WebP to JPG if WebP is better?",
-        "answer": "Convert WebP to JPG for universal compatibility. While WebP has 95%+ browser support, JPG has 100% support across all browsers (since 1995), email clients, social media, print software, and devices. JPG is essential for emails, print workflows, older browsers, and scenarios where guaranteed compatibility matters more than file size."
+        "answer": "Convert WebP to JPG for universal compatibility. While WebP has broad support, JPG has broad support across browsers (since 1995), email clients, social media, print software, and devices. JPG is essential for emails, print workflows, older browsers, and scenarios where guaranteed compatibility matters more than file size."
       },
       {
         "question": "Will converting WebP to JPG affect image quality?",
@@ -177,15 +177,15 @@
       },
       {
         "question": "How do file sizes compare between WebP and JPG?",
-        "answer": "WebP is typically 25-35% smaller than JPG at equivalent quality. Converting WebP to JPG will increase file size. For example, a 500KB WebP might become 650-750KB as JPG. This size increase is the tradeoff for universal compatibility. JPG's larger size is acceptable for emails, print, and scenarios where compatibility is critical."
+        "answer": "WebP is often smaller than JPG at equivalent quality. Converting WebP to JPG will usually increase file size. This size increase is the tradeoff for universal compatibility. JPG's larger size is acceptable for emails, print, and scenarios where compatibility is critical."
       },
       {
         "question": "Which browsers and software support JPG format?",
-        "answer": "JPG has 100% universal support. Supported by all browsers since 1995, all email clients, all social media platforms, all design software, all operating systems, and all image viewers. JPG is the most compatible image format ever created. It's the safe choice when you need guaranteed compatibility across all platforms and devices."
+        "answer": "JPG has broad support. Supported by all browsers since 1995, all email clients, all social media platforms, all design software, all operating systems, and all image viewers. JPG is the most compatible image format ever created. It's the safe choice when you need guaranteed compatibility across all platforms and devices."
       },
       {
         "question": "Is WebP to JPG conversion free and secure?",
-        "answer": "Yes, our WebP to JPG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. This ensures 100% privacy and security, with no server uploads, data collection, or third-party access. WebP decoding and JPG encoding are performed entirely client-side."
+        "answer": "Yes, our WebP to JPG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. WebP decoding and JPG encoding are performed entirely client-side."
       }
     ]
   },

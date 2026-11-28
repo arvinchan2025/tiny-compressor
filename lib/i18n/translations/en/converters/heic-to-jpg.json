@@ -40,7 +40,7 @@
       },
       {
         "icon": "🔐",
-        "title": "100% Secure",
+        "title": "Browser-local",
         "description": "All conversion happens locally in your browser"
       }
     ]
@@ -85,10 +85,10 @@
       {
         "icon": "⚠️",
         "title": "Quality Considerations",
-        "description": "HEIC uses advanced HEVC compression. Converting to JPG preserves current quality but file size may increase 1.5-2x since JPG's compression is less efficient than HEVC.",
+        "description": "HEIC uses advanced HEVC compression. Converting to JPG preserves current quality, but the file may get larger because JPG compression is less efficient than HEVC.",
         "benefits": [
           "Quality preserved",
-          "File size increases 1.5-2x",
+          "File may get larger",
           "No additional quality loss",
           "Adjustable JPG quality"
         ]
@@ -107,9 +107,9 @@
       {
         "icon": "🌍",
         "title": "Maximum Compatibility Gain",
-        "description": "JPG has 100% universal support across all browsers, devices, and software, making it ideal for sharing Apple photos with non-Apple users.",
+        "description": "JPG has broad support across all browsers, devices, and software, making it ideal for sharing Apple photos with non-Apple users.",
         "benefits": [
-          "100% compatibility",
+          "Broad compatibility",
           "All platforms supported",
           "No special software needed",
           "Email & social media ready"
@@ -155,7 +155,7 @@
         "icon": "⚠️",
         "title": "When to Keep HEIC",
         "description": "Scenarios where HEIC is better.",
-        "content": "Keep HEIC if: 1) Staying within Apple ecosystem (iPhone, iPad, Mac), 2) Need better compression (HEIC is 40-50% smaller than JPG), 3) iCloud storage is limited, 4) Sharing only with iOS 11+ users. HEIC excels for Apple-only workflows. Convert to JPG for cross-platform sharing, emails, social media, and universal compatibility."
+        "content": "Keep HEIC if: 1) Staying within Apple ecosystem (iPhone, iPad, Mac), 2) Need better compression (HEIC is often smaller than JPG), 3) iCloud storage is limited, 4) Sharing only with iOS 11+ users. HEIC excels for Apple-only workflows. Convert to JPG for cross-platform sharing, emails, social media, and universal compatibility."
       }
     ]
   },
@@ -165,11 +165,11 @@
     "items": [
       {
         "question": "What is HEIC format and why does Apple use it?",
-        "answer": "HEIC (High Efficiency Image Container) is Apple's default photo format since iOS 11 (2017). It uses HEVC (H.265) compression, providing 40-50% better compression than JPG with same quality. Apple adopted HEIC to save iCloud storage and improve photo quality. However, HEIC has limited compatibility outside Apple ecosystem, making JPG conversion necessary for cross-platform sharing."
+        "answer": "HEIC (High Efficiency Image Container) is Apple's default photo format since iOS 11 (2017). It uses HEVC (H.265) compression, providing more efficient compression than JPG with same quality. Apple adopted HEIC to save iCloud storage and improve photo quality. However, HEIC has limited compatibility outside Apple ecosystem, making JPG conversion necessary for cross-platform sharing."
       },
       {
         "question": "Will converting HEIC to JPG reduce image quality?",
-        "answer": "Converting HEIC to JPG preserves visual quality when using high JPG quality settings (85-95). File size will increase 1.5-2x since JPG's compression is less efficient than HEVC. Use quality 85-90 for general use, 90-95 for important photos. The quality loss is minimal and imperceptible for most uses. Tradeoff is universal compatibility vs file size."
+        "answer": "Converting HEIC to JPG preserves visual quality when using high JPG quality settings. JPG compression is less efficient than HEVC, so the file may get larger. Use quality 85-90 for general use and 90-95 for important photos. The tradeoff is universal compatibility versus file size."
       },
       {
         "question": "Why can't I open HEIC files on Windows or Android?",
@@ -185,7 +185,7 @@
       },
       {
         "question": "Is HEIC to JPG conversion free and secure?",
-        "answer": "Yes, our HEIC to JPG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your photos never leave your device. This ensures 100% privacy and security, with no server uploads, data collection, or third-party access. HEIC decoding and JPG encoding are performed entirely client-side."
+        "answer": "Yes, our HEIC to JPG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your photos never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. HEIC decoding and JPG encoding are performed entirely client-side."
       }
     ]
   },
