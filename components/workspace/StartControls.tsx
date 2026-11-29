@@ -11,6 +11,8 @@ export interface StartControlsProps {
   batch: Batch;
   processFile: ProcessFile;
   t: (key: string, params?: Record<string, string | number>) => string;
+  /** Starts a fresh batch once the current one reaches a terminal status. */
+  onNewBatch?: () => void;
 }
 
 const TERMINAL_STATUSES: ReadonlySet<Batch['status']> = new Set([
@@ -28,6 +30,7 @@ export default function StartControls({
   batch,
   processFile,
   t,
+  onNewBatch,
 }: StartControlsProps) {
   const activeBatchId = useWorkspaceStore(workspaceStoreSelectors.activeBatchId);
   const startBatch = useWorkspaceStore((s) => s.startBatch);
@@ -40,17 +43,44 @@ export default function StartControls({
   const isTerminal = TERMINAL_STATUSES.has(batch.status);
   const isActive = activeBatchId === batch.id;
 
+  const cardClass =
+    'rounded-surface border border-brand/20 bg-brand/[0.035] p-5 dark:border-brand/30 dark:bg-brand/10';
+
+  if (isTerminal && onNewBatch !== undefined) {
+    return (
+      <div className={`${cardClass} flex flex-col items-start gap-3`}>
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
+          Run
+        </p>
+        <StandardButton
+          variant="outline"
+          size="lg"
+          fullWidth
+          icon={<StandardIcon name="file" size="sm" />}
+          onClick={onNewBatch}
+        >
+          Start another batch
+        </StandardButton>
+      </div>
+    );
+  }
+
   if (isRunning) {
     return (
-      <div className="card-surface flex flex-wrap items-center justify-between gap-3 p-6">
-        <p className="flex items-center gap-2 text-sm text-ink-secondary dark:text-gray-300">
-          <StandardIcon
-            name="loading"
-            size="sm"
-            className="animate-spin text-brand"
-          />
-          {t('operation.workspace.running')}
-        </p>
+      <div className={`${cardClass} flex flex-wrap items-center justify-between gap-3`}>
+        <div>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
+            Run
+          </p>
+          <p className="mt-1.5 flex items-center gap-2 text-sm text-ink-secondary dark:text-gray-300">
+            <StandardIcon
+              name="loading"
+              size="sm"
+              className="animate-spin text-brand"
+            />
+            {t('operation.workspace.running')}
+          </p>
+        </div>
         {isActive ? (
           <StandardButton
             variant="danger"
@@ -65,10 +95,14 @@ export default function StartControls({
   }
 
   return (
-    <div className="card-surface flex flex-col items-start gap-3 p-6">
+    <div className={`${cardClass} flex flex-col items-start gap-3`}>
+      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
+        Run
+      </p>
       <StandardButton
         variant="primary"
         size="lg"
+        fullWidth
         disabled={validCount === 0 || isTerminal}
         onClick={() => startBatch(batch.id, processFile)}
       >

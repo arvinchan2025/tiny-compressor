@@ -6,7 +6,7 @@
   },
   "hero": {
     "title": "Video Compressor",
-    "subtitle": "Compress videos with FFmpeg technology, entirely in your browser",
+    "subtitle": "Compress MP4 and WebM videos in your browser with the default encoder or advanced FFmpeg mode.",
     "badge": "Client-Side Processing"
   },
   "formatInfo": {

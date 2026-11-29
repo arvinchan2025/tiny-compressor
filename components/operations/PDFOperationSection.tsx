@@ -18,9 +18,9 @@ const PdfCompressor = dynamic(
 
 export function PDFOperationSection(props: any) {
   return (
-    <div className="section-subtle py-16">
-      <StandardContainer variant="content" size="lg" center>
-        <div className="max-w-4xl mx-auto">
+    <div className="py-8">
+      <StandardContainer variant="content" size="xl" center>
+        <div className="mx-auto max-w-5xl">
           <PdfCompressor
             {...props}
             onCompressionComplete={(results: any) => {

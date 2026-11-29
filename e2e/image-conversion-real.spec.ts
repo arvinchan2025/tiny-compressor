@@ -154,15 +154,16 @@ test.describe('JPG to PNG 转换测试', () => {
 
     await page.goto('/converter/convert-jpg-to-png');
 
-    await expect(page.locator('h1')).toContainText('JPG');
+    await expect(page.locator('h1')).toContainText(/JPE?G/);
     await expect(page.locator('h1')).toContainText('PNG');
 
     const fileInput = await page.locator('input[type="file"]');
     await fileInput.setInputFiles(testImagePath);
 
-    await page.waitForSelector('text=/converted|complete/i', { 
-      timeout: 30000 
-    });
+    await page.locator('button:has-text("Start Processing")').click();
+    await expect(
+      page.locator('section[aria-labelledby="workspace-results-title"]')
+    ).toBeVisible({ timeout: 30_000 });
 
     const resultText = await page.locator('body').textContent();
     expect(resultText).toMatch(/converted|complete|png/i);
@@ -204,9 +205,10 @@ test.describe('JPG to PNG 转换测试', () => {
     const fileInput = await page.locator('input[type="file"]');
     await fileInput.setInputFiles(testImagePath);
 
-    await page.waitForSelector('text=/converted|complete/i', { 
-      timeout: 30000 
-    });
+    await page.locator('button:has-text("Start Processing")').click();
+    await expect(
+      page.locator('section[aria-labelledby="workspace-results-title"]')
+    ).toBeVisible({ timeout: 30_000 });
 
     // 检查文件大小信息
     const sizeElements = await page.locator('text=/\\d+\\.?\\d*\\s*(?:KB|MB)/i').count();

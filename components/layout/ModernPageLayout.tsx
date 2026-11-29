@@ -15,12 +15,13 @@ import {
   CTASection,
   FAQSection,
   FeaturesSection,
-  HeroSection,
   HowToSection,
   TechnicalSection,
   UseCasesSection
 } from "components/sections";
 import { getToolHowTo } from "components/sections/howToContent";
+import ToolPageHeader from "@/components/tool-page/ToolPageHeader";
+import ToolSpecSection from "@/components/tool-page/ToolSpecSection";
 import {
   createTranslator,
   getTranslationArray,
@@ -150,9 +151,12 @@ export default async function ModernPageLayout(props: any) {
       <StandardPageLayout locale={locale}>
         <div className="page-base min-h-screen">
           {/* Hero Section - LCP优化版本 */}
-          <HeroSection
-            translator={translator}
+          <ToolPageHeader
+            locale={locale}
             category={category}
+            format={format}
+            targetFormat={targetFormat}
+            translator={translator}
             experimentBadge={experimentBadge}
           />
 
@@ -163,7 +167,7 @@ export default async function ModernPageLayout(props: any) {
               variant="content"
               size="xl"
               center
-              className="relative z-10 py-12"
+              className="relative z-10 py-8"
             >
               <Operation
                 translations={translations}
@@ -176,6 +180,13 @@ export default async function ModernPageLayout(props: any) {
 
           {/* How-to steps - visible content shared with HowTo JSON-LD */}
           <HowToSection
+            category={category}
+            format={format}
+            targetFormat={targetFormat}
+          />
+
+          {/* At a glance - visible specs shared with GEO/llms content */}
+          <ToolSpecSection
             category={category}
             format={format}
             targetFormat={targetFormat}

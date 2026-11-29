@@ -24,13 +24,23 @@ export interface WorkspaceOperationProps {
  * WorkspacePage needs.
  */
 export function WorkspaceOperation(props: WorkspaceOperationProps) {
-  const { locale, toolId, format, targetFormat, defaultGlobals, translations } =
-    props;
+  const {
+    locale,
+    toolId,
+    format,
+    targetFormat,
+    defaultGlobals,
+    translations,
+  } = props;
+  // The resize page passes `format="resize"` to ModernPageLayout, and that
+  // layout spreads its page props into the Operation. Resize must detect each
+  // input's own format, so never forward the route label as an encoder format.
+  const operationFormat = toolId === 'resize' ? undefined : format;
   return (
     <WorkspacePage
       locale={locale}
       toolId={toolId}
-      {...(format !== undefined ? { format } : {})}
+      {...(operationFormat !== undefined ? { format: operationFormat } : {})}
       {...(targetFormat !== undefined ? { targetFormat } : {})}
       {...(defaultGlobals !== undefined ? { defaultGlobals } : {})}
       {...(translations !== undefined ? { translations } : {})}

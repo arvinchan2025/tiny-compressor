@@ -7,6 +7,7 @@ import { downloadBlobsAsZip, downloadFileResult } from '@/lib/image-processing';
 
 import { useWorkspaceStore } from './store';
 import { humanBytes, savingsPercent } from './format';
+import { workspacePanelClass, type WorkspacePanelVariant } from './panelStyles';
 import StandardButton from '@/components/ui/StandardButton';
 import StandardIcon from '@/components/ui/StandardIcon';
 
@@ -15,6 +16,8 @@ export interface ResultsPanelProps {
   t: (key: string, params?: Record<string, string | number>) => string;
   /** Wired by the page to the BeforeAfterSlider (added in a later part). */
   onPreview?: (result: FileResult) => void;
+  /** `flat` renders inside the unified workspace shell without a card. */
+  variant?: WorkspacePanelVariant;
 }
 
 type CompletedResult = FileResult & {
@@ -34,7 +37,12 @@ function isCompleted(result: FileResult): result is CompletedResult {
  * The "Results" area (B3/D06): one card per completed result paired with its
  * original file, truthful savings metrics (D06), and download rules (D07).
  */
-export default function ResultsPanel({ batch, t, onPreview }: ResultsPanelProps) {
+export default function ResultsPanel({
+  batch,
+  t,
+  onPreview,
+  variant = 'card',
+}: ResultsPanelProps) {
   const markDownloaded = useWorkspaceStore((s) => s.markDownloaded);
   const [requestedIds, setRequestedIds] = useState<string[]>([]);
 
@@ -78,16 +86,16 @@ export default function ResultsPanel({ batch, t, onPreview }: ResultsPanelProps)
   return (
     <section
       aria-labelledby="workspace-results-title"
-      className="card-surface p-6"
+      className={workspacePanelClass(variant)}
     >
-      <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="mb-3 flex items-center justify-between gap-3 border-b border-hairline pb-2 dark:border-gray-800">
         <h3
           id="workspace-results-title"
-          className="text-lg font-semibold text-ink dark:text-white"
+          className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400"
         >
           {t('operation.workspace.results.title')}
         </h3>
-        <span className="text-sm text-ink-mute2 dark:text-gray-400">
+        <span className="text-[11px] text-ink-mute2 dark:text-gray-400">
           {t('operation.workspace.files.count', { count: completed.length })}
         </span>
       </div>

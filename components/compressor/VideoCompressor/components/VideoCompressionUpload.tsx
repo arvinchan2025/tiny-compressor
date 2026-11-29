@@ -21,7 +21,7 @@ export default function VideoCompressionUpload({
     >
       <UploadArea
         title={t('operation.upload.title')}
-        subtitle={t('operation.upload.subtitle')}
+        subtitle="MP4, WebM, or a browser-decodable video · up to 500 MB"
         buttonText={t('operation.upload.selectFiles')}
         acceptTypes="video/*"
         onFileSelect={onFileSelect}

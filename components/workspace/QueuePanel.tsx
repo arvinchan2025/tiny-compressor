@@ -64,6 +64,12 @@ export default function QueuePanel({ t }: QueuePanelProps) {
     return toolId;
   };
 
+  if (!hasQueue) {
+    // The workspace status line already shows "No queued batches"; an empty
+    // queue card would only add noise below the workspace.
+    return null;
+  }
+
   return (
     <section
       aria-labelledby="workspace-queue-title"
@@ -76,12 +82,7 @@ export default function QueuePanel({ t }: QueuePanelProps) {
         {t('operation.workspace.queue.title')}
       </h3>
 
-      {!hasQueue ? (
-        <p className="py-4 text-sm text-ink-mute2 dark:text-gray-400">
-          {t('operation.workspace.queue.none')}
-        </p>
-      ) : (
-        <div className="mt-4 space-y-4">
+      <div className="mt-4 space-y-4">
           {activeBatch ? (
             <div className="rounded-lg border border-hairline bg-canvas-soft/50 p-4 dark:border-gray-800 dark:bg-gray-900/40">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -170,8 +171,7 @@ export default function QueuePanel({ t }: QueuePanelProps) {
               )}
             </p>
           ) : null}
-        </div>
-      )}
+      </div>
     </section>
   );
 }

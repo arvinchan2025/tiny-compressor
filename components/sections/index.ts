@@ -1,4 +1,3 @@
-export {HeroSection} from './HeroSection'
 export {default as HowToSection} from './HowToSection'
 export {FAQSection} from './FAQSection'
 export {UseCasesSection} from './UseCasesSection'

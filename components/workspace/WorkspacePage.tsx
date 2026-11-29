@@ -24,6 +24,7 @@ import {
   createConvertProcessFile,
   createResizeProcessFile,
 } from './processors';
+import { getWorkspaceSettingsFields } from './settingsFields';
 import { useWorkspaceStore } from './store';
 import { useWorkspaceLeaveGuard } from './useWorkspaceLeaveGuard';
 
@@ -162,6 +163,11 @@ export default function WorkspacePage({
 
   // WorkspacePage supports the Compress/Convert/Resize tools (subset of ToolId).
   const hostToolId = toolId as 'compress' | 'convert' | 'resize';
+  const settingsFields = getWorkspaceSettingsFields(
+    hostToolId,
+    format,
+    targetFormat
+  );
 
   return (
     <div className="space-y-6">
@@ -170,6 +176,7 @@ export default function WorkspacePage({
         toolId={hostToolId}
         t={t}
         processFile={processFile}
+        settingsFields={settingsFields}
         onRequestClearWorkspace={handleRequestClearWorkspace}
         onPreview={handlePreview}
         {...(format !== undefined ? { format } : {})}

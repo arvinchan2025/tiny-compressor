@@ -125,19 +125,19 @@ export function getToolHowTo({
     return {
       title: 'How to compress a PDF',
       description:
-        'Recompress embedded images and remove document metadata. Results depend on the PDF contents.',
+        'Re-save the PDF with object streams and remove document metadata. Embedded images are not re-compressed.',
       steps: [
         {
           name: 'Add your PDF',
-          text: 'Drop a PDF into the workspace. The file is processed in your browser.',
+          text: 'Drop a PDF up to 100 MB into the workspace. The file is processed in your browser.',
         },
         {
           name: 'Start compression',
-          text: 'Run the compression job and wait for the PDF to be rebuilt. No OCR or text extraction is performed.',
+          text: 'Rebuild the PDF without metadata. No OCR, text extraction, or image re-encoding is performed.',
         },
         {
           name: 'Download the result',
-          text: 'Check the output size and download the compressed PDF.',
+          text: 'Check the output size. The original is kept when the rebuilt file is not smaller.',
         },
       ],
     };
@@ -155,7 +155,7 @@ export function getToolHowTo({
         },
         {
           name: 'Choose the settings',
-          text: 'Set the available video options. Source files are processed locally; the FFmpeg runtime may be fetched from a CDN.',
+          text: 'The default mode uses your browser encoder. Advanced FFmpeg mode fetches a runtime (about 31 MB on first use).',
         },
         {
           name: 'Start and download',
@@ -170,7 +170,9 @@ export function getToolHowTo({
   const qualityNote =
     format === 'png'
       ? 'PNG compression is lossless; the quality slider does not apply.'
-      : 'Choose a quality level. Lower values shrink more but remove detail.';
+      : experimental
+        ? `${formatLabel} compression does not use the quality slider. Set a max dimension if you need a smaller file, and check the output before publishing.`
+        : 'Choose a quality level. Lower values shrink more but remove detail.';
 
   return {
     title: experimental
@@ -185,8 +187,14 @@ export function getToolHowTo({
         text: `Drop one or more ${formatLabel} images into the workspace. Files stay in your browser.`,
       },
       {
-        name: 'Set quality or dimensions',
-        text: `${qualityNote} Use per-file settings when a batch needs different treatment.`,
+        name:
+          format === 'png' || experimental
+            ? 'Set dimensions'
+            : 'Set quality or dimensions',
+        text:
+          format === 'png' || experimental
+            ? qualityNote
+            : `${qualityNote} Use per-file settings when a batch needs different treatment.`,
       },
       {
         name: 'Start and download',

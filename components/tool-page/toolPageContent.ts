@@ -1,0 +1,329 @@
+/**
+ * Tool-page shell data: breadcrumbs, sibling tabs and real "At a glance"
+ * specifications. Kept separate from the workspace so every page shares the
+ * same SEO/GEO structure while owning its own tool-specific copy.
+ */
+import { getLocalizedPath, type Locale } from '@/lib/i18n';
+
+export interface ToolPageTab {
+  label: string;
+  href: string;
+  active: boolean;
+}
+
+export interface ToolSpecRow {
+  label: string;
+  value: string;
+  strong?: boolean;
+}
+
+export interface ToolSpecs {
+  title: string;
+  subtitle: string;
+  rows: ToolSpecRow[];
+}
+
+const FORMAT_LABEL: Record<string, string> = {
+  jpeg: 'JPEG',
+  jpg: 'JPG',
+  png: 'PNG',
+  webp: 'WebP',
+  avif: 'AVIF',
+  gif: 'GIF',
+  bmp: 'BMP',
+  pdf: 'PDF',
+  video: 'Video',
+  resize: 'Resize',
+  heic: 'HEIC',
+};
+
+function label(format: string | undefined): string {
+  return format ? FORMAT_LABEL[format] ?? format.toUpperCase() : 'file';
+}
+
+export function getToolBreadcrumb(
+  category: string,
+  format: string,
+  targetFormat?: string
+): { label: string; href: string }[] {
+  const categoryLabel = category === 'converters' ? 'Converter' : 'Compressor';
+  const categoryPath = category === 'converters' ? '/converter' : '/compressor';
+  const pageLabel =
+    category === 'converters'
+      ? `${label(format)} to ${label(targetFormat)}`
+      : format === 'resize'
+        ? 'Image Resizer'
+        : format === 'pdf' || format === 'video'
+          ? `${label(format)} Compressor`
+          : `${label(format)} Image Compressor`;
+
+  return [
+    { label: 'Home', href: '/' },
+    { label: categoryLabel, href: categoryPath },
+    { label: pageLabel, href: '' },
+  ];
+}
+
+export function getToolTabs(
+  category: string,
+  format: string,
+  targetFormat: string | undefined,
+  locale: Locale
+): ToolPageTab[] {
+  if (category === 'converters') {
+    const pairs = [
+      ['jpg-to-png', 'JPG → PNG'],
+      ['png-to-jpg', 'PNG → JPG'],
+      ['jpg-to-webp', 'JPG → WebP'],
+      ['webp-to-jpg', 'WebP → JPG'],
+      ['png-to-webp', 'PNG → WebP'],
+      ['webp-to-png', 'WebP → PNG'],
+    ] as const;
+    const current = `${format}-to-${targetFormat ?? 'jpg'}`;
+    const tabs: ToolPageTab[] = pairs.map(([pair, tabLabel]) => ({
+      label: tabLabel,
+      href: getLocalizedPath(`/converter/convert-${pair}`, locale),
+      active: pair === current,
+    }));
+    if (!tabs.some((tab) => tab.active)) {
+      tabs.unshift({
+        label: `${label(format)} → ${label(targetFormat)}`,
+        href: getLocalizedPath(
+          `/converter/convert-${format}-to-${targetFormat ?? 'jpg'}`,
+          locale
+        ),
+        active: true,
+      });
+    }
+    return tabs;
+  }
+
+  if (format === 'pdf' || format === 'video') {
+    return [
+      {
+        label: 'PDF',
+        href: getLocalizedPath('/compressor/compress-pdf', locale),
+        active: format === 'pdf',
+      },
+      {
+        label: 'Video',
+        href: getLocalizedPath('/compressor/compress-video', locale),
+        active: format === 'video',
+      },
+      {
+        label: 'JPEG',
+        href: getLocalizedPath('/compressor/compress-jpeg', locale),
+        active: false,
+      },
+      {
+        label: 'PNG',
+        href: getLocalizedPath('/compressor/compress-png', locale),
+        active: false,
+      },
+    ];
+  }
+
+  const tabs: ToolPageTab[] = ([
+    ['jpeg', 'JPEG'],
+    ['png', 'PNG'],
+    ['webp', 'WebP'],
+    ['avif', 'AVIF'],
+  ] as const).map(([id, tabLabel]) => ({
+    label: tabLabel,
+    href: getLocalizedPath(`/compressor/compress-${id}`, locale),
+    active: format === id,
+  }));
+  tabs.push({
+    label: 'Resize',
+    href: getLocalizedPath('/compressor/resize', locale),
+    active: format === 'resize',
+  });
+  if (format === 'gif' || format === 'bmp') {
+    tabs.unshift({
+      label: label(format),
+      href: getLocalizedPath(`/compressor/compress-${format}`, locale),
+      active: true,
+    });
+  }
+  return tabs;
+}
+
+export function getToolSpecs(
+  category: string,
+  format: string,
+  targetFormat?: string
+): ToolSpecs {
+  const subtitle =
+    'Current behavior from the tool implementation. Results depend on the input file and selected settings.';
+
+  if (category === 'converters') {
+    const source = label(format);
+    const target = label(targetFormat);
+    const isLossyTarget =
+      targetFormat === 'jpg' || targetFormat === 'jpeg' || targetFormat === 'webp';
+    const isExperimental =
+      format === 'heic' ||
+      targetFormat === 'avif';
+    const transparency =
+      target === 'JPG'
+        ? 'Not preserved — JPG has no alpha channel'
+        : `${target} can preserve transparency; source alpha is kept when present`;
+
+    return {
+      title: `${source} to ${target} specifications`,
+      subtitle,
+      rows: [
+        { label: 'Source', value: source, strong: true },
+        { label: 'Target', value: target, strong: true },
+        {
+          label: 'Quality',
+          value: isLossyTarget
+            ? '1–100; default 80, used for lossy output'
+            : 'Lossless output; quality does not drive the encoder',
+        },
+        { label: 'Transparency', value: transparency },
+        { label: 'Metadata', value: 'Keep or remove' },
+        { label: 'Processing', value: 'Browser-local; no file upload' },
+        {
+          label: 'Batch',
+          value: isLossyTarget
+            ? 'Multiple files with global and per-file settings'
+            : 'Multiple files with global settings',
+        },
+        ...(isExperimental
+          ? [
+              {
+                label: 'Status',
+                value:
+                  format === 'heic'
+                    ? 'Experimental / not verified — HEIC decoding is not available'
+                    : 'Experimental / not verified — output depends on browser AVIF encoding',
+              },
+            ]
+          : []),
+      ],
+    };
+  }
+
+  if (format === 'resize') {
+    return {
+      title: 'Image resizer specifications',
+      subtitle,
+      rows: [
+        { label: 'Input', value: 'JPG, PNG, WebP, AVIF, GIF, BMP' },
+        { label: 'Output', value: 'Same format as the input' },
+        { label: 'Max dimension', value: 'Longest edge, in pixels', strong: true },
+        { label: 'Aspect ratio', value: 'Preserved' },
+        { label: 'Processing', value: 'Browser-local; no file upload' },
+        { label: 'Batch', value: 'Multiple files with global and per-file settings' },
+        { label: 'Quality', value: 'Format-dependent; verify the output' },
+      ],
+    };
+  }
+
+  if (format === 'pdf') {
+    return {
+      title: 'PDF compressor specifications',
+      subtitle,
+      rows: [
+        { label: 'Input', value: 'PDF', strong: true },
+        { label: 'Output', value: 'PDF', strong: true },
+        { label: 'File limit', value: '100 MB' },
+        { label: 'Processing', value: 'Browser-local; no file upload' },
+        { label: 'OCR', value: 'Not supported' },
+        { label: 'Metadata', value: 'Removed during compression' },
+        {
+          label: 'Image recompression',
+          value: 'Not performed — embedded images keep their original encoding',
+        },
+        {
+          label: 'Output size',
+          value:
+            'May be unchanged or larger; the original is kept when the rebuilt file is not smaller',
+        },
+        { label: 'Not for', value: 'Text extraction, OCR, or editing document contents' },
+      ],
+    };
+  }
+
+  if (format === 'video') {
+    return {
+      title: 'Video compressor specifications',
+      subtitle,
+      rows: [
+        { label: 'Input', value: 'MP4 / WebM when the browser can decode the codec' },
+        {
+          label: 'Output',
+          value:
+            'WebM from the default browser encoder; FFmpeg mode depends on the selected settings',
+        },
+        { label: 'File limit', value: '500 MB' },
+        {
+          label: 'Engine',
+          value:
+            'Default: browser MediaRecorder. Advanced: FFmpeg.wasm (about 31 MB on first use)',
+        },
+        {
+          label: 'Processing',
+          value:
+            'Browser-local; advanced FFmpeg mode fetches its runtime from a CDN',
+        },
+        { label: 'Output size', value: 'Can be larger for already-compressed inputs; keep the original if needed' },
+      ],
+    };
+  }
+
+  const formatLabel = label(format);
+  const qualityUsed =
+    format === 'jpeg' || format === 'webp' || format === 'avif';
+  const experimental = format === 'gif' || format === 'bmp';
+  const qualityValue =
+    format === 'png'
+      ? 'Not used — PNG is optimized losslessly'
+      : format === 'gif'
+        ? 'Not used — GIF is optimized by palette and frame settings'
+        : format === 'bmp'
+          ? 'Not used — BMP output is lossless'
+          : '1–100; default 80';
+  const transparencyValue =
+    format === 'jpeg'
+      ? 'Not supported by JPEG'
+      : format === 'gif'
+        ? '1-bit transparency only; verify the output'
+        : format === 'bmp'
+          ? 'Not preserved by the BMP encoder'
+          : 'Supported by the format; verify the output';
+
+  return {
+    title: `${formatLabel} compressor specifications`,
+    subtitle,
+    rows: [
+      { label: 'Input', value: formatLabel, strong: true },
+      { label: 'Output', value: formatLabel, strong: true },
+      { label: 'Quality', value: qualityValue },
+      { label: 'Max dimension', value: 'Optional; longest edge is scaled down proportionally' },
+      {
+        label: 'Metadata',
+        value: experimental ? 'Not preserved by this encoder' : 'Keep or remove',
+      },
+      { label: 'Processing', value: 'Browser-local; no file upload' },
+      {
+        label: 'Batch',
+        value: qualityUsed
+          ? 'Multiple files with global and per-file settings'
+          : 'Multiple files with global settings',
+      },
+      { label: 'Transparency', value: transparencyValue },
+      {
+        label: 'HEIC input',
+        value: 'Not supported by the current browser pipeline',
+      },
+      ...(format === 'avif'
+        ? [{ label: 'Browser support', value: 'AVIF encoding depends on the browser' }]
+        : []),
+      ...(experimental
+        ? [{ label: 'Status', value: 'Experimental; check the output before publishing' }]
+        : []),
+    ],
+  };
+}

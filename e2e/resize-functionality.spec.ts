@@ -214,7 +214,8 @@ test.describe('E-RESIZE standalone resize tool', () => {
   test('E-RESIZE-01: route reachable and max-dimension field rendered', async ({
     page,
   }) => {
-    // The resize page mounts the workspace; the max-dimension input exists.
+    // The workspace is empty until a batch exists, so add a file first.
+    await uploadFile(page, JPG);
     await expect(page.locator('#workspace-max-dimension')).toBeAttached();
     // The resize-specific label is rendered (from resize.json).
     await expect(
@@ -225,48 +226,35 @@ test.describe('E-RESIZE standalone resize tool', () => {
   test('E-RESIZE-02: output dimensions respect the max dimension (longest edge)', async ({
     page,
   }) => {
+    await uploadFile(page, PNG);
+
     // Set a small max dimension so the output is definitely resized.
     const maxDimInput = page.locator('#workspace-max-dimension');
     await maxDimInput.fill('200');
 
-    await uploadFile(page, PNG);
     await page.locator('button:has-text("Start Processing")').click();
     await waitForResizeBatchTerminal(page);
 
-    // Read the completed result's output blob from the store, then decode its
-    // real dimensions in the browser (the workspace result output does not
-    // persist width/height, so we measure the actual encoded image).
-    const outputBlob = (await storeRead(page, (s) => {
+    // Decode the completed result's output inside the page: Playwright cannot
+    // serialize a Blob across evaluate boundaries, so measure it in place.
+    const dims = (await storeRead(page, async (s) => {
       const batchId = s.currentBatchByTool['resize'];
       const batch = s.workspace.batches[batchId];
       const completed = (batch?.results ?? []).find(
         (r: any) => r.status === 'completed' && r.output
       );
-      return completed ? completed.output.data : null;
-    })) as Blob | null;
+      if (!completed) return null;
+      const bitmap = await createImageBitmap(completed.output.data);
+      return { width: bitmap.width, height: bitmap.height };
+    })) as { width: number; height: number } | null;
 
-    expect(outputBlob).not.toBeNull();
-    const dims = await page.evaluate(async (blob) => {
-      const url = URL.createObjectURL(blob);
-      try {
-        const img = new Image();
-        await new Promise<void>((resolve, reject) => {
-          img.onload = () => resolve();
-          img.onerror = () => reject(new Error('decode failed'));
-          img.src = url;
-        });
-        return { width: img.naturalWidth, height: img.naturalHeight };
-      } finally {
-        URL.revokeObjectURL(url);
-      }
-    }, outputBlob as Blob);
-
-    const longest = Math.max(dims.width, dims.height);
+    expect(dims).not.toBeNull();
+    const longest = Math.max(dims!.width, dims!.height);
     // Longest edge must be ≤ the requested max dimension.
     expect(longest).toBeLessThanOrEqual(200);
     // Aspect ratio preserved: the output is not degenerate.
-    expect(dims.width).toBeGreaterThan(0);
-    expect(dims.height).toBeGreaterThan(0);
+    expect(dims!.width).toBeGreaterThan(0);
+    expect(dims!.height).toBeGreaterThan(0);
   });
 
   test('E-RESIZE-03: result is downloadable', async ({ page }) => {

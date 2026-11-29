@@ -4,11 +4,14 @@ import type { Batch, FileEntry, FileStatus } from '@/lib/image-processing/worksp
 
 import { useWorkspaceStore } from './store';
 import { humanBytes } from './format';
+import { workspacePanelClass, type WorkspacePanelVariant } from './panelStyles';
 import StandardIcon from '@/components/ui/StandardIcon';
 
 export interface OriginalFilesPanelProps {
   batch: Batch;
   t: (key: string, params?: Record<string, string | number>) => string;
+  /** `flat` renders inside the unified workspace shell without a card. */
+  variant?: WorkspacePanelVariant;
 }
 
 /** Map a per-file result status onto an existing `operation.workspace.status.*` key. */
@@ -36,7 +39,11 @@ const STATUS_BADGE: Record<FileStatus, string> = {
  * The "Original Files" area: the intake list for the current batch, visually
  * distinct from the results area (card-glass + labeled section).
  */
-export default function OriginalFilesPanel({ batch, t }: OriginalFilesPanelProps) {
+export default function OriginalFilesPanel({
+  batch,
+  t,
+  variant = 'card',
+}: OriginalFilesPanelProps) {
   const removeFile = useWorkspaceStore((s) => s.removeFile);
   const reuseSourceByEntry = useWorkspaceStore((s) => s.reuseSourceByEntry);
   const isRunning = batch.status === 'running';
@@ -49,16 +56,16 @@ export default function OriginalFilesPanel({ batch, t }: OriginalFilesPanelProps
   return (
     <section
       aria-labelledby="workspace-original-files-title"
-      className="card-surface p-6"
+      className={workspacePanelClass(variant)}
     >
-      <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="mb-2 flex items-center justify-between gap-3 border-b border-hairline pb-2 dark:border-gray-800">
         <h3
           id="workspace-original-files-title"
-          className="text-lg font-semibold text-ink dark:text-white"
+          className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400"
         >
           {t('operation.workspace.files.title')}
         </h3>
-        <span className="text-sm text-ink-mute2 dark:text-gray-400">
+        <span className="text-[11px] text-ink-mute2 dark:text-gray-400">
           {t('operation.workspace.files.count', { count: batch.files.length })}
         </span>
       </div>

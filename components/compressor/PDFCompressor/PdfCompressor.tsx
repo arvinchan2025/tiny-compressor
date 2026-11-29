@@ -25,6 +25,7 @@ export default function PdfCompressor(props: any) {
           format={'pdf'}
           t={t}
           acceptTypes={"application/pdf"}
+          subtitle="PDF up to 100 MB · processed in your browser"
           onFileSelect={compressor.handleFileSelect}
         />
       )}

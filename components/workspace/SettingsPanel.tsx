@@ -4,6 +4,7 @@ import type { Batch } from '@/lib/image-processing/workspace/types';
 import { effectiveFileSettings } from '@/lib/image-processing/workspace/settings';
 
 import { getNestedTranslationString, translateWithFallback } from './i18n';
+import { workspacePanelClass, type WorkspacePanelVariant } from './panelStyles';
 import { useWorkspaceStore } from './store';
 
 export interface SettingsPanelProps {
@@ -11,6 +12,8 @@ export interface SettingsPanelProps {
   t: (key: string, params?: Record<string, string | number>) => string;
   /** Which global controls to render; defaults to all supported ones. */
   settingsFields?: string[];
+  /** `flat` renders inside the unified workspace shell without a card. */
+  variant?: WorkspacePanelVariant;
   /**
    * Tool-specific translations (e.g. the `resize` module) used to render
    * tool-specific labels/descriptions (e.g. the resize max-dimension field).
@@ -35,6 +38,7 @@ export default function SettingsPanel({
   batch,
   t,
   settingsFields = DEFAULT_FIELDS,
+  variant = 'card',
   translations,
 }: SettingsPanelProps) {
   const setGlobals = useWorkspaceStore((s) => s.setGlobals);
@@ -72,19 +76,21 @@ export default function SettingsPanel({
   return (
     <section
       aria-labelledby="workspace-settings-title"
-      className="card-surface p-6"
+      className={workspacePanelClass(variant)}
     >
-      <h3
-        id="workspace-settings-title"
-        className="text-lg font-semibold text-ink dark:text-white"
-      >
-        {t('operation.workspace.settings.title')}
-      </h3>
-      <p className="mb-4 mt-1 text-sm text-ink-mute2 dark:text-gray-400">
-        {t('operation.workspace.settings.globalDefaults')}
-      </p>
+      <div className="flex items-baseline justify-between gap-3 border-b border-hairline pb-2 dark:border-gray-800">
+        <h3
+          id="workspace-settings-title"
+          className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400"
+        >
+          {t('operation.workspace.settings.title')}
+        </h3>
+        <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-ink-mute2 dark:text-gray-400">
+          {t('operation.workspace.settings.globalDefaults')}
+        </span>
+      </div>
 
-      <div className="space-y-4">
+      <div className="mt-4 grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
         {showQuality ? (
           <div>
             <label
@@ -92,7 +98,9 @@ export default function SettingsPanel({
               className="flex items-center justify-between text-sm text-ink-secondary dark:text-gray-300"
             >
               <span>{t('operation.settings.quality')}</span>
-              <span className="text-ink-mute2 dark:text-gray-400">{quality}</span>
+              <span className="font-mono text-xs text-ink-mute2 dark:text-gray-400">
+                {quality}
+              </span>
             </label>
             <input
               id="workspace-quality"
@@ -103,23 +111,9 @@ export default function SettingsPanel({
               onChange={(e) =>
                 setGlobals(batch.id, { quality: Number(e.target.value) })
               }
-              className="slider w-full"
+              className="slider mt-2 w-full"
             />
           </div>
-        ) : null}
-
-        {showKeepMetadata ? (
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-secondary dark:text-gray-300">
-            <input
-              type="checkbox"
-              checked={keepMetadata}
-              onChange={(e) =>
-                setGlobals(batch.id, { keepMetadata: e.target.checked })
-              }
-              className="h-4 w-4 accent-brand"
-            />
-            {t('operation.settings.keepMetadata')}
-          </label>
         ) : null}
 
         {showMaxDimension ? (
@@ -137,17 +131,32 @@ export default function SettingsPanel({
               id="workspace-max-dimension"
               type="number"
               min={1}
+              placeholder="e.g. 1920"
               value={maxDimension ?? ''}
               onChange={(e) =>
                 setGlobals(batch.id, { maxDimension: Number(e.target.value) })
               }
-              className="mt-1 w-full rounded-surface border border-hairline bg-canvas px-3 py-2 text-sm text-ink transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+              className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-sm text-ink transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
             />
           </div>
         ) : null}
+
+        {showKeepMetadata ? (
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-secondary dark:text-gray-300 sm:col-span-2">
+            <input
+              type="checkbox"
+              checked={keepMetadata}
+              onChange={(e) =>
+                setGlobals(batch.id, { keepMetadata: e.target.checked })
+              }
+              className="h-4 w-4 accent-brand"
+            />
+            {t('operation.settings.keepMetadata')}
+          </label>
+        ) : null}
       </div>
 
-      {batch.files.length > 0 ? (
+      {batch.files.length > 0 && showQuality ? (
         <div className="mt-6 border-t border-hairline pt-4 dark:border-gray-800">
           <h3 className="mb-3 text-sm font-medium text-ink-secondary dark:text-gray-300">
             {t('operation.workspace.settings.perFileOverride')}
