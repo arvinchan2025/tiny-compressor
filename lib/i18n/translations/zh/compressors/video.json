@@ -9,125 +9,6 @@
     "subtitle": "使用先进的 FFmpeg 技术压缩视频，100% 浏览器端处理",
     "badge": "客户端处理"
   },
-  "formatInfo": {
-    "title": "关于视频压缩",
-    "description": "视频压缩通过更高效的编码方式减小文件大小。我们的工具使用 FFmpeg.wasm 在您的浏览器中完全处理视频，确保完全的隐私和安全。不会上传任何文件到服务器。",
-    "features": [
-      "支持 MP4、WebM 格式（AVI/MOV/MKV 视浏览器编解码支持）",
-      "最多减小 85% 的文件大小",
-      "保持视觉质量",
-      "无需上传文件",
-      "100% 私密安全"
-    ]
-  },
-  "features": {
-    "title": "强大功能",
-    "description": "视频压缩所需的一切",
-    "items": [
-      {
-        "icon": "zap",
-        "title": "快速压缩",
-        "description": "由 FFmpeg.wasm 驱动，直接在浏览器中高效处理视频"
-      },
-      {
-        "icon": "shield",
-        "title": "100% 私密",
-        "description": "所有处理都在您的浏览器本地进行。您的视频永远不会离开您的设备"
-      },
-      {
-        "icon": "sliders",
-        "title": "质量预设",
-        "description": "从低、中、高质量预设中选择，满足不同压缩需求"
-      },
-      {
-        "icon": "gauge",
-        "title": "实时进度",
-        "description": "实时跟踪压缩进度，提供详细的时间估算和当前处理阶段"
-      },
-      {
-        "icon": "file-video",
-        "title": "多种格式",
-        "description": "支持 MP4、WebM 格式（AVI/MOV/MKV 视浏览器编解码支持）"
-      },
-      {
-        "icon": "download",
-        "title": "即时下载",
-        "description": "处理完成后立即下载压缩后的视频"
-      }
-    ]
-  },
-  "technicalPrinciples": {
-    "title": "视频压缩原理",
-    "description": "了解视频压缩背后的技术",
-    "items": [
-      {
-        "icon": "cpu",
-        "title": "视频编码",
-        "description": "使用 H.264 编解码器以优化的压缩设置重新编码视频，在保持质量的同时减小文件大小"
-      },
-      {
-        "icon": "image",
-        "title": "分辨率缩放",
-        "description": "可选择降低视频分辨率（1080p、720p、480p、360p）以显著减小文件大小"
-      },
-      {
-        "icon": "settings",
-        "title": "比特率优化",
-        "description": "使用 CRF（恒定速率因子）调整视频比特率以实现高效压缩"
-      },
-      {
-        "icon": "volume-2",
-        "title": "音频压缩",
-        "description": "使用 AAC 编解码器以优化的比特率重新编码音频，减小文件大小"
-      },
-      {
-        "icon": "layers",
-        "title": "FFmpeg 处理",
-        "description": "利用 FFmpeg.wasm（FFmpeg 的 WebAssembly 版本）在浏览器中进行强大的视频处理"
-      },
-      {
-        "icon": "lock",
-        "title": "客户端处理",
-        "description": "所有压缩都使用 WebAssembly 在您的浏览器中进行，确保完全的隐私和安全"
-      }
-    ]
-  },
-  "useCases": {
-    "title": "适用场景",
-    "description": "视频压缩的常见使用场景",
-    "items": [
-      {
-        "icon": "share-2",
-        "title": "社交媒体分享",
-        "description": "减小视频大小以满足平台上传限制，确保在社交网络上更快地分享"
-      },
-      {
-        "icon": "mail",
-        "title": "邮件附件",
-        "description": "压缩视频以适应邮件附件大小限制，同时不会牺牲太多质量"
-      },
-      {
-        "icon": "smartphone",
-        "title": "手机存储",
-        "description": "压缩视频以释放手机存储空间，同时保持可观看性"
-      },
-      {
-        "icon": "cloud",
-        "title": "云存储",
-        "description": "压缩视频文件以节省云存储空间并减少备份时间"
-      },
-      {
-        "icon": "globe",
-        "title": "网站视频",
-        "description": "优化网站视频传输，确保更快的页面加载时间和更好的用户体验"
-      },
-      {
-        "icon": "users",
-        "title": "视频演示",
-        "description": "压缩演示视频，便于分发给同事和客户"
-      }
-    ]
-  },
   "faq": {
     "title": "常见问题",
     "description": "关于视频压缩的常见问题",
@@ -266,7 +147,7 @@
       "loadingEngine": "正在加载视频处理引擎...",
       "compressing": "正在压缩视频...",
       "finalizing": "正在完成压缩视频...",
-            "engineInfo": "FFmpeg.wasm 正在使用默认配置加载。首次初始化可能需要 2-10 分钟。这只会发生一次。如果您使用代理，可能需要更长时间。",
+      "engineInfo": "FFmpeg.wasm 正在使用默认配置加载。首次初始化可能需要 2-10 分钟。这只会发生一次。如果您使用代理，可能需要更长时间。",
       "processingInfo": "正在处理您的视频。根据视频大小和质量设置，这可能需要几分钟。"
     },
     "status": {
@@ -317,4 +198,3 @@
     }
   }
 }
-
