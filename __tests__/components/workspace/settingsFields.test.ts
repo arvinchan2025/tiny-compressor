@@ -39,7 +39,6 @@ describe('getWorkspaceSettingsFields', () => {
     expect(getWorkspaceSettingsFields('resize', 'resize')).toEqual([
       'maxDimension',
       'quality',
-      'keepMetadata',
     ]);
   });
 });

@@ -11,7 +11,11 @@ import type {
 
 import { getWorkspaceFormatPolicy } from './formatGuidance';
 import { useWorkspaceStore, workspaceStoreSelectors } from './store';
-import { getWorkspaceSettingsFields } from './settingsFields';
+import {
+  getPrimarySettingsField,
+  getSettingsSummaryTags,
+  getWorkspaceSettingsFields,
+} from './settingsFields';
 import FileIntakePanel from './FileIntakePanel';
 import OriginalFilesPanel from './OriginalFilesPanel';
 import SettingsPanel from './SettingsPanel';
@@ -125,6 +129,16 @@ export default function WorkspaceHost({
 
   const visibleSettingsFields =
     settingsFields ?? getWorkspaceSettingsFields(toolId, format, targetFormat);
+  const primarySettingsField = getPrimarySettingsField(
+    toolId,
+    format,
+    targetFormat
+  );
+  const settingsSummaryTags = getSettingsSummaryTags(
+    toolId,
+    format,
+    targetFormat
+  );
   const formatPolicy =
     getWorkspaceFormatPolicy({
       toolId,
@@ -223,6 +237,9 @@ export default function WorkspaceHost({
                 batch={batch}
                 t={t}
                 settingsFields={visibleSettingsFields}
+                primaryField={primarySettingsField}
+                defaultGlobals={defaultGlobals ?? {}}
+                summaryTags={settingsSummaryTags}
                 variant="flat"
                 {...(translations !== undefined ? { translations } : {})}
               />

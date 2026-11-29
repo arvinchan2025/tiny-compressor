@@ -46,6 +46,22 @@ type Codec = 'h264' | 'h265' | 'vp9';
 
 type CompressionEngine = 'simple' | 'ffmpeg';
 
+type Translator = (
+  key: string,
+  params?: Record<string, string | number>
+) => string;
+
+/** Use the localized message when the module is loaded, otherwise a literal. */
+function translateOr(
+  t: Translator,
+  key: string,
+  fallback: string,
+  params?: Record<string, string | number>
+): string {
+  const value = t(key, params);
+  return value === key ? fallback : value;
+}
+
 interface UseVideoCompressorOptions {
   locale: Locale;
   onComplete?: (result: SimpleCompressionResult) => void;
@@ -158,15 +174,24 @@ export function useVideoCompressor({
           /\.(mp4|webm|mov|avi|mkv|m4v|ogv)$/i.test(selectedFile.name);
 
         if (!looksLikeVideo) {
-          setError(t('operation.errors.unsupportedFormat'));
+          setError(
+            translateOr(
+              t,
+              'operation.errors.unsupportedFormat',
+              'Unsupported video format. Please use MP4, WebM, AVI, MOV, or MKV.'
+            )
+          );
           return;
         }
 
         if (selectedFile.size > 500 * 1024 * 1024) {
           setError(
-            t('operation.errors.fileTooLarge', {
-              max: '500MB',
-            }),
+            translateOr(
+              t,
+              'operation.errors.fileTooLarge',
+              'File is too large. Maximum size is 500MB.',
+              { max: '500MB' }
+            )
           );
           return;
         }
@@ -186,7 +211,13 @@ export function useVideoCompressor({
 
         Analytics.ui.upload('video');
       } catch (err) {
-        setError(t('operation.errors.metadataFailed'));
+        setError(
+          translateOr(
+            t,
+            'operation.errors.metadataFailed',
+            'Failed to read video metadata. The file may be corrupted.'
+          )
+        );
         console.error('File selection error:', err);
       }
     },
@@ -357,7 +388,11 @@ export function useVideoCompressor({
       const errorMessage =
         err instanceof Error
           ? err.message
-          : t('operation.errors.compressionFailed');
+          : translateOr(
+              t,
+              'operation.errors.compressionFailed',
+              'Video compression failed. Please try a different quality setting or file.'
+            );
 
       setError(errorMessage);
 
