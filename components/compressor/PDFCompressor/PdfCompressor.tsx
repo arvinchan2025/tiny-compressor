@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+
 import StandardButton from '@/components/ui/StandardButton';
 import StandardIcon from '@/components/ui/StandardIcon';
 import ToolFileDropzone from '@/components/tool-page/ToolFileDropzone';
@@ -34,8 +36,17 @@ export default function PdfCompressor({
     ...(onComplete !== undefined ? { onComplete } : {}),
     ...(onReset !== undefined ? { onReset } : {}),
   });
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   const { file, result, state } = compressor;
+  const removeMetadata = compressor.options.removeMetadata;
+  const isCustom = !removeMetadata;
+  const goodToKnow = [
+    removeMetadata
+      ? 'Document metadata is removed before the PDF is rebuilt.'
+      : 'Document metadata is kept; the PDF is rebuilt with compact object streams.',
+    ...GOOD_TO_KNOW.slice(1),
+  ];
   const isProcessing = state === 'processing';
   const hasResult = result !== null;
   const statusLabel = isProcessing
@@ -119,30 +130,81 @@ export default function PdfCompressor({
                   <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400">
                     Settings
                   </h3>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-ink-mute2 dark:text-gray-400">
-                    Global defaults
+                  <span
+                    className={`rounded-md px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.05em] ${
+                      isCustom
+                        ? 'bg-brand/10 text-brand-deep dark:bg-brand/20 dark:text-brand-soft'
+                        : 'bg-canvas-soft text-ink-mute2 dark:bg-gray-800 dark:text-gray-400'
+                    }`}
+                  >
+                    {isCustom ? 'Custom' : 'Defaults'}
                   </span>
                 </div>
-                <label className="flex cursor-pointer items-start gap-2.5 text-sm text-ink-secondary dark:text-gray-300">
-                  <input
-                    type="checkbox"
-                    checked={compressor.options.removeMetadata}
-                    onChange={(event) =>
-                      compressor.updateOptions({
-                        removeMetadata: event.target.checked,
-                      })
-                    }
-                    disabled={isProcessing}
-                    className="mt-0.5 h-4 w-4 accent-brand"
-                  />
-                  <span>
-                    Remove document metadata
-                    <span className="mt-0.5 block text-xs text-ink-mute2 dark:text-gray-400">
-                      Author, title, software signatures, and other optional
-                      properties. Embedded images are not re-encoded.
-                    </span>
+
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="rounded-md border border-hairline bg-canvas-soft/70 px-2 py-1 text-[11px] text-ink-secondary dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-300">
+                    Metadata:{' '}
+                    <strong className="font-semibold text-ink dark:text-white">
+                      {removeMetadata ? 'Removed' : 'Kept'}
+                    </strong>
                   </span>
-                </label>
+                </div>
+
+                <button
+                  type="button"
+                  aria-expanded={advancedOpen}
+                  aria-controls="pdf-advanced-settings"
+                  onClick={() => setAdvancedOpen((open) => !open)}
+                  className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold text-brand-deep transition-colors hover:text-brand dark:text-brand-soft"
+                >
+                  <StandardIcon
+                    name="settings"
+                    size="xs"
+                    aria-hidden="true"
+                  />
+                  {advancedOpen ? 'Hide advanced settings' : 'Advanced settings'}
+                  <span aria-hidden="true">{advancedOpen ? '−' : '+'}</span>
+                </button>
+
+                {advancedOpen ? (
+                  <div
+                    id="pdf-advanced-settings"
+                    className="mt-3 space-y-3 border-t border-hairline pt-3 dark:border-gray-800"
+                  >
+                    <label className="flex cursor-pointer items-start gap-2.5 text-sm text-ink-secondary dark:text-gray-300">
+                      <input
+                        type="checkbox"
+                        checked={removeMetadata}
+                        onChange={(event) =>
+                          compressor.updateOptions({
+                            removeMetadata: event.target.checked,
+                          })
+                        }
+                        disabled={isProcessing}
+                        className="mt-0.5 h-4 w-4 accent-brand"
+                      />
+                      <span>
+                        Remove document metadata
+                        <span className="mt-0.5 block text-xs text-ink-mute2 dark:text-gray-400">
+                          Author, title, software signatures, and other optional
+                          properties. Embedded images are not re-encoded.
+                        </span>
+                      </span>
+                    </label>
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          compressor.updateOptions({ removeMetadata: true })
+                        }
+                        disabled={!isCustom || isProcessing}
+                        className="text-[12px] font-medium text-ink-mute2 transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 dark:text-gray-400 dark:hover:text-white"
+                      >
+                        Reset to defaults
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
               </section>
             </>
           ) : null}
@@ -152,7 +214,7 @@ export default function PdfCompressor({
               Good to know
             </h3>
             <ul className="mt-2 space-y-1.5 text-[12px] leading-[1.55] text-ink-secondary dark:text-gray-300">
-              {GOOD_TO_KNOW.map((item) => (
+              {goodToKnow.map((item) => (
                 <li key={item} className="flex gap-2">
                   <span aria-hidden="true" className="text-brand">
                     ·

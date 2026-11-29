@@ -22,6 +22,17 @@ test.describe('PDF workspace', () => {
     ).toBeVisible();
     await expect(page.getByText(/1 page/).first()).toBeVisible();
 
+    // Defaults stay visible; the only PDF option lives in advanced settings.
+    await expect(page.getByText('Defaults', { exact: true })).toBeVisible();
+    await expect(page.getByText(/Metadata:/).first()).toBeVisible();
+    await page.getByRole('button', { name: /Advanced settings/ }).click();
+    const metadataCheckbox = page.getByRole('checkbox');
+    await expect(metadataCheckbox).toBeChecked();
+    await metadataCheckbox.uncheck();
+    await expect(page.getByText('Custom', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Reset to defaults' }).click();
+    await expect(page.getByText('Defaults', { exact: true })).toBeVisible();
+
     await page.getByRole('button', { name: 'Compress Now' }).click();
     await expect(page.getByText('Completed', { exact: true }).first()).toBeVisible({
       timeout: 30_000,
@@ -60,5 +71,23 @@ test.describe('Video workspace', () => {
     await expect(
       page.getByRole('button', { name: 'Compress Video' })
     ).toBeVisible();
+
+    await expect(page.getByText('Defaults', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'FFmpeg Compression' }).click();
+    await expect(page.getByText('Custom', { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Presets', exact: true })
+    ).toHaveCount(0);
+
+    await page.getByRole('button', { name: /Advanced settings/ }).click();
+    await expect(
+      page.getByRole('button', { name: 'Presets', exact: true })
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: 'Reset to defaults' }).click();
+    await expect(page.getByText('Defaults', { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Simple Compression' })
+    ).toHaveAttribute('aria-pressed', 'true');
   });
 });

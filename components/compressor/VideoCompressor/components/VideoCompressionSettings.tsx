@@ -1,5 +1,9 @@
 'use client';
 
+import { useState } from 'react';
+
+import StandardIcon from '@/components/ui/StandardIcon';
+
 type Quality = 'low' | 'medium' | 'high';
 type Resolution = 'keep' | '720p' | '480p' | '360p';
 type CustomResolution = 'keep' | '1080p' | '720p' | '480p' | '360p';
@@ -67,6 +71,70 @@ export default function VideoCompressionSettings({
   removeAudio,
   setRemoveAudio,
 }: Props) {
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+
+  const qualityNames: Record<Quality, string> = {
+    low: 'Low',
+    medium: 'Medium',
+    high: 'High',
+  };
+  const simpleResolutionName =
+    resolution === 'keep'
+      ? t('operation.settings.resolutionKeep')
+      : t(`operation.settings.resolution${resolution}`);
+  const ffmpegPresetName = ffmpegUseCustom
+    ? 'Custom'
+    : qualityNames[ffmpegQuality === 'custom' ? 'medium' : ffmpegQuality];
+
+  const simpleCustom =
+    compressionEngine === 'simple' &&
+    (quality !== 'medium' || resolution !== 'keep');
+  const ffmpegCustom =
+    compressionEngine === 'ffmpeg' &&
+    (ffmpegUseCustom ||
+      ffmpegQuality !== 'medium' ||
+      customResolution !== 'keep' ||
+      customBitrate !== 1500 ||
+      customFps !== 30 ||
+      customCodec !== 'h264' ||
+      removeAudio);
+  const isCustom = compressionEngine !== 'simple' || simpleCustom || ffmpegCustom;
+
+  const summaryChips: { label: string; value: string }[] = [
+    {
+      label: 'Engine',
+      value: compressionEngine === 'simple' ? 'Simple' : 'FFmpeg',
+    },
+  ];
+  if (compressionEngine === 'simple') {
+    summaryChips.push(
+      { label: t('operation.settings.quality'), value: qualityNames[quality] },
+      { label: t('operation.settings.resolution'), value: simpleResolutionName }
+    );
+  } else {
+    summaryChips.push({
+      label: t('operation.settings.qualityLabel'),
+      value: ffmpegPresetName,
+    });
+    if (removeAudio) {
+      summaryChips.push({ label: 'Audio', value: 'Removed' });
+    }
+  }
+
+  const resetToDefaults = () => {
+    setCompressionEngine('simple');
+    setQuality('medium');
+    setResolution('keep');
+    setFfmpegQuality('medium');
+    setFfmpegUseCustom(false);
+    setCustomResolution('keep');
+    setCustomBitrate(1500);
+    setCustomFps(30);
+    setCustomCodec('h264');
+    setRemoveAudio(false);
+    setAdvancedOpen(false);
+  };
+
   const engineButtonClass = (active: boolean) =>
     `rounded-lg border p-3 text-left transition-colors ${
       active
@@ -86,16 +154,39 @@ export default function VideoCompressionSettings({
         >
           {t('operation.settings.advancedTitle')}
         </h3>
-        <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-ink-mute2 dark:text-gray-400">
-          Global defaults
+        <span
+          className={`rounded-md px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.05em] ${
+            isCustom
+              ? 'bg-brand/10 text-brand-deep dark:bg-brand/20 dark:text-brand-soft'
+              : 'bg-canvas-soft text-ink-mute2 dark:bg-gray-800 dark:text-gray-400'
+          }`}
+        >
+          {isCustom ? 'Custom' : 'Defaults'}
         </span>
+      </div>
+
+      <div className="mb-3 flex flex-wrap gap-1.5">
+        {summaryChips.map((chip) => (
+          <span
+            key={chip.label}
+            className="rounded-md border border-hairline bg-canvas-soft/70 px-2 py-1 text-[11px] text-ink-secondary dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-300"
+          >
+            {chip.label}:{' '}
+            <strong className="font-semibold text-ink dark:text-white">
+              {chip.value}
+            </strong>
+          </span>
+        ))}
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <button
           type="button"
           aria-pressed={compressionEngine === 'simple'}
-          onClick={() => setCompressionEngine('simple')}
+          onClick={() => {
+            setCompressionEngine('simple');
+            setAdvancedOpen(false);
+          }}
           className={engineButtonClass(compressionEngine === 'simple')}
         >
           <span className="text-[13px] font-semibold text-ink dark:text-white">
@@ -174,6 +265,20 @@ export default function VideoCompressionSettings({
             {t('operation.settings.ffmpegWarning')}
           </p>
 
+          <button
+            type="button"
+            aria-expanded={advancedOpen}
+            aria-controls="video-advanced-settings"
+            onClick={() => setAdvancedOpen((open) => !open)}
+            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-brand-deep transition-colors hover:text-brand dark:text-brand-soft"
+          >
+            <StandardIcon name="settings" size="xs" aria-hidden="true" />
+            {advancedOpen ? 'Hide advanced settings' : 'Advanced settings'}
+            <span aria-hidden="true">{advancedOpen ? '−' : '+'}</span>
+          </button>
+
+          {advancedOpen ? (
+            <div id="video-advanced-settings" className="space-y-4">
           <div className="flex gap-2">
             <button
               type="button"
@@ -356,12 +461,21 @@ export default function VideoCompressionSettings({
               </label>
             </div>
           )}
-
-          <p className="text-[11px] leading-relaxed text-ink-mute2 dark:text-gray-400">
-            {t('operation.settings.ffmpegDownloadNote')}
-          </p>
+            </div>
+          ) : null}
         </div>
       )}
+
+      <div className="mt-4 flex justify-end border-t border-hairline pt-3 dark:border-gray-800">
+        <button
+          type="button"
+          onClick={resetToDefaults}
+          disabled={!isCustom}
+          className="text-[12px] font-medium text-ink-mute2 transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 dark:text-gray-400 dark:hover:text-white"
+        >
+          Reset to defaults
+        </button>
+      </div>
     </section>
   );
 }
