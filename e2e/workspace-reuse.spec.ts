@@ -41,7 +41,7 @@ import fs from 'fs';
  * a real mouse click to prove the fix in a browser.
  */
 
-const PNG = path.join(__dirname, 'fixtures', 'test-image.png');
+const JPG_A = path.join(__dirname, 'fixtures', 'test-image.jpg');
 const JPG = path.join(__dirname, 'fixtures', 'test-small.jpg');
 
 /** Capture the real webpack require once per page load. */
@@ -255,6 +255,7 @@ async function pickAndConfirm(page: Page, assetName: string): Promise<void> {
   await picker
     .locator('li')
     .filter({ hasText: assetName })
+    .filter({ hasText: 'Output' })
     .locator('input[type="checkbox"]')
     .check();
   // D1 portal fix: the modal is portaled to document.body, so the fixed
@@ -266,7 +267,7 @@ async function pickAndConfirm(page: Page, assetName: string): Promise<void> {
 }
 test.describe('E-REUSE cross-batch asset reuse', () => {
   test.beforeEach(async ({ page }) => {
-    test.skip(!fs.existsSync(PNG), 'test-image.png fixture missing');
+    test.skip(!fs.existsSync(JPG_A), 'test-image.jpg fixture missing');
     test.skip(!fs.existsSync(JPG), 'test-small.jpg fixture missing');
     await page.goto('/compressor/compress-jpeg', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1, h2').first()).toBeVisible();
@@ -277,7 +278,7 @@ test.describe('E-REUSE cross-batch asset reuse', () => {
     page,
   }) => {
     // Batch A: upload + process to completion.
-    await uploadFile(page, PNG);
+    await uploadFile(page, JPG_A);
     await page.locator('button:has-text("Start Processing")').click();
     await waitForBatchTerminal(page);
     await expect(
@@ -312,8 +313,9 @@ test.describe('E-REUSE cross-batch asset reuse', () => {
     await expect(countText).not.toContainText('}');
 
     // Batch A assets present with type badges.
-    await expect(picker.getByText('test-image.png', { exact: true })).toBeVisible();
-    await expect(picker.getByText('test-image.jpg', { exact: true })).toBeVisible();
+    await expect(
+      picker.getByText('test-image.jpg', { exact: true })
+    ).toHaveCount(2);
     const originalBadges = await picker.getByText('Original', { exact: true }).count();
     const outputBadges = await picker.getByText('Output', { exact: true }).count();
     expect(originalBadges).toBeGreaterThanOrEqual(1);
@@ -330,7 +332,7 @@ test.describe('E-REUSE cross-batch asset reuse', () => {
     page,
   }) => {
     // Batch A: upload + process to completion.
-    await uploadFile(page, PNG);
+    await uploadFile(page, JPG_A);
     await page.locator('button:has-text("Start Processing")').click();
     await waitForBatchTerminal(page);
     await expect(
@@ -379,7 +381,7 @@ test.describe('E-REUSE cross-batch asset reuse', () => {
     page,
   }) => {
     // Batch A: upload + process.
-    await uploadFile(page, PNG);
+    await uploadFile(page, JPG_A);
     await page.locator('button:has-text("Start Processing")').click();
     await waitForBatchTerminal(page);
     const sourceBatchId = (await storeRead(
@@ -422,7 +424,7 @@ test.describe('E-REUSE cross-batch asset reuse', () => {
     page,
   }) => {
     // Batch A: upload + process a real output.
-    await uploadFile(page, PNG);
+    await uploadFile(page, JPG_A);
     await page.locator('button:has-text("Start Processing")').click();
     await waitForBatchTerminal(page);
     const sourceBatchId = (await storeRead(
@@ -507,7 +509,7 @@ test.describe('E-REUSE cross-batch asset reuse', () => {
     });
 
     // Batch A: upload + process.
-    await uploadFile(page, PNG);
+    await uploadFile(page, JPG_A);
     await page.locator('button:has-text("Start Processing")').click();
     await waitForBatchTerminal(page);
 

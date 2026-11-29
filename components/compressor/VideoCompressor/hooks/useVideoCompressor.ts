@@ -153,6 +153,15 @@ export function useVideoCompressor({
       try {
         setError('');
 
+        const looksLikeVideo =
+          selectedFile.type.startsWith('video/') ||
+          /\.(mp4|webm|mov|avi|mkv|m4v|ogv)$/i.test(selectedFile.name);
+
+        if (!looksLikeVideo) {
+          setError(t('operation.errors.unsupportedFormat'));
+          return;
+        }
+
         if (selectedFile.size > 500 * 1024 * 1024) {
           setError(
             t('operation.errors.fileTooLarge', {

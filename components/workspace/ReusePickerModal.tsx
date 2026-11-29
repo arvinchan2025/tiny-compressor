@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+import type { WorkspaceFormatPolicy } from './formatGuidance';
 import { useWorkspaceStore, workspaceStoreSelectors } from './store';
 import AccessibleModal from '@/components/ui/AccessibleModal';
 import StandardButton from '@/components/ui/StandardButton';
@@ -18,6 +19,8 @@ export interface ReusePickerModalProps {
   toolId: 'compress' | 'convert' | 'resize';
   /** Tool defaults used when reuseAssets must create a fresh batch. */
   defaultGlobals?: Record<string, unknown>;
+  /** Hides assets that cannot be used by this dedicated tool page. */
+  formatPolicy?: WorkspaceFormatPolicy;
   t: Translator;
   onClose: () => void;
 }
@@ -47,6 +50,7 @@ const TYPE_BADGE: Record<ReusableAsset['kind'], string> = {
 export default function ReusePickerModal({
   toolId,
   defaultGlobals,
+  formatPolicy,
   t,
   onClose,
 }: ReusePickerModalProps) {
@@ -70,18 +74,26 @@ export default function ReusePickerModal({
   const assets = useWorkspaceStore((s) =>
     workspaceStoreSelectors.reusableAssets(s, exclusionBatchId)
   );
+  const visibleAssets = useMemo(
+    () =>
+      formatPolicy === undefined
+        ? assets
+        : assets.filter((asset) => formatPolicy.matches(asset)),
+    [assets, formatPolicy]
+  );
+  const hiddenCount = assets.length - visibleAssets.length;
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
   // D23: group by source batch display seq, ascending.
   const groups = useMemo(() => {
     const bySeq = new Map<number, ReusableAsset[]>();
-    for (const asset of assets) {
+    for (const asset of visibleAssets) {
       const list = bySeq.get(asset.sourceBatchSeq) ?? [];
       list.push(asset);
       bySeq.set(asset.sourceBatchSeq, list);
     }
     return [...bySeq.entries()].sort((a, b) => a[0] - b[0]);
-  }, [assets]);
+  }, [visibleAssets]);
 
   const toggle = (id: string) => {
     setSelected((prev) => {
@@ -96,7 +108,7 @@ export default function ReusePickerModal({
   };
 
   const handleConfirm = () => {
-    const selectedAssets = assets.filter((a) => selected.has(a.id));
+    const selectedAssets = visibleAssets.filter((a) => selected.has(a.id));
     // defaultGlobals mirrors addFiles: entries appended to an existing queued
     // batch inherit its settings; a fresh batch (running/terminal/missing
     // current batch) is seeded with the tool's defaults.
@@ -124,8 +136,14 @@ export default function ReusePickerModal({
       closeOnEscape={true}
       className=""
     >
-      {assets.length === 0 ? (
+      {visibleAssets.length === 0 ? (
         <div className="space-y-4">
+          {hiddenCount > 0 && formatPolicy !== undefined ? (
+            <p className="rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-xs leading-relaxed text-warning-800 dark:border-warning-800 dark:bg-warning-900/20 dark:text-warning-200">
+              {hiddenCount} assets are hidden because this tool only accepts{' '}
+              {formatPolicy.acceptedLabel}.
+            </p>
+          ) : null}
           <p className="py-6 text-center text-sm text-ink-secondary dark:text-gray-300">
             {t('operation.workspace.reuse.empty')}
           </p>
@@ -137,6 +155,12 @@ export default function ReusePickerModal({
         </div>
       ) : (
         <div className="space-y-4">
+          {hiddenCount > 0 && formatPolicy !== undefined ? (
+            <p className="rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-xs leading-relaxed text-warning-800 dark:border-warning-800 dark:bg-warning-900/20 dark:text-warning-200">
+              {hiddenCount} assets are hidden because this tool only accepts{' '}
+              {formatPolicy.acceptedLabel}.
+            </p>
+          ) : null}
           {groups.map(([seq, groupAssets]) => (
             <div key={seq}>
               <h3 className="mb-2 text-sm font-semibold text-ink dark:text-white">

@@ -169,12 +169,13 @@ test.describe('WebP压缩功能测试', () => {
     const fileInput = await page.locator('input[type="file"]');
     await fileInput.setInputFiles(testImagePath);
 
-    await page.waitForSelector('text=/compressed|complete/i', { 
-      timeout: 30000 
-    });
+    await page.locator('button:has-text("Start Processing")').click();
+    await expect(
+      page.locator('section[aria-labelledby="workspace-results-title"]')
+    ).toBeVisible({ timeout: 30_000 });
 
     const resultText = await page.locator('body').textContent();
-    expect(resultText).toMatch(/compressed|reduced/i);
+    expect(resultText).toMatch(/saved|smaller|reduced/i);
 
     console.log('✓ WebP压缩流程完成');
   });

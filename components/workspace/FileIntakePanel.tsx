@@ -1,11 +1,17 @@
 'use client';
 
+import Link from 'next/link';
 import { useRef, useState, type DragEvent } from 'react';
 
+import type { FormatGuide, WorkspaceFormatPolicy } from './formatGuidance';
 import { useWorkspaceStore } from './store';
 import { workspacePanelClass, type WorkspacePanelVariant } from './panelStyles';
 import ReusePickerModal from './ReusePickerModal';
 import StandardIcon from '@/components/ui/StandardIcon';
+import {
+  detectImageFormat,
+  formatLabel,
+} from '@/lib/image-processing/workspace/format-detection';
 
 export interface FileIntakePanelProps {
   toolId: 'compress' | 'convert' | 'resize';
@@ -13,6 +19,16 @@ export interface FileIntakePanelProps {
   t: (key: string, params?: Record<string, string | number>) => string;
   /** `flat` renders inside the unified workspace shell without a card. */
   variant?: WorkspacePanelVariant;
+  /** Restricts direct uploads to the page's source format and guides mismatches. */
+  formatPolicy?: WorkspaceFormatPolicy;
+}
+
+interface MismatchGroup {
+  key: string;
+  label: string;
+  count: number;
+  sampleName: string;
+  guide: FormatGuide;
 }
 
 const TRANSIENT_MS = 5000;
@@ -27,10 +43,12 @@ export default function FileIntakePanel({
   defaultGlobals,
   t,
   variant = 'card',
+  formatPolicy,
 }: FileIntakePanelProps) {
   const [invalidCount, setInvalidCount] = useState(0);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [dragActive, setDragActive] = useState(false);
+  const [mismatchGroups, setMismatchGroups] = useState<MismatchGroup[]>([]);
   const timeoutRef = useRef<number | null>(null);
   const hasFiles = useWorkspaceStore((s) => {
     const batchId = s.currentBatchByTool[toolId];
@@ -39,13 +57,47 @@ export default function FileIntakePanel({
     return (batch?.files.length ?? 0) > 0;
   });
 
-  const handleFiles = async (files: FileList | null) => {
+  const handleFiles = async (files: FileList | File[] | null) => {
     if (!files || files.length === 0) {
       return;
     }
+
+    const incoming = Array.from(files);
+    setInvalidCount(0);
+    const accepted: File[] = [];
+    const groups = new Map<string, MismatchGroup>();
+
+    for (const file of incoming) {
+      if (formatPolicy === undefined || formatPolicy.matches(file)) {
+        accepted.push(file);
+        continue;
+      }
+
+      const actual = detectImageFormat(file);
+      const key = actual ?? 'unsupported';
+      const existing = groups.get(key);
+      if (existing !== undefined) {
+        existing.count += 1;
+      } else {
+        groups.set(key, {
+          key,
+          label: actual === undefined ? 'Unsupported' : formatLabel(actual),
+          count: 1,
+          sampleName: file.name,
+          guide: formatPolicy.guideFor(file),
+        });
+      }
+    }
+
+    setMismatchGroups([...groups.values()]);
+
+    if (accepted.length === 0) {
+      return;
+    }
+
     const r = await useWorkspaceStore
       .getState()
-      .addFiles(toolId, defaultGlobals ?? {}, Array.from(files));
+      .addFiles(toolId, defaultGlobals ?? {}, accepted);
 
     setInvalidCount(r.invalidCount);
     if (timeoutRef.current !== null) {
@@ -79,6 +131,8 @@ export default function FileIntakePanel({
 
   const compactActionClass =
     'inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-brand-deep bg-canvas px-3 py-2 text-[12.5px] font-medium text-brand-deep transition-colors hover:bg-brand/5 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:ring-offset-2 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800 sm:flex-none';
+
+  const acceptedLabel = formatPolicy?.acceptedLabel ?? 'required';
 
   return (
     <div className={workspacePanelClass(variant)}>
@@ -136,10 +190,14 @@ export default function FileIntakePanel({
               Browse files
               <input
                 type="file"
-                accept="image/*"
+                accept={formatPolicy?.accept ?? 'image/*'}
                 multiple
                 className="sr-only"
-                onChange={(e) => void handleFiles(e.target.files)}
+                onChange={(e) => {
+                  const files = Array.from(e.currentTarget.files ?? []);
+                  e.currentTarget.value = '';
+                  void handleFiles(files);
+                }}
               />
             </label>
 
@@ -159,6 +217,48 @@ export default function FileIntakePanel({
         </div>
       </div>
 
+      {mismatchGroups.length > 0 ? (
+        <div
+          role="alert"
+          className="mt-3 rounded-lg border border-warning-200 bg-warning-50 p-3 text-warning-800 dark:border-warning-800 dark:bg-warning-900/20 dark:text-warning-200"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold">Format not accepted</p>
+              <ul className="mt-1.5 space-y-2">
+                {mismatchGroups.map((group) => (
+                  <li key={group.key}>
+                    <p className="text-xs leading-relaxed">
+                      {group.count === 1
+                        ? `“${group.sampleName}” is not a ${acceptedLabel} file.`
+                        : `${group.count} ${group.label} files were skipped because this page only accepts ${acceptedLabel}.`}
+                    </p>
+                    <Link
+                      href={group.guide.href}
+                      className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-2 hover:no-underline"
+                    >
+                      {group.guide.label}
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                    <span className="mt-0.5 block text-[11px] leading-relaxed opacity-80">
+                      {group.guide.detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <button
+              type="button"
+              aria-label="Dismiss format notice"
+              onClick={() => setMismatchGroups([])}
+              className="shrink-0 rounded-md p-1 leading-none opacity-70 transition-opacity hover:opacity-100"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       {invalidCount > 0 ? (
         <p
           role="status"
@@ -172,6 +272,7 @@ export default function FileIntakePanel({
         <ReusePickerModal
           toolId={toolId}
           {...(defaultGlobals !== undefined ? { defaultGlobals } : {})}
+          {...(formatPolicy !== undefined ? { formatPolicy } : {})}
           t={t}
           onClose={() => setPickerOpen(false)}
         />

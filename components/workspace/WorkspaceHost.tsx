@@ -9,6 +9,7 @@ import type {
   FileResult,
 } from '@/lib/image-processing/workspace/types';
 
+import { getWorkspaceFormatPolicy } from './formatGuidance';
 import { useWorkspaceStore, workspaceStoreSelectors } from './store';
 import { getWorkspaceSettingsFields } from './settingsFields';
 import FileIntakePanel from './FileIntakePanel';
@@ -61,6 +62,7 @@ export interface WorkspaceHostProps {
  * pages. Owns no navigation; the page wires the injected `t` and `processFile`.
  */
 export default function WorkspaceHost({
+  locale,
   toolId,
   format,
   targetFormat,
@@ -123,6 +125,13 @@ export default function WorkspaceHost({
 
   const visibleSettingsFields =
     settingsFields ?? getWorkspaceSettingsFields(toolId, format, targetFormat);
+  const formatPolicy =
+    getWorkspaceFormatPolicy({
+      toolId,
+      format,
+      targetFormat,
+      locale,
+    }) ?? undefined;
 
   const formatLabel =
     toolId === 'resize'
@@ -204,6 +213,7 @@ export default function WorkspaceHost({
             defaultGlobals={defaultGlobals ?? {}}
             t={t}
             variant="flat"
+            {...(formatPolicy !== undefined ? { formatPolicy } : {})}
           />
 
           {batch !== undefined ? (
