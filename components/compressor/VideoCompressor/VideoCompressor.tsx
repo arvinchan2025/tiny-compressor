@@ -1,16 +1,18 @@
 'use client';
 
-import {motion} from 'framer-motion';
-import {Locale} from '@/lib/i18n';
-import type {SimpleCompressionResult} from '@/lib/video-processing/simple-compression';
+import StandardButton from '@/components/ui/StandardButton';
+import StandardIcon from '@/components/ui/StandardIcon';
+import ToolFileDropzone from '@/components/tool-page/ToolFileDropzone';
+import {
+  humanBytes,
+  savingsPercent,
+} from '@/components/workspace/format';
+import { Locale } from '@/lib/i18n';
+import type { SimpleCompressionResult } from '@/lib/video-processing/simple-compression';
 
-import {useVideoCompressor} from './hooks/useVideoCompressor';
-
-import VideoPreviewCard from './components/VideoPreviewCard';
-import VideoCompressionUpload from './components/VideoCompressionUpload';
-import VideoCompressionProgress from './components/VideoCompressionProgress';
-import VideoCompressionResultView from './components/VideoCompressionResult';
+import { useVideoCompressor } from './hooks/useVideoCompressor';
 import VideoCompressionSettings from './components/VideoCompressionSettings';
+import VideoFilePreview from './components/VideoFilePreview';
 
 interface SimpleVideoCompressorProps {
   locale: Locale;
@@ -18,177 +20,336 @@ interface SimpleVideoCompressorProps {
   onReset?: () => void;
 }
 
+const GOOD_TO_KNOW = [
+  'The default mode re-encodes with your browser and outputs WebM.',
+  'Advanced FFmpeg mode downloads about 31 MB on first use.',
+  'MP4 and WebM work when the browser can decode their codecs.',
+  'Already-compressed videos can get larger; keep the original if size matters.',
+];
+
 export default function VideoCompressor({
-                                          locale,
-                                          onComplete,
-                                          onReset,
-                                        }: SimpleVideoCompressorProps) {
+  locale,
+  onComplete,
+  onReset,
+}: SimpleVideoCompressorProps) {
   const compressor = useVideoCompressor({
     locale,
-    ...(onComplete ? { onComplete } : {}),
-    ...(onReset ? { onReset } : {}),
+    ...(onComplete !== undefined ? { onComplete } : {}),
+    ...(onReset !== undefined ? { onReset } : {}),
   });
 
-  const {t} = compressor;
+  const { t, file, result, isCompressing, isLoadingFFmpeg } = compressor;
 
-  // Browser compatibility
   if (!compressor.isSupported) {
     return (
-      <div className="card-glass p-8 text-center">
-        <div className="text-6xl mb-4">⚠️</div>
-
-        <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white">
-          Browser Not Supported
-        </h3>
-
-        <p className="text-gray-600 dark:text-gray-400 mb-4">
-          Your browser doesn't support video compression. Please use a
-          modern browser like Chrome, Edge, or Firefox.
+      <section className="rounded-surface border border-hairline bg-canvas p-8 text-center shadow-card dark:border-gray-700 dark:bg-gray-850">
+        <StandardIcon
+          name="warning"
+          size="lg"
+          className="mx-auto text-warning-600"
+        />
+        <h2 className="mt-3 text-lg font-semibold text-ink dark:text-white">
+          Browser not supported
+        </h2>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-secondary dark:text-gray-300">
+          This browser does not expose the video APIs used by the compressor.
+          Use a current Chrome, Edge, or Firefox release.
         </p>
-
-        <p className="text-sm text-gray-500 dark:text-gray-500">
-          Supported formats: {compressor.supportedTypes.join(', ')}
+        <p className="mt-2 text-xs text-ink-mute2 dark:text-gray-400">
+          Reported formats: {compressor.supportedTypes.join(', ')}
         </p>
-      </div>
+      </section>
     );
   }
 
-  // Empty state
-  if (!compressor.file) {
-    return (
-      <VideoCompressionUpload
-        t={t}
-        onFileSelect={compressor.handleFileSelect}
-      />
-    );
-  }
+  const statusLabel = isCompressing
+    ? isLoadingFFmpeg
+      ? 'Loading FFmpeg'
+      : 'Processing'
+    : result !== null
+      ? 'Completed'
+      : file !== null
+        ? 'Ready'
+        : 'No file';
 
-  // Processing state
-  if (compressor.isCompressing) {
-    return (
-      <VideoCompressionProgress
-        t={t}
-        progress={compressor.progress}
-        isLoadingFFmpeg={compressor.isLoadingFFmpeg}
-        ffmpegLoadProgress={compressor.ffmpegLoadProgress}
-      />
-    );
-  }
+  const progress = Math.max(0, Math.min(100, compressor.progress));
+  const ffmpegLoadProgress = Math.max(
+    0,
+    Math.min(100, compressor.ffmpegLoadProgress)
+  );
+  const savedBytes =
+    result !== null ? result.originalSize - result.compressedSize : 0;
+  const savedPercent =
+    result !== null
+      ? savingsPercent(result.originalSize, result.compressedSize)
+      : 0;
+  const outputLarger = savedBytes < 0;
+  const outputEqual = savedBytes === 0;
 
-  // Result state
-  if (compressor.result) {
-    return (
-      <VideoCompressionResultView
-        t={t}
-        result={compressor.result}
-        onDownload={compressor.handleDownload}
-        onReset={compressor.handleReset}
-      />
-    );
-  }
-
-  // Configuration state
   return (
-    <motion.div
-      className="space-y-6"
-      initial={{opacity: 0, y: 20}}
-      animate={{opacity: 1, y: 0}}
-      transition={{duration: 0.3}}
-      data-state="config"
-    >
-      <VideoPreviewCard
-        file={compressor.file}
-        onRemove={compressor.handleReset}
-        accentColor="blue"
-      />
-      <VideoCompressionSettings
-        t={t}
-        isAdvancedMode={compressor.isAdvancedMode}
-        compressionEngine={compressor.compressionEngine}
-        setCompressionEngine={compressor.setCompressionEngine}
-        quality={compressor.quality}
-        setQuality={compressor.setQuality}
-        resolution={compressor.resolution}
-        setResolution={compressor.setResolution}
-        ffmpegQuality={compressor.ffmpegQuality}
-        setFfmpegQuality={compressor.setFfmpegQuality}
-        ffmpegUseCustom={compressor.ffmpegUseCustom}
-        setFfmpegUseCustom={compressor.setFfmpegUseCustom}
-        customResolution={compressor.customResolution}
-        setCustomResolution={compressor.setCustomResolution}
-        customBitrate={compressor.customBitrate}
-        setCustomBitrate={compressor.setCustomBitrate}
-        customFps={compressor.customFps}
-        setCustomFps={compressor.setCustomFps}
-        customCodec={compressor.customCodec}
-        setCustomCodec={compressor.setCustomCodec}
-        removeAudio={compressor.removeAudio}
-        setRemoveAudio={compressor.setRemoveAudio}
-      />
-
-      {/* Advanced mode toggle */}
-      <div
-        className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700">
-        <span className="text-sm font-medium text-text-primary">
-          {t('operation.settings.advanced') || 'Advanced'}
-        </span>
-
-        <button
-          type="button"
-          onClick={() =>
-            compressor.setIsAdvancedMode((value) => !value)
-          }
-          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 ${
-            compressor.isAdvancedMode
-              ? 'bg-blue-600'
-              : 'bg-gray-300 dark:bg-gray-600'
-          }`}
-          role="switch"
-          aria-checked={compressor.isAdvancedMode}
-          aria-label="Toggle advanced settings"
-        >
-          <span
-            className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform duration-200 ${
-              compressor.isAdvancedMode
-                ? 'translate-x-6'
-                : 'translate-x-0.5'
-            }`}
-          />
-        </button>
-      </div>
-
-      {/* Error message */}
-      {compressor.error && (
-        <motion.div
-          className="card-glass p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800"
-          initial={{opacity: 0, y: -10}}
-          animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.3}}
-        >
-          <p className="text-red-800 dark:text-red-200">
-            {compressor.error}
+    <section className="rounded-surface border border-hairline bg-canvas shadow-card dark:border-gray-700 dark:bg-gray-850">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-4 py-3 md:px-5 dark:border-gray-800">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
+            Video
           </p>
-        </motion.div>
-      )}
+          <h2 className="mt-0.5 text-[15px] font-semibold tracking-tight text-ink dark:text-white">
+            Video workspace
+          </h2>
+        </div>
+        {file !== null ? (
+          <StandardButton
+            variant="outline"
+            size="sm"
+            icon={<StandardIcon name="refresh" size="sm" />}
+            onClick={compressor.handleReset}
+            disabled={isCompressing}
+          >
+            {t('operation.actions.reset')}
+          </StandardButton>
+        ) : null}
+      </header>
 
-      {/* Actions */}
-      <div className="flex flex-col sm:flex-row gap-3">
-        <button
-          type="button"
-          onClick={compressor.handleCompress}
-          className="flex-1 rounded-lg px-5 py-3 font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors"
-        >
-          {t('operation.actions.compress')}
-        </button>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.62fr)_minmax(0,1fr)] lg:items-start">
+        <div className="min-w-0 space-y-5 p-4 md:p-5">
+          <ToolFileDropzone
+            accept="video/*"
+            icon="video"
+            title={file === null ? 'Add your video' : 'Replace your video'}
+            subtitle="MP4, WebM, or a browser-decodable video · up to 500 MB"
+            buttonLabel="Choose video"
+            compact={file !== null}
+            onFile={(nextFile) => void compressor.handleFileSelect(nextFile)}
+          />
 
-        <button
-          type="button"
-          onClick={compressor.handleReset}
-          className="flex-1 rounded-lg px-5 py-3 font-medium text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-        >
-          {t('operation.actions.cancel')}
-        </button>
+          {file !== null ? (
+            <section className="rounded-xl border border-hairline p-3 dark:border-gray-800">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand-deep dark:bg-brand/20 dark:text-brand-soft">
+                  <StandardIcon name="video" size="sm" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-ink dark:text-white">
+                    {file.name}
+                  </p>
+                  <p className="mt-0.5 text-xs text-ink-mute2 dark:text-gray-400">
+                    {humanBytes(file.size)}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={compressor.handleReset}
+                  disabled={isCompressing}
+                  aria-label="Remove video"
+                  className="shrink-0 rounded-md p-1.5 text-ink-mute2 transition-colors hover:bg-error-50 hover:text-error-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-error-900/20 dark:hover:text-error-400"
+                >
+                  <StandardIcon name="delete" size="sm" />
+                </button>
+              </div>
+            </section>
+          ) : null}
+
+          {file !== null ? <VideoFilePreview file={file.file} /> : null}
+
+          {file !== null ? (
+            <VideoCompressionSettings
+              t={t}
+              compressionEngine={compressor.compressionEngine}
+              setCompressionEngine={compressor.setCompressionEngine}
+              quality={compressor.quality}
+              setQuality={compressor.setQuality}
+              resolution={compressor.resolution}
+              setResolution={compressor.setResolution}
+              ffmpegQuality={compressor.ffmpegQuality}
+              setFfmpegQuality={compressor.setFfmpegQuality}
+              ffmpegUseCustom={compressor.ffmpegUseCustom}
+              setFfmpegUseCustom={compressor.setFfmpegUseCustom}
+              customResolution={compressor.customResolution}
+              setCustomResolution={compressor.setCustomResolution}
+              customBitrate={compressor.customBitrate}
+              setCustomBitrate={compressor.setCustomBitrate}
+              customFps={compressor.customFps}
+              setCustomFps={compressor.setCustomFps}
+              customCodec={compressor.customCodec}
+              setCustomCodec={compressor.setCustomCodec}
+              removeAudio={compressor.removeAudio}
+              setRemoveAudio={compressor.setRemoveAudio}
+            />
+          ) : null}
+
+          <section className="border-t border-hairline pt-4 dark:border-gray-800">
+            <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400">
+              Good to know
+            </h3>
+            <ul className="mt-2 space-y-1.5 text-[12px] leading-[1.55] text-ink-secondary dark:text-gray-300">
+              {GOOD_TO_KNOW.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <span aria-hidden="true" className="text-brand">
+                    ·
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <aside className="min-w-0 space-y-4 rounded-b-surface border-t border-hairline bg-canvas-soft/40 p-4 md:p-5 lg:rounded-bl-none lg:border-l lg:border-t-0 dark:border-gray-800 dark:bg-gray-900/30">
+          <p className="inline-flex items-center gap-2 text-[11px] text-ink-mute2 dark:text-gray-400">
+            <span
+              aria-hidden="true"
+              className={`h-1.5 w-1.5 rounded-full ${
+                isCompressing ? 'animate-pulse bg-brand' : 'bg-brand'
+              }`}
+            />
+            {statusLabel}
+          </p>
+
+          <div className="rounded-surface border border-brand/20 bg-brand/[0.035] p-5 dark:border-brand/30 dark:bg-brand/10">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
+              Run
+            </p>
+
+            {file === null ? (
+              <>
+                <p className="mt-2 text-sm font-semibold text-ink dark:text-white">
+                  No file
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-ink-secondary dark:text-gray-300">
+                  Add a video to see the output size.
+                </p>
+                <StandardButton
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  disabled
+                  className="mt-4"
+                >
+                  {t('operation.actions.compress')}
+                </StandardButton>
+              </>
+            ) : isCompressing ? (
+              <>
+                <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-ink dark:text-white">
+                  <StandardIcon
+                    name="loading"
+                    size="sm"
+                    className="animate-spin text-brand"
+                  />
+                  {isLoadingFFmpeg
+                    ? t('operation.progress.loadingEngine')
+                    : t('operation.progress.compressing')}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-mute2 dark:text-gray-400">
+                  {isLoadingFFmpeg
+                    ? 'The FFmpeg runtime is downloaded once and cached by the browser.'
+                    : 'Keep this tab open until the re-encode finishes.'}
+                </p>
+                <div className="mt-4 h-2 overflow-hidden rounded-full bg-brand/10">
+                  <div
+                    className="h-full rounded-full bg-brand transition-[width] duration-300"
+                    style={{
+                      width: `${
+                        isLoadingFFmpeg ? ffmpegLoadProgress : progress
+                      }%`,
+                    }}
+                  />
+                </div>
+                <p className="mt-1 text-right font-mono text-[11px] text-ink-mute2 dark:text-gray-400">
+                  {Math.round(
+                    isLoadingFFmpeg ? ffmpegLoadProgress : progress
+                  )}
+                  %
+                </p>
+              </>
+            ) : result !== null ? (
+              <>
+                <div className="mt-2 rounded-xl border border-hairline bg-canvas p-4 dark:border-gray-700 dark:bg-gray-850">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-medium uppercase tracking-[0.06em] text-ink-mute2 dark:text-gray-400">
+                      Output
+                    </span>
+                    <span
+                      className={`rounded-lg px-2.5 py-0.5 text-xs font-medium ${
+                        outputLarger
+                          ? 'bg-warning-100 text-warning-700 dark:bg-warning-900/40 dark:text-warning-300'
+                          : 'bg-brand/10 text-brand-deep dark:bg-brand/20 dark:text-brand-soft'
+                      }`}
+                    >
+                      {outputLarger
+                        ? `${Math.abs(savedPercent)}% larger`
+                        : outputEqual
+                          ? 'No size change'
+                          : `${savedPercent}% smaller`}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-2xl font-bold tracking-tight text-ink dark:text-white">
+                    {humanBytes(result.compressedSize)}
+                  </p>
+                  <p className="mt-0.5 text-xs text-ink-mute2 dark:text-gray-400">
+                    from {humanBytes(result.originalSize)} ·{' '}
+                    {(result.processingTime / 1000).toFixed(1)}s
+                  </p>
+                </div>
+                {outputLarger ? (
+                  <p className="mt-3 rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-xs leading-relaxed text-warning-800 dark:border-warning-800 dark:bg-warning-900/20 dark:text-warning-200">
+                    The output is larger than the original. Keep the original
+                    if size matters.
+                  </p>
+                ) : null}
+                <StandardButton
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  icon={<StandardIcon name="download" size="sm" />}
+                  onClick={compressor.handleDownload}
+                  className="mt-4"
+                >
+                  {t('operation.actions.download')}
+                </StandardButton>
+                <StandardButton
+                  variant="outline"
+                  size="md"
+                  fullWidth
+                  onClick={compressor.handleReset}
+                  className="mt-2"
+                >
+                  {t('operation.actions.compressAnother')}
+                </StandardButton>
+              </>
+            ) : (
+              <>
+                <p className="mt-2 text-sm font-semibold text-ink dark:text-white">
+                  1 video · {humanBytes(file.size)}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-mute2 dark:text-gray-400">
+                  {compressor.compressionEngine === 'simple'
+                    ? 'The browser encoder writes a WebM file. The output can be larger for already-compressed inputs.'
+                    : 'FFmpeg re-encodes the video. The first run downloads about 31 MB.'}
+                </p>
+                <StandardButton
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  onClick={() => void compressor.handleCompress()}
+                  className="mt-4"
+                >
+                  {t('operation.actions.compress')}
+                </StandardButton>
+              </>
+            )}
+          </div>
+
+          {compressor.error !== '' ? (
+            <p
+              role="alert"
+              className="rounded-lg border border-error-200 bg-error-50 px-3 py-2 text-sm text-error-700 dark:border-error-800 dark:bg-error-900/20 dark:text-error-300"
+            >
+              {compressor.error}
+            </p>
+          ) : null}
+        </aside>
       </div>
-    </motion.div>
+    </section>
   );
 }

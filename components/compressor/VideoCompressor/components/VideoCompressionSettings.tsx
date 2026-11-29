@@ -1,5 +1,4 @@
-
-import { VIDEO_PRESETS } from '@/lib/video-processing/presets';
+'use client';
 
 type Quality = 'low' | 'medium' | 'high';
 type Resolution = 'keep' | '720p' | '480p' | '360p';
@@ -15,43 +14,38 @@ type TFunction = (
 
 interface Props {
   t: TFunction;
-
-  isAdvancedMode: boolean;
-
   compressionEngine: Engine;
   setCompressionEngine: (value: Engine) => void;
-
   quality: Quality;
   setQuality: (value: Quality) => void;
-
   resolution: Resolution;
   setResolution: (value: Resolution) => void;
-
   ffmpegQuality: FfmpegQuality;
   setFfmpegQuality: (value: FfmpegQuality) => void;
-
   ffmpegUseCustom: boolean;
   setFfmpegUseCustom: (value: boolean) => void;
-
   customResolution: CustomResolution;
   setCustomResolution: (value: CustomResolution) => void;
-
   customBitrate: number;
   setCustomBitrate: (value: number) => void;
-
   customFps: number;
   setCustomFps: (value: number) => void;
-
   customCodec: Codec;
   setCustomCodec: (value: Codec) => void;
-
   removeAudio: boolean;
   setRemoveAudio: (value: boolean) => void;
 }
 
+const PRESET_KEYS: Quality[] = ['low', 'medium', 'high'];
+
+const fieldClass =
+  'w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-sm text-ink transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 dark:border-gray-700 dark:bg-gray-900 dark:text-white';
+
+const labelClass =
+  'block text-sm text-ink-secondary dark:text-gray-300';
+
 export default function VideoCompressionSettings({
   t,
-  isAdvancedMode,
   compressionEngine,
   setCompressionEngine,
   quality,
@@ -73,87 +67,73 @@ export default function VideoCompressionSettings({
   removeAudio,
   setRemoveAudio,
 }: Props) {
-  if (!isAdvancedMode) return null;
+  const engineButtonClass = (active: boolean) =>
+    `rounded-lg border p-3 text-left transition-colors ${
+      active
+        ? 'border-brand bg-brand/5'
+        : 'border-hairline bg-canvas hover:border-brand/40 dark:border-gray-700 dark:bg-gray-900'
+    }`;
 
   return (
-    <div className="card-glass p-6">
-      <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">
-        {t('operation.settings.advancedTitle')}
-      </h3>
-
-      {/* Compression engine */}
-      <div className="mb-6">
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-          {t('operation.settings.compressionEngine')}
-        </label>
-
-        <div className="grid md:grid-cols-2 gap-4">
-          <button
-            type="button"
-            onClick={() => setCompressionEngine('simple')}
-            className={`p-4 rounded-lg border-2 transition-all text-left ${
-              compressionEngine === 'simple'
-                ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600'
-            }`}
-          >
-            <div className="flex items-center gap-3 mb-2">
-              <div className="text-2xl">⚡</div>
-              <div className="font-medium text-gray-900 dark:text-white">
-                {t('operation.settings.simpleCompression')}
-              </div>
-            </div>
-
-            <div className="text-sm text-gray-600 dark:text-gray-400">
-              {t('operation.settings.simpleCompressionDesc')}
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setCompressionEngine('ffmpeg')}
-            className={`p-4 rounded-lg border-2 transition-all text-left ${
-              compressionEngine === 'ffmpeg'
-                ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600'
-            }`}
-          >
-            <div className="flex items-center gap-3 mb-2">
-              <div className="text-2xl">🔧</div>
-              <div className="font-medium text-gray-900 dark:text-white">
-                {t('operation.settings.ffmpegCompression')}
-              </div>
-            </div>
-
-            <div className="text-sm text-gray-600 dark:text-gray-400">
-              {t('operation.settings.ffmpegCompressionDesc')}
-            </div>
-          </button>
-        </div>
-
-        {compressionEngine === 'ffmpeg' && (
-          <div className="mt-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200">
-              ⚠️ {t('operation.settings.ffmpegWarning')}
-            </p>
-          </div>
-        )}
+    <section
+      aria-labelledby="video-settings-title"
+      className="border-t border-hairline pt-4 dark:border-gray-800"
+    >
+      <div className="mb-3 flex items-baseline justify-between gap-3">
+        <h3
+          id="video-settings-title"
+          className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400"
+        >
+          {t('operation.settings.advancedTitle')}
+        </h3>
+        <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-ink-mute2 dark:text-gray-400">
+          Global defaults
+        </span>
       </div>
 
-      {/* Simple settings */}
-      {compressionEngine === 'simple' && (
-        <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <button
+          type="button"
+          aria-pressed={compressionEngine === 'simple'}
+          onClick={() => setCompressionEngine('simple')}
+          className={engineButtonClass(compressionEngine === 'simple')}
+        >
+          <span className="text-[13px] font-semibold text-ink dark:text-white">
+            {t('operation.settings.simpleCompression')}
+          </span>
+          <span className="mt-0.5 block text-[11px] leading-relaxed text-ink-mute2 dark:text-gray-400">
+            {t('operation.settings.simpleCompressionDesc')}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          aria-pressed={compressionEngine === 'ffmpeg'}
+          onClick={() => setCompressionEngine('ffmpeg')}
+          className={engineButtonClass(compressionEngine === 'ffmpeg')}
+        >
+          <span className="text-[13px] font-semibold text-ink dark:text-white">
+            {t('operation.settings.ffmpegCompression')}
+          </span>
+          <span className="mt-0.5 block text-[11px] leading-relaxed text-ink-mute2 dark:text-gray-400">
+            {t('operation.settings.ffmpegCompressionDesc')}
+          </span>
+        </button>
+      </div>
+
+      {compressionEngine === 'simple' ? (
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className={labelClass} htmlFor="video-quality">
               {t('operation.settings.quality')}
             </label>
-
             <select
+              id="video-quality"
               value={quality}
               onChange={(event) =>
                 setQuality(event.target.value as Quality)
               }
-              className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+              className={`${fieldClass} mt-1`}
             >
               <option value="low">{t('operation.settings.low')}</option>
               <option value="medium">{t('operation.settings.medium')}</option>
@@ -162,16 +142,16 @@ export default function VideoCompressionSettings({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className={labelClass} htmlFor="video-resolution">
               {t('operation.settings.resolution')}
             </label>
-
             <select
+              id="video-resolution"
               value={resolution}
               onChange={(event) =>
                 setResolution(event.target.value as Resolution)
               }
-              className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+              className={`${fieldClass} mt-1`}
             >
               <option value="keep">
                 {t('operation.settings.resolutionKeep')}
@@ -188,97 +168,78 @@ export default function VideoCompressionSettings({
             </select>
           </div>
         </div>
-      )}
+      ) : (
+        <div className="mt-4 space-y-4">
+          <p className="rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-xs leading-relaxed text-warning-800 dark:border-warning-800 dark:bg-warning-900/20 dark:text-warning-200">
+            {t('operation.settings.ffmpegWarning')}
+          </p>
 
-      {/* FFmpeg settings */}
-      {compressionEngine === 'ffmpeg' && (
-        <div className="space-y-4">
-          <h4 className="text-base font-semibold text-gray-900 dark:text-white">
-            {t('operation.settings.qualityLabel') || 'Quality Preset'}
-          </h4>
-
-          {/* Preset / Custom */}
           <div className="flex gap-2">
             <button
               type="button"
+              aria-pressed={!ffmpegUseCustom}
               onClick={() => setFfmpegUseCustom(false)}
-              className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex-1 rounded-lg px-3 py-2 text-[12.5px] font-medium transition-colors ${
                 !ffmpegUseCustom
-                  ? 'bg-blue-500 text-white'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                  ? 'bg-brand text-white'
+                  : 'bg-canvas-soft text-ink-secondary hover:text-ink dark:bg-gray-800 dark:text-gray-300'
               }`}
             >
               {t('operation.settings.presets')}
             </button>
-
             <button
               type="button"
+              aria-pressed={ffmpegUseCustom}
               onClick={() => setFfmpegUseCustom(true)}
-              className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex-1 rounded-lg px-3 py-2 text-[12.5px] font-medium transition-colors ${
                 ffmpegUseCustom
-                  ? 'bg-blue-500 text-white'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                  ? 'bg-brand text-white'
+                  : 'bg-canvas-soft text-ink-secondary hover:text-ink dark:bg-gray-800 dark:text-gray-300'
               }`}
             >
               {t('operation.settings.custom')}
             </button>
           </div>
 
-          {/* Presets */}
-          {!ffmpegUseCustom && (
-            <div className="grid gap-3">
-              {Object.entries(VIDEO_PRESETS).map(([key, preset]) => (
+          {!ffmpegUseCustom ? (
+            <div className="space-y-2">
+              {PRESET_KEYS.map((key) => (
                 <button
                   type="button"
                   key={key}
-                  onClick={() =>
-                    setFfmpegQuality(key as FfmpegQuality)
-                  }
-                  className={`p-4 rounded-lg border-2 transition-all text-left group ${
+                  aria-pressed={ffmpegQuality === key}
+                  onClick={() => setFfmpegQuality(key)}
+                  className={`w-full rounded-lg border p-3 text-left transition-colors ${
                     ffmpegQuality === key
-                      ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-                      : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600'
+                      ? 'border-brand bg-brand/5'
+                      : 'border-hairline hover:border-brand/40 dark:border-gray-700'
                   }`}
                 >
-                  <div className="font-medium text-gray-900 dark:text-white">
-                    {t(`operation.settings.${key}`) || preset.name}
-                  </div>
-
-                  <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                    {t(`operation.settings.${key}Desc`) || preset.description}
-                  </div>
-
-                  <div className="text-xs text-blue-600 dark:text-blue-400 mt-2">
-                    {t('operation.settings.estimatedReduction', {
-                      ratio: Math.round(preset.estimatedRatio * 100),
-                    }) ||
-                      `Estimated size reduction: ${Math.round(
-                        preset.estimatedRatio * 100,
-                      )}%`}
-                  </div>
+                  <span className="block text-[13px] font-semibold text-ink dark:text-white">
+                    {t(`operation.settings.${key}`)}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] leading-relaxed text-ink-mute2 dark:text-gray-400">
+                    {t(`operation.settings.${key}Desc`)}
+                  </span>
                 </button>
               ))}
             </div>
-          )}
-
-          {/* Custom options */}
-          {ffmpegUseCustom && (
+          ) : (
             <div className="space-y-4">
-              <div className="grid md:grid-cols-2 gap-4">
-                {/* Resolution */}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className={labelClass} htmlFor="video-custom-resolution">
                     {t('operation.settings.resolution')}
                   </label>
-
                   <select
+                    id="video-custom-resolution"
                     value={customResolution}
                     onChange={(event) =>
                       setCustomResolution(
-                        event.target.value as CustomResolution,
+                        event.target.value as CustomResolution
                       )
                     }
-                    className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                    className={`${fieldClass} mt-1`}
                   >
                     <option value="keep">
                       {t('operation.settings.resolutionKeep')}
@@ -298,18 +259,17 @@ export default function VideoCompressionSettings({
                   </select>
                 </div>
 
-                {/* Codec */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className={labelClass} htmlFor="video-custom-codec">
                     {t('operation.settings.codec')}
                   </label>
-
                   <select
+                    id="video-custom-codec"
                     value={customCodec}
                     onChange={(event) =>
                       setCustomCodec(event.target.value as Codec)
                     }
-                    className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                    className={`${fieldClass} mt-1`}
                   >
                     <option value="h264">
                       {t('operation.settings.codecH264')}
@@ -322,107 +282,86 @@ export default function VideoCompressionSettings({
                     </option>
                   </select>
                 </div>
+              </div>
 
-                {/* Bitrate */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    {t('operation.settings.bitrate')}:{' '}
+              <div>
+                <label
+                  className="flex items-center justify-between text-sm text-ink-secondary dark:text-gray-300"
+                  htmlFor="video-custom-bitrate"
+                >
+                  <span>{t('operation.settings.bitrate')}</span>
+                  <span className="font-mono text-xs text-ink-mute2 dark:text-gray-400">
                     {t('operation.settings.bitrateValue', {
                       value: customBitrate,
                     })}
-                  </label>
+                  </span>
+                </label>
+                <input
+                  id="video-custom-bitrate"
+                  type="range"
+                  min="500"
+                  max="5000"
+                  step="100"
+                  value={customBitrate}
+                  onChange={(event) =>
+                    setCustomBitrate(
+                      Number.parseInt(event.target.value, 10)
+                    )
+                  }
+                  className="slider mt-2 w-full"
+                />
+              </div>
 
-                  <input
-                    type="range"
-                    min="500"
-                    max="5000"
-                    step="100"
-                    value={customBitrate}
-                    onChange={(event) =>
-                      setCustomBitrate(
-                        Number.parseInt(event.target.value, 10),
-                      )
-                    }
-                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700 accent-blue-600"
-                  />
-
-                  <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    <span>500 Kbps</span>
-                    <span>5000 Kbps</span>
-                  </div>
-                </div>
-
-                {/* FPS */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    {t('operation.settings.frameRate')}:{' '}
+              <div>
+                <label
+                  className="flex items-center justify-between text-sm text-ink-secondary dark:text-gray-300"
+                  htmlFor="video-custom-fps"
+                >
+                  <span>{t('operation.settings.frameRate')}</span>
+                  <span className="font-mono text-xs text-ink-mute2 dark:text-gray-400">
                     {t('operation.settings.frameRateValue', {
                       value: customFps,
                     })}
-                  </label>
-
-                  <input
-                    type="range"
-                    min="15"
-                    max="60"
-                    step="5"
-                    value={customFps}
-                    onChange={(event) =>
-                      setCustomFps(
-                        Number.parseInt(event.target.value, 10),
-                      )
-                    }
-                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700 accent-blue-600"
-                  />
-
-                  <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    <span>15 FPS</span>
-                    <span>60 FPS</span>
-                  </div>
-                </div>
+                  </span>
+                </label>
+                <input
+                  id="video-custom-fps"
+                  type="range"
+                  min="15"
+                  max="60"
+                  step="5"
+                  value={customFps}
+                  onChange={(event) =>
+                    setCustomFps(
+                      Number.parseInt(event.target.value, 10)
+                    )
+                  }
+                  className="slider mt-2 w-full"
+                />
               </div>
 
-              {/* Remove audio */}
-              <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
-                <div>
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer">
-                    {t('operation.settings.removeAudio')}
-                  </label>
-
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+              <label className="flex cursor-pointer items-start gap-2.5 text-sm text-ink-secondary dark:text-gray-300">
+                <input
+                  type="checkbox"
+                  checked={removeAudio}
+                  onChange={(event) => setRemoveAudio(event.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-brand"
+                />
+                <span>
+                  {t('operation.settings.removeAudio')}
+                  <span className="mt-0.5 block text-xs text-ink-mute2 dark:text-gray-400">
                     {t('operation.settings.removeAudioDesc')}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setRemoveAudio(!removeAudio)}
-                  className={`relative w-12 h-6 rounded-full transition-colors duration-200 ${
-                    removeAudio
-                      ? 'bg-blue-600'
-                      : 'bg-gray-300 dark:bg-gray-600'
-                  }`}
-                  role="switch"
-                  aria-checked={removeAudio}
-                  aria-label={t('operation.settings.removeAudio')}
-                >
-                  <span
-                    className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow-md transition-transform duration-200 ${
-                      removeAudio ? 'translate-x-6' : 'translate-x-0.5'
-                    }`}
-                  />
-                </button>
-              </div>
+                  </span>
+                </span>
+              </label>
             </div>
           )}
 
-          <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
-            <p className="text-sm text-yellow-800 dark:text-yellow-200">
-              ⚠️ {t('operation.settings.ffmpegDownloadNote')}
-            </p>
-          </div>
+          <p className="text-[11px] leading-relaxed text-ink-mute2 dark:text-gray-400">
+            {t('operation.settings.ffmpegDownloadNote')}
+          </p>
         </div>
       )}
-    </div>
+    </section>
   );
 }

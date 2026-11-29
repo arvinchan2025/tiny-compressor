@@ -1,78 +1,293 @@
-import {usePdfCompressor} from './hooks/usePdfCompressor';
-import {
-  CompressorUpload,
-  CompressorConfig,
-  CompressorProgress,
-  CompressorResult
-} from "@/components/compressor/components";
-import {createTranslator} from "@/lib/i18n/ssr-optimization";
+'use client';
 
-export default function PdfCompressor(props: any) {
-  // const { t } = useTranslation('compressors/pdf' as any, locale);
-  const format = 'pdf'
-  const {onComplete, onReset} = props
-  const {t} = createTranslator(props.operationTranslations)
+import StandardButton from '@/components/ui/StandardButton';
+import StandardIcon from '@/components/ui/StandardIcon';
+import ToolFileDropzone from '@/components/tool-page/ToolFileDropzone';
+import { humanBytes } from '@/components/workspace/format';
+import {
+  createTranslator,
+  type Dictionary,
+} from '@/lib/i18n/ssr-optimization';
+
+import { usePdfCompressor, type PdfCompressionResult } from './hooks/usePdfCompressor';
+
+interface PdfCompressorProps {
+  operationTranslations?: Dictionary;
+  onComplete?: (result: PdfCompressionResult) => void;
+  onReset?: () => void;
+}
+
+const GOOD_TO_KNOW = [
+  'Document metadata is removed before the PDF is rebuilt.',
+  'Embedded images and text are not re-encoded.',
+  'No OCR or text extraction is performed.',
+  'The original is kept when the rebuilt file is not smaller.',
+];
+
+export default function PdfCompressor({
+  operationTranslations,
+  onComplete,
+  onReset,
+}: PdfCompressorProps) {
+  const { t } = createTranslator(operationTranslations ?? {});
   const compressor = usePdfCompressor({
-    onComplete,
-    onReset,
+    ...(onComplete !== undefined ? { onComplete } : {}),
+    ...(onReset !== undefined ? { onReset } : {}),
   });
 
+  const { file, result, state } = compressor;
+  const isProcessing = state === 'processing';
+  const hasResult = result !== null;
+  const statusLabel = isProcessing
+    ? 'Processing'
+    : hasResult
+      ? 'Completed'
+      : file !== null
+        ? 'Ready'
+        : 'No file';
+
   return (
-    <div className="relative">
-      {/* 上传区域 */}
-      {compressor.state === 'empty' && (
-        <CompressorUpload
-          format={'pdf'}
-          t={t}
-          acceptTypes={"application/pdf"}
-          subtitle="PDF up to 100 MB · processed in your browser"
-          onFileSelect={compressor.handleFileSelect}
-        />
-      )}
-
-      {/* 配置区域 */}
-      {compressor.state === 'config' && compressor.file && (
-        <CompressorConfig
-          file={compressor.file}
-          format={format}
-          settings={compressor.options}
-          onSettingsChange={compressor.setOptions}
-          onCompress={compressor.handleCompress}
-          onReset={compressor.handleReset}
-          t={t}
-        />
-      )}
-
-      {/* 处理中 */}
-      {compressor.state === 'processing' && (
-        <CompressorProgress
-          progress={compressor.progress}
-          format={format}
-          t={t}
-        />
-      )}
-
-      {/* 结果区域 */}
-      {compressor.state === 'result' && compressor.result && (
-        <CompressorResult
-          result={compressor.result as any}
-          format={format}
-          quality={compressor.options.imageQuality}
-          onDownload={compressor.handleDownload}
-          onReset={compressor.handleReset}
-          t={t}
-        />
-      )}
-
-      {/* 错误信息 */}
-      {compressor.error && (
-        <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-500/20 dark:bg-red-500/10">
-          <p className="font-medium text-red-800 dark:text-red-300">Error</p>
-          <p className="text-sm text-red-700 dark:text-red-400">
-            {compressor.error}
+    <section className="rounded-surface border border-hairline bg-canvas shadow-card dark:border-gray-700 dark:bg-gray-850">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-4 py-3 md:px-5 dark:border-gray-800">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
+            PDF
           </p>
+          <h2 className="mt-0.5 text-[15px] font-semibold tracking-tight text-ink dark:text-white">
+            PDF workspace
+          </h2>
         </div>
-      )}
-    </div>
+        {file !== null ? (
+          <StandardButton
+            variant="outline"
+            size="sm"
+            icon={<StandardIcon name="refresh" size="sm" />}
+            onClick={compressor.handleReset}
+            disabled={isProcessing}
+          >
+            {t('operation.actions.reset')}
+          </StandardButton>
+        ) : null}
+      </header>
+
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.62fr)_minmax(0,1fr)] lg:items-start">
+        <div className="min-w-0 space-y-5 p-4 md:p-5">
+          <ToolFileDropzone
+            accept="application/pdf"
+            icon="file"
+            title={file === null ? 'Add your PDF' : 'Replace your PDF'}
+            subtitle="PDF up to 100 MB · processed in your browser"
+            buttonLabel="Choose PDF"
+            compact={file !== null}
+            onFile={(nextFile) => void compressor.handleFileSelect(nextFile)}
+          />
+
+          {file !== null ? (
+            <>
+              <section className="rounded-xl border border-hairline p-3 dark:border-gray-800">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand-deep dark:bg-brand/20 dark:text-brand-soft">
+                    <StandardIcon name="file" size="sm" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-ink dark:text-white">
+                      {file.name}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-mute2 dark:text-gray-400">
+                      {humanBytes(file.size)}
+                      {file.metadata?.pageCount !== undefined
+                        ? ` · ${file.metadata.pageCount} ${
+                            file.metadata.pageCount === 1 ? 'page' : 'pages'
+                          }`
+                        : ''}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={compressor.handleReset}
+                    disabled={isProcessing}
+                    aria-label={t('operation.files.remove')}
+                    className="shrink-0 rounded-md p-1.5 text-ink-mute2 transition-colors hover:bg-error-50 hover:text-error-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-error-900/20 dark:hover:text-error-400"
+                  >
+                    <StandardIcon name="delete" size="sm" />
+                  </button>
+                </div>
+              </section>
+
+              <section className="border-t border-hairline pt-4 dark:border-gray-800">
+                <div className="mb-3 flex items-baseline justify-between gap-3">
+                  <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400">
+                    Settings
+                  </h3>
+                  <span className="text-[10px] font-medium uppercase tracking-[0.06em] text-ink-mute2 dark:text-gray-400">
+                    Global defaults
+                  </span>
+                </div>
+                <label className="flex cursor-pointer items-start gap-2.5 text-sm text-ink-secondary dark:text-gray-300">
+                  <input
+                    type="checkbox"
+                    checked={compressor.options.removeMetadata}
+                    onChange={(event) =>
+                      compressor.updateOptions({
+                        removeMetadata: event.target.checked,
+                      })
+                    }
+                    disabled={isProcessing}
+                    className="mt-0.5 h-4 w-4 accent-brand"
+                  />
+                  <span>
+                    Remove document metadata
+                    <span className="mt-0.5 block text-xs text-ink-mute2 dark:text-gray-400">
+                      Author, title, software signatures, and other optional
+                      properties. Embedded images are not re-encoded.
+                    </span>
+                  </span>
+                </label>
+              </section>
+            </>
+          ) : null}
+
+          <section className="border-t border-hairline pt-4 dark:border-gray-800">
+            <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400">
+              Good to know
+            </h3>
+            <ul className="mt-2 space-y-1.5 text-[12px] leading-[1.55] text-ink-secondary dark:text-gray-300">
+              {GOOD_TO_KNOW.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <span aria-hidden="true" className="text-brand">
+                    ·
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <aside className="min-w-0 space-y-4 rounded-b-surface border-t border-hairline bg-canvas-soft/40 p-4 md:p-5 lg:rounded-bl-none lg:border-l lg:border-t-0 dark:border-gray-800 dark:bg-gray-900/30">
+          <p className="inline-flex items-center gap-2 text-[11px] text-ink-mute2 dark:text-gray-400">
+            <span
+              aria-hidden="true"
+              className={`h-1.5 w-1.5 rounded-full ${
+                isProcessing ? 'animate-pulse bg-brand' : 'bg-brand'
+              }`}
+            />
+            {statusLabel}
+          </p>
+
+          <div className="rounded-surface border border-brand/20 bg-brand/[0.035] p-5 dark:border-brand/30 dark:bg-brand/10">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
+              Run
+            </p>
+
+            {file === null ? (
+              <>
+                <p className="mt-2 text-sm font-semibold text-ink dark:text-white">
+                  No file
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-ink-secondary dark:text-gray-300">
+                  Add a PDF to see the output size.
+                </p>
+                <StandardButton
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  disabled
+                  className="mt-4"
+                >
+                  {t('operation.actions.compress')}
+                </StandardButton>
+              </>
+            ) : isProcessing ? (
+              <>
+                <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-ink dark:text-white">
+                  <StandardIcon
+                    name="loading"
+                    size="sm"
+                    className="animate-spin text-brand"
+                  />
+                  Rebuilding PDF
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-mute2 dark:text-gray-400">
+                  Removing metadata and rebuilding object streams.
+                </p>
+                <div className="mt-4 h-2 overflow-hidden rounded-full bg-brand/10">
+                  <div className="h-full w-1/2 animate-pulse rounded-full bg-brand" />
+                </div>
+              </>
+            ) : hasResult ? (
+              <>
+                <div className="mt-2 rounded-xl border border-hairline bg-canvas p-4 dark:border-gray-700 dark:bg-gray-850">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-medium uppercase tracking-[0.06em] text-ink-mute2 dark:text-gray-400">
+                      Output
+                    </span>
+                    <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand-deep dark:bg-brand/20 dark:text-brand-soft">
+                      {result.savingsBytes > 0
+                        ? `${result.savingsPercentage}% smaller`
+                        : 'Original kept'}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-2xl font-bold tracking-tight text-ink dark:text-white">
+                    {humanBytes(result.compressedSize)}
+                  </p>
+                  <p className="mt-0.5 text-xs text-ink-mute2 dark:text-gray-400">
+                    from {humanBytes(result.originalSize)} ·{' '}
+                    {result.processingTime} ms
+                  </p>
+                </div>
+                <StandardButton
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  icon={<StandardIcon name="download" size="sm" />}
+                  onClick={compressor.handleDownload}
+                  className="mt-4"
+                >
+                  {t('operation.actions.download')}
+                </StandardButton>
+                <StandardButton
+                  variant="outline"
+                  size="md"
+                  fullWidth
+                  onClick={compressor.handleReset}
+                  className="mt-2"
+                >
+                  {'Compress another PDF'}
+                </StandardButton>
+              </>
+            ) : (
+              <>
+                <p className="mt-2 text-sm font-semibold text-ink dark:text-white">
+                  1 PDF · {humanBytes(file.size)}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-mute2 dark:text-gray-400">
+                  The rebuild removes metadata. Embedded images stay as they
+                  are, so some PDFs will not get smaller.
+                </p>
+                <StandardButton
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  onClick={() => void compressor.handleCompress()}
+                  className="mt-4"
+                >
+                  {t('operation.actions.compress')}
+                </StandardButton>
+              </>
+            )}
+          </div>
+
+          {compressor.error !== null ? (
+            <p
+              role="alert"
+              className="rounded-lg border border-error-200 bg-error-50 px-3 py-2 text-sm text-error-700 dark:border-error-800 dark:bg-error-900/20 dark:text-error-300"
+            >
+              {compressor.error}
+            </p>
+          ) : null}
+        </aside>
+      </div>
+    </section>
   );
 }

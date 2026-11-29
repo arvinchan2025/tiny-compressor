@@ -1,8 +1,9 @@
 'use client';
-import StandardContainer from "@/components/ui/StandardContainer";
-import React from "react";
-import dynamic from "next/dynamic";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
+
+import dynamic from 'next/dynamic';
+
+import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import type { Locale } from '@/lib/i18n';
 
 const VideoCompressor = dynamic(
   () => import('@/components/compressor/VideoCompressor/VideoCompressor'),
@@ -10,31 +11,22 @@ const VideoCompressor = dynamic(
     ssr: false,
     loading: () => (
       <div className="card-glass p-12">
-        <LoadingSpinner/>
+        <LoadingSpinner />
       </div>
-    )
+    ),
   }
 );
 
-export function VideoOperationSection(props: any) {
+interface VideoOperationSectionProps {
+  locale: Locale;
+}
+
+export function VideoOperationSection({
+  locale,
+}: VideoOperationSectionProps) {
   return (
-    <div className="py-8">
-      <StandardContainer variant="content" size="xl" center>
-        <div className="mx-auto max-w-5xl">
-          <VideoCompressor
-            {...props}
-            onCompressionComplete={(results: any) => {
-              // 更新压缩结果
-              // if (onDownloadAll) {
-              //   onDownloadAll();
-              // }
-            }}
-            onError={(error: string) => {
-              console.error('Compression error:', error);
-            }}
-          />
-        </div>
-      </StandardContainer>
+    <div className="w-full">
+      <VideoCompressor locale={locale} />
     </div>
-  )
+  );
 }

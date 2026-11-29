@@ -18,8 +18,12 @@
     box-shadow: none !important;
   }
   
-  /* 优化触摸目标大小 */
-  button, a, input, select, textarea {
+  /* 优化触摸目标大小（复选框/单选框由外层 label 提供触控区域） */
+  button,
+  a,
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
     min-height: 44px;
     min-width: 44px;
   }
