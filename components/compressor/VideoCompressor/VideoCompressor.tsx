@@ -1,13 +1,18 @@
 'use client';
 
+import Link from 'next/link';
+import { useState } from 'react';
+
 import StandardButton from '@/components/ui/StandardButton';
 import StandardIcon from '@/components/ui/StandardIcon';
+import { getFileToolGuide } from '@/components/tool-page/fileGuidance';
 import ToolFileDropzone from '@/components/tool-page/ToolFileDropzone';
 import {
   humanBytes,
   savingsPercent,
 } from '@/components/workspace/format';
 import { Locale } from '@/lib/i18n';
+import { isVideoFile } from '@/lib/media/file-types';
 import type { SimpleCompressionResult } from '@/lib/video-processing/simple-compression';
 
 import { useVideoCompressor } from './hooks/useVideoCompressor';
@@ -39,6 +44,14 @@ export default function VideoCompressor({
   });
 
   const { t, file, result, isCompressing, isLoadingFFmpeg } = compressor;
+  const [rejectedFile, setRejectedFile] = useState<File | null>(null);
+  const rejectedGuide =
+    rejectedFile !== null ? getFileToolGuide(rejectedFile, locale) : null;
+
+  const handleFile = (nextFile: File) => {
+    setRejectedFile(isVideoFile(nextFile) ? null : nextFile);
+    void compressor.handleFileSelect(nextFile);
+  };
 
   if (!compressor.isSupported) {
     return (
@@ -119,7 +132,7 @@ export default function VideoCompressor({
             subtitle="MP4, WebM, or a browser-decodable video · up to 500 MB"
             buttonLabel="Choose video"
             compact={file !== null}
-            onFile={(nextFile) => void compressor.handleFileSelect(nextFile)}
+            onFile={handleFile}
           />
 
           {file !== null ? (
@@ -341,12 +354,21 @@ export default function VideoCompressor({
           </div>
 
           {compressor.error !== '' ? (
-            <p
+            <div
               role="alert"
               className="rounded-lg border border-error-200 bg-error-50 px-3 py-2 text-sm text-error-700 dark:border-error-800 dark:bg-error-900/20 dark:text-error-300"
             >
-              {compressor.error}
-            </p>
+              <p>{compressor.error}</p>
+              {rejectedGuide !== null ? (
+                <Link
+                  href={rejectedGuide.href}
+                  className="mt-1 inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-2 hover:no-underline"
+                >
+                  {rejectedGuide.label}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ) : null}
+            </div>
           ) : null}
         </aside>
       </div>

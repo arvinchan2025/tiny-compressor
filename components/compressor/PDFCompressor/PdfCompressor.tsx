@@ -1,19 +1,24 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 
 import StandardButton from '@/components/ui/StandardButton';
 import StandardIcon from '@/components/ui/StandardIcon';
+import { getFileToolGuide } from '@/components/tool-page/fileGuidance';
 import ToolFileDropzone from '@/components/tool-page/ToolFileDropzone';
 import { humanBytes } from '@/components/workspace/format';
+import type { Locale } from '@/lib/i18n';
 import {
   createTranslator,
   type Dictionary,
 } from '@/lib/i18n/ssr-optimization';
+import { isPdfFile } from '@/lib/media/file-types';
 
 import { usePdfCompressor, type PdfCompressionResult } from './hooks/usePdfCompressor';
 
 interface PdfCompressorProps {
+  locale: Locale;
   operationTranslations?: Dictionary;
   onComplete?: (result: PdfCompressionResult) => void;
   onReset?: () => void;
@@ -27,6 +32,7 @@ const GOOD_TO_KNOW = [
 ];
 
 export default function PdfCompressor({
+  locale,
   operationTranslations,
   onComplete,
   onReset,
@@ -37,6 +43,7 @@ export default function PdfCompressor({
     ...(onReset !== undefined ? { onReset } : {}),
   });
   const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [rejectedFile, setRejectedFile] = useState<File | null>(null);
 
   const { file, result, state } = compressor;
   const removeMetadata = compressor.options.removeMetadata;
@@ -47,6 +54,13 @@ export default function PdfCompressor({
       : 'Document metadata is kept; the PDF is rebuilt with compact object streams.',
     ...GOOD_TO_KNOW.slice(1),
   ];
+  const rejectedGuide =
+    rejectedFile !== null ? getFileToolGuide(rejectedFile, locale) : null;
+
+  const handleFile = (nextFile: File) => {
+    setRejectedFile(isPdfFile(nextFile) ? null : nextFile);
+    void compressor.handleFileSelect(nextFile);
+  };
   const isProcessing = state === 'processing';
   const hasResult = result !== null;
   const statusLabel = isProcessing
@@ -90,7 +104,7 @@ export default function PdfCompressor({
             subtitle="PDF up to 100 MB · processed in your browser"
             buttonLabel="Choose PDF"
             compact={file !== null}
-            onFile={(nextFile) => void compressor.handleFileSelect(nextFile)}
+            onFile={handleFile}
           />
 
           {file !== null ? (
@@ -341,12 +355,21 @@ export default function PdfCompressor({
           </div>
 
           {compressor.error !== null ? (
-            <p
+            <div
               role="alert"
               className="rounded-lg border border-error-200 bg-error-50 px-3 py-2 text-sm text-error-700 dark:border-error-800 dark:bg-error-900/20 dark:text-error-300"
             >
-              {compressor.error}
-            </p>
+              <p>{compressor.error}</p>
+              {rejectedGuide !== null ? (
+                <Link
+                  href={rejectedGuide.href}
+                  className="mt-1 inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-2 hover:no-underline"
+                >
+                  {rejectedGuide.label}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ) : null}
+            </div>
           ) : null}
         </aside>
       </div>

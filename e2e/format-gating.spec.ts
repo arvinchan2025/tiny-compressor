@@ -85,19 +85,47 @@ test.describe('Dedicated tool format gating', () => {
     ).toBeVisible();
   });
 
-  test('video workspace rejects a non-video file', async ({ page }) => {
+  test('video workspace rejects a non-video file and offers the tool index', async ({
+    page,
+  }) => {
     test.skip(!fs.existsSync(PDF), 'test-document.pdf fixture missing');
 
     await page.goto('/compressor/compress-video');
     await page.locator('input[type="file"]').setInputFiles(PDF);
 
+    const alert = page.getByRole('alert').filter({
+      hasText: /Unsupported video format/,
+    });
+    await expect(alert).toBeVisible();
     await expect(
-      page.getByRole('alert').filter({
-        hasText: /Unsupported video format/,
-      })
-    ).toBeVisible();
+      alert.getByRole('link', { name: /Browse all tools/ })
+    ).toHaveAttribute('href', '/tools');
     await expect(page.getByText('test-document.pdf', { exact: true })).toHaveCount(
       0
     );
+  });
+
+  test('PDF and video pages link rejected images to the matching compressor', async ({
+    page,
+  }) => {
+    await page.goto('/compressor/compress-pdf');
+    await page.locator('input[type="file"]').setInputFiles(PNG);
+    const pdfAlert = page.getByRole('alert').filter({
+      hasText: /Please upload a PDF file/,
+    });
+    await expect(pdfAlert).toBeVisible();
+    await expect(
+      pdfAlert.getByRole('link', { name: /Open the PNG compressor/ })
+    ).toHaveAttribute('href', '/compressor/compress-png');
+
+    await page.goto('/compressor/compress-video');
+    await page.locator('input[type="file"]').setInputFiles(PNG);
+    const videoAlert = page.getByRole('alert').filter({
+      hasText: /Unsupported video format/,
+    });
+    await expect(videoAlert).toBeVisible();
+    await expect(
+      videoAlert.getByRole('link', { name: /Open the PNG compressor/ })
+    ).toHaveAttribute('href', '/compressor/compress-png');
   });
 });

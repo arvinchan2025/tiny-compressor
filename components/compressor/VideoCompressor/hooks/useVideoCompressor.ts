@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { Locale } from '@/lib/i18n';
+import { isVideoFile } from '@/lib/media/file-types';
 
 import {
   compressVideoSimple,
@@ -169,11 +170,7 @@ export function useVideoCompressor({
       try {
         setError('');
 
-        const looksLikeVideo =
-          selectedFile.type.startsWith('video/') ||
-          /\.(mp4|webm|mov|avi|mkv|m4v|ogv)$/i.test(selectedFile.name);
-
-        if (!looksLikeVideo) {
+        if (!isVideoFile(selectedFile)) {
           setError(
             translateOr(
               t,

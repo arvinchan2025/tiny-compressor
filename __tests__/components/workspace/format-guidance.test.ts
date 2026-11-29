@@ -1,8 +1,10 @@
+import { getFileToolGuide } from '@/components/tool-page/fileGuidance';
 import { getWorkspaceFormatPolicy } from '@/components/workspace/formatGuidance';
 import {
   canonicalImageFormat,
   detectImageFormat,
 } from '@/lib/image-processing/workspace/format-detection';
+import { isPdfFile, isVideoFile } from '@/lib/media/file-types';
 
 describe('image format detection', () => {
   it('uses the MIME type first and canonicalizes JPEG', () => {
@@ -92,5 +94,30 @@ describe('dedicated tool format policy', () => {
     expect(
       getWorkspaceFormatPolicy({ toolId: 'resize', locale: 'en' })
     ).toBeNull();
+  });
+});
+
+describe('PDF/video rejected-file guidance', () => {
+  it('recognizes PDF and video files by MIME or extension', () => {
+    expect(isPdfFile({ name: 'doc.pdf', type: '' })).toBe(true);
+    expect(isPdfFile({ name: 'image.png', type: 'image/png' })).toBe(false);
+    expect(isVideoFile({ name: 'clip.MP4', type: '' })).toBe(true);
+    expect(isVideoFile({ name: 'clip.webm', type: 'video/webm' })).toBe(true);
+    expect(isVideoFile({ name: 'doc.pdf', type: 'application/pdf' })).toBe(false);
+  });
+
+  it('points rejected images at the matching compressor', () => {
+    expect(
+      getFileToolGuide({ name: 'photo.png', type: 'image/png' }, 'en')
+    ).toEqual({
+      href: '/compressor/compress-png',
+      label: 'Open the PNG compressor',
+    });
+    expect(
+      getFileToolGuide({ name: 'doc.pdf', type: 'application/pdf' }, 'en')
+    ).toEqual({
+      href: '/tools',
+      label: 'Browse all tools',
+    });
   });
 });

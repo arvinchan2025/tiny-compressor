@@ -1,3 +1,5 @@
+import { isPdfFile } from '@/lib/media/file-types';
+
 import type { PdfFile } from './types';
 import { getPdfMetadata } from './metadata';
 
@@ -42,11 +44,7 @@ export function validatePdfFile(
     return { valid: false, error: 'Please select a PDF file.' };
   }
 
-  const isPdf =
-    file.type === 'application/pdf' ||
-    /\.pdf$/i.test(file.name);
-
-  if (!isPdf) {
+  if (!isPdfFile(file)) {
     return {
       valid: false,
       error: 'Please upload a PDF file.',
