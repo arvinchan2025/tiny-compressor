@@ -60,11 +60,15 @@ export async function compressGif(imageFile: ImageFile, options: CompressionOpti
     // 转换为 Blob
     const blob = await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob((blob) => {
-        if (blob) {
-          resolve(blob);
-        } else {
+        if (!blob) {
           reject(new Error('Failed to create blob'));
+          return;
         }
+        if (blob.type !== 'image/gif') {
+          reject(new Error('Your browser does not support GIF encoding.'));
+          return;
+        }
+        resolve(blob);
       }, 'image/gif', quality / 100);
     });
 

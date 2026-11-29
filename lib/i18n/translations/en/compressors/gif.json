@@ -1,19 +1,13 @@
 {
   "seo": {
-    "title": "GIF Compressor - Compress Animated GIFs and Images Online",
-    "description": "Compress GIF images online with advanced optimization. Reduce file size while preserving animation quality and visual fidelity.",
-    "keywords": [
-      "GIF compressor",
-      "animated GIF",
-      "GIF optimization",
-      "image compression",
-      "online tool"
-    ]
+    "title": "GIF Compressor - Experimental Static GIF Tool",
+    "description": "Experimental GIF re-encoding in the browser. The current tool processes a single frame and does not preserve animation.",
+    "keywords": "GIF compressor, static GIF, GIF optimization, image compression, online tool"
   },
   "hero": {
     "title": "GIF Compressor",
-    "subtitle": "Compress animated GIFs and static images with advanced optimization",
-    "description": "Compress GIF images online with intelligent optimization that reduces file size while preserving animation quality and visual fidelity.",
+    "subtitle": "Experimentally re-encode a single GIF frame in your browser. Animation is not preserved.",
+    "description": "The GIF compressor is experimental: it processes one frame and does not preserve animation. Check the output before publishing.",
     "badge": "Compressor"
   },
   "features": {
@@ -251,19 +245,19 @@
     "items": [
       {
         "question": "What's the difference between GIF and other formats?",
-        "answer": "GIF supports animation and transparency, making it ideal for simple graphics with limited colors and animated content. Unlike JPEG, it uses lossless compression for solid colors, and unlike PNG, it supports frame-based animation."
+        "answer": "GIF supports animation and transparency as a format. This tool is experimental and processes a single frame, so use a dedicated GIF editor when animation matters. Unlike JPEG, GIF uses lossless compression for solid colors."
       },
       {
         "question": "How much can GIF files be compressed?",
-        "answer": "GIF compression depends on image complexity. Simple graphics with limited colors usually compress more; complex images or photographs usually compress less because of the 256-color limitation."
+        "answer": "The current GIF tool is experimental and re-encodes a single frame. It does not guarantee a smaller file or a standards-valid GIF output; check the result before using it."
       },
       {
         "question": "Should I use GIF for photos?",
         "answer": "GIF is not ideal for photos due to its 256-color limit, which can result in significant quality loss and color banding. Use JPEG for photographs or modern formats like WebP/AVIF for better compression with full color support."
       },
       {
-        "question": "How do I optimize GIF animations?",
-        "answer": "Optimize GIF animations by reducing the color palette, adjusting frame rate, removing unnecessary frames, using frame disposal methods efficiently, and considering the animation's purpose and duration. Keep animations short and simple for best results."
+        "question": "Does this tool preserve GIF animations?",
+        "answer": "No. The current compressor decodes a single frame and does not preserve animation frames. Use a dedicated GIF editor for animations."
       }
     ]
   },

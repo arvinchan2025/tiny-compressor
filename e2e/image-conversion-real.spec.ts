@@ -126,9 +126,10 @@ test.describe('PNG to WebP 转换测试', () => {
     const fileInput = await page.locator('input[type="file"]');
     await fileInput.setInputFiles(testImagePath);
 
-    await page.waitForSelector('text=/converted|complete/i', { 
-      timeout: 30000 
-    });
+    await page.locator('button:has-text("Start Processing")').click();
+    await expect(
+      page.locator('section[aria-labelledby="workspace-results-title"]')
+    ).toBeVisible({ timeout: 30_000 });
 
     // 检查文件大小对比
     const sizeElements = await page.locator('text=/\\d+\\.?\\d*\\s*(?:KB|MB)/i').count();

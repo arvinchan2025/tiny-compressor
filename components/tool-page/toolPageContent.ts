@@ -281,7 +281,7 @@ export function getToolSpecs(
     format === 'png'
       ? 'Not used — PNG is optimized losslessly'
       : format === 'gif'
-        ? 'Not used — GIF is optimized by palette and frame settings'
+        ? 'Not used — the current GIF encoder processes a single frame'
         : format === 'bmp'
           ? 'Not used — BMP output is lossless'
           : '1–100; default 80';
@@ -289,7 +289,7 @@ export function getToolSpecs(
     format === 'jpeg'
       ? 'Not supported by JPEG'
       : format === 'gif'
-        ? '1-bit transparency only; verify the output'
+        ? 'Single-color GIF transparency; verify the encoded output'
         : format === 'bmp'
           ? 'Not preserved by the BMP encoder'
           : 'Supported by the format; verify the output';
@@ -299,8 +299,23 @@ export function getToolSpecs(
     subtitle,
     rows: [
       { label: 'Input', value: formatLabel, strong: true },
-      { label: 'Output', value: formatLabel, strong: true },
+      {
+        label: 'Output',
+        value:
+          format === 'gif'
+            ? 'GIF only when the browser returns image/gif; verify the output'
+            : formatLabel,
+        strong: format !== 'gif',
+      },
       { label: 'Quality', value: qualityValue },
+      ...(format === 'gif'
+        ? [
+            {
+              label: 'Animation',
+              value: 'Not preserved — only a single frame is processed',
+            },
+          ]
+        : []),
       { label: 'Max dimension', value: 'Optional; longest edge is scaled down proportionally' },
       {
         label: 'Metadata',

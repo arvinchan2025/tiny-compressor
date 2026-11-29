@@ -417,8 +417,8 @@
         "buttonText": "Compress AVIF"
       },
       "gif": {
-        "subtitle": "Animation support",
-        "description": "Compress animated GIFs while maintaining smooth playback",
+        "subtitle": "Experimental GIF tool",
+        "description": "Experimentally process a single GIF frame (animation not preserved)",
         "features": [
           "GIF",
           "Experimental",

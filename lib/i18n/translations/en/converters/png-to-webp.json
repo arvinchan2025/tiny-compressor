@@ -185,7 +185,7 @@
       },
       {
         "question": "Is PNG to WebP conversion free and secure?",
-        "answer": "Yes, our PNG to WebP converter is completely free with no registration or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. Your files stay in your browser, with no server uploads or data collection."
+        "answer": "Yes, our PNG to WebP converter is completely free with no registration or payment required. All conversion happens locally in your browser using the browser's image APIs - your images never leave your device. Your files stay in your browser, with no server uploads or data collection."
       }
     ]
   },

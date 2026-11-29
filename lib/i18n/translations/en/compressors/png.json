@@ -211,7 +211,7 @@
       },
       {
         "title": "GIF Compressor",
-        "description": "Reduce GIF file sizes while preserving animation",
+        "description": "Experimental single-frame GIF tool",
         "url": "/compressor/compress-gif",
         "icon": "🎬"
       },

@@ -242,6 +242,10 @@
       {
         "question": "What's the difference between BMP and PNG?",
         "answer": "PNG offers far superior compression and typically produces smaller files while being completely lossless like BMP. PNG also supports transparency, has better color management, and is optimized for web use. BMP's main advantage is universal legacy compatibility."
+      },
+      {
+        "question": "Why is the BMP compressor marked experimental?",
+        "answer": "BMP decoding and encoding vary by browser. The tool may keep the original file when it cannot produce a smaller valid BMP, so check the output before publishing."
       }
     ]
   },

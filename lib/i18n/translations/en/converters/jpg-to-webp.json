@@ -185,7 +185,7 @@
       },
       {
         "question": "Is JPG to WebP conversion free and secure?",
-        "answer": "Yes, our JPG to WebP converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. WebP encoding is performed entirely client-side."
+        "answer": "Yes, our JPG to WebP converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using the browser's image APIs - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. WebP encoding is performed entirely client-side."
       }
     ]
   },

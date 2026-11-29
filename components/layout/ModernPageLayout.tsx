@@ -14,10 +14,7 @@ import StandardContainer from '@/components/ui/StandardContainer';
 import {
   CTASection,
   FAQSection,
-  FeaturesSection,
   HowToSection,
-  TechnicalSection,
-  UseCasesSection
 } from "components/sections";
 import { getToolHowTo } from "components/sections/howToContent";
 import ToolPageHeader from "@/components/tool-page/ToolPageHeader";
@@ -192,19 +189,10 @@ export default async function ModernPageLayout(props: any) {
             targetFormat={targetFormat}
           />
 
-          {/* Features Section - 延迟渲染直到翻译加载完成 */}
-          <FeaturesSection translator={translator}/>
-
           {/* FAQ Section - 延迟渲染直到翻译加载完成 */}
           <FAQSection translator={translator}/>
 
-          {/* Use Cases Section - 延迟渲染直到翻译加载完成 */}
-          <UseCasesSection translator={translator}/>
-
-          {/* Technical Principles Section - 延迟渲染直到翻译加载完成 */}
-          <TechnicalSection translator={translator}/>
-
-          {/* Quick Links Section - CTA Style - 延迟渲染直到翻译加载完成 */}
+          {/* Related tools - white hairline cards */}
           <CTASection translator={translator}/>
         </div>
       </StandardPageLayout>

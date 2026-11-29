@@ -1,13 +1,13 @@
 {
   "seo": {
-    "title": "HEIC to JPG Converter - Convert HEIC Images Online",
-    "description": "Learn how to convert HEIC to JPG for universal compatibility. Note: the HEIC conversion feature is experimental and requires browser HEIC decoding support.",
+    "title": "HEIC to JPG Converter - Experimental Route",
+    "description": "HEIC conversion is experimental and not available without a HEIC decoder. This route does not bundle one and does not upload files.",
     "keywords": "HEIC to JPG, convert HEIC, image converter, online tool"
   },
   "hero": {
     "title": "HEIC to JPG Converter",
-    "subtitle": "Convert HEIC images to JPG format online",
-    "description": "Convert Apple HEIC/HEIF images to JPG format for universal compatibility. This feature is experimental - HEIC decoding depends on your browser's support and is not guaranteed."
+    "subtitle": "HEIC conversion is experimental; the current pipeline does not bundle a HEIC decoder.",
+    "description": "This route documents HEIC to JPG conversion but is experimental: the current browser pipeline does not include a HEIC decoder, so conversion may be unavailable. No file is uploaded."
   },
   "features": {
     "title": "HEIC to JPG Conversion Features",
@@ -169,23 +169,23 @@
       },
       {
         "question": "Will converting HEIC to JPG reduce image quality?",
-        "answer": "Converting HEIC to JPG preserves visual quality when using high JPG quality settings. JPG compression is less efficient than HEVC, so the file may get larger. Use quality 85-90 for general use and 90-95 for important photos. The tradeoff is universal compatibility versus file size."
+        "answer": "The current pipeline does not bundle a HEIC decoder, so this conversion is not available by default. If a browser ever exposes HEIC decoding, the JPG output would be re-encoded and may be larger; quality settings would apply to that JPG output. Do not rely on this route."
       },
       {
         "question": "Why can't I open HEIC files on Windows or Android?",
-        "answer": "HEIC requires HEVC (H.265) codec which isn't natively supported on Windows (requires codec pack) or Android. Apple uses HEIC for better compression but it's proprietary to Apple ecosystem. Converting to JPG ensures universal compatibility. JPG works on all devices without additional software. This is why HEIC to JPG conversion is essential for cross-platform photo sharing."
+        "answer": "HEIC requires HEVC (H.265) decoding, which is not natively available on every Windows or Android device. This tool does not currently bundle a HEIC decoder. Use an OS codec, a desktop converter, or a cloud service that supports HEIC."
       },
       {
         "question": "How do I convert iPhone photos to JPG automatically?",
-        "answer": "iPhone Settings → Camera → Formats → Choose 'Most Compatible' to save photos as JPG instead of HEIC. For existing HEIC photos, note that on this site HEIC conversion is experimental and depends on your browser's HEIC decoding support - it may not be available. As an alternative, use desktop software or cloud services that decode HEIC."
+        "answer": "On iPhone, set Settings -> Camera -> Formats -> 'Most Compatible' to capture new photos as JPG. For existing HEIC photos, this route is experimental and unavailable without browser HEIC decoding; use a decoder-capable desktop or cloud tool."
       },
       {
         "question": "Can I convert HEIC back to original quality?",
-        "answer": "No, converting HEIC to JPG and back won't restore original quality. Each conversion between lossy formats causes cumulative quality loss. Always keep original HEIC files as backup if staying in Apple ecosystem. If you need to share photos, convert HEIC to JPG once at high quality (90-95) and keep both versions. Don't convert back and forth."
+        "answer": "No conversion can restore data already lost to lossy compression. Keep the original HEIC files as backups and use a decoder-capable tool if you need a JPG copy."
       },
       {
         "question": "Is HEIC to JPG conversion free and secure?",
-        "answer": "Yes, our HEIC to JPG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your photos never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. HEIC decoding and JPG encoding are performed entirely client-side."
+        "answer": "No file is uploaded by this route. However, the current pipeline does not bundle a HEIC decoder, so the conversion is not available. Use a decoder-capable local or desktop tool for HEIC files."
       }
     ]
   },

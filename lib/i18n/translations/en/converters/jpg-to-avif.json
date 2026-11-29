@@ -185,7 +185,7 @@
       },
       {
         "question": "Is JPG to AVIF conversion free and secure?",
-        "answer": "Yes, our JPG to AVIF converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. AVIF encoding is performed entirely client-side using advanced compression algorithms."
+        "answer": "Yes, our JPG to AVIF converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using the browser's image APIs - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access. AVIF encoding is performed entirely client-side using advanced compression algorithms."
       }
     ]
   },

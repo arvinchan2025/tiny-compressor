@@ -57,7 +57,7 @@ test.describe('快速冒烟测试', () => {
     // 不依赖结果面板里的拖拽文案（未上传文件时不存在）。
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('input[type="file"]').first()).toBeAttached();
-    await expect(page.locator('#features')).toBeVisible();
+    await expect(page.locator('#specs')).toBeVisible();
     await expect(page.locator('#faq')).toBeVisible();
   });
 
@@ -68,7 +68,7 @@ test.describe('快速冒烟测试', () => {
     // 不依赖结果面板里的拖拽文案（未上传文件时不存在）。
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('input[type="file"]').first()).toBeAttached();
-    await expect(page.locator('#features')).toBeVisible();
+    await expect(page.locator('#specs')).toBeVisible();
   });
 
   test('所有关键页面无JavaScript错误', async ({ page }) => {

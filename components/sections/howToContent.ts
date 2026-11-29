@@ -71,6 +71,28 @@ export function getToolHowTo({
   format,
   targetFormat,
 }: GetToolHowToParams): ToolHowTo {
+  if (category === 'converters' && format === 'heic') {
+    return {
+      title: 'HEIC conversion availability',
+      description:
+        'This route is experimental: the current browser pipeline does not bundle a HEIC decoder, so conversion is not available by default.',
+      steps: [
+        {
+          name: 'Check the decoder',
+          text: 'Most browsers cannot decode HEIC/HEIF without a system codec. This route does not bundle one.',
+        },
+        {
+          name: 'Use a decoder-capable tool',
+          text: 'Convert the file with iOS/macOS, a desktop image tool, or a cloud converter that supports HEIC.',
+        },
+        {
+          name: 'Use the JPG here',
+          text: 'Once you have a JPG, use the JPEG compressor or the supported converter routes.',
+        },
+      ],
+    };
+  }
+
   if (category === 'converters') {
     const source = label(format);
     const target = label(targetFormat);

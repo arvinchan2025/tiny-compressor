@@ -184,6 +184,14 @@
       {
         "question": "Is WebP secure to use?",
         "answer": "Yes, WebP compression happens entirely in your browser. Your images are processed locally and never uploaded to any server, ensuring complete privacy and security."
+      },
+      {
+        "question": "Is WebP lossy or lossless?",
+        "answer": "WebP supports both. This compressor uses the browser's WebP encoder with your selected quality; lower values reduce size but can remove detail."
+      },
+      {
+        "question": "Does WebP compression preserve transparency?",
+        "answer": "WebP supports alpha transparency, but the result depends on the browser's encoder. Check the output before publishing an image with soft or partial transparency."
       }
     ]
   },

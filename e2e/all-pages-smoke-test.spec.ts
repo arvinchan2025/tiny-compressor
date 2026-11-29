@@ -161,9 +161,7 @@ test.describe('功能页特定测试', () => {
     await expect(page.locator('h1')).toBeVisible(); // Hero
     await expect(page.locator('#tool')).toBeVisible(); // Interactive tool
     await expect(page.locator('#how-to')).toBeVisible(); // How-to steps
-    await expect(page.locator('#features')).toBeVisible(); // Features
-    await expect(page.locator('#technical')).toBeVisible(); // Technical Principles
-    await expect(page.locator('#use-cases')).toBeVisible(); // Use Cases
+    await expect(page.locator('#specs')).toBeVisible(); // Specifications
     await expect(page.locator('#faq')).toBeVisible(); // FAQ
   });
 
@@ -174,9 +172,7 @@ test.describe('功能页特定测试', () => {
     await expect(page.locator('h1')).toBeVisible(); // Hero
     await expect(page.locator('#tool')).toBeVisible(); // Interactive tool
     await expect(page.locator('#how-to')).toBeVisible(); // How-to steps
-    await expect(page.locator('#features')).toBeVisible(); // Features
-    await expect(page.locator('#technical')).toBeVisible(); // Technical Principles
-    await expect(page.locator('#use-cases')).toBeVisible(); // Use Cases
+    await expect(page.locator('#specs')).toBeVisible(); // Specifications
     await expect(page.locator('#faq')).toBeVisible(); // FAQ
   });
 });

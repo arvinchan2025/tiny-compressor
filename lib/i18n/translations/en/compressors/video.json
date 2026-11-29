@@ -151,11 +151,11 @@
       },
       {
         "question": "Is my video uploaded to your servers?",
-        "answer": "No! All processing happens entirely in your browser using FFmpeg.wasm. Your video never leaves your device, ensuring complete privacy and security."
+        "answer": "No. Default compression uses the browser encoder; advanced FFmpeg mode runs FFmpeg.wasm locally. Your video never leaves your device."
       },
       {
         "question": "What video formats are supported?",
-        "answer": "MP4 and WebM are reliably supported. AVI, MOV, and MKV are only supported when your browser's codecs can decode them. The output is always MP4 format with H.264 video codec and AAC audio codec for maximum compatibility."
+        "answer": "MP4 and WebM are reliably supported when your browser can decode their codecs; AVI, MOV, and MKV depend on browser codec support. Default Simple mode writes WebM. Advanced FFmpeg mode can produce MP4 (H.264/H.265) or WebM (VP9) depending on the selected codec."
       },
       {
         "question": "Can I compress multiple videos at once?",
@@ -163,7 +163,7 @@
       },
       {
         "question": "Why is the first compression slow?",
-        "answer": "The first time you use the compressor, it needs to download FFmpeg.wasm (about 31MB). This only happens once - subsequent compressions will be much faster as the files are cached by your browser."
+        "answer": "The first advanced FFmpeg run downloads FFmpeg.wasm (about 31MB). It is cached afterward. Simple mode does not download FFmpeg."
       },
       {
         "question": "Which quality preset should I choose?",
@@ -268,7 +268,8 @@
       "compressing": "Compressing video...",
       "finalizing": "Finalizing compressed video...",
       "engineInfo": "FFmpeg.wasm is loading with default configuration. First-time initialization may take longer and only happens once. If you're using a proxy, this may take longer.",
-      "processingInfo": "Processing your video. This may take several minutes depending on video size and quality settings."
+      "processingInfo": "Processing your video. This may take several minutes depending on video size and quality settings.",
+      "compatible": "Output format depends on the selected engine and codec."
     },
     "status": {
       "processing": "Processing... {progress}%",

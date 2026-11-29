@@ -194,10 +194,10 @@ test.describe('压缩结果验证', () => {
     const fileInput = await page.locator('input[type="file"]');
     await fileInput.setInputFiles(testImagePath);
 
-    // 等待处理完成
-    await page.waitForSelector('text=/compressed|complete/i', { 
-      timeout: 30000 
-    });
+    await page.locator('button:has-text("Start Processing")').click();
+    await expect(
+      page.locator('section[aria-labelledby="workspace-results-title"]')
+    ).toBeVisible({ timeout: 30_000 });
 
     // 检查是否显示压缩率
     const bodyText = await page.locator('body').textContent();
