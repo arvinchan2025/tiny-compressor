@@ -1,83 +1,21 @@
 import type { Locale } from '@/lib/i18n';
 
-export interface WebpProofContent {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  beforeSrc: string;
-  afterSrc: string;
-  beforeAlt: string;
-  afterAlt: string;
-  beforeLabel: string;
-  afterLabel: string;
-  dragLabel: string;
-  dimensions: string;
-  result: string;
-  note: string;
-  ctaLabel: string;
-  ctaHref: string;
-}
-
-export interface WebpFormatCard {
-  title: string;
-  body: string;
-  badge?: string;
-  href?: string;
-  linkLabel?: string;
-}
-
-export interface WebpFormatsContent {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  cards: WebpFormatCard[];
-  note: string;
-}
-
-export interface WebpExampleRow {
-  sample: string;
-  dimensions: string;
-  quality: string;
-  before: string;
-  after: string;
-  saved: string;
-}
-
-export interface WebpExamplesContent {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  columns: {
-    sample: string;
-    dimensions: string;
-    quality: string;
-    before: string;
-    after: string;
-    saved: string;
-  };
-  rows: WebpExampleRow[];
-  note: string;
-  sourceNote: string;
-}
-
-export interface WebpPageContent {
-  proof: WebpProofContent;
-  formats: WebpFormatsContent;
-  examples: WebpExamplesContent;
-}
+import type { ToolDepthContent } from './toolDepthContent';
 
 // Sample photo: Unsplash landscape (photo-1470071459604-3b5ec3a7fe05).
 // Before is the q95 WebP source; after is the measured q80 output from this page.
 const PROOF_BEFORE = '/design/webp-sample-photo-before.webp';
 const PROOF_AFTER = '/design/webp-sample-photo-after.webp';
 
-const EN: WebpPageContent = {
+const EN: ToolDepthContent = {
   proof: {
     eyebrow: 'Before / after',
     title: 'The same WebP, 53% lighter.',
     subtitle:
       'A real 1600 × 953 landscape, re-encoded in the browser at quality 80. Drag the divider to compare detail, not a mock-up.',
     beforeSrc: PROOF_BEFORE,
+    width: 1600,
+    height: 953,
     afterSrc: PROOF_AFTER,
     beforeAlt: 'Original WebP landscape photo before compression',
     afterAlt: 'Compressed WebP landscape photo after compression',
@@ -132,7 +70,7 @@ const EN: WebpPageContent = {
       quality: 'Quality',
       before: 'Original',
       after: 'Compressed',
-      saved: 'Saved',
+      change: 'Saved',
     },
     rows: [
       {
@@ -141,7 +79,7 @@ const EN: WebpPageContent = {
         quality: '90',
         before: '400.4 KB',
         after: '296.2 KB',
-        saved: '26%',
+        change: '26%',
       },
       {
         sample: 'Landscape photo',
@@ -149,7 +87,7 @@ const EN: WebpPageContent = {
         quality: '80',
         before: '400.4 KB',
         after: '186.5 KB',
-        saved: '53%',
+        change: '53%',
       },
       {
         sample: 'Landscape photo',
@@ -157,7 +95,7 @@ const EN: WebpPageContent = {
         quality: '60',
         before: '400.4 KB',
         after: '122.2 KB',
-        saved: '69%',
+        change: '69%',
       },
       {
         sample: 'Branded graphic',
@@ -165,7 +103,7 @@ const EN: WebpPageContent = {
         quality: '80',
         before: '43.2 KB',
         after: '22.6 KB',
-        saved: '48%',
+        change: '48%',
       },
       {
         sample: 'Transparent logo',
@@ -173,7 +111,7 @@ const EN: WebpPageContent = {
         quality: '80',
         before: '37.7 KB',
         after: '25.7 KB',
-        saved: '32%',
+        change: '32%',
       },
     ],
     note: 'Measured with Chromium’s WebP encoder. Results vary by image, browser, and settings; the workspace shows your actual before/after size.',
@@ -182,13 +120,15 @@ const EN: WebpPageContent = {
   },
 };
 
-const FR: WebpPageContent = {
+const FR: ToolDepthContent = {
   proof: {
     eyebrow: 'Avant / après',
     title: 'Le même WebP, 53 % plus léger.',
     subtitle:
       'Un paysage réel de 1600 × 953, réencodé dans le navigateur à qualité 80. Faites glisser le séparateur pour comparer les détails, pas une maquette.',
     beforeSrc: PROOF_BEFORE,
+    width: 1600,
+    height: 953,
     afterSrc: PROOF_AFTER,
     beforeAlt: 'Photo de paysage WebP originale avant compression',
     afterAlt: 'Photo de paysage WebP compressée après compression',
@@ -244,7 +184,7 @@ const FR: WebpPageContent = {
       quality: 'Qualité',
       before: 'Original',
       after: 'Compressé',
-      saved: 'Économisé',
+      change: 'Économisé',
     },
     rows: [
       {
@@ -253,7 +193,7 @@ const FR: WebpPageContent = {
         quality: '90',
         before: '400,4 Ko',
         after: '296,2 Ko',
-        saved: '26 %',
+        change: '26 %',
       },
       {
         sample: 'Photo de paysage',
@@ -261,7 +201,7 @@ const FR: WebpPageContent = {
         quality: '80',
         before: '400,4 Ko',
         after: '186,5 Ko',
-        saved: '53 %',
+        change: '53 %',
       },
       {
         sample: 'Photo de paysage',
@@ -269,7 +209,7 @@ const FR: WebpPageContent = {
         quality: '60',
         before: '400,4 Ko',
         after: '122,2 Ko',
-        saved: '69 %',
+        change: '69 %',
       },
       {
         sample: 'Graphique de marque',
@@ -277,7 +217,7 @@ const FR: WebpPageContent = {
         quality: '80',
         before: '43,2 Ko',
         after: '22,6 Ko',
-        saved: '48 %',
+        change: '48 %',
       },
       {
         sample: 'Logo transparent',
@@ -285,7 +225,7 @@ const FR: WebpPageContent = {
         quality: '80',
         before: '37,7 Ko',
         after: '25,7 Ko',
-        saved: '32 %',
+        change: '32 %',
       },
     ],
     note: 'Mesuré avec l’encodeur WebP de Chromium. Les résultats varient selon l’image, le navigateur et les réglages ; l’espace de travail affiche la taille réelle avant/après.',
@@ -294,13 +234,15 @@ const FR: WebpPageContent = {
   },
 };
 
-const RU: WebpPageContent = {
+const RU: ToolDepthContent = {
   proof: {
     eyebrow: 'До / после',
     title: 'Тот же WebP, на 53 % легче.',
     subtitle:
       'Реальный пейзаж 1600 × 953, перекодированный в браузере с качеством 80. Перетащите разделитель, чтобы сравнить детали, а не макет.',
     beforeSrc: PROOF_BEFORE,
+    width: 1600,
+    height: 953,
     afterSrc: PROOF_AFTER,
     beforeAlt: 'Исходная фотография WebP до сжатия',
     afterAlt: 'Сжатая фотография WebP после сжатия',
@@ -355,7 +297,7 @@ const RU: WebpPageContent = {
       quality: 'Качество',
       before: 'Оригинал',
       after: 'Сжатый',
-      saved: 'Экономия',
+      change: 'Экономия',
     },
     rows: [
       {
@@ -364,7 +306,7 @@ const RU: WebpPageContent = {
         quality: '90',
         before: '400,4 КБ',
         after: '296,2 КБ',
-        saved: '26 %',
+        change: '26 %',
       },
       {
         sample: 'Фотография пейзажа',
@@ -372,7 +314,7 @@ const RU: WebpPageContent = {
         quality: '80',
         before: '400,4 КБ',
         after: '186,5 КБ',
-        saved: '53 %',
+        change: '53 %',
       },
       {
         sample: 'Фотография пейзажа',
@@ -380,7 +322,7 @@ const RU: WebpPageContent = {
         quality: '60',
         before: '400,4 КБ',
         after: '122,2 КБ',
-        saved: '69 %',
+        change: '69 %',
       },
       {
         sample: 'Брендовый графический файл',
@@ -388,7 +330,7 @@ const RU: WebpPageContent = {
         quality: '80',
         before: '43,2 КБ',
         after: '22,6 КБ',
-        saved: '48 %',
+        change: '48 %',
       },
       {
         sample: 'Прозрачный логотип',
@@ -396,7 +338,7 @@ const RU: WebpPageContent = {
         quality: '80',
         before: '37,7 КБ',
         after: '25,7 КБ',
-        saved: '32 %',
+        change: '32 %',
       },
     ],
     note: 'Измерено кодировщиком WebP в Chromium. Результаты зависят от изображения, браузера и настроек; рабочее пространство показывает реальный размер до/после.',
@@ -405,7 +347,7 @@ const RU: WebpPageContent = {
   },
 };
 
-export function getWebpPageContent(locale: Locale): WebpPageContent {
+export function getWebpPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
   }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 import { translateWithFallback } from './i18n';
 
@@ -27,6 +27,8 @@ export interface BeforeAfterSliderProps {
   resultDims?: { width: number; height: number };
   /** Overrides the default h-80 container; use an aspect-ratio class for static proofs. */
   containerClassName?: string;
+  /** Inline styles for static proofs that need a computed aspect ratio. */
+  containerStyle?: CSSProperties;
 }
 
 const STEP = 5;
@@ -59,6 +61,7 @@ export default function BeforeAfterSlider({
   originalDims,
   resultDims,
   containerClassName,
+  containerStyle,
 }: BeforeAfterSliderProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(50);
@@ -216,7 +219,7 @@ export default function BeforeAfterSlider({
       className={`relative w-full select-none overflow-hidden rounded-surface border border-hairline bg-canvas-soft dark:border-gray-700 dark:bg-gray-800 ${
         containerClassName ?? 'h-80'
       }`}
-      style={{ touchAction: 'none' }}
+      style={{ touchAction: 'none', ...containerStyle }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={stopDragging}

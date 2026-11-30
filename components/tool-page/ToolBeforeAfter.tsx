@@ -2,7 +2,7 @@
 
 import BeforeAfterSlider from '@/components/workspace/BeforeAfterSlider';
 
-interface WebpBeforeAfterProps {
+interface ToolBeforeAfterProps {
   beforeSrc: string;
   afterSrc: string;
   beforeAlt: string;
@@ -10,13 +10,15 @@ interface WebpBeforeAfterProps {
   beforeLabel: string;
   afterLabel: string;
   dragLabel: string;
+  width: number;
+  height: number;
 }
 
 /**
- * Static before/after proof for the WebP tool page. The files are already
- * compressed and served from /public, so no object URLs or blobs are needed.
+ * Static before/after proof for a tool page. The files are already processed
+ * and served from /public, so no object URLs or blobs are needed.
  */
-export default function WebpBeforeAfter({
+export default function ToolBeforeAfter({
   beforeSrc,
   afterSrc,
   beforeAlt,
@@ -24,7 +26,9 @@ export default function WebpBeforeAfter({
   beforeLabel,
   afterLabel,
   dragLabel,
-}: WebpBeforeAfterProps) {
+  width,
+  height,
+}: ToolBeforeAfterProps) {
   return (
     <BeforeAfterSlider
       originalUrl={beforeSrc}
@@ -36,9 +40,10 @@ export default function WebpBeforeAfter({
         after: afterLabel,
         drag: dragLabel,
       }}
-      originalDims={{ width: 1600, height: 953 }}
-      resultDims={{ width: 1600, height: 953 }}
-      containerClassName="aspect-[1600/953]"
+      originalDims={{ width, height }}
+      resultDims={{ width, height }}
+      containerClassName=""
+      containerStyle={{ aspectRatio: `${width} / ${height}` }}
     />
   );
 }

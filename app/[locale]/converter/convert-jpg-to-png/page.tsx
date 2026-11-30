@@ -3,6 +3,9 @@ import {SupportedLanguage} from '@/types/i18n';
 import {getConverterStaticProps} from "@/components/converter/ModernConverterLayout";
 import ModernPageLayout from "@/components/layout/ModernPageLayout";
 import {WorkspaceOperation} from "@/components/workspace";
+import ToolDepthSections from '@/components/tool-page/ToolDepthSections';
+import { getJpgToPngPageContent } from '@/components/tool-page/jpgToPngPageContent';
+import type { Locale } from '@/lib/i18n';
 
 interface ConvertJpgToPngPageProps {
   params: {
@@ -38,6 +41,12 @@ export default function ConvertPage({params}: any) {
       }}
       i18nPath={`converters/${format}-to-${targetFormat}`}
       pathname={`/converter/convert-${format}-to-${targetFormat}`}
+      sectionsAfterSpecs={
+        <ToolDepthSections
+          locale={params.locale as Locale}
+          content={getJpgToPngPageContent(params.locale)}
+        />
+      }
     />
   );
 }

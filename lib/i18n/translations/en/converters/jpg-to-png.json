@@ -1,8 +1,8 @@
 {
   "seo": {
-    "title": "JPEG to PNG Converter - Convert JPEG Images Online",
-    "description": "Convert JPEG images to PNG format online. Free, fast, and easy to use JPEG to PNG converter.",
-    "keywords": "JPEG to PNG, convert JPEG, image converter, online tool"
+    "title": "Convert JPG to PNG Online – Real Size Examples | TinyCompressor",
+    "description": "Convert JPG to PNG in your browser. See a real before/after, measured size changes, supported formats, and answers about quality, transparency, and when PNG is larger.",
+    "keywords": "JPG to PNG, convert JPG to PNG, JPG PNG size example, lossless PNG, online image converter"
   },
   "hero": {
     "title": "JPEG to PNG Converter",
@@ -10,8 +10,8 @@
     "description": "Convert JPEG images to PNG format to restore lossless quality and add transparency support where needed."
   },
   "faq": {
-    "title": "Frequently Asked Questions",
-    "description": "Common questions about JPEG to PNG conversion",
+    "title": "JPG to PNG FAQ",
+    "description": "Answers about lossless conversion, file size, transparency, metadata, and dimensions.",
     "items": [
       {
         "question": "Will converting JPEG to PNG improve image quality?",
@@ -23,7 +23,7 @@
       },
       {
         "question": "How much larger will PNG files be compared to JPEG?",
-        "answer": "PNG files are often larger than JPEG files. The exact size depends on image complexity - photos with gradients expand more, while graphics with solid colors compress better. This size increase is the tradeoff for lossless quality and transparency support."
+        "answer": "It depends on the pixels and browser encoder. In our measured 800 × 477 photo, a 79.8 KB JPG became a 124.0 KB PNG (55% larger). Flat graphics can expand more; photos vary."
       },
       {
         "question": "Can I add transparency after converting JPEG to PNG?",
@@ -36,6 +36,22 @@
       {
         "question": "Is JPEG to PNG conversion free and secure?",
         "answer": "Yes, our JPEG to PNG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using the browser's image APIs - your images never leave your device. Your files stay in your browser, with no server uploads, data collection, or third-party access to your files."
+      },
+      {
+        "question": "Does conversion change the dimensions?",
+        "answer": "No. Width and height stay the same. Only the encoding and file size change; PNG does not resample the image."
+      },
+      {
+        "question": "Does the converter preserve metadata?",
+        "answer": "No. The conversion goes through the browser canvas and does not carry image metadata into the PNG."
+      },
+      {
+        "question": "Can I convert the PNG back to JPG?",
+        "answer": "Yes. Use the PNG to JPG converter when you need a smaller web file. JPEG does not preserve transparency."
+      },
+      {
+        "question": "Is there a quality setting for PNG?",
+        "answer": "No. PNG is lossless, so output size depends on the pixels, not a quality slider. Use the JPG or WebP compressor when you need a smaller web file."
       }
     ]
   },

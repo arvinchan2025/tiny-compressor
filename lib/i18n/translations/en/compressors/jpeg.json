@@ -1,8 +1,8 @@
 {
   "seo": {
-    "title": "JPEG Compressor - Compress JPEG Images Online Free",
-    "description": "Compress JPEG images online with our free JPEG compressor. Reduce JPEG file size while maintaining quality. Fast, secure, and easy to use.",
-    "keywords": "JPEG compressor, compress JPEG, JPEG optimization, reduce JPEG size, JPEG compressor online, free JPEG compressor"
+    "title": "Compress JPEG Online – Free Before/After Examples | TinyCompressor",
+    "description": "Compress JPEG images in your browser. See a real before/after, measured size examples, supported formats, and answers about quality, metadata, and browser encoding.",
+    "keywords": "JPEG compressor, compress JPEG, JPEG before after, JPEG size examples, reduce JPEG size, browser JPEG compressor"
   },
   "hero": {
     "title": "JPEG Image Compressor",
@@ -11,8 +11,8 @@
     "badge": "Compressor"
   },
   "faq": {
-    "title": "Frequently Asked Questions",
-    "description": "Common questions about JPEG compression and our JPEG compressor tool.",
+    "title": "JPEG compression FAQ",
+    "description": "Answers about JPEG quality, metadata, browser encoding, and file size.",
     "items": [
       {
         "question": "What is JPEG compression and how does it work?",
@@ -53,6 +53,26 @@
       {
         "question": "Is my data safe when using this online compressor?",
         "answer": "Absolutely! All compression happens locally in your browser using JavaScript. Your images never leave your device or get uploaded to our servers, ensuring complete privacy and security."
+      },
+      {
+        "question": "How much can this JPEG compressor reduce file size?",
+        "answer": "It depends on the image, quality, and browser encoder. In our measured 1600 × 953 photo, quality 80 produced 251.8 KB from 378.3 KB (33% smaller); quality 60 produced 148.9 KB (61% smaller)."
+      },
+      {
+        "question": "Why did my compressed JPEG get larger?",
+        "answer": "This page keeps the original when the re-encoded JPEG is not smaller. Try a lower quality or a different source; already optimized files may not shrink."
+      },
+      {
+        "question": "Does JPEG compression remove metadata?",
+        "answer": "Metadata is removed by default. Enable “Keep metadata” in Advanced settings if you need EXIF preserved; browser encoders may not support every field."
+      },
+      {
+        "question": "Can I resize while compressing?",
+        "answer": "Yes. In Advanced settings, set a maximum dimension. The longest edge is scaled down proportionally and the result stays JPEG."
+      },
+      {
+        "question": "Can I convert PNG or WebP to JPEG here?",
+        "answer": "Use the PNG to JPG or WebP to JPG converter. Both run locally; JPEG output does not preserve transparency."
       }
     ]
   },

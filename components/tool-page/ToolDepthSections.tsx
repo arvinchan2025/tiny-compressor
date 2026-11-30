@@ -3,20 +3,30 @@ import Link from 'next/link';
 import StandardContainer from '@/components/ui/StandardContainer';
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 
-import WebpBeforeAfter from './WebpBeforeAfter';
-import { getWebpPageContent } from './webpPageContent';
+import ToolBeforeAfter from './ToolBeforeAfter';
+import type { ToolDepthChangeTone, ToolDepthContent } from './toolDepthContent';
 
-interface WebpPageSectionsProps {
+interface ToolDepthSectionsProps {
+  content: ToolDepthContent;
   locale: Locale;
 }
 
+function changeBadgeClass(tone: ToolDepthChangeTone | undefined): string {
+  if (tone === 'warning') {
+    return 'bg-warning-100 text-warning-800';
+  }
+  if (tone === 'neutral') {
+    return 'bg-canvas-soft text-ink-secondary';
+  }
+  return 'bg-success-100 text-success-800';
+}
+
 /**
- * WebP-specific depth sections: before/after proof, supported-format
+ * Tool-specific depth sections: before/after proof, supported-format
  * boundaries, and real measured size examples. Rendered between the shared
- * specifications and FAQ blocks on /compressor/compress-webp only.
+ * specifications and FAQ blocks on the selected tool page.
  */
-export default function WebpPageSections({ locale }: WebpPageSectionsProps) {
-  const content = getWebpPageContent(locale);
+export default function ToolDepthSections({ content, locale }: ToolDepthSectionsProps) {
   const { proof, formats, examples } = content;
 
   return (
@@ -41,7 +51,7 @@ export default function WebpPageSections({ locale }: WebpPageSectionsProps) {
           </div>
 
           <figure className="rounded-[18px] border border-hairline bg-white p-1.5 shadow-[0_34px_80px_-68px_rgba(16,17,20,0.55)] md:p-2">
-            <WebpBeforeAfter
+            <ToolBeforeAfter
               beforeSrc={proof.beforeSrc}
               afterSrc={proof.afterSrc}
               beforeAlt={proof.beforeAlt}
@@ -49,6 +59,8 @@ export default function WebpPageSections({ locale }: WebpPageSectionsProps) {
               beforeLabel={proof.beforeLabel}
               afterLabel={proof.afterLabel}
               dragLabel={proof.dragLabel}
+              width={proof.width}
+              height={proof.height}
             />
             <figcaption className="flex flex-col gap-3 px-2.5 pb-2 pt-3 md:flex-row md:items-center md:justify-between md:px-3">
               <div>
@@ -159,7 +171,7 @@ export default function WebpPageSections({ locale }: WebpPageSectionsProps) {
                     examples.columns.quality,
                     examples.columns.before,
                     examples.columns.after,
-                    examples.columns.saved,
+                    examples.columns.change,
                   ].map((heading) => (
                     <th
                       key={heading}
@@ -200,8 +212,10 @@ export default function WebpPageSections({ locale }: WebpPageSectionsProps) {
                       {row.after}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3">
-                      <span className="rounded-md bg-success-100 px-2 py-1 text-[11.5px] font-semibold tabular-nums text-success-800">
-                        {row.saved}
+                      <span
+                        className={`rounded-md px-2 py-1 text-[11.5px] font-semibold tabular-nums ${changeBadgeClass(row.changeTone)}`}
+                      >
+                        {row.change}
                       </span>
                     </td>
                   </tr>
@@ -225,8 +239,10 @@ export default function WebpPageSections({ locale }: WebpPageSectionsProps) {
                       {row.dimensions} · {examples.columns.quality} {row.quality}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-md bg-success-100 px-2 py-1 text-[11px] font-semibold tabular-nums text-success-800">
-                    {row.saved}
+                  <span
+                    className={`shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold tabular-nums ${changeBadgeClass(row.changeTone)}`}
+                  >
+                    {row.change}
                   </span>
                 </div>
                 <div className="mt-3 flex items-end gap-3 text-[12.5px] tabular-nums">

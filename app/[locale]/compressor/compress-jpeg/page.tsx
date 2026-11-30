@@ -3,6 +3,9 @@ import {SupportedLanguage} from '@/types/i18n';
 import {getCompressorStaticProps} from "@/components/compressor/ModernCompressorLayout";
 import ModernPageLayout from "@/components/layout/ModernPageLayout";
 import {WorkspaceOperation} from "@/components/workspace";
+import ToolDepthSections from '@/components/tool-page/ToolDepthSections';
+import { getJpegPageContent } from '@/components/tool-page/jpegPageContent';
+import type { Locale } from '@/lib/i18n';
 import { COMPRESS_DEFAULT_GLOBALS } from '@/lib/image-processing/workspace/compress-pages';
 
 // 强制动态渲染
@@ -36,6 +39,12 @@ export default function CompressPage({params}: CompressJpegPageProps) {
       }}
       i18nPath={`compressors/${format}`}
       pathname={`/compressor/compress-${format}`}
+      sectionsAfterSpecs={
+        <ToolDepthSections
+          locale={params.locale as Locale}
+          content={getJpegPageContent(params.locale)}
+        />
+      }
     />
   );
 }

@@ -1,8 +1,8 @@
 {
   "seo": {
-    "title": "Compresseur JPEG - Compresser des Images JPEG en Ligne Gratuitement",
-    "description": "Compressez des images JPEG en ligne avec notre compresseur JPEG gratuit. Réduisez la taille de fichier JPEG tout en maintenant la qualité. Rapide, sécurisé et facile à utiliser.",
-    "keywords": "compresseur JPEG, compresser JPEG, optimisation JPEG, réduire taille JPEG, compresseur JPEG en ligne, compresseur JPEG gratuit"
+    "title": "Compresser JPEG en ligne — avant/après et exemples | TinyCompressor",
+    "description": "Compressez vos images JPEG dans le navigateur : avant/après réel, exemples de taille mesurés, formats pris en charge et réponses sur la qualité, les métadonnées et l’encodage navigateur.",
+    "keywords": "compresseur JPEG, compresser JPEG, avant après JPEG, exemples taille JPEG, réduire taille JPEG, compresseur JPEG navigateur"
   },
   "hero": {
     "title": "Compresseur d'Image JPEG",
@@ -11,8 +11,8 @@
     "badge": "Compresseur"
   },
   "faq": {
-    "title": "Questions Fréquemment Posées",
-    "description": "Questions courantes sur la compression JPEG et notre outil de compresseur JPEG.",
+    "title": "FAQ sur la compression JPEG",
+    "description": "Réponses sur la qualité JPEG, les métadonnées, l’encodage navigateur et la taille des fichiers.",
     "items": [
       {
         "question": "Qu'est-ce que la compression JPEG et comment fonctionne-t-elle ?",
@@ -53,6 +53,26 @@
       {
         "question": "Mes données sont-elles sûres lors de l'utilisation de ce compresseur en ligne ?",
         "answer": "Absolument ! Toute compression se passe localement dans votre navigateur utilisant JavaScript. Vos images ne quittent jamais votre appareil ni ne sont téléchargées vers nos serveurs, assurant confidentialité et sécurité complètes."
+      },
+      {
+        "question": "De combien ce compresseur JPEG peut-il réduire un fichier ?",
+        "answer": "Cela dépend de l’image, de la qualité et de l’encodeur du navigateur. Sur notre photo mesurée de 1600 × 953, la qualité 80 a produit 251,8 Ko à partir de 378,3 Ko (33 % plus léger) ; la qualité 60 a produit 148,9 Ko (61 % plus léger)."
+      },
+      {
+        "question": "Pourquoi mon JPEG compressé est-il plus lourd ?",
+        "answer": "Cette page conserve l’original lorsque le JPEG réencodé n’est pas plus léger. Essayez une qualité plus basse ou une autre source ; un fichier déjà optimisé peut ne pas diminuer."
+      },
+      {
+        "question": "La compression JPEG supprime-t-elle les métadonnées ?",
+        "answer": "Les métadonnées sont supprimées par défaut. Activez « Conserver les métadonnées » dans les paramètres avancés si vous devez préserver les données EXIF ; l’encodeur du navigateur ne prend pas forcément en charge tous les champs."
+      },
+      {
+        "question": "Puis-je redimensionner pendant la compression ?",
+        "answer": "Oui. Dans les paramètres avancés, définissez une dimension maximale. Le côté le plus long est réduit proportionnellement et le résultat reste au format JPEG."
+      },
+      {
+        "question": "Puis-je convertir PNG ou WebP en JPEG ici ?",
+        "answer": "Utilisez le convertisseur PNG vers JPG ou WebP vers JPG. Les deux fonctionnent localement ; la sortie JPEG ne conserve pas la transparence."
       }
     ]
   },

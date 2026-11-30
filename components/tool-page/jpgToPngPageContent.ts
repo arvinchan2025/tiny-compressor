@@ -1,0 +1,370 @@
+import type { Locale } from '@/lib/i18n';
+
+import type { ToolDepthContent } from './toolDepthContent';
+
+const PROOF_BEFORE = '/design/jpg-to-png-sample-photo-before.jpg';
+const PROOF_AFTER = '/design/jpg-to-png-sample-photo-after.png';
+
+const EN: ToolDepthContent = {
+  proof: {
+    eyebrow: 'Before / after',
+    title: 'Same pixels. Larger file.',
+    subtitle:
+      'A real 800 × 477 JPG converted to PNG in the browser. The image looks the same; PNG is lossless and usually larger.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 800,
+    height: 477,
+    beforeAlt: 'Original JPG landscape photo before PNG conversion',
+    afterAlt: 'Conversion result as a lossless PNG',
+    beforeLabel: 'JPG · 79.8 KB',
+    afterLabel: 'PNG · 124.0 KB',
+    dragLabel: 'Drag to compare the JPG and the converted PNG',
+    dimensions: '800 × 477 · lossless output',
+    result: '79.8 KB → 124.0 KB · 55% larger',
+    note: 'Conversion does not restore detail already lost in the JPG. Use PNG for editing, transparency, or compatibility, not smaller web files.',
+    ctaLabel: 'Convert your own JPG',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'Supported formats',
+    title: 'JPG in, PNG out.',
+    subtitle:
+      'Convert a JPG to a lossless PNG. Use the reverse converter when you need a smaller web file.',
+    cards: [
+      {
+        title: 'JPG / JPEG → PNG',
+        body: 'The decoded pixels are written losslessly. Width and height stay the same; output is often larger.',
+        badge: 'Lossless',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'Need a smaller web photo? Convert PNG to JPG; transparency is not preserved.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'Open PNG → JPG',
+      },
+      {
+        title: 'WebP → PNG',
+        body: 'Convert WebP to PNG when you need a lossless PNG copy.',
+        href: '/converter/convert-webp-to-png',
+        linkLabel: 'Open WebP → PNG',
+      },
+      {
+        title: 'Transparency',
+        body: 'JPG has no alpha channel. The PNG starts fully opaque; add transparency later in an editor if needed.',
+        badge: 'No alpha in JPG',
+      },
+    ],
+    note: 'Files stay on your device. No upload is needed for conversion.',
+  },
+  examples: {
+    eyebrow: 'Size examples',
+    title: 'Real measurements, not estimates.',
+    subtitle:
+      'Five actual conversions on this page. PNG is lossless, so its output size depends on pixels rather than a quality setting.',
+    columns: {
+      sample: 'Sample',
+      dimensions: 'Dimensions',
+      quality: 'JPG quality',
+      before: 'JPG',
+      after: 'PNG',
+      change: 'Size change',
+    },
+    rows: [
+      {
+        sample: 'Landscape photo',
+        dimensions: '800 × 477',
+        quality: '90',
+        before: '79.8 KB',
+        after: '124.0 KB',
+        change: '55% larger',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Landscape photo',
+        dimensions: '800 × 477',
+        quality: '60',
+        before: '29.2 KB',
+        after: '110.5 KB',
+        change: '278% larger',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Landscape photo',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '251.8 KB',
+        after: '497.3 KB',
+        change: '97% larger',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Branded graphic',
+        dimensions: '1200 × 630',
+        quality: '90',
+        before: '47.7 KB',
+        after: '84.6 KB',
+        change: '77% larger',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Workspace screenshot',
+        dimensions: '716 × 1503',
+        quality: '90',
+        before: '78.6 KB',
+        after: '111.1 KB',
+        change: '41% larger',
+        changeTone: 'warning',
+      },
+    ],
+    note: 'Measured with the current browser PNG encoder. Results vary by image and browser; the workspace shows your actual before/after size.',
+    sourceNote:
+      'Sample photo from Unsplash. Screenshot and branded graphic are TinyCompressor assets.',
+  },
+};
+
+const FR: ToolDepthContent = {
+  proof: {
+    eyebrow: 'Avant / après',
+    title: 'Les mêmes pixels. Un fichier plus lourd.',
+    subtitle:
+      'Un JPG réel de 800 × 477 converti en PNG dans le navigateur. L’image est identique ; le PNG est sans perte et généralement plus lourd.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 800,
+    height: 477,
+    beforeAlt: 'Photo de paysage JPG originale avant conversion PNG',
+    afterAlt: 'Résultat de la conversion en PNG sans perte',
+    beforeLabel: 'JPG · 79,8 Ko',
+    afterLabel: 'PNG · 124,0 Ko',
+    dragLabel: 'Faites glisser pour comparer le JPG et le PNG converti',
+    dimensions: '800 × 477 · sortie sans perte',
+    result: '79,8 Ko → 124,0 Ko · 55 % plus lourd',
+    note: 'La conversion ne restaure pas les détails déjà perdus dans le JPG. Utilisez PNG pour l’édition, la transparence ou la compatibilité, pas pour réduire le poids web.',
+    ctaLabel: 'Convertir votre JPG',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'Formats pris en charge',
+    title: 'JPG en entrée, PNG en sortie.',
+    subtitle:
+      'Convertissez un JPG en PNG sans perte. Utilisez le convertisseur inverse lorsque vous avez besoin d’un fichier web plus léger.',
+    cards: [
+      {
+        title: 'JPG / JPEG → PNG',
+        body: 'Les pixels décodés sont écrits sans perte. Largeur et hauteur restent identiques ; la sortie est souvent plus lourde.',
+        badge: 'Sans perte',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'Besoin d’une photo web plus légère ? Convertissez PNG en JPG ; la transparence n’est pas conservée.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'Ouvrir PNG → JPG',
+      },
+      {
+        title: 'WebP → PNG',
+        body: 'Convertissez WebP en PNG lorsque vous avez besoin d’une copie PNG sans perte.',
+        href: '/converter/convert-webp-to-png',
+        linkLabel: 'Ouvrir WebP → PNG',
+      },
+      {
+        title: 'Transparence',
+        body: 'Le JPG n’a pas de canal alpha. Le PNG démarre entièrement opaque ; ajoutez la transparence ensuite dans un éditeur si nécessaire.',
+        badge: 'Pas d’alpha dans le JPG',
+      },
+    ],
+    note: 'Les fichiers restent sur votre appareil. Aucun envoi n’est nécessaire pour la conversion.',
+  },
+  examples: {
+    eyebrow: 'Exemples de taille',
+    title: 'Des mesures réelles, pas des estimations.',
+    subtitle:
+      'Cinq conversions réelles sur cette page. Le PNG est sans perte : sa taille dépend des pixels, pas d’un réglage de qualité.',
+    columns: {
+      sample: 'Échantillon',
+      dimensions: 'Dimensions',
+      quality: 'Qualité JPG',
+      before: 'JPG',
+      after: 'PNG',
+      change: 'Variation',
+    },
+    rows: [
+      {
+        sample: 'Photo de paysage',
+        dimensions: '800 × 477',
+        quality: '90',
+        before: '79,8 Ko',
+        after: '124,0 Ko',
+        change: '55 % plus lourd',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Photo de paysage',
+        dimensions: '800 × 477',
+        quality: '60',
+        before: '29,2 Ko',
+        after: '110,5 Ko',
+        change: '278 % plus lourd',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Photo de paysage',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '251,8 Ko',
+        after: '497,3 Ko',
+        change: '97 % plus lourd',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Graphique de marque',
+        dimensions: '1200 × 630',
+        quality: '90',
+        before: '47,7 Ko',
+        after: '84,6 Ko',
+        change: '77 % plus lourd',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Capture de l’espace de travail',
+        dimensions: '716 × 1503',
+        quality: '90',
+        before: '78,6 Ko',
+        after: '111,1 Ko',
+        change: '41 % plus lourd',
+        changeTone: 'warning',
+      },
+    ],
+    note: 'Mesuré avec l’encodeur PNG actuel du navigateur. Les résultats varient selon l’image et le navigateur ; l’espace de travail affiche la taille réelle avant/après.',
+    sourceNote:
+      'Photo d’exemple : Unsplash. La capture et le graphique sont des ressources TinyCompressor.',
+  },
+};
+
+const RU: ToolDepthContent = {
+  proof: {
+    eyebrow: 'До / после',
+    title: 'Те же пиксели. Файл больше.',
+    subtitle:
+      'Реальный JPG 800 × 477, сконвертированный в PNG в браузере. Изображение выглядит так же; PNG сжимается без потерь и обычно больше.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 800,
+    height: 477,
+    beforeAlt: 'Исходная фотография JPG до конвертации в PNG',
+    afterAlt: 'Результат конвертации в PNG без потерь',
+    beforeLabel: 'JPG · 79,8 КБ',
+    afterLabel: 'PNG · 124,0 КБ',
+    dragLabel: 'Перетащите, чтобы сравнить JPG и сконвертированный PNG',
+    dimensions: '800 × 477 · без потерь',
+    result: '79,8 КБ → 124,0 КБ · на 55 % больше',
+    note: 'Конвертация не восстанавливает детали, уже потерянные в JPG. Используйте PNG для редактирования, прозрачности или совместимости, а не для уменьшения веб-файлов.',
+    ctaLabel: 'Конвертировать свой JPG',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'Поддерживаемые форматы',
+    title: 'JPG на входе, PNG на выходе.',
+    subtitle:
+      'Конвертируйте JPG в PNG без потерь. Для меньшего веб-файла используйте обратный конвертер.',
+    cards: [
+      {
+        title: 'JPG / JPEG → PNG',
+        body: 'Декодированные пиксели записываются без потерь. Ширина и высота сохраняются; результат часто больше.',
+        badge: 'Без потерь',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'Нужна фотография для веба меньше? Конвертируйте PNG в JPG; прозрачность не сохраняется.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'Открыть PNG → JPG',
+      },
+      {
+        title: 'WebP → PNG',
+        body: 'Конвертируйте WebP в PNG, если нужна копия PNG без потерь.',
+        href: '/converter/convert-webp-to-png',
+        linkLabel: 'Открыть WebP → PNG',
+      },
+      {
+        title: 'Прозрачность',
+        body: 'В JPG нет альфа-канала. PNG начинается полностью непрозрачным; при необходимости добавьте прозрачность позже в редакторе.',
+        badge: 'В JPG нет альфы',
+      },
+    ],
+    note: 'Файлы остаются на вашем устройстве. Для конвертации загрузка не требуется.',
+  },
+  examples: {
+    eyebrow: 'Примеры размера',
+    title: 'Реальные измерения, а не оценки.',
+    subtitle:
+      'Пять реальных конвертаций на этой странице. PNG сжимается без потерь, поэтому его размер зависит от пикселей, а не от настройки качества.',
+    columns: {
+      sample: 'Образец',
+      dimensions: 'Размеры',
+      quality: 'Качество JPG',
+      before: 'JPG',
+      after: 'PNG',
+      change: 'Изменение',
+    },
+    rows: [
+      {
+        sample: 'Фотография пейзажа',
+        dimensions: '800 × 477',
+        quality: '90',
+        before: '79,8 КБ',
+        after: '124,0 КБ',
+        change: 'на 55 % больше',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Фотография пейзажа',
+        dimensions: '800 × 477',
+        quality: '60',
+        before: '29,2 КБ',
+        after: '110,5 КБ',
+        change: 'на 278 % больше',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Фотография пейзажа',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '251,8 КБ',
+        after: '497,3 КБ',
+        change: 'на 97 % больше',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Брендовый графический файл',
+        dimensions: '1200 × 630',
+        quality: '90',
+        before: '47,7 КБ',
+        after: '84,6 КБ',
+        change: 'на 77 % больше',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Скриншот рабочего пространства',
+        dimensions: '716 × 1503',
+        quality: '90',
+        before: '78,6 КБ',
+        after: '111,1 КБ',
+        change: 'на 41 % больше',
+        changeTone: 'warning',
+      },
+    ],
+    note: 'Измерено текущим PNG-кодировщиком браузера. Результаты зависят от изображения и браузера; рабочее пространство показывает реальный размер до/после.',
+    sourceNote:
+      'Пример фото: Unsplash. Скриншот и графическое изображение — материалы TinyCompressor.',
+  },
+};
+
+export function getJpgToPngPageContent(locale: Locale): ToolDepthContent {
+  if (locale === 'fr') {
+    return FR;
+  }
+  if (locale === 'ru') {
+    return RU;
+  }
+  return EN;
+}

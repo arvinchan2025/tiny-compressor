@@ -3,7 +3,8 @@ import {SupportedLanguage} from '@/types/i18n';
 import {getCompressorStaticProps} from "@/components/compressor/ModernCompressorLayout";
 import ModernPageLayout from "@/components/layout/ModernPageLayout";
 import {WorkspaceOperation} from "@/components/workspace";
-import WebpPageSections from '@/components/tool-page/WebpPageSections';
+import ToolDepthSections from '@/components/tool-page/ToolDepthSections';
+import { getWebpPageContent } from '@/components/tool-page/webpPageContent';
 import type { Locale } from '@/lib/i18n';
 import { COMPRESS_DEFAULT_GLOBALS } from '@/lib/image-processing/workspace/compress-pages';
 
@@ -39,7 +40,10 @@ export default function CompressPage({params}: any) {
       i18nPath={`compressors/${format}`}
       pathname={`/compressor/compress-${format}`}
       sectionsAfterSpecs={
-        <WebpPageSections locale={params.locale as Locale} />
+        <ToolDepthSections
+          locale={params.locale as Locale}
+          content={getWebpPageContent(params.locale as Locale)}
+        />
       }
     />
   );
