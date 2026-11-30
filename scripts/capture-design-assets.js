@@ -54,7 +54,8 @@ async function capture({ name, viewport, dpr }) {
   // Let the workspace client island finish hydrating before firing change.
   await page.waitForTimeout(750);
 
-  const input = page.locator('input[type=file][accept="image/*"]').first();
+  const input = page.locator('input[type=file][accept*="image"]').first();
+  await input.waitFor({ state: 'attached', timeout: 60_000 });
   await input.setInputFiles(fixtureJpg);
 
   const start = page.getByRole('button', { name: /Start Processing/i }).first();
@@ -69,13 +70,19 @@ async function capture({ name, viewport, dpr }) {
     .catch(() => '');
   console.log(`[${name}] result:`, resultText?.trim() ?? '');
 
-  await start.evaluate((el) => {
-    const panel = el.parentElement;
-    if (panel) panel.style.display = 'none';
-  });
+  const startAnother = page
+    .getByRole('button', { name: /Start another batch/i })
+    .first();
+  if (await startAnother.count()) {
+    await startAnother.evaluate((el) => {
+      const panel = el.parentElement;
+      if (panel) panel.style.display = 'none';
+      else el.style.display = 'none';
+    });
+  }
 
   const heading = page.getByRole('heading', { name: 'Image Workspace' }).first();
-  const host = heading.locator('xpath=../..');
+  const host = heading.locator('xpath=ancestor::section[1]');
   const hostBox = await host.boundingBox();
   const originals = await page.getByRole('heading', { name: 'Original Files' }).first().boundingBox();
   if (!hostBox || !originals) {

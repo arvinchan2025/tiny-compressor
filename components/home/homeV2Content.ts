@@ -262,13 +262,13 @@ export const HOME_PROOF = {
   desktopImage: {
     src: '/design/home-workspace-desktop.webp',
     width: 1600,
-    height: 1201,
+    height: 413,
     alt: 'TinyCompressor workspace showing a completed JPEG compression with original and result sizes',
   },
   mobileImage: {
     src: '/design/home-workspace-mobile.webp',
     width: 716,
-    height: 2010,
+    height: 1503,
     alt: 'TinyCompressor mobile workspace showing a completed JPEG compression',
   },
 } as const;
