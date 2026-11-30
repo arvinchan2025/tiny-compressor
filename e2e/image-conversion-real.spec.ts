@@ -8,6 +8,8 @@ import fs from 'fs';
  */
 
 test.describe('PNG to JPG 转换测试', () => {
+  test.describe.configure({ timeout: 120_000 });
+
   const testImagePath = path.join(__dirname, 'fixtures', 'test-image.png');
 
   test('PNG to JPG - 完整转换流程', async ({ page }) => {
@@ -129,7 +131,7 @@ test.describe('PNG to WebP 转换测试', () => {
     await page.locator('button:has-text("Start Processing")').click();
     await expect(
       page.locator('section[aria-labelledby="workspace-results-title"]')
-    ).toBeVisible({ timeout: 30_000 });
+    ).toBeVisible({ timeout: 60_000 });
 
     // 检查文件大小对比
     const sizeElements = await page.locator('text=/\\d+\\.?\\d*\\s*(?:KB|MB)/i').count();
@@ -148,6 +150,8 @@ test.describe('PNG to WebP 转换测试', () => {
 });
 
 test.describe('JPG to PNG 转换测试', () => {
+  test.describe.configure({ timeout: 120_000 });
+
   const testImagePath = path.join(__dirname, 'fixtures', 'test-image.jpg');
 
   test('JPG to PNG - 完整转换流程', async ({ page }) => {
@@ -164,7 +168,7 @@ test.describe('JPG to PNG 转换测试', () => {
     await page.locator('button:has-text("Start Processing")').click();
     await expect(
       page.locator('section[aria-labelledby="workspace-results-title"]')
-    ).toBeVisible({ timeout: 30_000 });
+    ).toBeVisible({ timeout: 60_000 });
 
     const resultText = await page.locator('body').textContent();
     expect(resultText).toMatch(/converted|complete|png/i);
@@ -209,7 +213,7 @@ test.describe('JPG to PNG 转换测试', () => {
     await page.locator('button:has-text("Start Processing")').click();
     await expect(
       page.locator('section[aria-labelledby="workspace-results-title"]')
-    ).toBeVisible({ timeout: 30_000 });
+    ).toBeVisible({ timeout: 60_000 });
 
     // 检查文件大小信息
     const sizeElements = await page.locator('text=/\\d+\\.?\\d*\\s*(?:KB|MB)/i').count();

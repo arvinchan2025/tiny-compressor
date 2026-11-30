@@ -5,7 +5,10 @@ test.describe('SEO metadata', () => {
     await page.goto('/');
 
     const canonical = page.locator('link[rel="canonical"]');
-    await expect(canonical).toHaveAttribute('href', /^https?:\/\/.+\/$/);
+    await expect(canonical).toHaveAttribute(
+      'href',
+      /^https?:\/\/[^/]+\/?$/
+    );
 
     const robots = page.locator('meta[name="robots"]');
     await expect(robots).toHaveAttribute('content', /index/i);
@@ -46,8 +49,10 @@ test.describe('SEO metadata', () => {
     expect(robotsText.toLowerCase()).toContain('user-agent:');
   });
 
-  test('noindex converter route is not blocked but pages render', async ({ page }) => {
+  test('static compressor route renders with page-specific metadata', async ({
+    page,
+  }) => {
     await page.goto('/compressor/compress-png');
-    await expect(page).toHaveTitle(/TinyCompressor/i);
+    await expect(page).toHaveTitle(/PNG Compressor/i);
   });
 });

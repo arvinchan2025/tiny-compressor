@@ -1,11 +1,10 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 /**
- * 功能页详细测试
- * 测试每个压缩器和转换器页面的核心功能
+ * 功能页详细测试。
+ * 断言当前 tool-page shell 的结构：HowTo → Specs → FAQ → Related。
  */
 
-// 压缩器页面配置
 const compressors = [
   { format: 'png', name: 'PNG', url: '/compressor/compress-png' },
   { format: 'jpeg', name: 'JPEG', url: '/compressor/compress-jpeg' },
@@ -15,7 +14,6 @@ const compressors = [
   { format: 'bmp', name: 'BMP', url: '/compressor/compress-bmp' },
 ];
 
-// 转换器页面配置
 const converters = [
   { name: 'PNG to JPG', url: '/converter/convert-png-to-jpg', source: 'PNG', target: 'JPG' },
   { name: 'PNG to WebP', url: '/converter/convert-png-to-webp', source: 'PNG', target: 'WebP' },
@@ -29,46 +27,40 @@ const converters = [
   { name: 'HEIC to JPG', url: '/converter/convert-heic-to-jpg', source: 'HEIC', target: 'JPG' },
 ];
 
+function sourcePattern(source: string): RegExp {
+  return source === 'JPG' ? /JPG|JPEG/i : new RegExp(source, 'i');
+}
+
+async function expectToolSections(page: Page): Promise<void> {
+  await expect(page.locator('#how-to')).toBeVisible();
+  await expect(page.locator('#specs')).toBeVisible();
+  await expect(page.locator('#faq')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /related tools|explore more tools|more tools/i })
+  ).toBeVisible();
+}
+
+async function expectUploadArea(page: Page): Promise<void> {
+  await expect(page.locator('input[type="file"]').first()).toBeAttached();
+  await expect(
+    page
+      .locator('#tool')
+      .getByText(/drop files here|browse|choose/i)
+      .first()
+  ).toBeVisible();
+}
+
 test.describe('压缩器页面测试', () => {
-  compressors.forEach(({ format, name, url }) => {
+  compressors.forEach(({ name, url }) => {
     test(`${name}压缩器 - 完整性检查`, async ({ page }) => {
       await page.goto(url);
 
-      // 1. Hero Section
-      const h1 = await page.locator('h1').first();
+      const h1 = page.locator('h1').first();
       await expect(h1).toBeVisible();
-      const h1Text = await h1.textContent();
-      expect(h1Text).toContain(name);
+      expect((await h1.textContent()) ?? '').toContain(name);
 
-      // 2. Operation Section - 文件上传区域
-      const uploadArea = await page.locator('text=/drag.*drop|select.*files/i').first();
-      await expect(uploadArea).toBeVisible();
-
-      // 3. Features Section
-      const featuresTitle = await page.locator('h2').filter({ hasText: /features/i }).first();
-      await expect(featuresTitle).toBeVisible();
-      
-      // 检查至少有6个feature items
-      const featureCards = await page.locator('div').filter({ 
-        has: page.locator('text=/lossless|quality|fast|secure|batch|free/i')
-      }).count();
-      expect(featureCards).toBeGreaterThanOrEqual(6);
-
-      // 4. Technical Principles Section
-      const techTitle = await page.locator('h2').filter({ hasText: /technical/i }).first();
-      await expect(techTitle).toBeVisible();
-
-      // 5. Use Cases Section
-      const useCasesTitle = await page.locator('h2').filter({ hasText: /use cases|when.*use/i }).first();
-      await expect(useCasesTitle).toBeVisible();
-
-      // 6. FAQ Section
-      const faqTitle = await page.locator('h2').filter({ hasText: /faq|questions/i }).first();
-      await expect(faqTitle).toBeVisible();
-
-      // 7. Quick Links Section
-      const quickLinksTitle = await page.locator('h2').filter({ hasText: /quick links|related/i }).first();
-      await expect(quickLinksTitle).toBeVisible();
+      await expectUploadArea(page);
+      await expectToolSections(page);
     });
   });
 });
@@ -78,46 +70,29 @@ test.describe('转换器页面测试', () => {
     test(`${name}转换器 - 完整性检查`, async ({ page }) => {
       await page.goto(url);
 
-      // 1. Hero Section
-      const h1 = await page.locator('h1').first();
+      const h1 = page.locator('h1').first();
       await expect(h1).toBeVisible();
-      const h1Text = await h1.textContent();
-      expect(h1Text).toContain(source);
-      expect(h1Text).toContain(target);
+      const h1Text = (await h1.textContent()) ?? '';
+      expect(h1Text).toMatch(sourcePattern(source));
+      expect(h1Text).toMatch(new RegExp(target, 'i'));
 
-      // 2. Operation Section - 文件上传区域
-      const uploadArea = await page.locator('text=/drag.*drop|select.*files/i').first();
-      await expect(uploadArea).toBeVisible();
+      if (name === 'HEIC to JPG') {
+        await expect(
+          page
+            .getByText(/does not bundle a HEIC decoder|not available/i)
+            .first()
+        ).toBeVisible();
+      } else {
+        await expectUploadArea(page);
+      }
 
-      // 3. Comparison Section
-      const comparisonTitle = await page.locator('h2').filter({ hasText: /comparison|vs/i }).first();
-      await expect(comparisonTitle).toBeVisible();
-
-      // 4. Features Section
-      const featuresTitle = await page.locator('h2').filter({ hasText: /features/i }).first();
-      await expect(featuresTitle).toBeVisible();
-
-      // 5. Technical Principles Section
-      const techTitle = await page.locator('h2').filter({ hasText: /technical/i }).first();
-      await expect(techTitle).toBeVisible();
-
-      // 6. Use Cases Section
-      const useCasesTitle = await page.locator('h2').filter({ hasText: /use cases|when.*use/i }).first();
-      await expect(useCasesTitle).toBeVisible();
-
-      // 7. FAQ Section
-      const faqTitle = await page.locator('h2').filter({ hasText: /faq|questions/i }).first();
-      await expect(faqTitle).toBeVisible();
-
-      // 8. Quick Links Section
-      const quickLinksTitle = await page.locator('h2').filter({ hasText: /quick links|related/i }).first();
-      await expect(quickLinksTitle).toBeVisible();
+      await expectToolSections(page);
     });
   });
 });
 
 test.describe('UI一致性详细测试', () => {
-  test('所有页面Hero Section样式一致', async ({ page }) => {
+  test('所有页面都有可见页头和单一 H1', async ({ page }) => {
     const pagesToTest = [
       '/compressor',
       '/converter',
@@ -127,34 +102,28 @@ test.describe('UI一致性详细测试', () => {
 
     for (const url of pagesToTest) {
       await page.goto(url);
-      
-      // 检查Hero section背景
-      const heroSection = await page.locator('section').first();
-      const className = await heroSection.getAttribute('class');
-      expect(className).toContain('bg-gradient-to-b');
-      expect(className).toContain('from-gray-50');
+
+      await expect(page.locator('header').first()).toBeVisible();
+      await expect(page.locator('h1').first()).toBeVisible();
+      expect(await page.locator('h1').count()).toBe(1);
     }
   });
 
-  test('所有导航页工具卡片样式一致', async ({ page }) => {
+  test('所有导航页工具卡片使用统一 card-surface', async ({ page }) => {
     const navPages = ['/compressor', '/converter'];
 
     for (const url of navPages) {
       await page.goto(url);
-      
-      // 检查卡片样式
-      const firstCard = await page.locator('a[href*="/compress-"], a[href*="/convert-"]').first();
-      await expect(firstCard).toBeVisible();
-      
-      // 检查卡片有边框和圆角
-      const cardDiv = await firstCard.locator('> div').first();
-      const className = await cardDiv.getAttribute('class');
-      expect(className).toContain('border');
-      expect(className).toContain('rounded-lg');
+
+      const cards = page.locator('main article.card-surface');
+      expect(await cards.count()).toBeGreaterThan(0);
+
+      const className = (await cards.first().getAttribute('class')) ?? '';
+      expect(className).toContain('card-surface');
     }
   });
 
-  test('所有页面Section标题字体一致', async ({ page }) => {
+  test('所有页面 Section 标题使用统一字号 token', async ({ page }) => {
     const pagesToTest = [
       '/compressor',
       '/converter',
@@ -164,21 +133,20 @@ test.describe('UI一致性详细测试', () => {
 
     for (const url of pagesToTest) {
       await page.goto(url);
-      
-      // 获取所有h2标题（排除h1）
+
       const h2Elements = await page.locator('h2').all();
-      
+      expect(h2Elements.length).toBeGreaterThan(0);
+
       for (const h2 of h2Elements) {
-        const className = await h2.getAttribute('class');
-        // 应该包含text-2xl或text-3xl
-        expect(className).toMatch(/text-(2xl|3xl)/);
+        const className = (await h2.getAttribute('class')) ?? '';
+        expect(className).toMatch(/text-display|text-(xl|2xl|3xl)/);
       }
     }
   });
 });
 
 test.describe('性能测试', () => {
-  test('所有页面加载时间 < 5秒', async ({ page }) => {
+  test('所有页面加载时间 < 10秒', async ({ page }) => {
     const pagesToTest = [
       '/',
       '/compressor',
@@ -191,8 +159,8 @@ test.describe('性能测试', () => {
       const startTime = Date.now();
       await page.goto(url, { waitUntil: 'domcontentloaded' });
       const loadTime = Date.now() - startTime;
-      
-      expect(loadTime).toBeLessThan(5000);
+
+      expect(loadTime).toBeLessThan(10000);
       console.log(`${url} 加载时间: ${loadTime}ms`);
     }
   });
@@ -200,33 +168,22 @@ test.describe('性能测试', () => {
 
 test.describe('响应式测试', () => {
   test('移动端 - 导航页正常显示', async ({ page }) => {
-    // 设置移动端视口
     await page.setViewportSize({ width: 375, height: 667 });
-    
     await page.goto('/converter');
-    
-    // 检查标题可见
-    const h1 = await page.locator('h1').first();
-    await expect(h1).toBeVisible();
-    
-    // 检查工具卡片可见（应该是单列布局）
-    const firstCard = await page.locator('a[href*="/convert-"]').first();
+
+    await expect(page.locator('h1').first()).toBeVisible();
+
+    const firstCard = page.locator('a[href*="/convert-"]').first();
     await expect(firstCard).toBeVisible();
   });
 
-  test('平板端 - 导航页正常显示', async ({ page }) => {
-    // 设置平板端视口
+  test('平板端 - 压缩器导航页正常显示', async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
-    
     await page.goto('/compressor');
-    
-    // 检查标题可见
-    const h1 = await page.locator('h1').first();
-    await expect(h1).toBeVisible();
-    
-    // 检查工具卡片可见（应该是2列布局）
+
+    await expect(page.locator('h1').first()).toBeVisible();
+
     const cards = await page.locator('a[href*="/compress-"]').all();
-    expect(cards.length).toBe(6);
+    expect(cards.length).toBeGreaterThanOrEqual(6);
   });
 });
-

@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * 转换功能测试
- * 测试所有10个转换器的核心功能
+ * 转换器页面结构与内容测试。
+ * 页面结构以当前 tool-page shell 为准：HowTo → Specs → FAQ → Related。
  */
 
 const converters = [
@@ -18,51 +18,43 @@ const converters = [
   { name: 'HEIC to JPG', url: '/converter/convert-heic-to-jpg', source: 'HEIC', target: 'JPG' },
 ];
 
+function sourcePattern(source: string): RegExp {
+  return source === 'JPG' ? /JPG|JPEG/i : new RegExp(source, 'i');
+}
+
 test.describe('转换器功能测试', () => {
   converters.forEach(({ name, url, source, target }) => {
     test(`${name} - 页面结构和功能元素`, async ({ page }) => {
       await page.goto(url);
 
-      // 1. 检查Hero标题包含正确的格式名称
-      const h1 = await page.locator('h1').first();
+      const h1 = page.locator('h1').first();
       await expect(h1).toBeVisible();
-      const h1Text = await h1.textContent();
-      expect(h1Text).toContain(source);
-      expect(h1Text).toContain(target);
+      const h1Text = (await h1.textContent()) ?? '';
+      expect(h1Text).toMatch(sourcePattern(source));
+      expect(h1Text).toMatch(new RegExp(target, 'i'));
 
-      // 2. 检查上传区域
-      const uploadArea = await page.locator('text=/drag.*drop|select.*files/i').first();
-      await expect(uploadArea).toBeVisible();
+      await expect(page.locator('#how-to')).toBeVisible();
+      await expect(page.locator('#specs')).toBeVisible();
+      await expect(page.locator('#faq')).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: /related tools|explore more tools|more tools/i })
+      ).toBeVisible();
 
-      // 3. 检查文件输入元素
-      const fileInput = await page.locator('input[type="file"]');
-      await expect(fileInput).toBeAttached();
-
-      // 4. 检查格式对比section
-      const comparisonSection = await page.locator('h2').filter({ hasText: /comparison|vs/i }).first();
-      await expect(comparisonSection).toBeVisible();
-
-      // 5. 检查Features section
-      const featuresSection = await page.locator('h2').filter({ hasText: /features/i }).first();
-      await expect(featuresSection).toBeVisible();
-
-      // 6. 检查Technical Principles section
-      const techSection = await page.locator('h2').filter({ hasText: /technical/i }).first();
-      await expect(techSection).toBeVisible();
-
-      // 7. 检查Use Cases section
-      const useCasesSection = await page.locator('h2').filter({ hasText: /use cases|when.*use/i }).first();
-      await expect(useCasesSection).toBeVisible();
-
-      // 8. 检查FAQ section
-      const faqSection = await page.locator('h2').filter({ hasText: /faq|questions/i }).first();
-      await expect(faqSection).toBeVisible();
-
-      // 9. 检查Quick Links section
-      const quickLinksSection = await page.locator('h2').filter({ hasText: /quick links|related/i }).first();
-      await expect(quickLinksSection).toBeVisible();
-
-      console.log(`✓ ${name} 页面结构完整`);
+      if (name === 'HEIC to JPG') {
+        await expect(
+          page
+            .getByText(/does not bundle a HEIC decoder|not available/i)
+            .first()
+        ).toBeVisible();
+      } else {
+        await expect(page.locator('input[type="file"]').first()).toBeAttached();
+        await expect(
+          page
+            .locator('#tool')
+            .getByText(/drop files here|browse|choose/i)
+            .first()
+        ).toBeVisible();
+      }
     });
   });
 });
@@ -71,121 +63,100 @@ test.describe('转换器内容质量测试', () => {
   test('PNG to JPG - 内容完整性', async ({ page }) => {
     await page.goto('/converter/convert-png-to-jpg');
 
-    // 检查Features数量（应该有6个）
-    const bodyText = await page.locator('body').textContent();
-    
-    // 检查关键内容存在
-    expect(bodyText).toContain('transparency');
-    expect(bodyText).toContain('compression');
-    expect(bodyText).toContain('quality');
+    const bodyText = (await page.locator('body').textContent()) ?? '';
+    expect(bodyText).toMatch(/transparency/i);
+    expect(bodyText).toMatch(/compression/i);
+    expect(bodyText).toMatch(/quality/i);
 
-    // 检查FAQ至少有4个问题
-    const faqItems = await page.locator('text=/question|will|can|how|what|why/i').count();
+    const faqItems = await page.locator('#faq details').count();
     expect(faqItems).toBeGreaterThanOrEqual(4);
-
-    console.log('✓ PNG to JPG 内容完整');
   });
 
   test('PNG to WebP - 内容完整性', async ({ page }) => {
     await page.goto('/converter/convert-png-to-webp');
 
-    const bodyText = await page.locator('body').textContent();
-    
-    // 检查WebP特有内容
-    expect(bodyText).toMatch(/25.*35.*smaller|better compression/i);
-    expect(bodyText).toContain('VP8');
-    expect(bodyText).toMatch(/95.*browser support/i);
-
-    console.log('✓ PNG to WebP 内容完整');
+    const bodyText = (await page.locator('body').textContent()) ?? '';
+    expect(bodyText).toContain('WebP');
+    expect(bodyText).toMatch(/transparency|alpha/i);
+    expect(bodyText).toMatch(/browser/i);
   });
 
   test('PNG to AVIF - 内容完整性', async ({ page }) => {
     await page.goto('/converter/convert-png-to-avif');
 
-    const bodyText = await page.locator('body').textContent();
-    
-    // 检查AVIF特有内容
-    expect(bodyText).toMatch(/50.*70.*smaller|next.*generation/i);
+    const bodyText = (await page.locator('body').textContent()) ?? '';
+    expect(bodyText).toMatch(/next.*generation/i);
     expect(bodyText).toContain('AV1');
     expect(bodyText).toMatch(/HDR|10.*bit|12.*bit/i);
-
-    console.log('✓ PNG to AVIF 内容完整');
   });
 
   test('JPG to PNG - 内容完整性', async ({ page }) => {
     await page.goto('/converter/convert-jpg-to-png');
 
-    const bodyText = await page.locator('body').textContent();
-    
-    // 检查关键警告信息
+    const bodyText = (await page.locator('body').textContent()) ?? '';
     expect(bodyText).toMatch(/cannot.*restore|quality.*lost/i);
-    expect(bodyText).toMatch(/2.*5x.*larger|file size.*increase/i);
-    expect(bodyText).toContain('lossless');
-
-    console.log('✓ JPG to PNG 内容完整（包含质量警告）');
+    expect(bodyText).toMatch(/lossless/i);
+    expect(bodyText).toMatch(/larger|size.*depend/i);
   });
 
   test('HEIC to JPG - 内容完整性', async ({ page }) => {
     await page.goto('/converter/convert-heic-to-jpg');
 
-    const bodyText = await page.locator('body').textContent();
-    
-    // 检查HEIC特有内容
+    const bodyText = (await page.locator('body').textContent()) ?? '';
     expect(bodyText).toMatch(/Apple|iPhone|iOS/i);
     expect(bodyText).toMatch(/HEVC|H\.265/i);
-    expect(bodyText).toMatch(/universal.*compatibility|cross.*platform/i);
-
-    console.log('✓ HEIC to JPG 内容完整');
+    expect(bodyText).toMatch(/cross.*platform|compatibility/i);
   });
 });
 
 test.describe('转换器Operation区域测试', () => {
   test('所有转换器 - Upload区域正常显示', async ({ page }) => {
-    const converterUrls = converters.map(c => c.url);
-
-    for (const url of converterUrls) {
+    for (const { name, url, source } of converters) {
       await page.goto(url);
 
-      // 检查上传区域
-      const uploadArea = await page.locator('text=/drag.*drop|select/i').first();
-      await expect(uploadArea).toBeVisible();
+      if (name === 'HEIC to JPG') {
+        await expect(
+          page
+            .getByText(/does not bundle a HEIC decoder|not available/i)
+            .first()
+        ).toBeVisible();
+        continue;
+      }
 
-      // 检查文件输入
-      const fileInput = await page.locator('input[type="file"]');
-      await expect(fileInput).toBeAttached();
+      await expect(page.locator('input[type="file"]').first()).toBeAttached();
+      await expect(
+        page
+          .locator('#tool')
+          .getByText(/drop files here|browse|choose/i)
+          .first()
+      ).toBeVisible();
 
-      // 检查支持的格式提示
-      const bodyText = await page.locator('body').textContent();
-      expect(bodyText).toMatch(/support.*format|max.*files|10MB/i);
+      const bodyText = (await page.locator('body').textContent()) ?? '';
+      expect(bodyText).toMatch(sourcePattern(source));
     }
-
-    console.log('✓ 所有转换器Upload区域正常');
   });
 
   test('转换器 - Settings选项提示正常', async ({ page }) => {
     await page.goto('/converter/convert-png-to-jpg');
 
-    // 检查是否有质量/设置相关的文本
-    const bodyText = await page.locator('body').textContent();
+    const bodyText = (await page.locator('body').textContent()) ?? '';
     expect(bodyText).toMatch(/quality|settings|options/i);
-
-    console.log('✓ 转换器Settings提示正常');
   });
 });
 
 test.describe('Quick Links功能测试', () => {
-  test('所有转换器 - Quick Links可点击', async ({ page }) => {
+  test('所有转换器 - Related tools可点击', async ({ page }) => {
     await page.goto('/converter/convert-png-to-jpg');
 
-    // 查找Quick Links section
-    const quickLinksSection = await page.locator('h2').filter({ hasText: /quick links|related/i }).first();
-    await expect(quickLinksSection).toBeVisible();
+    const relatedHeading = page.getByRole('heading', {
+      name: /related tools|explore more tools|more tools/i,
+    });
+    await expect(relatedHeading).toBeVisible();
 
-    // 检查至少有3个链接
-    const links = await page.locator('a[href*="/converter/"], a[href*="/compressor/"]').count();
-    expect(links).toBeGreaterThanOrEqual(3);
-
-    console.log('✓ Quick Links功能正常');
+    const links = page.locator(
+      'a[href*="/converter/"], a[href*="/compressor/"]'
+    );
+    expect(await links.count()).toBeGreaterThanOrEqual(3);
   });
 });
 
@@ -194,9 +165,7 @@ test.describe('翻译完整性测试', () => {
     for (const { url } of converters) {
       await page.goto(url);
 
-      const bodyText = await page.locator('body').textContent();
-      
-      // 检查常见的翻译key模式
+      const bodyText = (await page.locator('body').textContent()) ?? '';
       expect(bodyText).not.toContain('hero.title');
       expect(bodyText).not.toContain('hero.subtitle');
       expect(bodyText).not.toContain('features.items.');
@@ -204,11 +173,5 @@ test.describe('翻译完整性测试', () => {
       expect(bodyText).not.toContain('.icon');
       expect(bodyText).not.toContain('.description');
     }
-
-    console.log('✓ 所有转换器翻译完整，无key显示');
   });
 });
-
-
-
-
