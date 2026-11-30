@@ -10,6 +10,7 @@ import {
   HOME_USE_CASES,
   QUICK_COMPRESS_TEXT,
 } from './homeV2Content';
+import { HOME_RU } from './homeContent.ru';
 
 type Widen<T> = T extends string
   ? string
@@ -309,5 +310,11 @@ const HOME_FR: HomeContent = {
 };
 
 export function getHomeContent(locale: Locale): HomeContent {
-  return locale === 'fr' ? HOME_FR : HOME_EN;
+  if (locale === 'fr') {
+    return HOME_FR;
+  }
+  if (locale === 'ru') {
+    return HOME_RU;
+  }
+  return HOME_EN;
 }

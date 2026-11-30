@@ -4,17 +4,22 @@
   "links": {
     "home": "Главная",
     "compressor": "Сжатие",
-    "converter": "Конвертер"
+    "converter": "Конвертер",
+    "allTools": "Все инструменты",
+    "imageResizer": "Изменить размер"
   },
   "formats": {
     "jpeg": "JPEG",
     "webp": "WebP",
     "avif": "AVIF",
-    "png": "PNG"
+    "png": "PNG",
+    "compressorName": "Компрессор {{format}}"
   },
   "legal": {
     "privacy": "Политика Конфиденциальности",
-    "terms": "Условия Использования"
+    "terms": "Условия Использования",
+    "cookieSettings": "Настройки cookie",
+    "contact": "Контакты"
   },
   "sections": {
     "quickLinks": "Быстрые Ссылки",
@@ -23,7 +28,8 @@
   },
   "brand": {
     "name": "TinyCompressor",
-    "description": "Профессиональные инструменты сжатия и конвертации изображений"
+    "description": "Профессиональные инструменты сжатия и конвертации изображений",
+    "tagline": "Обработка в браузере. Без загрузки. Без регистрации."
   },
   "social": {
     "twitter": "Подпишитесь на нас в Twitter",
