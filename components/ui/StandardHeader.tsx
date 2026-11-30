@@ -1,17 +1,22 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Locale } from '@/lib/i18n';
 import ThemeSwitcher from '../ThemeSwitcher';
 import StandardIcon from './StandardIcon';
 import StandardContainer from './StandardContainer';
 import Image from 'next/image';
-import { getNavigationPath } from '@/lib/i18n/path-utils';
+import {
+  getCleanPath,
+  getNavigationPath,
+} from '@/lib/i18n/path-utils';
 import {
   createTranslator,
   type Dictionary,
 } from '@/lib/i18n/ssr-optimization';
+import { SUPPORT_EMAIL } from '@/lib/legal/site';
 import type { ToolMenu } from '@/lib/navigation/tool-menu';
 import LanguageSwitcher from '../LanguageSwitcher';
 
@@ -32,13 +37,14 @@ export default function StandardHeader({
   const [isToolsOpen, setIsToolsOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
+  const cleanPathname = getCleanPath(pathname);
   const isHomePage =
     pathname === `/${currentLocale}` ||
     (currentLocale === 'en' && pathname === '/');
   const isToolsPage =
-    pathname.startsWith('/tools') ||
-    pathname.includes('/compressor') ||
-    pathname.includes('/converter');
+    cleanPathname.startsWith('/tools') ||
+    cleanPathname.startsWith('/compressor') ||
+    cleanPathname.startsWith('/converter');
   const toolsHref = getNavigationPath('/tools', currentLocale);
   const experimentalLabel = t('compressorNavigation.labels.experimental');
 
@@ -84,10 +90,10 @@ export default function StandardHeader({
       ref={headerRef}
       className="sticky top-0 z-50 border-b border-hairline bg-white/95 backdrop-blur-sm transition-colors dark:border-gray-800 dark:bg-gray-950/95"
     >
-      <StandardContainer variant="content" size="lg" center>
+      <StandardContainer variant="content" size="xl" center>
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <a
+          <Link
             href={getNavigationPath('/', currentLocale)}
             className="flex items-center gap-2"
           >
@@ -103,11 +109,11 @@ export default function StandardHeader({
             <span className="text-xl font-bold tracking-tight text-ink dark:text-white">
               TinyCompressor
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden h-16 items-center gap-8 md:flex">
-            <a
+            <Link
               href={getNavigationPath('/', currentLocale)}
               aria-current={isHomePage ? 'page' : undefined}
               onClick={closeMenus}
@@ -118,7 +124,7 @@ export default function StandardHeader({
               }`}
             >
               {t('nav.home')}
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -186,7 +192,7 @@ export default function StandardHeader({
           id="tools-menu"
           className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-hairline bg-canvas shadow-card-hover dark:border-gray-800 dark:bg-gray-950"
         >
-          <StandardContainer variant="content" size="lg" center>
+          <StandardContainer variant="content" size="xl" center>
             <div className="grid gap-8 py-6 lg:grid-cols-2">
               {toolMenu.groups.map((group) => (
                 <div key={group.id}>
@@ -194,18 +200,18 @@ export default function StandardHeader({
                     <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-gray-500">
                       {group.label}
                     </h2>
-                    <a
+                    <Link
                       href={group.categoryHref}
                       onClick={closeMenus}
                       className="text-xs font-medium text-brand hover:text-brand-deep dark:text-brand-soft"
                     >
                       {group.label} →
-                    </a>
+                    </Link>
                   </div>
                   <ul className="grid gap-1 sm:grid-cols-2">
                     {group.items.map((item) => (
                       <li key={item.href}>
-                        <a
+                        <Link
                           href={item.href}
                           onClick={closeMenus}
                           className="group block rounded-lg px-3 py-2 transition-colors hover:bg-canvas-soft dark:hover:bg-gray-900"
@@ -223,7 +229,7 @@ export default function StandardHeader({
                               {item.description}
                             </span>
                           ) : null}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -234,13 +240,13 @@ export default function StandardHeader({
               <p className="text-xs text-ink-mute2 dark:text-gray-400">
                 {toolMenu.label}
               </p>
-              <a
+              <Link
                 href={toolsHref}
                 onClick={closeMenus}
                 className="text-sm font-medium text-brand hover:text-brand-deep dark:text-brand-soft"
               >
                 {toolMenu.label} →
-              </a>
+              </Link>
             </div>
           </StandardContainer>
         </div>
@@ -253,7 +259,7 @@ export default function StandardHeader({
           className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-hairline bg-canvas dark:border-gray-800 dark:bg-gray-950 md:hidden"
         >
           <nav className="space-y-4 py-3">
-            <a
+            <Link
               href={getNavigationPath('/', currentLocale)}
               aria-current={isHomePage ? 'page' : undefined}
               onClick={closeMenus}
@@ -264,7 +270,14 @@ export default function StandardHeader({
               }`}
             >
               {t('nav.home')}
-            </a>
+            </Link>
+
+            <div className="mx-2 flex items-center justify-between rounded-lg border border-hairline px-3 py-2 dark:border-gray-800">
+              <span className="text-sm font-medium text-ink-secondary dark:text-gray-300">
+                Theme
+              </span>
+              <ThemeSwitcher />
+            </div>
 
             {toolMenu.groups.map((group) => (
               <div key={group.id}>
@@ -273,7 +286,7 @@ export default function StandardHeader({
                 </p>
                 <div className="mt-1 space-y-1">
                   {group.items.map((item) => (
-                    <a
+                    <Link
                       key={item.href}
                       href={item.href}
                       onClick={closeMenus}
@@ -285,20 +298,44 @@ export default function StandardHeader({
                           {experimentalLabel}
                         </span>
                       ) : null}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </div>
             ))}
 
-            <a
+            <Link
               href={toolsHref}
               onClick={closeMenus}
               className="mx-2 flex w-[calc(100%-1rem)] items-center justify-between rounded-lg border border-hairline px-3 py-3 text-sm font-medium text-brand dark:border-gray-700 dark:text-brand-soft"
             >
               {toolMenu.label}
               <span aria-hidden="true">→</span>
-            </a>
+            </Link>
+
+            <div className="mx-2 flex items-center gap-4 border-t border-hairline px-3 pt-3 text-xs text-ink-mute2 dark:border-gray-800 dark:text-gray-400">
+              <Link
+                href={getNavigationPath('/privacy', currentLocale)}
+                onClick={closeMenus}
+                className="hover:text-ink dark:hover:text-white"
+              >
+                {t('footer.links.privacy')}
+              </Link>
+              <Link
+                href={getNavigationPath('/terms', currentLocale)}
+                onClick={closeMenus}
+                className="hover:text-ink dark:hover:text-white"
+              >
+                {t('footer.links.terms')}
+              </Link>
+              <a
+                href={`mailto:${SUPPORT_EMAIL}`}
+                onClick={closeMenus}
+                className="hover:text-ink dark:hover:text-white"
+              >
+                Contact
+              </a>
+            </div>
           </nav>
         </div>
       ) : null}

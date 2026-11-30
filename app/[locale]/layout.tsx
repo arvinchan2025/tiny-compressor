@@ -256,6 +256,36 @@ export default function LocaleLayout({
             `,
           }}
         />
+
+        {/*
+          Google Consent Mode v2 defaults.
+          EEA, UK, and Switzerland start denied until Google's certified CMP
+          records a choice. Other regions keep ad/analytics storage enabled,
+          while ad personalization remains disabled to match the GA tag.
+        */}
+        <script
+          id="google-consent-default"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied',
+                wait_for_update: 500,
+                region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+              });
+              gtag('consent', 'default', {
+                ad_storage: 'granted',
+                ad_user_data: 'granted',
+                ad_personalization: 'denied',
+                analytics_storage: 'granted'
+              });
+            `,
+          }}
+        />
       </head>
 
       <body className={ibmPlexSans.className} suppressHydrationWarning>

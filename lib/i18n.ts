@@ -6,9 +6,7 @@ export type TranslationModule =
   | 'common/messages'     // 通用消息翻译
   | 'common/operation'    // 工具操作 / workspace 翻译
   | 'home'
-  | 'footer' 
-  | 'privacy' 
-  | 'terms'
+  | 'footer'
   // 'compressor' and 'converter' modules removed - now using common/navigation
   | 'compressors/png'     // PNG压缩器
   | 'compressors/jpeg'    // JPEG压缩器

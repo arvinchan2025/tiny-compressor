@@ -1,5 +1,6 @@
 import { cleanSiteUrl, absoluteUrl } from './seo-url';
 import { getCleanPath } from '@/lib/i18n/path-utils';
+import { SUPPORT_EMAIL } from '@/lib/legal/site';
 import type { Locale } from '@/lib/i18n';
 
 export interface StructuredFaqItem {
@@ -32,9 +33,16 @@ export function organizationStructuredData(): { script: string } {
       '@type': 'Organization',
       '@id': `${url}/#organization`,
       name: 'TinyCompressor',
-      description: 'Free online image compression and format conversion tools',
+      description:
+        'Free browser-based image, PDF, and video compression and conversion tools',
       url,
       logo: `${url}/apple-touch-icon.png`,
+      email: SUPPORT_EMAIL,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: SUPPORT_EMAIL,
+        contactType: 'customer support',
+      },
     }),
   };
 }
@@ -47,7 +55,8 @@ export function websiteStructuredData(): { script: string } {
       '@id': `${url}/#website`,
       name: 'TinyCompressor',
       url,
-      description: 'Free online image compression and format conversion tools',
+      description:
+        'Free browser-based image, PDF, and video compression and conversion tools',
       publisher: {
         '@id': `${url}/#organization`,
       },

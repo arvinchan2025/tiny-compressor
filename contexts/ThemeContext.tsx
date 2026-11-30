@@ -93,15 +93,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [mounted, loadThemeFromStorage, calculateActualTheme, applyThemeToDOM]);
 
-  // 当主题改变时，更新DOM和本地存储
+  // 当主题改变时更新 DOM；写入本地存储只发生在用户主动选择时。
   useEffect(() => {
     if (!mounted) return; // 跳过初始渲染
-    
+
     const actual = calculateActualTheme(theme);
     setActualTheme(actual);
     applyThemeToDOM(actual);
-    saveThemeToStorage(theme);
-  }, [theme, mounted, calculateActualTheme, applyThemeToDOM, saveThemeToStorage]);
+  }, [theme, mounted, calculateActualTheme, applyThemeToDOM]);
 
   // 监听系统主题变化（仅在 system 模式下）
   useEffect(() => {
@@ -120,20 +119,24 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const setTheme = useCallback((newTheme: Theme) => {
     setThemeState(newTheme);
-  }, []);
+    saveThemeToStorage(newTheme);
+  }, [saveThemeToStorage]);
 
   // 简单的开关切换逻辑
   const toggleTheme = useCallback(() => {
-    setThemeState(current => {
-      // 如果当前是系统模式，根据当前系统主题切换到相反的手动模式
-      if (current === 'system') {
-        const systemTheme = getSystemTheme();
-        return systemTheme === 'dark' ? 'light' : 'dark';
-      }
-      // 如果是手动模式，在light和dark之间切换
-      return current === 'light' ? 'dark' : 'light';
-    });
-  }, [getSystemTheme]);
+    // 如果当前是系统模式，根据当前系统主题切换到相反的手动模式
+    const nextTheme: Theme =
+      theme === 'system'
+        ? getSystemTheme() === 'dark'
+          ? 'light'
+          : 'dark'
+        : theme === 'light'
+          ? 'dark'
+          : 'light';
+
+    setThemeState(nextTheme);
+    saveThemeToStorage(nextTheme);
+  }, [theme, getSystemTheme, saveThemeToStorage]);
 
   return (
     <ThemeContext.Provider value={{ theme, actualTheme, setTheme, toggleTheme, isLoading }}>
