@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type DragEvent } from 'react';
+import { useEffect, useRef, useState, type DragEvent } from 'react';
 
 import StandardIcon from '@/components/ui/StandardIcon';
 
@@ -28,7 +28,12 @@ export default function ToolFileDropzone({
   compact = false,
 }: ToolFileDropzoneProps) {
   const [dragActive, setDragActive] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -63,6 +68,7 @@ export default function ToolFileDropzone({
 
   return (
     <div
+      data-hydrated={hydrated}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}

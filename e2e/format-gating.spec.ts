@@ -91,6 +91,7 @@ test.describe('Dedicated tool format gating', () => {
     test.skip(!fs.existsSync(PDF), 'test-document.pdf fixture missing');
 
     await page.goto('/compressor/compress-video');
+    await page.locator('[data-hydrated="true"]').waitFor();
     await page.locator('input[type="file"]').setInputFiles(PDF);
 
     const alert = page.getByRole('alert').filter({
@@ -109,6 +110,7 @@ test.describe('Dedicated tool format gating', () => {
     page,
   }) => {
     await page.goto('/compressor/compress-pdf');
+    await page.locator('[data-hydrated="true"]').waitFor();
     await page.locator('input[type="file"]').setInputFiles(PNG);
     const pdfAlert = page.getByRole('alert').filter({
       hasText: /Please upload a PDF file/,
@@ -119,6 +121,7 @@ test.describe('Dedicated tool format gating', () => {
     ).toHaveAttribute('href', '/compressor/compress-png');
 
     await page.goto('/compressor/compress-video');
+    await page.locator('[data-hydrated="true"]').waitFor();
     await page.locator('input[type="file"]').setInputFiles(PNG);
     const videoAlert = page.getByRole('alert').filter({
       hasText: /Unsupported video format/,
