@@ -5,6 +5,7 @@ import { useState } from 'react';
 import type { Batch, FileResult } from '@/lib/image-processing/workspace/types';
 import { downloadBlobsAsZip, downloadFileResult } from '@/lib/image-processing';
 
+import { translateWithFallback } from './i18n';
 import { useWorkspaceStore } from './store';
 import { humanBytes, savingsPercent } from './format';
 import { workspacePanelClass, type WorkspacePanelVariant } from './panelStyles';
@@ -96,7 +97,15 @@ export default function ResultsPanel({
           {t('operation.workspace.results.title')}
         </h3>
         <span className="text-[11px] text-ink-mute2 dark:text-gray-400">
-          {t('operation.workspace.files.count', { count: completed.length })}
+          {completed.length === 1
+            ? translateWithFallback(
+                t,
+                'operation.workspace.files.countOne',
+                '1 file'
+              )
+            : t('operation.workspace.files.count', {
+                count: completed.length,
+              })}
         </span>
       </div>
 

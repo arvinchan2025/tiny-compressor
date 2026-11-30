@@ -8,6 +8,7 @@ import StandardIcon from '@/components/ui/StandardIcon';
 import { getFileToolGuide } from '@/components/tool-page/fileGuidance';
 import ToolFileDropzone from '@/components/tool-page/ToolFileDropzone';
 import { humanBytes } from '@/components/workspace/format';
+import { translateWithFallback } from '@/components/workspace/i18n';
 import type { Locale } from '@/lib/i18n';
 import {
   createTranslator,
@@ -24,13 +25,6 @@ interface PdfCompressorProps {
   onReset?: () => void;
 }
 
-const GOOD_TO_KNOW = [
-  'Document metadata is removed before the PDF is rebuilt.',
-  'Embedded images and text are not re-encoded.',
-  'No OCR or text extraction is performed.',
-  'The original is kept when the rebuilt file is not smaller.',
-];
-
 export default function PdfCompressor({
   locale,
   operationTranslations,
@@ -38,6 +32,11 @@ export default function PdfCompressor({
   onReset,
 }: PdfCompressorProps) {
   const { t } = createTranslator(operationTranslations ?? {});
+  const tr = (
+    key: string,
+    fallback: string,
+    params?: Record<string, string | number>
+  ) => translateWithFallback(t, key, fallback, params);
   const compressor = usePdfCompressor({
     ...(onComplete !== undefined ? { onComplete } : {}),
     ...(onReset !== undefined ? { onReset } : {}),
@@ -50,9 +49,26 @@ export default function PdfCompressor({
   const isCustom = !removeMetadata;
   const goodToKnow = [
     removeMetadata
-      ? 'Document metadata is removed before the PDF is rebuilt.'
-      : 'Document metadata is kept; the PDF is rebuilt with compact object streams.',
-    ...GOOD_TO_KNOW.slice(1),
+      ? tr(
+          'operation.workspace.pdf.goodMetadataRemoved',
+          'Document metadata is removed before the PDF is rebuilt.'
+        )
+      : tr(
+          'operation.workspace.pdf.goodMetadataKept',
+          'Document metadata is kept; the PDF is rebuilt with compact object streams.'
+        ),
+    tr(
+      'operation.workspace.pdf.goodImages',
+      'Embedded images and text are not re-encoded.'
+    ),
+    tr(
+      'operation.workspace.pdf.goodNoOcr',
+      'No OCR or text extraction is performed.'
+    ),
+    tr(
+      'operation.workspace.pdf.goodOriginalKept',
+      'The original is kept when the rebuilt file is not smaller.'
+    ),
   ];
   const rejectedGuide =
     rejectedFile !== null ? getFileToolGuide(rejectedFile, locale) : null;
@@ -64,12 +80,12 @@ export default function PdfCompressor({
   const isProcessing = state === 'processing';
   const hasResult = result !== null;
   const statusLabel = isProcessing
-    ? 'Processing'
+    ? tr('operation.workspace.pdf.statusProcessing', 'Processing')
     : hasResult
-      ? 'Completed'
+      ? tr('operation.workspace.pdf.statusCompleted', 'Completed')
       : file !== null
-        ? 'Ready'
-        : 'No file';
+        ? tr('operation.workspace.pdf.statusReady', 'Ready')
+        : tr('operation.workspace.pdf.statusNoFile', 'No file');
 
   return (
     <section className="rounded-surface border border-hairline bg-canvas shadow-card dark:border-gray-700 dark:bg-gray-850">
@@ -79,7 +95,7 @@ export default function PdfCompressor({
             PDF
           </p>
           <h2 className="mt-0.5 text-[15px] font-semibold tracking-tight text-ink dark:text-white">
-            PDF workspace
+            {tr('operation.workspace.pdf.title', 'PDF workspace')}
           </h2>
         </div>
         {file !== null ? (
@@ -100,9 +116,16 @@ export default function PdfCompressor({
           <ToolFileDropzone
             accept="application/pdf"
             icon="file"
-            title={file === null ? 'Add your PDF' : 'Replace your PDF'}
-            subtitle="PDF up to 100 MB · processed in your browser"
-            buttonLabel="Choose PDF"
+            title={
+              file === null
+                ? tr('operation.workspace.pdf.add', 'Add your PDF')
+                : tr('operation.workspace.pdf.replace', 'Replace your PDF')
+            }
+            subtitle={tr(
+              'operation.workspace.pdf.subtitle',
+              'PDF up to 100 MB · processed in your browser'
+            )}
+            buttonLabel={tr('operation.workspace.pdf.choose', 'Choose PDF')}
             compact={file !== null}
             onFile={handleFile}
           />
@@ -121,8 +144,18 @@ export default function PdfCompressor({
                     <p className="mt-0.5 text-xs text-ink-mute2 dark:text-gray-400">
                       {humanBytes(file.size)}
                       {file.metadata?.pageCount !== undefined
-                        ? ` · ${file.metadata.pageCount} ${
-                            file.metadata.pageCount === 1 ? 'page' : 'pages'
+                        ? ` · ${
+                            file.metadata.pageCount === 1
+                              ? tr(
+                                  'operation.workspace.pdf.pageSingular',
+                                  '{{count}} page',
+                                  { count: file.metadata.pageCount }
+                                )
+                              : tr(
+                                  'operation.workspace.pdf.pagePlural',
+                                  '{{count}} pages',
+                                  { count: file.metadata.pageCount }
+                                )
                           }`
                         : ''}
                     </p>
@@ -142,7 +175,7 @@ export default function PdfCompressor({
               <section className="border-t border-hairline pt-4 dark:border-gray-800">
                 <div className="mb-3 flex items-baseline justify-between gap-3">
                   <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400">
-                    Settings
+                    {t('operation.workspace.settings.title')}
                   </h3>
                   <span
                     className={`rounded-md px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.05em] ${
@@ -151,15 +184,19 @@ export default function PdfCompressor({
                         : 'bg-canvas-soft text-ink-mute2 dark:bg-gray-800 dark:text-gray-400'
                     }`}
                   >
-                    {isCustom ? 'Custom' : 'Defaults'}
+                    {isCustom
+                      ? tr('operation.workspace.ui.custom', 'Custom')
+                      : tr('operation.workspace.ui.defaults', 'Defaults')}
                   </span>
                 </div>
 
                 <div className="flex flex-wrap gap-1.5">
                   <span className="rounded-md border border-hairline bg-canvas-soft/70 px-2 py-1 text-[11px] text-ink-secondary dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-300">
-                    Metadata:{' '}
+                    {tr('operation.workspace.ui.metadata', 'Metadata')}:{' '}
                     <strong className="font-semibold text-ink dark:text-white">
-                      {removeMetadata ? 'Removed' : 'Kept'}
+                      {removeMetadata
+                        ? tr('operation.workspace.ui.removed', 'Removed')
+                        : tr('operation.workspace.ui.kept', 'Kept')}
                     </strong>
                   </span>
                 </div>
@@ -176,7 +213,15 @@ export default function PdfCompressor({
                     size="xs"
                     aria-hidden="true"
                   />
-                  {advancedOpen ? 'Hide advanced settings' : 'Advanced settings'}
+                  {advancedOpen
+                    ? tr(
+                        'operation.workspace.ui.hideAdvanced',
+                        'Hide advanced settings'
+                      )
+                    : tr(
+                        'operation.workspace.ui.advanced',
+                        'Advanced settings'
+                      )}
                   <span aria-hidden="true">{advancedOpen ? '−' : '+'}</span>
                 </button>
 
@@ -198,10 +243,15 @@ export default function PdfCompressor({
                         className="mt-0.5 h-4 w-4 accent-brand"
                       />
                       <span>
-                        Remove document metadata
+                        {tr(
+                          'operation.workspace.pdf.removeMetadata',
+                          'Remove document metadata'
+                        )}
                         <span className="mt-0.5 block text-xs text-ink-mute2 dark:text-gray-400">
-                          Author, title, software signatures, and other optional
-                          properties. Embedded images are not re-encoded.
+                          {tr(
+                            'operation.workspace.pdf.removeMetadataDesc',
+                            'Author, title, software signatures, and other optional properties. Embedded images are not re-encoded.'
+                          )}
                         </span>
                       </span>
                     </label>
@@ -214,7 +264,10 @@ export default function PdfCompressor({
                         disabled={!isCustom || isProcessing}
                         className="text-[12px] font-medium text-ink-mute2 transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 dark:text-gray-400 dark:hover:text-white"
                       >
-                        Reset to defaults
+                        {tr(
+                          'operation.workspace.pdf.resetDefaults',
+                          'Reset to defaults'
+                        )}
                       </button>
                     </div>
                   </div>
@@ -225,7 +278,7 @@ export default function PdfCompressor({
 
           <section className="border-t border-hairline pt-4 dark:border-gray-800">
             <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400">
-              Good to know
+              {tr('operation.workspace.ui.goodToKnow', 'Good to know')}
             </h3>
             <ul className="mt-2 space-y-1.5 text-[12px] leading-[1.55] text-ink-secondary dark:text-gray-300">
               {goodToKnow.map((item) => (
@@ -253,16 +306,19 @@ export default function PdfCompressor({
 
           <div className="rounded-surface border border-brand/20 bg-brand/[0.035] p-5 dark:border-brand/30 dark:bg-brand/10">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
-              Run
+              {tr('operation.workspace.ui.run', 'Run')}
             </p>
 
             {file === null ? (
               <>
                 <p className="mt-2 text-sm font-semibold text-ink dark:text-white">
-                  No file
+                  {tr('operation.workspace.pdf.statusNoFile', 'No file')}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-ink-secondary dark:text-gray-300">
-                  Add a PDF to see the output size.
+                  {tr(
+                    'operation.workspace.pdf.noFileHint',
+                    'Add a PDF to see the output size.'
+                  )}
                 </p>
                 <StandardButton
                   variant="primary"
@@ -282,10 +338,16 @@ export default function PdfCompressor({
                     size="sm"
                     className="animate-spin text-brand"
                   />
-                  Rebuilding PDF
+                  {tr(
+                    'operation.workspace.pdf.rebuilding',
+                    'Rebuilding PDF'
+                  )}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-mute2 dark:text-gray-400">
-                  Removing metadata and rebuilding object streams.
+                  {tr(
+                    'operation.workspace.pdf.rebuildingDesc',
+                    'Removing metadata and rebuilding object streams.'
+                  )}
                 </p>
                 <div className="mt-4 h-2 overflow-hidden rounded-full bg-brand/10">
                   <div className="h-full w-1/2 animate-pulse rounded-full bg-brand" />
@@ -296,20 +358,33 @@ export default function PdfCompressor({
                 <div className="mt-2 rounded-xl border border-hairline bg-canvas p-4 dark:border-gray-700 dark:bg-gray-850">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs font-medium uppercase tracking-[0.06em] text-ink-mute2 dark:text-gray-400">
-                      Output
+                      {tr('operation.workspace.ui.output', 'Output')}
                     </span>
                     <span className="rounded-lg bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand-deep dark:bg-brand/20 dark:text-brand-soft">
                       {result.savingsBytes > 0
-                        ? `${result.savingsPercentage}% smaller`
-                        : 'Original kept'}
+                        ? tr(
+                            'operation.workspace.pdf.smaller',
+                            '{{percent}}% smaller',
+                            { percent: result.savingsPercentage }
+                          )
+                        : tr(
+                            'operation.workspace.pdf.originalKept',
+                            'Original kept'
+                          )}
                     </span>
                   </div>
                   <p className="mt-1 text-2xl font-bold tracking-tight text-ink dark:text-white">
                     {humanBytes(result.compressedSize)}
                   </p>
                   <p className="mt-0.5 text-xs text-ink-mute2 dark:text-gray-400">
-                    from {humanBytes(result.originalSize)} ·{' '}
-                    {result.processingTime} ms
+                    {tr(
+                      'operation.workspace.pdf.from',
+                      'from {{size}} · {{ms}} ms',
+                      {
+                        size: humanBytes(result.originalSize),
+                        ms: result.processingTime,
+                      }
+                    )}
                   </p>
                 </div>
                 <StandardButton
@@ -329,17 +404,26 @@ export default function PdfCompressor({
                   onClick={compressor.handleReset}
                   className="mt-2"
                 >
-                  {'Compress another PDF'}
+                  {tr(
+                    'operation.workspace.pdf.compressAnother',
+                    'Compress another PDF'
+                  )}
                 </StandardButton>
               </>
             ) : (
               <>
                 <p className="mt-2 text-sm font-semibold text-ink dark:text-white">
-                  1 PDF · {humanBytes(file.size)}
+                  {tr(
+                    'operation.workspace.pdf.singleFile',
+                    '1 PDF · {{size}}',
+                    { size: humanBytes(file.size) }
+                  )}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-mute2 dark:text-gray-400">
-                  The rebuild removes metadata. Embedded images stay as they
-                  are, so some PDFs will not get smaller.
+                  {tr(
+                    'operation.workspace.pdf.beforeRun',
+                    'The rebuild removes metadata. Embedded images stay as they are, so some PDFs will not get smaller.'
+                  )}
                 </p>
                 <StandardButton
                   variant="primary"

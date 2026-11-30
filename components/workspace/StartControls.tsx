@@ -3,6 +3,7 @@
 import type { Batch } from '@/lib/image-processing/workspace/types';
 import type { ProcessFile } from '@/lib/image-processing/workspace/batch';
 
+import { translateWithFallback } from './i18n';
 import { useWorkspaceStore, workspaceStoreSelectors } from './store';
 import StandardButton from '@/components/ui/StandardButton';
 import StandardIcon from '@/components/ui/StandardIcon';
@@ -50,7 +51,11 @@ export default function StartControls({
     return (
       <div className={`${cardClass} flex flex-col items-start gap-3`}>
         <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
-          Run
+          {translateWithFallback(
+            t,
+            'operation.workspace.ui.run',
+            'Run'
+          )}
         </p>
         <StandardButton
           variant="outline"
@@ -59,7 +64,11 @@ export default function StartControls({
           icon={<StandardIcon name="file" size="sm" />}
           onClick={onNewBatch}
         >
-          Start another batch
+          {translateWithFallback(
+            t,
+            'operation.workspace.ui.startAnother',
+            'Start another batch'
+          )}
         </StandardButton>
       </div>
     );
@@ -70,7 +79,11 @@ export default function StartControls({
       <div className={`${cardClass} flex flex-wrap items-center justify-between gap-3`}>
         <div>
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
-            Run
+            {translateWithFallback(
+              t,
+              'operation.workspace.ui.run',
+              'Run'
+            )}
           </p>
           <p className="mt-1.5 flex items-center gap-2 text-sm text-ink-secondary dark:text-gray-300">
             <StandardIcon
@@ -97,7 +110,11 @@ export default function StartControls({
   return (
     <div className={`${cardClass} flex flex-col items-start gap-3`}>
       <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
-        Run
+        {translateWithFallback(
+          t,
+          'operation.workspace.ui.run',
+          'Run'
+        )}
       </p>
       <StandardButton
         variant="primary"
@@ -106,7 +123,13 @@ export default function StartControls({
         disabled={validCount === 0 || isTerminal}
         onClick={() => startBatch(batch.id, processFile)}
       >
-        {t('operation.workspace.start', { count: validCount })}
+        {validCount === 1
+          ? translateWithFallback(
+              t,
+              'operation.workspace.startOne',
+              'Start Processing (1 file)'
+            )
+          : t('operation.workspace.start', { count: validCount })}
       </StandardButton>
 
       {validCount === 0 ? (

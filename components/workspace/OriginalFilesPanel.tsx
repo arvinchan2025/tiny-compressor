@@ -2,6 +2,7 @@
 
 import type { Batch, FileEntry, FileStatus } from '@/lib/image-processing/workspace/types';
 
+import { translateWithFallback } from './i18n';
 import { useWorkspaceStore } from './store';
 import { humanBytes } from './format';
 import { workspacePanelClass, type WorkspacePanelVariant } from './panelStyles';
@@ -66,7 +67,15 @@ export default function OriginalFilesPanel({
           {t('operation.workspace.files.title')}
         </h3>
         <span className="text-[11px] text-ink-mute2 dark:text-gray-400">
-          {t('operation.workspace.files.count', { count: batch.files.length })}
+          {batch.files.length === 1
+            ? translateWithFallback(
+                t,
+                'operation.workspace.files.countOne',
+                '1 file'
+              )
+            : t('operation.workspace.files.count', {
+                count: batch.files.length,
+              })}
         </span>
       </div>
 

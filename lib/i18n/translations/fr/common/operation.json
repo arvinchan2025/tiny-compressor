@@ -19,7 +19,8 @@
       "reset": "Réinitialiser",
       "cancel": "Annuler",
       "convert": "Convertir",
-      "downloadAll": "Tout Télécharger"
+      "downloadAll": "Tout Télécharger",
+      "compress": "Compresser maintenant"
     },
     "status": {
       "processing": "Traitement... {progress}%"
@@ -59,7 +60,14 @@
       "advancedTitle": "Paramètres Avancés",
       "quality": "Qualité",
       "metadata": "Préserver les Métadonnées",
-      "optimize": "Optimiser pour le Web"
+      "optimize": "Optimiser pour le Web",
+      "qualityLow": "Basse (fichier plus léger)",
+      "qualityMedium": "Moyenne",
+      "qualityHigh": "Haute (meilleure qualité)",
+      "keepMetadata": "Conserver les métadonnées",
+      "metadataDesc": "Préserver les informations EXIF, GPS et appareil photo",
+      "progressive": "JPEG progressif",
+      "progressiveDesc": "Charger les images progressivement pour de meilleures performances web"
     },
     "download": {
       "downloadAll": "Télécharger Tous les Fichiers"
@@ -82,7 +90,18 @@
       "successDescription": "Votre image a été convertie et optimisée. Prête à télécharger !",
       "download": "Télécharger",
       "reset": "Convertir Plus",
-      "sizeInfo": "Original: {original} MB → Converti: {converted} MB ({change}% {changeType})"
+      "sizeInfo": "Original: {original} MB → Converti: {converted} MB ({change}% {changeType})",
+      "title": "Compression terminée ! 🎉",
+      "compressed": "Compressé",
+      "saved": "Économisé",
+      "compressionRatio": "Taux de compression",
+      "sizeReduction": "Réduction de taille",
+      "sizeIncrease": "Augmentation de taille",
+      "greatJob": "Excellent travail !",
+      "considerAdjusting": "Envisagez d’ajuster les réglages",
+      "savedSpace": "{amount} KB économisés",
+      "sizeComparison": "Comparaison des tailles",
+      "compressMore": "Compresser davantage"
     },
     "errors": {
       "unknownError": "Erreur inconnue survenue",
@@ -90,7 +109,12 @@
       "fileTooLarge": "Le fichier {fileName} est trop volumineux. Veuillez sélectionner un fichier de moins de 50MB",
       "unsupportedFormat": "Format de fichier non supporté: {fileName}",
       "conversionFailed": "Échec de la conversion",
-      "processingFailed": "Échec du traitement de {fileName}"
+      "processingFailed": "Échec du traitement de {fileName}",
+      "metadataFailed": "Impossible de lire les métadonnées vidéo. Le fichier est peut-être corrompu",
+      "compressionFailed": "La compression vidéo a échoué. Essayez un autre réglage de qualité ou un autre fichier",
+      "loadFailed": "Impossible de charger FFmpeg. Actualisez la page et réessayez",
+      "browserNotSupported": "Votre navigateur ne prend pas en charge la compression vidéo. Utilisez un navigateur moderne comme Chrome, Edge ou Firefox",
+      "engineNotReady": "Le moteur de traitement vidéo est encore en cours de chargement. Veuillez patienter…"
     },
     "error": {
       "title": "Une erreur est survenue",
@@ -129,7 +153,8 @@
         "size": "Taille",
         "dimensions": "Dimensions",
         "remove": "Supprimer",
-        "status": "Statut"
+        "status": "Statut",
+        "countOne": "1 fichier"
       },
       "results": {
         "title": "Résultats",
@@ -206,6 +231,102 @@
           "output": "Sortie"
         },
         "count": "{count} éléments"
+      },
+      "ui": {
+        "dropHint": "Déposez des fichiers ici ou parcourez",
+        "browse": "Parcourir les fichiers",
+        "run": "Traitement",
+        "startAnother": "Démarrer un autre lot",
+        "output": "Sortie",
+        "custom": "Personnalisé",
+        "defaults": "Valeurs par défaut",
+        "advanced": "Paramètres avancés",
+        "hideAdvanced": "Masquer les paramètres avancés",
+        "metadata": "Métadonnées",
+        "kept": "Conservées",
+        "removed": "Supprimées",
+        "original": "Original",
+        "unsupported": "Non pris en charge",
+        "goodToKnow": "Bon à savoir"
+      },
+      "startOne": "Démarrer le traitement (1 fichier)",
+      "intake": {
+        "formatNotAccepted": "Format non accepté",
+        "singleRejected": "« {{name}} » n’est pas un fichier {{format}}.",
+        "multiRejected": "{{count}} fichiers {{label}} ont été ignorés car cette page accepte uniquement {{format}}.",
+        "dismiss": "Fermer l’avertissement de format"
+      },
+      "pdf": {
+        "title": "Espace de travail PDF",
+        "add": "Ajouter votre PDF",
+        "replace": "Remplacer votre PDF",
+        "subtitle": "PDF jusqu’à 100 Mo · traité dans votre navigateur",
+        "choose": "Choisir un PDF",
+        "statusProcessing": "Traitement",
+        "statusCompleted": "Terminé",
+        "statusReady": "Prêt",
+        "statusNoFile": "Aucun fichier",
+        "removeMetadata": "Supprimer les métadonnées du document",
+        "removeMetadataDesc": "Auteur, titre, signatures logicielles et autres propriétés facultatives. Les images intégrées ne sont pas réencodées.",
+        "resetDefaults": "Rétablir les valeurs par défaut",
+        "goodMetadataRemoved": "Les métadonnées du document sont supprimées avant la reconstruction du PDF.",
+        "goodMetadataKept": "Les métadonnées du document sont conservées ; le PDF est reconstruit avec des flux d’objets compacts.",
+        "goodImages": "Les images et le texte intégrés ne sont pas réencodés.",
+        "goodNoOcr": "Aucun OCR ni extraction de texte n’est effectué.",
+        "goodOriginalKept": "L’original est conservé lorsque le fichier reconstruit n’est pas plus léger.",
+        "rebuilding": "Reconstruction du PDF",
+        "rebuildingDesc": "Suppression des métadonnées et reconstruction des flux d’objets.",
+        "smaller": "{{percent}} % plus léger",
+        "originalKept": "Original conservé",
+        "from": "de {{size}} · {{ms}} ms",
+        "compressAnother": "Compresser un autre PDF",
+        "singleFile": "1 PDF · {{size}}",
+        "beforeRun": "La reconstruction supprime les métadonnées. Les images intégrées restent inchangées ; certains PDF ne seront donc pas plus légers.",
+        "noFileHint": "Ajoutez un PDF pour voir la taille de sortie.",
+        "pageSingular": "{{count}} page",
+        "pagePlural": "{{count}} pages"
+      },
+      "video": {
+        "title": "Espace de travail vidéo",
+        "add": "Ajouter votre vidéo",
+        "replace": "Remplacer votre vidéo",
+        "subtitle": "MP4, WebM ou une vidéo décodable par le navigateur · jusqu’à 500 Mo",
+        "choose": "Choisir une vidéo",
+        "statusLoading": "Chargement de FFmpeg",
+        "statusProcessing": "Traitement",
+        "statusCompleted": "Terminé",
+        "statusReady": "Prêt",
+        "statusNoFile": "Aucun fichier",
+        "removeAria": "Supprimer la vidéo",
+        "good1": "Le mode par défaut réencode avec votre navigateur et produit un fichier WebM.",
+        "good2": "Le mode FFmpeg avancé télécharge environ 31 Mo au premier usage.",
+        "good3": "MP4 et WebM fonctionnent lorsque le navigateur peut décoder leurs codecs.",
+        "good4": "Les vidéos déjà compressées peuvent devenir plus lourdes ; conservez l’original si la taille compte.",
+        "unsupportedTitle": "Navigateur non pris en charge",
+        "unsupportedDesc": "Ce navigateur n’expose pas les API vidéo utilisées par le compresseur. Utilisez une version récente de Chrome, Edge ou Firefox.",
+        "reportedFormats": "Formats signalés : {{formats}}",
+        "ffmpegCached": "Le runtime FFmpeg est téléchargé une fois puis mis en cache par le navigateur.",
+        "keepTabOpen": "Gardez cet onglet ouvert jusqu’à la fin du réencodage.",
+        "larger": "{{percent}} % plus lourd",
+        "noSizeChange": "Taille inchangée",
+        "smaller": "{{percent}} % plus léger",
+        "from": "de {{size}} · {{s}} s",
+        "singleFile": "1 vidéo · {{size}}",
+        "beforeRunSimple": "L’encodeur du navigateur produit un fichier WebM. La sortie peut être plus lourde pour des entrées déjà compressées.",
+        "beforeRunFfmpeg": "FFmpeg réencode la vidéo. Le premier traitement télécharge environ 31 Mo.",
+        "outputLarger": "La sortie est plus lourde que l’original. Conservez l’original si la taille compte.",
+        "noFileHint": "Ajoutez une vidéo pour voir la taille de sortie."
+      },
+      "videoSettings": {
+        "qualityLow": "Basse",
+        "qualityMedium": "Moyenne",
+        "qualityHigh": "Haute",
+        "engine": "Moteur",
+        "simple": "Simple",
+        "ffmpeg": "FFmpeg",
+        "audio": "Audio",
+        "removed": "Supprimée",
+        "resetDefaults": "Rétablir les valeurs par défaut"
       }
     }
   }

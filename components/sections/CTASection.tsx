@@ -1,8 +1,14 @@
 import CTAQuickLinks from "@/components/shared/CTAQuickLinks";
 import React from "react";
+import type { Locale } from '@/lib/i18n';
 import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
-export function CTASection({ translator }: { translator: ServerTranslator }) {
+interface CTASectionProps {
+  translator: ServerTranslator;
+  locale: Locale;
+}
+
+export function CTASection({ translator, locale }: CTASectionProps) {
   const { t, getRecords } = translator;
   const items = getRecords('quickLinks.items').map((item) => ({
     title: item['title'] ?? '',
@@ -11,11 +17,14 @@ export function CTASection({ translator }: { translator: ServerTranslator }) {
     ...(item['path'] !== undefined ? { path: item['path'] } : {}),
     ...(item['icon'] !== undefined ? { icon: item['icon'] } : {}),
   }));
+
   return (
     <div className="relative z-10">
       <CTAQuickLinks
         title={t('quickLinks.title')}
         description={t('quickLinks.description')}
+        eyebrow={locale === 'fr' ? 'Associés' : 'Related'}
+        openToolLabel={locale === 'fr' ? 'Ouvrir l’outil' : 'Open tool'}
         items={items}
         maxItems={6}
       />

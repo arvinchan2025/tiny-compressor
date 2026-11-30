@@ -24,7 +24,8 @@
     "dropzone": {
       "title": "Glissez-déposez une image ici ou cliquez pour parcourir",
       "subtitle": "Prend en charge {formats} — traité localement dans votre navigateur",
-      "browse": "Parcourir les fichiers"
+      "browse": "Parcourir les fichiers",
+      "adding": "Ajout des fichiers…"
     },
     "emptyState": {
       "title": "Aucune image sélectionnée pour le moment",
@@ -33,6 +34,11 @@
     "freeLocal": {
       "title": "100% gratuit",
       "description": "Tout le traitement se fait localement dans votre navigateur — rien n'est envoyé sur nos serveurs"
+    },
+    "errors": {
+      "mixedFormats": "Veuillez sélectionner des images du même format. Compressez les formats différents en lots séparés.",
+      "unsupported": "Format non pris en charge. Choisissez JPG, PNG, WebP, AVIF, GIF ou BMP.",
+      "failed": "Impossible d’ajouter les fichiers sélectionnés. Réessayez."
     }
   },
   "features": {

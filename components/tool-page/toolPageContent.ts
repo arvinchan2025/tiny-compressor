@@ -5,6 +5,8 @@
  */
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 
+import { getToolSpecsFr } from './toolPageContent.fr';
+
 export interface ToolPageTab {
   label: string;
   href: string;
@@ -44,21 +46,38 @@ function label(format: string | undefined): string {
 export function getToolBreadcrumb(
   category: string,
   format: string,
-  targetFormat?: string
+  targetFormat: string | undefined,
+  locale: Locale
 ): { label: string; href: string }[] {
-  const categoryLabel = category === 'converters' ? 'Converter' : 'Compressor';
+  const isFrench = locale === 'fr';
+  const categoryLabel =
+    category === 'converters'
+      ? isFrench
+        ? 'Convertisseur'
+        : 'Converter'
+      : isFrench
+        ? 'Compresseur'
+        : 'Compressor';
   const categoryPath = category === 'converters' ? '/converter' : '/compressor';
   const pageLabel =
     category === 'converters'
-      ? `${label(format)} to ${label(targetFormat)}`
+      ? isFrench
+        ? `${label(format)} vers ${label(targetFormat)}`
+        : `${label(format)} to ${label(targetFormat)}`
       : format === 'resize'
-        ? 'Image Resizer'
+        ? isFrench
+          ? 'Redimensionneur d’images'
+          : 'Image Resizer'
         : format === 'pdf' || format === 'video'
-          ? `${label(format)} Compressor`
-          : `${label(format)} Image Compressor`;
+          ? isFrench
+            ? `Compresseur ${format === 'pdf' ? 'PDF' : 'vidéo'}`
+            : `${label(format)} Compressor`
+          : isFrench
+            ? `Compresseur d’images ${label(format)}`
+            : `${label(format)} Image Compressor`;
 
   return [
-    { label: 'Home', href: '/' },
+    { label: isFrench ? 'Accueil' : 'Home', href: '/' },
     { label: categoryLabel, href: categoryPath },
     { label: pageLabel, href: '' },
   ];
@@ -106,7 +125,7 @@ export function getToolTabs(
         active: format === 'pdf',
       },
       {
-        label: 'Video',
+        label: locale === 'fr' ? 'Vidéo' : 'Video',
         href: getLocalizedPath('/compressor/compress-video', locale),
         active: format === 'video',
       },
@@ -134,7 +153,7 @@ export function getToolTabs(
     active: format === id,
   }));
   tabs.push({
-    label: 'Resize',
+    label: locale === 'fr' ? 'Redimensionner' : 'Resize',
     href: getLocalizedPath('/compressor/resize', locale),
     active: format === 'resize',
   });
@@ -151,8 +170,13 @@ export function getToolTabs(
 export function getToolSpecs(
   category: string,
   format: string,
-  targetFormat?: string
+  targetFormat: string | undefined,
+  locale: Locale
 ): ToolSpecs {
+  if (locale === 'fr') {
+    return getToolSpecsFr(category, format, targetFormat);
+  }
+
   const subtitle =
     'Current behavior from the tool implementation. Results depend on the input file and selected settings.';
 

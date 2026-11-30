@@ -74,9 +74,23 @@ export function useVideoCompressor({
   onComplete,
   onReset,
 }: UseVideoCompressorOptions) {
-  const { t } = useTranslation(
+  const { t: toolT } = useTranslation(
     'compressors/video' as any,
     locale,
+  );
+  const { t: operationT } = useTranslation('common/operation', locale);
+
+  /**
+   * Prefer the video module's keys, then fall back to the shared operation
+   * dictionary (workspace shell, actions, progress, errors). Without this,
+   * shared workspace labels added later are missing on the video page.
+   */
+  const t = useCallback<Translator>(
+    (key, params) => {
+      const toolValue = toolT(key, params);
+      return toolValue === key ? operationT(key, params) : toolValue;
+    },
+    [toolT, operationT]
   );
 
   // --------------------------------------------------

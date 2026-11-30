@@ -1,4 +1,5 @@
 import StandardContainer from '@/components/ui/StandardContainer';
+import type { Locale } from '@/lib/i18n';
 
 import { getToolSpecs } from './toolPageContent';
 
@@ -6,14 +7,16 @@ interface ToolSpecSectionProps {
   category: string;
   format: string;
   targetFormat?: string | undefined;
+  locale: Locale;
 }
 
 export default function ToolSpecSection({
   category,
   format,
   targetFormat,
+  locale,
 }: ToolSpecSectionProps) {
-  const specs = getToolSpecs(category, format, targetFormat);
+  const specs = getToolSpecs(category, format, targetFormat, locale);
 
   return (
     <section
@@ -23,7 +26,9 @@ export default function ToolSpecSection({
       <StandardContainer variant="content" size="xl" center>
         <div className="mb-7 flex flex-col items-start justify-between gap-4 md:mb-8 md:flex-row md:items-start">
           <div>
-            <p className="text-mono-label text-brand-deep">At a glance</p>
+            <p className="text-mono-label text-brand-deep">
+              {locale === 'fr' ? 'En bref' : 'At a glance'}
+            </p>
             <h2 className="text-display-section mt-2.5 text-ink">
               {specs.title}
             </h2>

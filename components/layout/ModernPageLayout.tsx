@@ -81,7 +81,7 @@ export async function getPageStaticProps(props: any) {
 
 export default async function ModernPageLayout(props: any) {
   const {locale, category, format, targetFormat, operation, operationProps, i18nPath, pathname} = props
-  const howTo = getToolHowTo({ category, format, targetFormat });
+  const howTo = getToolHowTo({ category, format, targetFormat, locale });
   const translations = await loadServerTranslations(i18nPath, locale)
   const operationTranslations = await loadServerTranslations('common/operation', locale)
   const translator = createTranslator(translations)
@@ -180,6 +180,7 @@ export default async function ModernPageLayout(props: any) {
             category={category}
             format={format}
             targetFormat={targetFormat}
+            locale={locale}
           />
 
           {/* At a glance - visible specs shared with GEO/llms content */}
@@ -187,13 +188,14 @@ export default async function ModernPageLayout(props: any) {
             category={category}
             format={format}
             targetFormat={targetFormat}
+            locale={locale}
           />
 
           {/* FAQ Section - 延迟渲染直到翻译加载完成 */}
           <FAQSection translator={translator}/>
 
           {/* Related tools - white hairline cards */}
-          <CTASection translator={translator}/>
+          <CTASection translator={translator} locale={locale}/>
         </div>
       </StandardPageLayout>
     </>

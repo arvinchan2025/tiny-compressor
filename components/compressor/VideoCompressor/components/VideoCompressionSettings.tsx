@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import StandardIcon from '@/components/ui/StandardIcon';
+import { translateWithFallback } from '@/components/workspace/i18n';
 
 type Quality = 'low' | 'medium' | 'high';
 type Resolution = 'keep' | '720p' | '480p' | '360p';
@@ -74,16 +75,28 @@ export default function VideoCompressionSettings({
   const [advancedOpen, setAdvancedOpen] = useState(false);
 
   const qualityNames: Record<Quality, string> = {
-    low: 'Low',
-    medium: 'Medium',
-    high: 'High',
+    low: translateWithFallback(
+      t,
+      'operation.workspace.videoSettings.qualityLow',
+      'Low'
+    ),
+    medium: translateWithFallback(
+      t,
+      'operation.workspace.videoSettings.qualityMedium',
+      'Medium'
+    ),
+    high: translateWithFallback(
+      t,
+      'operation.workspace.videoSettings.qualityHigh',
+      'High'
+    ),
   };
   const simpleResolutionName =
     resolution === 'keep'
       ? t('operation.settings.resolutionKeep')
       : t(`operation.settings.resolution${resolution}`);
   const ffmpegPresetName = ffmpegUseCustom
-    ? 'Custom'
+    ? translateWithFallback(t, 'operation.workspace.ui.custom', 'Custom')
     : qualityNames[ffmpegQuality === 'custom' ? 'medium' : ffmpegQuality];
 
   const simpleCustom =
@@ -102,8 +115,23 @@ export default function VideoCompressionSettings({
 
   const summaryChips: { label: string; value: string }[] = [
     {
-      label: 'Engine',
-      value: compressionEngine === 'simple' ? 'Simple' : 'FFmpeg',
+      label: translateWithFallback(
+        t,
+        'operation.workspace.videoSettings.engine',
+        'Engine'
+      ),
+      value:
+        compressionEngine === 'simple'
+          ? translateWithFallback(
+              t,
+              'operation.workspace.videoSettings.simple',
+              'Simple'
+            )
+          : translateWithFallback(
+              t,
+              'operation.workspace.videoSettings.ffmpeg',
+              'FFmpeg'
+            ),
     },
   ];
   if (compressionEngine === 'simple') {
@@ -117,7 +145,18 @@ export default function VideoCompressionSettings({
       value: ffmpegPresetName,
     });
     if (removeAudio) {
-      summaryChips.push({ label: 'Audio', value: 'Removed' });
+      summaryChips.push({
+        label: translateWithFallback(
+          t,
+          'operation.workspace.videoSettings.audio',
+          'Audio'
+        ),
+        value: translateWithFallback(
+          t,
+          'operation.workspace.videoSettings.removed',
+          'Removed'
+        ),
+      });
     }
   }
 
@@ -161,7 +200,17 @@ export default function VideoCompressionSettings({
               : 'bg-canvas-soft text-ink-mute2 dark:bg-gray-800 dark:text-gray-400'
           }`}
         >
-          {isCustom ? 'Custom' : 'Defaults'}
+          {isCustom
+            ? translateWithFallback(
+                t,
+                'operation.workspace.ui.custom',
+                'Custom'
+              )
+            : translateWithFallback(
+                t,
+                'operation.workspace.ui.defaults',
+                'Defaults'
+              )}
         </span>
       </div>
 
@@ -273,7 +322,17 @@ export default function VideoCompressionSettings({
             className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-brand-deep transition-colors hover:text-brand dark:text-brand-soft"
           >
             <StandardIcon name="settings" size="xs" aria-hidden="true" />
-            {advancedOpen ? 'Hide advanced settings' : 'Advanced settings'}
+            {advancedOpen
+              ? translateWithFallback(
+                  t,
+                  'operation.workspace.ui.hideAdvanced',
+                  'Hide advanced settings'
+                )
+              : translateWithFallback(
+                  t,
+                  'operation.workspace.ui.advanced',
+                  'Advanced settings'
+                )}
             <span aria-hidden="true">{advancedOpen ? '−' : '+'}</span>
           </button>
 
@@ -473,7 +532,11 @@ export default function VideoCompressionSettings({
           disabled={!isCustom}
           className="text-[12px] font-medium text-ink-mute2 transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 dark:text-gray-400 dark:hover:text-white"
         >
-          Reset to defaults
+          {translateWithFallback(
+            t,
+            'operation.workspace.videoSettings.resetDefaults',
+            'Reset to defaults'
+          )}
         </button>
       </div>
     </section>

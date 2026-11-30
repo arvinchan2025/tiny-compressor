@@ -1,4 +1,5 @@
 import StandardContainer from '@/components/ui/StandardContainer';
+import type { Locale } from '@/lib/i18n';
 
 import { getToolHowTo } from './howToContent';
 
@@ -6,6 +7,7 @@ interface HowToSectionProps {
   category: string;
   format: string;
   targetFormat?: string | undefined;
+  locale: Locale;
 }
 
 /**
@@ -16,8 +18,10 @@ export default function HowToSection({
   category,
   format,
   targetFormat,
+  locale,
 }: HowToSectionProps) {
-  const howTo = getToolHowTo({ category, format, targetFormat });
+  const howTo = getToolHowTo({ category, format, targetFormat, locale });
+  const isFrench = locale === 'fr';
 
   return (
     <section
@@ -27,7 +31,9 @@ export default function HowToSection({
       <StandardContainer variant="content" size="xl" center>
         <div className="mb-8 flex flex-col items-start justify-between gap-4 md:mb-9 md:flex-row md:items-start">
           <div>
-            <p className="text-mono-label text-brand-deep">How to</p>
+            <p className="text-mono-label text-brand-deep">
+              {isFrench ? 'Comment faire' : 'How to'}
+            </p>
             <h2 className="text-display-section mt-2.5 text-ink">
               {howTo.title}
             </h2>
@@ -60,7 +66,7 @@ export default function HowToSection({
           href="#tool"
           className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-deep transition-colors hover:text-brand"
         >
-          Use the tool
+          {isFrench ? 'Utiliser l’outil' : 'Use the tool'}
           <span aria-hidden="true">↑</span>
         </a>
       </StandardContainer>

@@ -13,7 +13,8 @@ interface ToolPageHeaderProps {
   experimentBadge?: string | undefined;
 }
 
-const TRUST_ITEMS = ['No upload', 'No sign-up', 'No watermark'];
+const TRUST_ITEMS_EN = ['No upload', 'No sign-up', 'No watermark'];
+const TRUST_ITEMS_FR = ['Aucun envoi', 'Sans inscription', 'Sans filigrane'];
 
 export default function ToolPageHeader({
   locale,
@@ -24,6 +25,8 @@ export default function ToolPageHeader({
   experimentBadge,
 }: ToolPageHeaderProps) {
   const { t } = translator;
+  const isFrench = locale === 'fr';
+  const trustItems = isFrench ? TRUST_ITEMS_FR : TRUST_ITEMS_EN;
   const title = t('hero.title');
   const longDescription = t('hero.description');
   const subtitle = t('hero.subtitle');
@@ -33,14 +36,19 @@ export default function ToolPageHeader({
       : subtitle !== 'hero.subtitle'
         ? subtitle
         : '';
-  const breadcrumb = getToolBreadcrumb(category, format, targetFormat);
+  const breadcrumb = getToolBreadcrumb(
+    category,
+    format,
+    targetFormat,
+    locale
+  );
   const tabs = getToolTabs(category, format, targetFormat, locale);
 
   return (
     <section className="border-b border-hairline bg-paper">
       <StandardContainer variant="content" size="xl" center className="pb-0 pt-5">
         <nav
-          aria-label="Breadcrumb"
+          aria-label={isFrench ? 'Fil d’Ariane' : 'Breadcrumb'}
           className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-[11.5px] text-ink-mute"
         >
           {breadcrumb.map((crumb, index) => {
@@ -83,7 +91,7 @@ export default function ToolPageHeader({
           </p>
 
           <ul className="mt-3.5 flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-ink-secondary">
-            {TRUST_ITEMS.map((item) => (
+            {trustItems.map((item) => (
               <li key={item} className="inline-flex items-center gap-1.5">
                 <svg
                   width="14"
@@ -107,7 +115,7 @@ export default function ToolPageHeader({
         </div>
 
         <nav
-          aria-label="Related tools"
+          aria-label={isFrench ? 'Outils associés' : 'Related tools'}
           className="mt-4 flex gap-1 overflow-x-auto border-b border-hairline"
         >
           {tabs.map((tab) => (

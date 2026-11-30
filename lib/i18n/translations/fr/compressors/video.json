@@ -117,7 +117,8 @@
       "compressing": "Compression de la vidéo...",
       "finalizing": "Finalisation de la vidéo compressée...",
       "engineInfo": "FFmpeg.wasm se charge avec la configuration par défaut. L'initialisation initiale peut prendre 2 à 10 minutes et ne se produit qu'une fois. Si vous utilisez un proxy, cela peut prendre plus de temps.",
-      "processingInfo": "Traitement de votre vidéo. Cela peut prendre plusieurs minutes selon la taille de la vidéo et les paramètres de qualité."
+      "processingInfo": "Traitement de votre vidéo. Cela peut prendre plusieurs minutes selon la taille de la vidéo et les paramètres de qualité.",
+      "compatible": "Le format de sortie dépend du moteur et du codec sélectionnés."
     },
     "status": {
       "processing": "Traitement... {progress}%",

@@ -115,7 +115,11 @@ export default function SettingsPanel({
     label: t('operation.workspace.settings.maxDimension'),
     value:
       effectiveMaxDimension === undefined
-        ? 'Original'
+        ? translateWithFallback(
+            t,
+            'operation.workspace.ui.original',
+            'Original'
+          )
         : `${effectiveMaxDimension}px`,
   };
   const summaryChips: { label: string; value: string }[] = [];
@@ -128,8 +132,22 @@ export default function SettingsPanel({
   }
   if (showKeepMetadata) {
     summaryChips.push({
-      label: 'Metadata',
-      value: keepMetadata ? 'Kept' : 'Removed',
+      label: translateWithFallback(
+        t,
+        'operation.workspace.ui.metadata',
+        'Metadata'
+      ),
+      value: keepMetadata
+        ? translateWithFallback(
+            t,
+            'operation.workspace.ui.kept',
+            'Kept'
+          )
+        : translateWithFallback(
+            t,
+            'operation.workspace.ui.removed',
+            'Removed'
+          ),
     });
   }
 
@@ -175,7 +193,7 @@ export default function SettingsPanel({
         id="workspace-max-dimension"
         type="number"
         min={1}
-        placeholder="e.g. 1920"
+        placeholder="1920"
         value={maxDimension ?? ''}
         onChange={(e) =>
           setGlobals(batch.id, {
@@ -234,7 +252,17 @@ export default function SettingsPanel({
               : 'bg-canvas-soft text-ink-mute2 dark:bg-gray-800 dark:text-gray-400'
           }`}
         >
-          {isCustom ? 'Custom' : 'Defaults'}
+          {isCustom
+            ? translateWithFallback(
+                t,
+                'operation.workspace.ui.custom',
+                'Custom'
+              )
+            : translateWithFallback(
+                t,
+                'operation.workspace.ui.defaults',
+                'Defaults'
+              )}
         </span>
       </div>
 
@@ -273,7 +301,17 @@ export default function SettingsPanel({
           className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold text-brand-deep transition-colors hover:text-brand dark:text-brand-soft"
         >
           <StandardIcon name="settings" size="xs" aria-hidden="true" />
-          {advancedOpen ? 'Hide advanced settings' : 'Advanced settings'}
+          {advancedOpen
+            ? translateWithFallback(
+                t,
+                'operation.workspace.ui.hideAdvanced',
+                'Hide advanced settings'
+              )
+            : translateWithFallback(
+                t,
+                'operation.workspace.ui.advanced',
+                'Advanced settings'
+              )}
           <span aria-hidden="true">{advancedOpen ? '−' : '+'}</span>
         </button>
       ) : null}

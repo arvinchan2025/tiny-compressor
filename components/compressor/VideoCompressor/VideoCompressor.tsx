@@ -11,6 +11,7 @@ import {
   humanBytes,
   savingsPercent,
 } from '@/components/workspace/format';
+import { translateWithFallback } from '@/components/workspace/i18n';
 import { Locale } from '@/lib/i18n';
 import { isVideoFile } from '@/lib/media/file-types';
 import type { SimpleCompressionResult } from '@/lib/video-processing/simple-compression';
@@ -25,13 +26,6 @@ interface SimpleVideoCompressorProps {
   onReset?: () => void;
 }
 
-const GOOD_TO_KNOW = [
-  'The default mode re-encodes with your browser and outputs WebM.',
-  'Advanced FFmpeg mode downloads about 31 MB on first use.',
-  'MP4 and WebM work when the browser can decode their codecs.',
-  'Already-compressed videos can get larger; keep the original if size matters.',
-];
-
 export default function VideoCompressor({
   locale,
   onComplete,
@@ -44,6 +38,29 @@ export default function VideoCompressor({
   });
 
   const { t, file, result, isCompressing, isLoadingFFmpeg } = compressor;
+  const tr = (
+    key: string,
+    fallback: string,
+    params?: Record<string, string | number>
+  ) => translateWithFallback(t, key, fallback, params);
+  const goodToKnow = [
+    tr(
+      'operation.workspace.video.good1',
+      'The default mode re-encodes with your browser and outputs WebM.'
+    ),
+    tr(
+      'operation.workspace.video.good2',
+      'Advanced FFmpeg mode downloads about 31 MB on first use.'
+    ),
+    tr(
+      'operation.workspace.video.good3',
+      'MP4 and WebM work when the browser can decode their codecs.'
+    ),
+    tr(
+      'operation.workspace.video.good4',
+      'Already-compressed videos can get larger; keep the original if size matters.'
+    ),
+  ];
   const [rejectedFile, setRejectedFile] = useState<File | null>(null);
   const rejectedGuide =
     rejectedFile !== null ? getFileToolGuide(rejectedFile, locale) : null;
@@ -62,14 +79,23 @@ export default function VideoCompressor({
           className="mx-auto text-warning-600"
         />
         <h2 className="mt-3 text-lg font-semibold text-ink dark:text-white">
-          Browser not supported
+          {tr(
+            'operation.workspace.video.unsupportedTitle',
+            'Browser not supported'
+          )}
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-secondary dark:text-gray-300">
-          This browser does not expose the video APIs used by the compressor.
-          Use a current Chrome, Edge, or Firefox release.
+          {tr(
+            'operation.workspace.video.unsupportedDesc',
+            'This browser does not expose the video APIs used by the compressor. Use a current Chrome, Edge, or Firefox release.'
+          )}
         </p>
         <p className="mt-2 text-xs text-ink-mute2 dark:text-gray-400">
-          Reported formats: {compressor.supportedTypes.join(', ')}
+          {tr(
+            'operation.workspace.video.reportedFormats',
+            'Reported formats: {{formats}}',
+            { formats: compressor.supportedTypes.join(', ') }
+          )}
         </p>
       </section>
     );
@@ -77,13 +103,13 @@ export default function VideoCompressor({
 
   const statusLabel = isCompressing
     ? isLoadingFFmpeg
-      ? 'Loading FFmpeg'
-      : 'Processing'
+      ? tr('operation.workspace.video.statusLoading', 'Loading FFmpeg')
+      : tr('operation.workspace.video.statusProcessing', 'Processing')
     : result !== null
-      ? 'Completed'
+      ? tr('operation.workspace.video.statusCompleted', 'Completed')
       : file !== null
-        ? 'Ready'
-        : 'No file';
+        ? tr('operation.workspace.video.statusReady', 'Ready')
+        : tr('operation.workspace.video.statusNoFile', 'No file');
 
   const progress = Math.max(0, Math.min(100, compressor.progress));
   const ffmpegLoadProgress = Math.max(
@@ -107,7 +133,7 @@ export default function VideoCompressor({
             Video
           </p>
           <h2 className="mt-0.5 text-[15px] font-semibold tracking-tight text-ink dark:text-white">
-            Video workspace
+            {tr('operation.workspace.video.title', 'Video workspace')}
           </h2>
         </div>
         {file !== null ? (
@@ -128,9 +154,22 @@ export default function VideoCompressor({
           <ToolFileDropzone
             accept="video/*"
             icon="video"
-            title={file === null ? 'Add your video' : 'Replace your video'}
-            subtitle="MP4, WebM, or a browser-decodable video · up to 500 MB"
-            buttonLabel="Choose video"
+            title={
+              file === null
+                ? tr('operation.workspace.video.add', 'Add your video')
+                : tr(
+                    'operation.workspace.video.replace',
+                    'Replace your video'
+                  )
+            }
+            subtitle={tr(
+              'operation.workspace.video.subtitle',
+              'MP4, WebM, or a browser-decodable video · up to 500 MB'
+            )}
+            buttonLabel={tr(
+              'operation.workspace.video.choose',
+              'Choose video'
+            )}
             compact={file !== null}
             onFile={handleFile}
           />
@@ -153,7 +192,10 @@ export default function VideoCompressor({
                   type="button"
                   onClick={compressor.handleReset}
                   disabled={isCompressing}
-                  aria-label="Remove video"
+                  aria-label={tr(
+                    'operation.workspace.video.removeAria',
+                    'Remove video'
+                  )}
                   className="shrink-0 rounded-md p-1.5 text-ink-mute2 transition-colors hover:bg-error-50 hover:text-error-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-error-900/20 dark:hover:text-error-400"
                 >
                   <StandardIcon name="delete" size="sm" />
@@ -192,10 +234,10 @@ export default function VideoCompressor({
 
           <section className="border-t border-hairline pt-4 dark:border-gray-800">
             <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-mute2 dark:text-gray-400">
-              Good to know
+              {tr('operation.workspace.ui.goodToKnow', 'Good to know')}
             </h3>
             <ul className="mt-2 space-y-1.5 text-[12px] leading-[1.55] text-ink-secondary dark:text-gray-300">
-              {GOOD_TO_KNOW.map((item) => (
+              {goodToKnow.map((item) => (
                 <li key={item} className="flex gap-2">
                   <span aria-hidden="true" className="text-brand">
                     ·
@@ -220,16 +262,19 @@ export default function VideoCompressor({
 
           <div className="rounded-surface border border-brand/20 bg-brand/[0.035] p-5 dark:border-brand/30 dark:bg-brand/10">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
-              Run
+              {tr('operation.workspace.ui.run', 'Run')}
             </p>
 
             {file === null ? (
               <>
                 <p className="mt-2 text-sm font-semibold text-ink dark:text-white">
-                  No file
+                  {tr('operation.workspace.video.statusNoFile', 'No file')}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-ink-secondary dark:text-gray-300">
-                  Add a video to see the output size.
+                  {tr(
+                    'operation.workspace.video.noFileHint',
+                    'Add a video to see the output size.'
+                  )}
                 </p>
                 <StandardButton
                   variant="primary"
@@ -255,8 +300,14 @@ export default function VideoCompressor({
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-mute2 dark:text-gray-400">
                   {isLoadingFFmpeg
-                    ? 'The FFmpeg runtime is downloaded once and cached by the browser.'
-                    : 'Keep this tab open until the re-encode finishes.'}
+                    ? tr(
+                        'operation.workspace.video.ffmpegCached',
+                        'The FFmpeg runtime is downloaded once and cached by the browser.'
+                      )
+                    : tr(
+                        'operation.workspace.video.keepTabOpen',
+                        'Keep this tab open until the re-encode finishes.'
+                      )}
                 </p>
                 <div className="mt-4 h-2 overflow-hidden rounded-full bg-brand/10">
                   <div
@@ -280,7 +331,7 @@ export default function VideoCompressor({
                 <div className="mt-2 rounded-xl border border-hairline bg-canvas p-4 dark:border-gray-700 dark:bg-gray-850">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs font-medium uppercase tracking-[0.06em] text-ink-mute2 dark:text-gray-400">
-                      Output
+                      {tr('operation.workspace.ui.output', 'Output')}
                     </span>
                     <span
                       className={`rounded-lg px-2.5 py-0.5 text-xs font-medium ${
@@ -290,24 +341,43 @@ export default function VideoCompressor({
                       }`}
                     >
                       {outputLarger
-                        ? `${Math.abs(savedPercent)}% larger`
+                        ? tr(
+                            'operation.workspace.video.larger',
+                            '{{percent}}% larger',
+                            { percent: Math.abs(savedPercent) }
+                          )
                         : outputEqual
-                          ? 'No size change'
-                          : `${savedPercent}% smaller`}
+                          ? tr(
+                              'operation.workspace.video.noSizeChange',
+                              'No size change'
+                            )
+                          : tr(
+                              'operation.workspace.video.smaller',
+                              '{{percent}}% smaller',
+                              { percent: savedPercent }
+                            )}
                     </span>
                   </div>
                   <p className="mt-1 text-2xl font-bold tracking-tight text-ink dark:text-white">
                     {humanBytes(result.compressedSize)}
                   </p>
                   <p className="mt-0.5 text-xs text-ink-mute2 dark:text-gray-400">
-                    from {humanBytes(result.originalSize)} ·{' '}
-                    {(result.processingTime / 1000).toFixed(1)}s
+                    {tr(
+                      'operation.workspace.video.from',
+                      'from {{size}} · {{s}}s',
+                      {
+                        size: humanBytes(result.originalSize),
+                        s: (result.processingTime / 1000).toFixed(1),
+                      }
+                    )}
                   </p>
                 </div>
                 {outputLarger ? (
                   <p className="mt-3 rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-xs leading-relaxed text-warning-800 dark:border-warning-800 dark:bg-warning-900/20 dark:text-warning-200">
-                    The output is larger than the original. Keep the original
-                    if size matters.
+                    {tr(
+                      'operation.workspace.video.outputLarger',
+                      'The output is larger than the original. Keep the original if size matters.'
+                    )}
                   </p>
                 ) : null}
                 <StandardButton
@@ -333,12 +403,22 @@ export default function VideoCompressor({
             ) : (
               <>
                 <p className="mt-2 text-sm font-semibold text-ink dark:text-white">
-                  1 video · {humanBytes(file.size)}
+                  {tr(
+                    'operation.workspace.video.singleFile',
+                    '1 video · {{size}}',
+                    { size: humanBytes(file.size) }
+                  )}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-mute2 dark:text-gray-400">
                   {compressor.compressionEngine === 'simple'
-                    ? 'The browser encoder writes a WebM file. The output can be larger for already-compressed inputs.'
-                    : 'FFmpeg re-encodes the video. The first run downloads about 31 MB.'}
+                    ? tr(
+                        'operation.workspace.video.beforeRunSimple',
+                        'The browser encoder writes a WebM file. The output can be larger for already-compressed inputs.'
+                      )
+                    : tr(
+                        'operation.workspace.video.beforeRunFfmpeg',
+                        'FFmpeg re-encodes the video. The first run downloads about 31 MB.'
+                      )}
                 </p>
                 <StandardButton
                   variant="primary"

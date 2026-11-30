@@ -23,23 +23,30 @@ interface ToolsPageProps {
 const FALLBACK_DESCRIPTION =
   'Browse every TinyCompressor tool by category: image compression, resizing, PDF and video tools, and image format conversion. All tools run in your browser.';
 
-async function getPageDescription(locale: Locale): Promise<string> {
+async function getPageCopy(locale: Locale): Promise<{
+  description: string;
+  openTool: string;
+}> {
   const navigation = await loadServerTranslations('common/navigation', locale);
-  return (
-    getTranslationString(navigation, 'toolsPage.description') ??
-    FALLBACK_DESCRIPTION
-  );
+  return {
+    description:
+      getTranslationString(navigation, 'toolsPage.description') ??
+      FALLBACK_DESCRIPTION,
+    openTool:
+      getTranslationString(navigation, 'toolsPage.openTool') ?? 'Open tool',
+  };
 }
 
 export async function generateMetadata({
   params,
 }: ToolsPageProps): Promise<Metadata> {
   const { locale } = params;
-  const [menu, description] = await Promise.all([
+  const [menu, copy] = await Promise.all([
     getToolMenu(locale),
-    getPageDescription(locale),
+    getPageCopy(locale),
   ]);
   const title = `${menu.label} - TinyCompressor`;
+  const description = copy.description;
 
   return {
     title,
@@ -65,10 +72,11 @@ export async function generateMetadata({
 
 export default async function ToolsPage({ params }: ToolsPageProps) {
   const { locale } = params;
-  const [menu, description] = await Promise.all([
+  const [menu, copy] = await Promise.all([
     getToolMenu(locale),
-    getPageDescription(locale),
+    getPageCopy(locale),
   ]);
+  const description = copy.description;
 
   const allItems = menu.groups.flatMap((group) => group.items);
   const pageUrl = `${cleanSiteUrl()}${buildCanonical('/tools', locale)}`;
@@ -152,7 +160,7 @@ export default async function ToolsPage({ params }: ToolsPageProps) {
                         </span>
                       ) : null}
                       <span className="mt-auto pt-4 text-sm font-medium text-brand dark:text-brand-soft">
-                        Open tool →
+                        {copy.openTool} →
                       </span>
                     </a>
                   ))}

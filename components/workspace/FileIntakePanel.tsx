@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRef, useState, type DragEvent } from 'react';
 
 import type { FormatGuide, WorkspaceFormatPolicy } from './formatGuidance';
+import { translateWithFallback } from './i18n';
 import { useWorkspaceStore } from './store';
 import { workspacePanelClass, type WorkspacePanelVariant } from './panelStyles';
 import ReusePickerModal from './ReusePickerModal';
@@ -81,7 +82,14 @@ export default function FileIntakePanel({
       } else {
         groups.set(key, {
           key,
-          label: actual === undefined ? 'Unsupported' : formatLabel(actual),
+          label:
+            actual === undefined
+              ? translateWithFallback(
+                  t,
+                  'operation.workspace.ui.unsupported',
+                  'Unsupported'
+                )
+              : formatLabel(actual),
           count: 1,
           sampleName: file.name,
           guide: formatPolicy.guideFor(file),
@@ -163,7 +171,11 @@ export default function FileIntakePanel({
               </p>
               {!hasFiles ? (
                 <p className="mt-0.5 text-xs text-ink-mute2 dark:text-gray-400">
-                  Drop files here or browse
+                  {translateWithFallback(
+                    t,
+                    'operation.workspace.ui.dropHint',
+                    'Drop files here or browse'
+                  )}
                 </p>
               ) : null}
             </div>
@@ -187,7 +199,11 @@ export default function FileIntakePanel({
               } cursor-pointer focus-within:ring-2 focus-within:ring-brand/40 focus-within:ring-offset-2`}
             >
               <StandardIcon name="upload" size="sm" />
-              Browse files
+              {translateWithFallback(
+                t,
+                'operation.workspace.ui.browse',
+                'Browse files'
+              )}
               <input
                 type="file"
                 accept={formatPolicy?.accept ?? 'image/*'}
@@ -224,14 +240,34 @@ export default function FileIntakePanel({
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-sm font-semibold">Format not accepted</p>
+              <p className="text-sm font-semibold">
+                {translateWithFallback(
+                  t,
+                  'operation.workspace.intake.formatNotAccepted',
+                  'Format not accepted'
+                )}
+              </p>
               <ul className="mt-1.5 space-y-2">
                 {mismatchGroups.map((group) => (
                   <li key={group.key}>
                     <p className="text-xs leading-relaxed">
                       {group.count === 1
-                        ? `“${group.sampleName}” is not a ${acceptedLabel} file.`
-                        : `${group.count} ${group.label} files were skipped because this page only accepts ${acceptedLabel}.`}
+                        ? translateWithFallback(
+                            t,
+                            'operation.workspace.intake.singleRejected',
+                            '“{{name}}” is not a {{format}} file.',
+                            { name: group.sampleName, format: acceptedLabel }
+                          )
+                        : translateWithFallback(
+                            t,
+                            'operation.workspace.intake.multiRejected',
+                            '{{count}} {{label}} files were skipped because this page only accepts {{format}}.',
+                            {
+                              count: group.count,
+                              label: group.label,
+                              format: acceptedLabel,
+                            }
+                          )}
                     </p>
                     <Link
                       href={group.guide.href}
@@ -249,7 +285,11 @@ export default function FileIntakePanel({
             </div>
             <button
               type="button"
-              aria-label="Dismiss format notice"
+              aria-label={translateWithFallback(
+                t,
+                'operation.workspace.intake.dismiss',
+                'Dismiss format notice'
+              )}
               onClick={() => setMismatchGroups([])}
               className="shrink-0 rounded-md p-1 leading-none opacity-70 transition-opacity hover:opacity-100"
             >

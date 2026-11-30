@@ -14,7 +14,8 @@
     "closeMenu": "Close menu"
   },
   "toolsPage": {
-    "description": "Browse every TinyCompressor tool by category: compress JPEG, PNG, WebP, AVIF, GIF and BMP images, resize images, compress PDF and video, or convert between JPG, PNG and WebP. All tools run in your browser."
+    "description": "Browse every TinyCompressor tool by category: compress JPEG, PNG, WebP, AVIF, GIF and BMP images, resize images, compress PDF and video, or convert between JPG, PNG and WebP. All tools run in your browser.",
+    "openTool": "Open tool"
   },
   "breadcrumbs": {
     "home": "Home",

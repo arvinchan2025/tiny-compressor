@@ -10,6 +10,7 @@ import type {
 } from '@/lib/image-processing/workspace/types';
 
 import { getWorkspaceFormatPolicy } from './formatGuidance';
+import { translateWithFallback } from './i18n';
 import { useWorkspaceStore, workspaceStoreSelectors } from './store';
 import {
   getPrimarySettingsField,
@@ -149,10 +150,14 @@ export default function WorkspaceHost({
 
   const formatLabel =
     toolId === 'resize'
-      ? 'Resize'
+      ? locale === 'fr'
+        ? 'Redimensionner'
+        : 'Resize'
       : toolId === 'convert'
         ? `${format?.toUpperCase() ?? 'Image'} → ${targetFormat?.toUpperCase() ?? 'Image'}`
-        : `${format?.toUpperCase() ?? 'Image'} compression`;
+        : locale === 'fr'
+          ? `Compression ${format?.toUpperCase() ?? 'Image'}`
+          : `${format?.toUpperCase() ?? 'Image'} compression`;
 
   return (
     <section className="rounded-surface border border-hairline bg-canvas shadow-card dark:border-gray-700 dark:bg-gray-850">
@@ -279,7 +284,11 @@ export default function WorkspaceHost({
           ) : (
             <div className="rounded-surface border border-dashed border-hairline p-5 dark:border-gray-700">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-deep dark:text-brand-soft">
-                Run
+                {translateWithFallback(
+                  t,
+                  'operation.workspace.ui.run',
+                  'Run'
+                )}
               </p>
               <p className="mt-3 text-sm font-semibold text-ink dark:text-white">
                 {t('operation.workspace.files.empty')}

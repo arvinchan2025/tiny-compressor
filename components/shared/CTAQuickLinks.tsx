@@ -6,6 +6,8 @@ import { resolveIconName } from '@/components/ui/icon-from-emoji';
 interface CTAQuickLinksProps {
   title: string;
   description?: string;
+  eyebrow?: string;
+  openToolLabel?: string;
   items: Array<{
     title: string;
     description: string;
@@ -20,6 +22,8 @@ interface CTAQuickLinksProps {
 export default function CTAQuickLinks({
   title,
   description,
+  eyebrow = 'Related',
+  openToolLabel = 'Open tool',
   items,
   className = '',
   maxItems = 6,
@@ -32,7 +36,7 @@ export default function CTAQuickLinks({
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 md:mb-9">
-          <p className="text-mono-label text-brand-deep">Related</p>
+          <p className="text-mono-label text-brand-deep">{eyebrow}</p>
           <h2 className="mt-2.5 text-display-section text-ink">{title}</h2>
           {description ? (
             <p className="mt-2 max-w-[520px] text-[15px] leading-[1.55] text-ink-secondary">
@@ -71,7 +75,7 @@ export default function CTAQuickLinks({
                   {item.description}
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold text-brand-deep dark:text-brand-soft">
-                  Open tool
+                  {openToolLabel}
                   <span
                     aria-hidden="true"
                     className="transition-transform group-hover:translate-x-0.5"

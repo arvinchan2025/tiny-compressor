@@ -5,6 +5,9 @@
  * while the step-by-step block is written once here and mirrored in HowTo
  * JSON-LD. Do not add compression percentages or timings that are not measured.
  */
+import type { Locale } from '@/lib/i18n';
+
+import { getToolHowToFr } from './howToContent.fr';
 
 export interface HowToStep {
   name: string;
@@ -64,13 +67,14 @@ export interface GetToolHowToParams {
   category: string;
   format: string;
   targetFormat?: string | undefined;
+  locale?: Locale;
 }
 
-export function getToolHowTo({
+function getToolHowToEn({
   category,
   format,
   targetFormat,
-}: GetToolHowToParams): ToolHowTo {
+}: Omit<GetToolHowToParams, 'locale'>): ToolHowTo {
   if (category === 'converters' && format === 'heic') {
     return {
       title: 'HEIC conversion availability',
@@ -224,4 +228,12 @@ export function getToolHowTo({
       },
     ],
   };
+}
+
+export function getToolHowTo(params: GetToolHowToParams): ToolHowTo {
+  if (params.locale === 'fr') {
+    return getToolHowToFr(params);
+  }
+
+  return getToolHowToEn(params);
 }
