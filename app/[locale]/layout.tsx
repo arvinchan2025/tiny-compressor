@@ -2,7 +2,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
-import { IBM_Plex_Sans } from 'next/font/google';
 import Script from 'next/script';
 
 import '@/app/globals.css';
@@ -17,16 +16,6 @@ import {
 } from '@/lib/i18n';
 import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
 import { SITE_URL } from '@/lib/seo/seo-url';
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  preload: true,
-  variable: '--font-ibm-plex-sans',
-  weight: ['400', '500', '600', '700'],
-  fallback: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
-  adjustFontFallback: true,
-});
 
 const languageInfo = {
   en: {
@@ -184,10 +173,17 @@ export default function LocaleLayout({
     <html
       lang={locale}
       dir={langInfo.direction}
-      className={ibmPlexSans.variable}
       suppressHydrationWarning
     >
       <head>
+        {/* 自托管字体：Fontsource latin 子集，许可证见 public/fonts/OFL.txt */}
+        <link
+          rel="preload"
+          href="/fonts/ibm-plex-sans-latin-wght-normal-v23.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link
           rel="dns-prefetch"
           href="https://www.googletagmanager.com"
@@ -288,7 +284,7 @@ export default function LocaleLayout({
         />
       </head>
 
-      <body className={ibmPlexSans.className} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <ClientProviders>
             {children}
           <PerformanceMonitor />

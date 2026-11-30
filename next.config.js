@@ -233,6 +233,18 @@ const nextConfig = {
           }
         ]
       },
+      // 自托管字体：文件名带版本，可长期缓存
+      {
+        source: '/fonts/(.*)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: process.env.NODE_ENV === 'development'
+              ? 'no-cache, no-store, must-revalidate'
+              : 'public, max-age=31536000, immutable'
+          }
+        ]
+      },
       // 静态资源缓存策略（移动端优化）
       {
         source: '/_next/static/(.*)',
