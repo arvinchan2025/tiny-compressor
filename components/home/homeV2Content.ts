@@ -108,6 +108,9 @@ export const HOME_SHELF = {
   eyebrow: 'Tools',
   title: 'One shelf. Every format.',
   allLabel: 'All {count} tools',
+  compressLabel: 'Compress',
+  convertLabel: 'Convert',
+  experimentalLabel: 'Experimental',
   formats: [
     {
       id: 'jpeg',

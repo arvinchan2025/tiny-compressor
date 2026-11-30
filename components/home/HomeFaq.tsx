@@ -1,8 +1,15 @@
 import StandardContainer from '@/components/ui/StandardContainer';
+import type { Locale } from '@/lib/i18n';
 
-import { HOME_FAQ } from './homeV2Content';
+import { getHomeContent } from './homeContent';
 
-export default function HomeFaq() {
+interface HomeFaqProps {
+  locale: Locale;
+}
+
+export default function HomeFaq({ locale }: HomeFaqProps) {
+  const faq = getHomeContent(locale).faq;
+
   return (
     <section
       id="faq"
@@ -12,18 +19,18 @@ export default function HomeFaq() {
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-16">
           <div className="lg:sticky lg:top-24">
             <p className="text-mono-label text-brand-deep">
-              {HOME_FAQ.eyebrow}
+              {faq.eyebrow}
             </p>
             <h2 className="text-display-section mt-2.5 text-ink">
-              {HOME_FAQ.title}
+              {faq.title}
             </h2>
             <p className="mt-4 max-w-[330px] text-[14px] leading-[1.55] text-ink-secondary">
-              {HOME_FAQ.subtitle}
+              {faq.subtitle}
             </p>
           </div>
 
           <div className="border-t border-hairline">
-            {HOME_FAQ.items.map((item, index) => (
+            {faq.items.map((item, index) => (
               <details
                 key={item.question}
                 open={index === 0}

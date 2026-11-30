@@ -2,7 +2,7 @@ import {Locale, supportedLocales} from '@/lib/i18n';
 import {buildCanonical, buildHreflangs} from '@/lib/seo/seo-url';
 import StandardPageLayout from '@/components/layout/StandardPageLayout';
 import HomeClient from '@/components/home/HomeClient';
-import {HOME_SEO} from '@/components/home/homeV2Content';
+import {getHomeContent} from '@/components/home/homeContent';
 import {Metadata} from "next";
 
 export async function generateMetadata({
@@ -13,19 +13,20 @@ export async function generateMetadata({
   const locale: Locale = supportedLocales.includes(params.locale as Locale)
     ? (params.locale as Locale)
     : 'en';
+  const home = getHomeContent(locale);
   return {
-    title: HOME_SEO.title,
-    description: HOME_SEO.description,
+    title: home.seo.title,
+    description: home.seo.description,
     openGraph: {
-      title: HOME_SEO.title,
-      description: HOME_SEO.description,
+      title: home.seo.title,
+      description: home.seo.description,
       type: 'website',
       images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: HOME_SEO.title,
-      description: HOME_SEO.description,
+      title: home.seo.title,
+      description: home.seo.description,
       images: ['/og-image.jpg'],
     },
     alternates: {

@@ -3,13 +3,15 @@ import Link from 'next/link';
 import StandardContainer from '@/components/ui/StandardContainer';
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 
-import { HOME_USE_CASES } from './homeV2Content';
+import { getHomeContent } from './homeContent';
 
 interface UseCasesSectionProps {
   locale: Locale;
 }
 
 export default function UseCasesSection({ locale }: UseCasesSectionProps) {
+  const useCases = getHomeContent(locale).useCases;
+
   return (
     <section
       id="how-to"
@@ -19,19 +21,19 @@ export default function UseCasesSection({ locale }: UseCasesSectionProps) {
         <div className="mb-7 flex flex-col items-start justify-between gap-4 md:mb-[34px] md:flex-row md:items-start">
           <div>
             <p className="text-mono-label text-brand-deep">
-              {HOME_USE_CASES.eyebrow}
+              {useCases.eyebrow}
             </p>
             <h2 className="text-display-section mt-2.5 text-ink">
-              {HOME_USE_CASES.title}
+              {useCases.title}
             </h2>
           </div>
           <p className="max-w-[420px] text-[15px] leading-[1.55] text-ink-secondary">
-            {HOME_USE_CASES.subtitle}
+            {useCases.subtitle}
           </p>
         </div>
 
         <div className="grid grid-cols-1 border-t border-hairline md:grid-cols-2 md:gap-x-14">
-          {HOME_USE_CASES.items.map((item) => (
+          {useCases.items.map((item) => (
             <article
               key={item.id}
               className="flex flex-col items-start border-b border-hairline py-5 md:py-6"
@@ -76,7 +78,7 @@ export default function UseCasesSection({ locale }: UseCasesSectionProps) {
             href={getLocalizedPath('/tools', locale)}
             className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-deep transition-colors hover:text-brand"
           >
-            {HOME_USE_CASES.browseLabel}
+            {useCases.browseLabel}
             <span aria-hidden="true">→</span>
           </Link>
         </div>

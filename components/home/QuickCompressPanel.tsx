@@ -20,7 +20,7 @@ import {
 import { formatFileSize } from '@/lib/utils';
 
 import { bridgeFilesToCompressBatch } from './bridgeCompressFiles';
-import { QUICK_COMPRESS_TEXT } from './homeV2Content';
+import type { HomeContent } from './homeContent';
 
 const QUICK_FORMATS: ReadonlySet<CompressPageFormat> = new Set([
   'jpeg',
@@ -61,6 +61,7 @@ interface QuickResult {
 
 export interface QuickCompressPanelProps {
   locale: Locale;
+  text: HomeContent['quick'];
 }
 
 function percent(template: string, value: number): string {
@@ -78,6 +79,7 @@ function percent(template: string, value: number): string {
  */
 export default function QuickCompressPanel({
   locale,
+  text,
 }: QuickCompressPanelProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -91,7 +93,6 @@ export default function QuickCompressPanel({
   const [hydrated, setHydrated] = useState(false);
 
   const isBusy = phase === 'processing' || phase === 'bridging';
-  const text = QUICK_COMPRESS_TEXT;
 
   const clearPreview = useCallback(() => {
     if (previewRef.current !== null) {

@@ -21,7 +21,7 @@ export default function ModernHomePage({ locale }: ModernHomePageProps) {
       <ToolShelf locale={locale} toolCount={toolCount} />
       <UseCasesSection locale={locale} />
       <ProofSection locale={locale} />
-      <HomeFaq />
+      <HomeFaq locale={locale} />
       <HomeCta locale={locale} />
     </div>
   );

@@ -34,7 +34,7 @@ export default function StandardFooter({
       path: getLocalizedPath('/', currentLocale),
     },
     {
-      name: 'All tools',
+      name: t('links.allTools'),
       path: getLocalizedPath('/tools', currentLocale),
     },
     {
@@ -49,19 +49,19 @@ export default function StandardFooter({
 
   const formatLinks = [
     {
-      name: `${t('formats.jpeg')} Compressor`,
+      name: t('formats.compressorName', { format: t('formats.jpeg') }),
       path: getLocalizedPath('/compressor/compress-jpeg', currentLocale),
     },
     {
-      name: `${t('formats.png')} Compressor`,
+      name: t('formats.compressorName', { format: t('formats.png') }),
       path: getLocalizedPath('/compressor/compress-png', currentLocale),
     },
     {
-      name: `${t('formats.webp')} Compressor`,
+      name: t('formats.compressorName', { format: t('formats.webp') }),
       path: getLocalizedPath('/compressor/compress-webp', currentLocale),
     },
     {
-      name: 'Image Resizer',
+      name: t('links.imageResizer'),
       path: getLocalizedPath('/compressor/resize', currentLocale),
     },
   ];
@@ -104,7 +104,7 @@ export default function StandardFooter({
                 {t('brand.description')}
               </p>
               <p className="mt-4 text-xs leading-relaxed text-gray-500">
-                Browser-local processing. No uploads. No sign-up.
+                {t('brand.tagline')}
               </p>
             </div>
 
@@ -146,14 +146,14 @@ export default function StandardFooter({
                 ))}
                 <li>
                   <CookieSettingsButton
-                    label="Cookie settings"
+                    label={t('legal.cookieSettings')}
                     fallbackHref={`${getLocalizedPath('/privacy', currentLocale)}#cookies`}
                     className={`${linkClass} w-full text-left`}
                   />
                 </li>
                 <li>
                   <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>
-                    Contact
+                    {t('legal.contact')}
                   </a>
                 </li>
               </ul>

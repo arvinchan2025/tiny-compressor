@@ -9,31 +9,32 @@ import {
   faqStructuredData,
   breadcrumbStructuredData,
 } from '@/lib/seo/structured-data';
-import { HOME_FAQ, HOME_SEO } from './homeV2Content';
+import { getHomeContent } from './homeContent';
 
 interface HomeClientProps {
   locale: Locale;
 }
 
 export default function HomeClient({ locale }: HomeClientProps) {
+  const content = getHomeContent(locale);
   const blocks = [
     organizationStructuredData(),
     websiteStructuredData(),
     webPageStructuredData({
       name: 'TinyCompressor',
-      description: HOME_SEO.description,
+      description: content.seo.description,
       path: '/',
       locale,
     }),
     breadcrumbStructuredData([{ name: 'Home', path: '/' }], locale),
     softwareApplicationStructuredData({
       name: 'TinyCompressor',
-      description: HOME_SEO.description,
+      description: content.seo.description,
       path: '/',
       locale,
     }),
     faqStructuredData(
-      HOME_FAQ.items.map((item) => ({
+      content.faq.items.map((item) => ({
         question: item.question,
         answer: item.answer,
       }))

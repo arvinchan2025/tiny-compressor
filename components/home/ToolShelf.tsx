@@ -3,7 +3,7 @@ import Link from 'next/link';
 import StandardContainer from '@/components/ui/StandardContainer';
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 
-import { HOME_SHELF } from './homeV2Content';
+import { getHomeContent } from './homeContent';
 
 interface ToolShelfProps {
   locale: Locale;
@@ -11,7 +11,8 @@ interface ToolShelfProps {
 }
 
 export default function ToolShelf({ locale, toolCount }: ToolShelfProps) {
-  const allLabel = HOME_SHELF.allLabel.replace('{count}', String(toolCount));
+  const shelf = getHomeContent(locale).shelf;
+  const allLabel = shelf.allLabel.replace('{count}', String(toolCount));
 
   return (
     <section id="tools" className="bg-brand-dark py-14 text-white md:py-[76px] md:pb-[58px]">
@@ -19,10 +20,10 @@ export default function ToolShelf({ locale, toolCount }: ToolShelfProps) {
         <div className="mb-8 flex flex-col items-start justify-between gap-3 md:mb-[34px] md:flex-row md:items-end md:gap-6">
           <div>
             <p className="text-mono-label text-brand-soft">
-              {HOME_SHELF.eyebrow}
+              {shelf.eyebrow}
             </p>
             <h2 className="text-display-section mt-2.5 text-white">
-              {HOME_SHELF.title}
+              {shelf.title}
             </h2>
           </div>
           <Link
@@ -35,7 +36,7 @@ export default function ToolShelf({ locale, toolCount }: ToolShelfProps) {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-6 lg:gap-3.5">
-          {HOME_SHELF.formats.map((format) => (
+          {shelf.formats.map((format) => (
             <article
               key={format.id}
               className="group relative flex min-h-[150px] flex-col overflow-hidden rounded-[14px] border border-white/10 bg-white/[0.045] p-3.5 transition-colors hover:border-brand-soft hover:bg-brand-soft/10 md:min-h-[172px] md:p-4"
@@ -55,7 +56,7 @@ export default function ToolShelf({ locale, toolCount }: ToolShelfProps) {
                   href={getLocalizedPath(format.compressPath, locale)}
                   className="text-brand-soft transition-colors hover:text-white"
                 >
-                  Compress
+                  {shelf.compressLabel}
                 </Link>
                 {format.convertPath !== undefined ? (
                   <>
@@ -66,13 +67,13 @@ export default function ToolShelf({ locale, toolCount }: ToolShelfProps) {
                       href={getLocalizedPath(format.convertPath, locale)}
                       className="text-brand-soft transition-colors hover:text-white"
                     >
-                      Convert
+                      {shelf.convertLabel}
                     </Link>
                   </>
                 ) : null}
                 {format.experimental ? (
                   <span className="ml-1 rounded border border-white/20 px-1.5 py-0.5 font-mono text-[8.5px] font-medium tracking-[0.07em] text-white/55 uppercase">
-                    Experimental
+                    {shelf.experimentalLabel}
                   </span>
                 ) : null}
               </div>
@@ -81,7 +82,7 @@ export default function ToolShelf({ locale, toolCount }: ToolShelfProps) {
         </div>
 
         <div className="mt-8 grid grid-cols-2 border-t border-white/10 md:mt-[34px] md:grid-cols-4">
-          {HOME_SHELF.tasks.map((task) => (
+          {shelf.tasks.map((task) => (
             <Link
               key={task.label}
               href={getLocalizedPath(task.href, locale)}

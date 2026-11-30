@@ -3,18 +3,23 @@
   "description": "Professional-grade image compression and conversion tools that are fast, secure, and completely free.",
   "links": {
     "home": "Home",
+    "allTools": "All tools",
     "compressor": "Compressor",
-    "converter": "Converter"
+    "converter": "Converter",
+    "imageResizer": "Image Resizer"
   },
   "formats": {
     "jpeg": "JPEG",
     "webp": "WebP",
     "avif": "AVIF",
-    "png": "PNG"
+    "png": "PNG",
+    "compressorName": "{{format}} Compressor"
   },
   "legal": {
     "privacy": "Privacy Policy",
-    "terms": "Terms of Service"
+    "terms": "Terms of Service",
+    "cookieSettings": "Cookie settings",
+    "contact": "Contact"
   },
   "sections": {
     "quickLinks": "Quick Links",
@@ -23,7 +28,8 @@
   },
   "brand": {
     "name": "TinyCompressor",
-    "description": "Professional image compression and conversion tools"
+    "description": "Professional image compression and conversion tools",
+    "tagline": "Browser-local processing. No uploads. No sign-up."
   },
   "social": {
     "twitter": "Follow us on Twitter",

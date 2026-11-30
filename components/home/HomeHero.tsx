@@ -2,7 +2,7 @@ import StandardContainer from '@/components/ui/StandardContainer';
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 
 import QuickCompressPanel from './QuickCompressPanel';
-import { HOME_HERO } from './homeV2Content';
+import { getHomeContent } from './homeContent';
 
 interface HomeHeroProps {
   locale: Locale;
@@ -10,7 +10,8 @@ interface HomeHeroProps {
 }
 
 export default function HomeHero({ locale, toolCount }: HomeHeroProps) {
-  const browseLabel = HOME_HERO.browseLabel.replace(
+  const { hero, quick } = getHomeContent(locale);
+  const browseLabel = hero.browseLabel.replace(
     '{count}',
     String(toolCount)
   );
@@ -25,17 +26,17 @@ export default function HomeHero({ locale, toolCount }: HomeHeroProps) {
       >
         <div className="max-w-[620px]">
           <p className="text-mono-label text-brand-deep">
-            {HOME_HERO.eyebrow}
+            {hero.eyebrow}
           </p>
           <h1 className="text-display-hero mt-4 max-w-[640px] text-ink [text-wrap:balance]">
-            {HOME_HERO.title}
+            {hero.title}
           </h1>
           <p className="mt-6 max-w-[520px] text-[18px] leading-[1.55] text-ink-secondary">
-            {HOME_HERO.subtitle}
+            {hero.subtitle}
           </p>
 
           <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2.5 text-[13px] text-ink-secondary">
-            {HOME_HERO.trust.map((item) => (
+            {hero.trust.map((item) => (
               <li key={item.label} className="inline-flex items-center gap-1.5">
                 <svg
                   width="16"
@@ -67,7 +68,7 @@ export default function HomeHero({ locale, toolCount }: HomeHeroProps) {
         </div>
 
         <div className="w-full">
-          <QuickCompressPanel locale={locale} />
+          <QuickCompressPanel locale={locale} text={quick} />
         </div>
       </StandardContainer>
     </section>
