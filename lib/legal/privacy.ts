@@ -70,6 +70,12 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
             'Up to 2 years (Google default)',
           ],
           [
+            'FCCDCF, FCNEC',
+            'Google consent platform',
+            'Stores your consent choices and remembers whether a consent message has been shown.',
+            'Google-defined',
+          ],
+          [
             'IDE, __gads, __gpi, and similar',
             'Google AdSense and partners',
             'Ad delivery, measurement, frequency capping, and fraud prevention.',
