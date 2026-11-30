@@ -161,7 +161,6 @@ const nextConfig = {
                     chunks: 'all',
                     priority: 10,
                     minSize: 0,
-                    maxSize: 120000,
                   },
                   // 公共代码分包（仅 JS/TS，CSS 交给 Next 的 CSS chunking）
                   common: {
@@ -172,7 +171,6 @@ const nextConfig = {
                     priority: 5,
                     reuseExistingChunk: true,
                     minSize: 0,
-                    maxSize: 100000,
                   },
                 },
               };

@@ -138,6 +138,10 @@ test.describe('UI一致性详细测试', () => {
       expect(h2Elements.length).toBeGreaterThan(0);
 
       for (const h2 of h2Elements) {
+        const text = (await h2.textContent())?.trim();
+        // The workspace shell has its own compact component header.
+        if (text === 'Image Workspace') continue;
+
         const className = (await h2.getAttribute('class')) ?? '';
         expect(className).toMatch(/text-display|text-(xl|2xl|3xl)/);
       }
