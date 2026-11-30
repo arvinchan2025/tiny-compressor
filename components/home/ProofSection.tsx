@@ -28,25 +28,17 @@ export default function ProofSection({ locale }: ProofSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.42fr)_minmax(0,0.88fr)] lg:gap-12">
-          <figure className="rounded-[18px] border border-hairline bg-white p-1.5 shadow-[0_34px_80px_-68px_rgba(16,17,20,0.55)] md:p-2">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-16">
+          <figure className="mx-auto w-full max-w-[360px] rounded-[28px] border border-hairline bg-white p-2 shadow-[0_34px_80px_-60px_rgba(16,17,20,0.55)]">
             <Image
-              src={HOME_PROOF.desktopImage.src}
-              width={HOME_PROOF.desktopImage.width}
-              height={HOME_PROOF.desktopImage.height}
-              alt={HOME_PROOF.desktopImage.alt}
-              sizes="(min-width: 1080px) 58vw, 100vw"
-              className="hidden h-auto w-full rounded-xl border border-hairline md:block"
+              src={HOME_PROOF.image.src}
+              width={HOME_PROOF.image.width}
+              height={HOME_PROOF.image.height}
+              alt={HOME_PROOF.image.alt}
+              sizes="(min-width: 768px) 360px, 90vw"
+              className="h-auto w-full rounded-[20px] border border-hairline"
             />
-            <Image
-              src={HOME_PROOF.mobileImage.src}
-              width={HOME_PROOF.mobileImage.width}
-              height={HOME_PROOF.mobileImage.height}
-              alt={HOME_PROOF.mobileImage.alt}
-              sizes="100vw"
-              className="h-auto w-full rounded-xl border border-hairline md:hidden"
-            />
-            <figcaption className="px-1.5 pb-1 pt-2.5 text-[10.5px] tabular-nums text-ink-mute md:px-1.5">
+            <figcaption className="px-1.5 pb-1 pt-2.5 text-[10.5px] tabular-nums text-ink-mute">
               {HOME_PROOF.caption}
             </figcaption>
           </figure>

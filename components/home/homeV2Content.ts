@@ -259,13 +259,7 @@ export const HOME_PROOF = {
     },
   ] satisfies HomeProofCallout[],
   linkLabel: 'Open the full compressor',
-  desktopImage: {
-    src: '/design/home-workspace-desktop.webp',
-    width: 1600,
-    height: 413,
-    alt: 'TinyCompressor workspace showing a completed JPEG compression with original and result sizes',
-  },
-  mobileImage: {
+  image: {
     src: '/design/home-workspace-mobile.webp',
     width: 716,
     height: 1503,
