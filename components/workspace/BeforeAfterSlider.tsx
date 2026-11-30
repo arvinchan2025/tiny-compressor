@@ -4,18 +4,29 @@ import { useEffect, useRef, useState } from 'react';
 
 import { translateWithFallback } from './i18n';
 
+export interface BeforeAfterSliderLabels {
+  before: string;
+  after: string;
+  drag: string;
+  differentDimensions?: string;
+}
+
 export interface BeforeAfterSliderProps {
   /** Object URL of the ORIGINAL image (preview). */
   originalUrl: string;
-  /** Output blob of the RESULT. */
-  resultBlob: Blob;
+  /** Output blob of the RESULT. Optional when a static `resultUrl` is used. */
+  resultBlob?: Blob;
   originalName: string;
   resultName: string;
-  t: (key: string, params?: Record<string, string | number>) => string;
+  t?: (key: string, params?: Record<string, string | number>) => string;
   /** Pre-created result object URL; when provided, no URL is created/revoked. */
   resultUrl?: string;
+  /** Static copy, used by marketing pages that do not have a translator. */
+  labels?: BeforeAfterSliderLabels;
   originalDims?: { width: number; height: number };
   resultDims?: { width: number; height: number };
+  /** Overrides the default h-80 container; use an aspect-ratio class for static proofs. */
+  containerClassName?: string;
 }
 
 const STEP = 5;
@@ -44,8 +55,10 @@ export default function BeforeAfterSlider({
   resultName,
   t,
   resultUrl,
+  labels,
   originalDims,
   resultDims,
+  containerClassName,
 }: BeforeAfterSliderProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(50);
@@ -58,7 +71,7 @@ export default function BeforeAfterSlider({
   // On-demand result object URL (lazy), revoked on unmount. Short-circuits
   // when a pre-created `resultUrl` is provided (no create/revoke).
   useEffect(() => {
-    if (resultUrl !== undefined) {
+    if (resultUrl !== undefined || resultBlob === undefined) {
       return undefined;
     }
     const url = URL.createObjectURL(resultBlob);
@@ -76,7 +89,7 @@ export default function BeforeAfterSlider({
   // metadata extraction (A3). When `resultDims` is provided by the caller it
   // is used directly and no decode happens.
   useEffect(() => {
-    if (resultDims !== undefined) {
+    if (resultDims !== undefined || resultBlob === undefined) {
       setDecodedResultDims(undefined);
       return undefined;
     }
@@ -164,14 +177,35 @@ export default function BeforeAfterSlider({
     );
   }
 
-  if (dimsDiffer) {
-    return (
-      <div className="card-surface flex h-40 items-center justify-center px-6 text-center text-sm text-ink-mute2 dark:text-gray-400">
-        {translateWithFallback(
+  const beforeLabel =
+    labels?.before ??
+    (t ? translateWithFallback(t, 'operation.workspace.slider.before', 'Before') : 'Before');
+  const afterLabel =
+    labels?.after ??
+    (t ? translateWithFallback(t, 'operation.workspace.slider.after', 'After') : 'After');
+  const dragLabel =
+    labels?.drag ??
+    (t
+      ? translateWithFallback(
+          t,
+          'operation.workspace.slider.drag',
+          'Drag to compare'
+        )
+      : 'Drag to compare');
+  const differentDimensionsLabel =
+    labels?.differentDimensions ??
+    (t
+      ? translateWithFallback(
           t,
           'operation.workspace.slider.differentDimensions',
           'Different dimensions'
-        )}
+        )
+      : 'Different dimensions');
+
+  if (dimsDiffer) {
+    return (
+      <div className="card-surface flex h-40 items-center justify-center px-6 text-center text-sm text-ink-mute2 dark:text-gray-400">
+        {differentDimensionsLabel}
       </div>
     );
   }
@@ -179,7 +213,9 @@ export default function BeforeAfterSlider({
   return (
     <div
       ref={containerRef}
-      className="relative h-80 w-full select-none overflow-hidden rounded-surface border border-hairline bg-canvas-soft dark:border-gray-700 dark:bg-gray-800"
+      className={`relative w-full select-none overflow-hidden rounded-surface border border-hairline bg-canvas-soft dark:border-gray-700 dark:bg-gray-800 ${
+        containerClassName ?? 'h-80'
+      }`}
       style={{ touchAction: 'none' }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -192,6 +228,8 @@ export default function BeforeAfterSlider({
         src={originalUrl}
         alt={originalName}
         draggable={false}
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-contain"
       />
 
@@ -201,6 +239,8 @@ export default function BeforeAfterSlider({
           src={effectiveResultUrl}
           alt={resultName}
           draggable={false}
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-contain"
           style={{ clipPath: `inset(0 0 0 calc(${pos}%))` }}
         />
@@ -208,10 +248,10 @@ export default function BeforeAfterSlider({
 
       {/* Labels */}
       <span className="pointer-events-none absolute left-2 top-2 rounded-md bg-ink/70 px-2 py-0.5 text-xs font-medium text-white">
-        {t('operation.workspace.slider.before')}
+        {beforeLabel}
       </span>
       <span className="pointer-events-none absolute right-2 top-2 rounded-md bg-ink/70 px-2 py-0.5 text-xs font-medium text-white">
-        {t('operation.workspace.slider.after')}
+        {afterLabel}
       </span>
 
       {/* Divider line */}
@@ -227,7 +267,7 @@ export default function BeforeAfterSlider({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(pos)}
-        aria-label={t('operation.workspace.slider.drag')}
+        aria-label={dragLabel}
         onKeyDown={handleKeyDown}
         className="pointer-events-auto absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-full border-2 border-white bg-brand shadow-md focus:outline-none focus:ring-2 focus:ring-brand/40 focus:ring-offset-2"
         style={{ left: `${pos}%` }}

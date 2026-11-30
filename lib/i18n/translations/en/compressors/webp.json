@@ -1,8 +1,8 @@
 {
   "seo": {
-    "title": "WebP Compressor - Compress WebP Images Online Free",
-    "description": "Compress WebP images online with our free WebP compressor. Reduce WebP file size while maintaining quality. Fast, secure, and easy to use.",
-    "keywords": "WebP compressor, compress WebP, WebP optimization, reduce WebP size, WebP compressor online, free WebP compressor"
+    "title": "Compress WebP Online – Free Before/After Examples | TinyCompressor",
+    "description": "Compress WebP images in your browser. See a real before/after, measured size examples, supported formats, and answers about quality, transparency, and browser encoding.",
+    "keywords": "WebP compressor, compress WebP, WebP before after, WebP size examples, reduce WebP size, browser WebP compressor"
   },
   "hero": {
     "title": "WebP Image Compressor",
@@ -11,8 +11,8 @@
     "badge": "Compressor"
   },
   "faq": {
-    "title": "Frequently Asked Questions",
-    "description": "Common questions about WebP compression and our WebP compressor tool.",
+    "title": "WebP compression FAQ",
+    "description": "Answers about WebP quality, transparency, browser encoding, and file size.",
     "items": [
       {
         "question": "Is WebP better than JPEG?",
@@ -32,11 +32,35 @@
       },
       {
         "question": "Is WebP lossy or lossless?",
-        "answer": "WebP supports both. This compressor uses the browser's WebP encoder with your selected quality; lower values reduce size but can remove detail."
+        "answer": "This compressor uses lossy WebP encoding at the selected quality. Lower values make the file smaller but can remove detail. WebP itself also supports lossless encoding, but that is not the mode used here."
       },
       {
         "question": "Does WebP compression preserve transparency?",
-        "answer": "WebP supports alpha transparency, but the result depends on the browser's encoder. Check the output before publishing an image with soft or partial transparency."
+        "answer": "WebP supports alpha transparency, but soft or partial transparency depends on the browser encoder. Check the result before publishing an image with transparent edges."
+      },
+      {
+        "question": "How much smaller will my WebP get?",
+        "answer": "It depends on the image, quality, and browser encoder. In our measured example, a 400.4 KB landscape became 186.5 KB at quality 80 (53% smaller). The workspace shows the real result before you download it."
+      },
+      {
+        "question": "What if the compressed WebP is larger?",
+        "answer": "This page keeps the original when the re-encoded WebP is not smaller. Try a lower quality, or convert the image to a different format if the source is already heavily compressed."
+      },
+      {
+        "question": "Can I convert JPG or PNG to WebP here?",
+        "answer": "Use the JPG to WebP or PNG to WebP converter. Both run locally in your browser; open the WebP compressor again after converting if you need a smaller file."
+      },
+      {
+        "question": "Does the compressor keep metadata?",
+        "answer": "Metadata is removed by default. Enable “Keep metadata” in Advanced settings if you need EXIF data preserved; the browser encoder may not support every field."
+      },
+      {
+        "question": "Which browsers can compress WebP?",
+        "answer": "WebP encoding is performed by your browser. Chromium-based browsers and Firefox can encode WebP; Safari/WebKit may not support WebP encoding and can return a different format. Check the result, or use a browser with WebP encoding support."
+      },
+      {
+        "question": "Can I resize while compressing?",
+        "answer": "Yes. Open Advanced settings and set a maximum dimension. The longest edge is scaled down proportionally, and the result stays WebP."
       }
     ]
   },

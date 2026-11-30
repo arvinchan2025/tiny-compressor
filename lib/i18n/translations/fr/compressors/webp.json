@@ -1,8 +1,8 @@
 {
   "seo": {
-    "title": "Compresseur WebP - Compresser des Images WebP en Ligne Gratuitement",
-    "description": "Compressez des images WebP en ligne avec notre compresseur WebP gratuit. Réduisez la taille de fichier WebP tout en maintenant la qualité. Rapide, sécurisé et facile à utiliser.",
-    "keywords": "compresseur WebP, compresser WebP, optimisation WebP, réduire taille WebP, compresseur WebP en ligne, compresseur WebP gratuit"
+    "title": "Compresser WebP en ligne — avant/après et exemples | TinyCompressor",
+    "description": "Compressez vos images WebP dans le navigateur : avant/après réel, exemples de taille mesurés, formats pris en charge et réponses sur la qualité, la transparence et l’encodage navigateur.",
+    "keywords": "compresseur WebP, compresser WebP, avant après WebP, exemples taille WebP, réduire taille WebP, compresseur WebP navigateur"
   },
   "hero": {
     "title": "Compresseur d'Image WebP",
@@ -11,8 +11,8 @@
     "badge": "Compresseur"
   },
   "faq": {
-    "title": "Questions Fréquemment Posées",
-    "description": "Questions courantes sur la compression WebP et notre outil de compresseur WebP.",
+    "title": "FAQ sur la compression WebP",
+    "description": "Réponses sur la qualité WebP, la transparence, l’encodage navigateur et la taille des fichiers.",
     "items": [
       {
         "question": "WebP est-il meilleur que JPEG ?",
@@ -29,6 +29,30 @@
       {
         "question": "L'utilisation de WebP est-elle sécurisée ?",
         "answer": "Oui, la compression WebP se passe entièrement dans votre navigateur. Vos images sont traitées localement et jamais téléchargées vers aucun serveur, assurant confidentialité et sécurité complètes."
+      },
+      {
+        "question": "De combien mon WebP peut-il être réduit ?",
+        "answer": "Cela dépend de l’image, de la qualité et de l’encodeur du navigateur. Dans notre exemple mesuré, une photo de 400,4 Ko est passée à 186,5 Ko à qualité 80 (53 % plus légère). L’espace de travail affiche le résultat réel avant le téléchargement."
+      },
+      {
+        "question": "Que se passe-t-il si le WebP compressé est plus lourd ?",
+        "answer": "Cette page conserve l’original lorsque le WebP réencodé n’est pas plus léger. Essayez une qualité plus basse ou convertissez l’image vers un autre format si la source est déjà fortement compressée."
+      },
+      {
+        "question": "Puis-je convertir un JPG ou PNG en WebP ici ?",
+        "answer": "Utilisez le convertisseur JPG vers WebP ou PNG vers WebP. Les deux fonctionnent localement dans votre navigateur ; rouvrez ensuite le compresseur WebP si vous avez besoin d’un fichier plus léger."
+      },
+      {
+        "question": "Le compresseur conserve-t-il les métadonnées ?",
+        "answer": "Les métadonnées sont supprimées par défaut. Activez « Conserver les métadonnées » dans les paramètres avancés si vous devez préserver les données EXIF ; l’encodeur du navigateur ne prend pas forcément en charge tous les champs."
+      },
+      {
+        "question": "Quels navigateurs peuvent compresser WebP ?",
+        "answer": "L’encodage WebP est effectué par votre navigateur. Les navigateurs basés sur Chromium et Firefox peuvent encoder WebP ; Safari/WebKit peut ne pas prendre en charge l’encodage WebP et renvoyer un autre format. Vérifiez le résultat ou utilisez un navigateur compatible."
+      },
+      {
+        "question": "Puis-je redimensionner pendant la compression ?",
+        "answer": "Oui. Ouvrez les paramètres avancés et définissez une dimension maximale. Le côté le plus long est réduit proportionnellement et le résultat reste au format WebP."
       }
     ]
   },

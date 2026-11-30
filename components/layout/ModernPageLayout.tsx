@@ -81,6 +81,9 @@ export async function getPageStaticProps(props: any) {
 
 export default async function ModernPageLayout(props: any) {
   const {locale, category, format, targetFormat, operation, operationProps, i18nPath, pathname} = props
+  // Keep every prop the operation previously received; only exclude the new
+  // server-rendered sections so they are not serialized into the client.
+  const {sectionsAfterSpecs, ...operationLayoutProps} = props
   const howTo = getToolHowTo({ category, format, targetFormat, locale });
   const translations = await loadServerTranslations(i18nPath, locale)
   const operationTranslations = await loadServerTranslations('common/operation', locale)
@@ -169,7 +172,7 @@ export default async function ModernPageLayout(props: any) {
               <Operation
                 translations={translations}
                 operationTranslations={operationTranslations}
-                {...props}
+                {...operationLayoutProps}
                 {...operationProps}
               />
             </StandardContainer>
@@ -190,6 +193,8 @@ export default async function ModernPageLayout(props: any) {
             targetFormat={targetFormat}
             locale={locale}
           />
+
+          {sectionsAfterSpecs}
 
           {/* FAQ Section - 延迟渲染直到翻译加载完成 */}
           <FAQSection translator={translator}/>
