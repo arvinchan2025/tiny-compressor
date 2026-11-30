@@ -114,7 +114,8 @@
       "presetWeb": "Веб",
       "presetWebDesc": "Качество 85, общее использование",
       "presetPrint": "Печать",
-      "presetPrintDesc": "Качество 95, высококачественная печать"
+      "presetPrintDesc": "Качество 95, высококачественная печать",
+      "backgroundColor": "Цвет фона (для прозрачности)"
     },
     "downloadAll": "Скачать все файлы JPG",
     "results": {

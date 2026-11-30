@@ -50,7 +50,8 @@
         "description": "Конвертировать между различными форматами изображений",
         "path": "/converter"
       }
-    ]
+    ],
+    "description": "Другие инструменты сжатия и конвертации изображений"
   },
   "operation": {
     "upload": {
@@ -62,7 +63,9 @@
       "title": "Выбранные файлы",
       "count": "{count} файл(ов)",
       "remove": "Удалить",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Имя",
+      "dimensions": "Размеры"
     },
     "compress": {
       "start": "Сжать {format}",
@@ -91,7 +94,8 @@
       "download": "Скачать",
       "compressMore": "Сжать еще",
       "reset": "Сбросить",
-      "sizeInfo": "Оригинал: {original} MB → Сжато: {compressed} MB (сокращение {ratio}%)"
+      "sizeInfo": "Оригинал: {original} MB → Сжато: {compressed} MB (сокращение {ratio}%)",
+      "sizeComparison": "Сравнение размеров"
     },
     "settings": {
       "simple": "Простые",
@@ -102,11 +106,16 @@
       "qualityMedium": "Среднее",
       "qualityHigh": "Высокое",
       "metadata": "Сохранить метаданные",
-      "metadataDesc": "EXIF, GPS, информация о камере"
+      "metadataDesc": "EXIF, GPS, информация о камере",
+      "keepMetadata": "Сохранять метаданные",
+      "progressive": "Прогрессивный JPEG",
+      "progressiveDesc": "Загружать изображения постепенно для лучшей производительности в вебе"
     },
     "actions": {
       "downloadAll": "Скачать все",
-      "reset": "Сбросить"
+      "reset": "Сбросить",
+      "compress": "Сжать сейчас",
+      "cancel": "Отмена"
     },
     "error": {
       "title": "Ошибка",
@@ -119,6 +128,10 @@
       "starting": "Начало сжатия...",
       "processing": "Сжатие... {progress}%",
       "completed": "Сжатие завершено!"
+    },
+    "stats": {
+      "qualityUsed": "Использованное качество",
+      "processingTime": "Время обработки"
     }
   }
 }

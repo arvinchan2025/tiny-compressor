@@ -8,6 +8,7 @@
 import type { Locale } from '@/lib/i18n';
 
 import { getToolHowToFr } from './howToContent.fr';
+import { getToolHowToRu } from './howToContent.ru';
 
 export interface HowToStep {
   name: string;
@@ -233,6 +234,9 @@ function getToolHowToEn({
 export function getToolHowTo(params: GetToolHowToParams): ToolHowTo {
   if (params.locale === 'fr') {
     return getToolHowToFr(params);
+  }
+  if (params.locale === 'ru') {
+    return getToolHowToRu(params);
   }
 
   return getToolHowToEn(params);

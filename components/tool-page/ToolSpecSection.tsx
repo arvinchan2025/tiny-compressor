@@ -27,7 +27,11 @@ export default function ToolSpecSection({
         <div className="mb-7 flex flex-col items-start justify-between gap-4 md:mb-8 md:flex-row md:items-start">
           <div>
             <p className="text-mono-label text-brand-deep">
-              {locale === 'fr' ? 'En bref' : 'At a glance'}
+              {locale === 'fr'
+                ? 'En bref'
+                : locale === 'ru'
+                  ? 'Кратко'
+                  : 'At a glance'}
             </p>
             <h2 className="text-display-section mt-2.5 text-ink">
               {specs.title}

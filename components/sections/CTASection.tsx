@@ -23,8 +23,16 @@ export function CTASection({ translator, locale }: CTASectionProps) {
       <CTAQuickLinks
         title={t('quickLinks.title')}
         description={t('quickLinks.description')}
-        eyebrow={locale === 'fr' ? 'Associés' : 'Related'}
-        openToolLabel={locale === 'fr' ? 'Ouvrir l’outil' : 'Open tool'}
+        eyebrow={
+          locale === 'fr' ? 'Associés' : locale === 'ru' ? 'Похожие' : 'Related'
+        }
+        openToolLabel={
+          locale === 'fr'
+            ? 'Ouvrir l’outil'
+            : locale === 'ru'
+              ? 'Открыть инструмент'
+              : 'Open tool'
+        }
         items={items}
         maxItems={6}
       />

@@ -113,7 +113,12 @@
       "presetBalanced": "Сбалансированный",
       "presetBalancedDesc": "Качество 55, отличное качество",
       "presetQuality": "Высокое качество",
-      "presetQualityDesc": "Качество 60, лучшее качество"
+      "presetQualityDesc": "Качество 60, лучшее качество",
+      "speedBest": "Лучшее качество (скорость 4)",
+      "colorDepth": "Глубина цвета",
+      "colorDepth8": "8 бит (стандарт)",
+      "colorDepth10": "10 бит (HDR)",
+      "colorDepth12": "12 бит (профессиональный)"
     },
     "downloadAll": "Скачать все файлы AVIF",
     "results": {

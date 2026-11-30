@@ -26,7 +26,9 @@
       "title": "Выбранные файлы",
       "count": "{count} файл(ов)",
       "remove": "Удалить",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Имя",
+      "dimensions": "Размеры"
     },
     "compress": {
       "start": "Сжать {format}",
@@ -38,18 +40,24 @@
     "results": {
       "title": "Результаты сжатия",
       "sizeInfo": "Оригинал: {original} MB → Сжато: {compressed} MB (сокращение {ratio}%)",
-      "download": "Скачать"
+      "download": "Скачать",
+      "sizeComparison": "Сравнение размеров"
     },
     "settings": {
       "simple": "Простые",
       "advanced": "Расширенные",
       "advancedTitle": "Расширенные настройки",
       "quality": "Качество",
-      "metadata": "Сохранить метаданные"
+      "metadata": "Сохранить метаданные",
+      "keepMetadata": "Сохранять метаданные",
+      "progressive": "Прогрессивный JPEG",
+      "progressiveDesc": "Загружать изображения постепенно для лучшей производительности в вебе"
     },
     "actions": {
       "downloadAll": "Скачать все",
-      "reset": "Сбросить"
+      "reset": "Сбросить",
+      "compress": "Сжать сейчас",
+      "cancel": "Отмена"
     },
     "error": {
       "title": "Ошибка"
@@ -58,6 +66,10 @@
       "starting": "Начало сжатия...",
       "processing": "Сжатие... {progress}%",
       "completed": "Сжатие завершено!"
+    },
+    "stats": {
+      "qualityUsed": "Использованное качество",
+      "processingTime": "Время обработки"
     }
   },
   "faq": {

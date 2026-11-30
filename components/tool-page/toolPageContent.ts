@@ -6,6 +6,7 @@
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 
 import { getToolSpecsFr } from './toolPageContent.fr';
+import { getToolSpecsRu } from './toolPageContent.ru';
 
 export interface ToolPageTab {
   label: string;
@@ -43,41 +44,66 @@ function label(format: string | undefined): string {
   return format ? FORMAT_LABEL[format] ?? format.toUpperCase() : 'file';
 }
 
+function localized(
+  locale: Locale,
+  en: string,
+  fr: string,
+  ru: string
+): string {
+  if (locale === 'fr') {
+    return fr;
+  }
+  if (locale === 'ru') {
+    return ru;
+  }
+  return en;
+}
+
 export function getToolBreadcrumb(
   category: string,
   format: string,
   targetFormat: string | undefined,
   locale: Locale
 ): { label: string; href: string }[] {
-  const isFrench = locale === 'fr';
   const categoryLabel =
     category === 'converters'
-      ? isFrench
-        ? 'Convertisseur'
-        : 'Converter'
-      : isFrench
-        ? 'Compresseur'
-        : 'Compressor';
+      ? localized(locale, 'Converter', 'Convertisseur', 'Конвертер')
+      : localized(locale, 'Compressor', 'Compresseur', 'Компрессор');
   const categoryPath = category === 'converters' ? '/converter' : '/compressor';
   const pageLabel =
     category === 'converters'
-      ? isFrench
-        ? `${label(format)} vers ${label(targetFormat)}`
-        : `${label(format)} to ${label(targetFormat)}`
+      ? localized(
+          locale,
+          `${label(format)} to ${label(targetFormat)}`,
+          `${label(format)} vers ${label(targetFormat)}`,
+          `${label(format)} в ${label(targetFormat)}`
+        )
       : format === 'resize'
-        ? isFrench
-          ? 'Redimensionneur d’images'
-          : 'Image Resizer'
+        ? localized(
+            locale,
+            'Image Resizer',
+            'Redimensionneur d’images',
+            'Изменение размера изображения'
+          )
         : format === 'pdf' || format === 'video'
-          ? isFrench
-            ? `Compresseur ${format === 'pdf' ? 'PDF' : 'vidéo'}`
-            : `${label(format)} Compressor`
-          : isFrench
-            ? `Compresseur d’images ${label(format)}`
-            : `${label(format)} Image Compressor`;
+          ? localized(
+              locale,
+              `${label(format)} Compressor`,
+              `Compresseur ${format === 'pdf' ? 'PDF' : 'vidéo'}`,
+              `Компрессор ${format === 'pdf' ? 'PDF' : 'видео'}`
+            )
+          : localized(
+              locale,
+              `${label(format)} Image Compressor`,
+              `Compresseur d’images ${label(format)}`,
+              `Компрессор изображений ${label(format)}`
+            );
 
   return [
-    { label: isFrench ? 'Accueil' : 'Home', href: '/' },
+    {
+      label: localized(locale, 'Home', 'Accueil', 'Главная'),
+      href: '/',
+    },
     { label: categoryLabel, href: categoryPath },
     { label: pageLabel, href: '' },
   ];
@@ -125,7 +151,7 @@ export function getToolTabs(
         active: format === 'pdf',
       },
       {
-        label: locale === 'fr' ? 'Vidéo' : 'Video',
+        label: localized(locale, 'Video', 'Vidéo', 'Видео'),
         href: getLocalizedPath('/compressor/compress-video', locale),
         active: format === 'video',
       },
@@ -153,7 +179,12 @@ export function getToolTabs(
     active: format === id,
   }));
   tabs.push({
-    label: locale === 'fr' ? 'Redimensionner' : 'Resize',
+    label: localized(
+      locale,
+      'Resize',
+      'Redimensionner',
+      'Изменить размер'
+    ),
     href: getLocalizedPath('/compressor/resize', locale),
     active: format === 'resize',
   });
@@ -175,6 +206,9 @@ export function getToolSpecs(
 ): ToolSpecs {
   if (locale === 'fr') {
     return getToolSpecsFr(category, format, targetFormat);
+  }
+  if (locale === 'ru') {
+    return getToolSpecsRu(category, format, targetFormat);
   }
 
   const subtitle =

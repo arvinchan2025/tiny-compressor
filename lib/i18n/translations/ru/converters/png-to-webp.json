@@ -115,7 +115,10 @@
       "presetBalanced": "Сбалансированный",
       "presetBalancedDesc": "Хорошее качество, на 50-60% меньше",
       "presetSmall": "Максимальное сжатие",
-      "presetSmallDesc": "Наименьший файл, на 70-80% меньше"
+      "presetSmallDesc": "Наименьший файл, на 70-80% меньше",
+      "sharpnessSharp": "Резкая (7)",
+      "sharpnessMedium": "Средняя (4)",
+      "sharpnessSoft": "Мягкая (0)"
     },
     "downloadAll": "Скачать все файлы WebP",
     "results": {

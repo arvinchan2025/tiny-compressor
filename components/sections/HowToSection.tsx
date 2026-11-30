@@ -21,7 +21,18 @@ export default function HowToSection({
   locale,
 }: HowToSectionProps) {
   const howTo = getToolHowTo({ category, format, targetFormat, locale });
-  const isFrench = locale === 'fr';
+  const howToLabel =
+    locale === 'fr'
+      ? 'Comment faire'
+      : locale === 'ru'
+        ? 'Как это сделать'
+        : 'How to';
+  const toolLinkLabel =
+    locale === 'fr'
+      ? 'Utiliser l’outil'
+      : locale === 'ru'
+        ? 'Использовать инструмент'
+        : 'Use the tool';
 
   return (
     <section
@@ -32,7 +43,7 @@ export default function HowToSection({
         <div className="mb-8 flex flex-col items-start justify-between gap-4 md:mb-9 md:flex-row md:items-start">
           <div>
             <p className="text-mono-label text-brand-deep">
-              {isFrench ? 'Comment faire' : 'How to'}
+              {howToLabel}
             </p>
             <h2 className="text-display-section mt-2.5 text-ink">
               {howTo.title}
@@ -66,7 +77,7 @@ export default function HowToSection({
           href="#tool"
           className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-deep transition-colors hover:text-brand"
         >
-          {isFrench ? 'Utiliser l’outil' : 'Use the tool'}
+          {toolLinkLabel}
           <span aria-hidden="true">↑</span>
         </a>
       </StandardContainer>

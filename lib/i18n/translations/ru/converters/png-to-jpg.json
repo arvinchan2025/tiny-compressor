@@ -126,7 +126,12 @@
       "presetWeb": "Веб",
       "presetWebDesc": "Качество 85, оптимизировано для веб",
       "presetPrint": "Печать",
-      "presetPrintDesc": "Качество 95, высококачественная печать"
+      "presetPrintDesc": "Качество 95, высококачественная печать",
+      "maintainQuality": "Сохранять качество",
+      "maintainQualityDesc": "Сохранять исходное качество изображения при конвертации",
+      "colorSpaceAuto": "Авто",
+      "colorSpaceSrgb": "sRGB",
+      "colorSpaceAdobe": "Adobe RGB"
     },
     "downloadAll": "Скачать все файлы JPG",
     "results": {
@@ -136,7 +141,15 @@
       "sizeChange": "Изменение размера",
       "successMessage": "Конвертация успешна!",
       "reset": "Конвертировать еще",
-      "download": "Скачать JPG"
+      "download": "Скачать JPG",
+      "subtitle": "Изображение успешно конвертировано",
+      "originalFormat": "Исходный формат",
+      "newFormat": "Новый формат",
+      "fileSize": "Размер файла"
+    },
+    "converting": {
+      "message": "Конвертация PNG в JPG…",
+      "progress": "Конвертация PNG в JPG… {progress}%"
     }
   }
 }

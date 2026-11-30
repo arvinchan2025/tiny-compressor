@@ -15,6 +15,7 @@ interface ToolPageHeaderProps {
 
 const TRUST_ITEMS_EN = ['No upload', 'No sign-up', 'No watermark'];
 const TRUST_ITEMS_FR = ['Aucun envoi', 'Sans inscription', 'Sans filigrane'];
+const TRUST_ITEMS_RU = ['Без загрузки', 'Без регистрации', 'Без водяных знаков'];
 
 export default function ToolPageHeader({
   locale,
@@ -25,8 +26,24 @@ export default function ToolPageHeader({
   experimentBadge,
 }: ToolPageHeaderProps) {
   const { t } = translator;
-  const isFrench = locale === 'fr';
-  const trustItems = isFrench ? TRUST_ITEMS_FR : TRUST_ITEMS_EN;
+  const trustItems =
+    locale === 'fr'
+      ? TRUST_ITEMS_FR
+      : locale === 'ru'
+        ? TRUST_ITEMS_RU
+        : TRUST_ITEMS_EN;
+  const breadcrumbLabel =
+    locale === 'fr'
+      ? 'Fil d’Ariane'
+      : locale === 'ru'
+        ? 'Навигационная цепочка'
+        : 'Breadcrumb';
+  const relatedToolsLabel =
+    locale === 'fr'
+      ? 'Outils associés'
+      : locale === 'ru'
+        ? 'Похожие инструменты'
+        : 'Related tools';
   const title = t('hero.title');
   const longDescription = t('hero.description');
   const subtitle = t('hero.subtitle');
@@ -48,7 +65,7 @@ export default function ToolPageHeader({
     <section className="border-b border-hairline bg-paper">
       <StandardContainer variant="content" size="xl" center className="pb-0 pt-5">
         <nav
-          aria-label={isFrench ? 'Fil d’Ariane' : 'Breadcrumb'}
+          aria-label={breadcrumbLabel}
           className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-[11.5px] text-ink-mute"
         >
           {breadcrumb.map((crumb, index) => {
@@ -115,7 +132,7 @@ export default function ToolPageHeader({
         </div>
 
         <nav
-          aria-label={isFrench ? 'Outils associés' : 'Related tools'}
+          aria-label={relatedToolsLabel}
           className="mt-4 flex gap-1 overflow-x-auto border-b border-hairline"
         >
           {tabs.map((tab) => (
