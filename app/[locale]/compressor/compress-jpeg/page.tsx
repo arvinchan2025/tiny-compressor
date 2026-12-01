@@ -4,6 +4,7 @@ import {getCompressorStaticProps} from "@/components/compressor/ModernCompressor
 import ModernPageLayout from "@/components/layout/ModernPageLayout";
 import {WorkspaceOperation} from "@/components/workspace";
 import ToolDepthSections from '@/components/tool-page/ToolDepthSections';
+import JpegTargetSizeSection from '@/components/tool-page/JpegTargetSizeSection';
 import { getJpegPageContent } from '@/components/tool-page/jpegPageContent';
 import type { Locale } from '@/lib/i18n';
 import { COMPRESS_DEFAULT_GLOBALS } from '@/lib/image-processing/workspace/compress-pages';
@@ -40,10 +41,13 @@ export default function CompressPage({params}: CompressJpegPageProps) {
       i18nPath={`compressors/${format}`}
       pathname={`/compressor/compress-${format}`}
       sectionsAfterSpecs={
-        <ToolDepthSections
-          locale={params.locale as Locale}
-          content={getJpegPageContent(params.locale)}
-        />
+        <>
+          <ToolDepthSections
+            locale={params.locale as Locale}
+            content={getJpegPageContent(params.locale)}
+          />
+          <JpegTargetSizeSection locale={params.locale as Locale} />
+        </>
       }
     />
   );

@@ -1,4 +1,5 @@
 import StandardContainer from '@/components/ui/StandardContainer';
+import JpegInternalLink from '@/components/seo/JpegInternalLink';
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 
 import QuickCompressPanel from './QuickCompressPanel';
@@ -65,6 +66,11 @@ export default function HomeHero({ locale, toolCount }: HomeHeroProps) {
             {browseLabel}
             <span aria-hidden="true">→</span>
           </a>
+          <JpegInternalLink
+            locale={locale}
+            variant="inline"
+            className="mt-3"
+          />
         </div>
 
         <div className="w-full">

@@ -73,6 +73,22 @@
       {
         "question": "Puis-je convertir PNG ou WebP en JPEG ici ?",
         "answer": "Utilisez le convertisseur PNG vers JPG ou WebP vers JPG. Les deux fonctionnent localement ; la sortie JPEG ne conserve pas la transparence."
+      },
+      {
+        "question": "Comment compresser un JPEG à 100 Ko ?",
+        "answer": "Pour notre photo mesurée de 1600 × 953, q40 a produit 106,6 Ko et q30 85,1 Ko. Commencez autour de q30–q40, puis réduisez la dimension maximale si le résultat dépasse encore 100 Ko."
+      },
+      {
+        "question": "Comment compresser un JPEG à 200 Ko ?",
+        "answer": "La même photo a produit 179,4 Ko à q70, 148,9 Ko à q60 et 251,8 Ko à q80. Commencez autour de q70 et vérifiez le résultat réel avant le téléchargement."
+      },
+      {
+        "question": "Comment compresser un JPEG à 500 Ko ?",
+        "answer": "L’échantillon de 1600 × 953 était déjà sous 500 Ko à q90 (335,3 Ko). Commencez à q90 pour des images similaires ; les fichiers plus grands ou plus détaillés peuvent nécessiter une qualité plus basse."
+      },
+      {
+        "question": "Puis-je définir une taille cible JPEG exacte ?",
+        "answer": "Il n’existe pas de champ de taille cible exacte. La taille JPEG dépend des détails et des dimensions : utilisez les plages mesurées, vérifiez le résultat réel et ajustez la qualité ou la dimension maximale."
       }
     ]
   },

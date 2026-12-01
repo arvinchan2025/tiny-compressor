@@ -40,10 +40,28 @@ test.describe('JPEG and JPG to PNG page depth', () => {
       .toBe(1600);
 
     await expect(page.locator('#size-examples tbody tr')).toHaveCount(5);
-    await expect(page.locator('#faq details')).toHaveCount(15);
+    await expect(page.locator('#faq details')).toHaveCount(19);
     await expect(
       page.getByText('378.3 KB → 251.8 KB · 33% smaller')
     ).toBeVisible();
+
+    await expect(
+      page.getByRole('heading', {
+        name: 'Compress JPEG to 50 KB, 100 KB, 200 KB, or 500 KB',
+      })
+    ).toBeVisible();
+    await expect(page.locator('#target-size article')).toHaveCount(4);
+    await expect(
+      page.getByRole('heading', { name: 'Compress JPEG to 100 KB' })
+    ).toBeVisible();
+    await expect(
+      page.getByText('106.6 KB at q40 · 85.1 KB at q30')
+    ).toBeVisible();
+
+    // The JPEG page must not link to itself with the new cross-link anchor.
+    await expect(
+      page.getByRole('link', { name: 'compress jpeg', exact: true })
+    ).toHaveCount(0);
   });
 
   test('JPG to PNG converter shows proof, formats, measurements and FAQ', async ({
@@ -89,6 +107,74 @@ test.describe('JPEG and JPG to PNG page depth', () => {
     await expect(
       page.getByText('79.8 KB → 124.0 KB · 55% larger')
     ).toBeVisible();
+  });
+
+  test('every compression and conversion entry point links to the JPEG compressor', async ({
+    page,
+  }) => {
+    const englishLink = page.getByRole('link', {
+      name: 'compress jpeg',
+      exact: true,
+    });
+
+    for (const path of [
+      '/',
+      '/compressor',
+      '/compressor/compress-avif',
+      '/compressor/compress-bmp',
+      '/compressor/compress-gif',
+      '/compressor/compress-pdf',
+      '/compressor/compress-png',
+      '/compressor/compress-video',
+      '/compressor/compress-webp',
+      '/compressor/resize',
+      '/converter',
+      '/converter/convert-heic-to-jpg',
+      '/converter/convert-jpg-to-avif',
+      '/converter/convert-jpg-to-png',
+      '/converter/convert-jpg-to-webp',
+      '/converter/convert-png-to-avif',
+      '/converter/convert-png-to-jpg',
+      '/converter/convert-png-to-webp',
+      '/converter/convert-webp-to-avif',
+      '/converter/convert-webp-to-jpg',
+      '/converter/convert-webp-to-png',
+    ]) {
+      await page.goto(path);
+      await expect(englishLink).toHaveCount(1);
+      await expect(englishLink).toHaveAttribute(
+        'href',
+        '/compressor/compress-jpeg'
+      );
+    }
+
+    await page.goto('/fr');
+    const frenchLink = page.getByRole('link', {
+      name: 'compresser jpeg',
+      exact: true,
+    });
+    await expect(frenchLink).toHaveCount(1);
+    await expect(frenchLink).toHaveAttribute(
+      'href',
+      '/fr/compressor/compress-jpeg'
+    );
+
+    await page.goto('/fr/compressor/compress-png');
+    await expect(frenchLink).toHaveCount(1);
+
+    await page.goto('/ru');
+    const russianLink = page.getByRole('link', {
+      name: 'сжать jpeg',
+      exact: true,
+    });
+    await expect(russianLink).toHaveCount(1);
+    await expect(russianLink).toHaveAttribute(
+      'href',
+      '/ru/compressor/compress-jpeg'
+    );
+
+    await page.goto('/ru/converter/convert-png-to-jpg');
+    await expect(russianLink).toHaveCount(1);
   });
 
   test('localized JPEG and conversion depth headings render', async ({

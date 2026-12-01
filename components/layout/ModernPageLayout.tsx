@@ -19,6 +19,7 @@ import {
 import { getToolHowTo } from "components/sections/howToContent";
 import ToolPageHeader from "@/components/tool-page/ToolPageHeader";
 import ToolSpecSection from "@/components/tool-page/ToolSpecSection";
+import JpegInternalLink from "@/components/seo/JpegInternalLink";
 import {
   createTranslator,
   getTranslationArray,
@@ -84,6 +85,9 @@ export default async function ModernPageLayout(props: any) {
   // Keep every prop the operation previously received; only exclude the new
   // server-rendered sections so they are not serialized into the client.
   const {sectionsAfterSpecs, ...operationLayoutProps} = props
+  const showJpegCrossLink =
+    (category === 'compressors' || category === 'converters') &&
+    pathname !== '/compressor/compress-jpeg'
   const howTo = getToolHowTo({ category, format, targetFormat, locale });
   const translations = await loadServerTranslations(i18nPath, locale)
   const operationTranslations = await loadServerTranslations('common/operation', locale)
@@ -195,6 +199,10 @@ export default async function ModernPageLayout(props: any) {
           />
 
           {sectionsAfterSpecs}
+
+          {showJpegCrossLink ? (
+            <JpegInternalLink locale={locale} />
+          ) : null}
 
           {/* FAQ Section - 延迟渲染直到翻译加载完成 */}
           <FAQSection translator={translator}/>

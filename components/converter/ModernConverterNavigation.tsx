@@ -31,6 +31,7 @@ import type {
 import HeroSection from "@/components/navigation/HeroSection";
 import ToolsSection from "@/components/navigation/ToolsSection";
 import CTASection from "@/components/navigation/CTASection";
+import JpegInternalLink from "@/components/seo/JpegInternalLink";
 
 interface ModernConverterNavigationProps {
   locale: Locale;
@@ -117,6 +118,8 @@ export default async function ModernConverterNavigation({locale}: ModernConverte
           tools={tools}
           labels={toolLabels}
         />
+
+        <JpegInternalLink locale={locale} />
 
         {/* CTA Section - 延迟渲染 */}
         <CTASection

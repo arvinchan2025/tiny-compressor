@@ -31,6 +31,7 @@ import type {
 import HeroSection from "@/components/navigation/HeroSection";
 import ToolsSection from "@/components/navigation/ToolsSection";
 import CTASection from "@/components/navigation/CTASection";
+import JpegInternalLink from "@/components/seo/JpegInternalLink";
 import {getFunctionalPagePath} from "@/lib/i18n/path-utils";
 
 function getCompressorTools(
@@ -234,6 +235,8 @@ export default async function ModernCompressorNavigation({locale}: ModernCompres
           tools={tools}
           labels={toolLabels}
         />
+
+        <JpegInternalLink locale={locale} />
 
         {/* CTA Section - 延迟渲染 */}
         <CTASection
