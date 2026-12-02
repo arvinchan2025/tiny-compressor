@@ -1,19 +1,13 @@
 {
   "seo": {
-    "title": "Compresor GIF - Comprimir GIFs Animados e Imágenes Online",
-    "description": "Comprime imágenes GIF online con optimización avanzada. Reduce el tamaño de archivo preservando animaciones y calidad. Rápido y gratuito.",
-    "keywords": [
-      "GIF compressor",
-      "animated GIF",
-      "GIF optimization",
-      "image compression",
-      "online tool"
-    ]
+    "title": "Compresor GIF - Herramienta experimental para GIF estáticos",
+    "description": "Recodificación experimental de GIF en el navegador. La herramienta actual procesa un solo fotograma y no conserva la animación.",
+    "keywords": "compresor GIF, GIF estático, optimización GIF, compresión de imágenes, herramienta online"
   },
   "hero": {
-    "title": "GIF Compressor",
-    "subtitle": "Comprime GIFs animados e imágenes estáticas con optimización avanzada",
-    "description": "Compress GIF images online with intelligent optimization that reduces file size while preserving animation quality and visual fidelity.",
+    "title": "Compresor GIF",
+    "subtitle": "Recodifica experimentalmente un solo fotograma GIF en tu navegador. La animación no se conserva.",
+    "description": "El compresor GIF es experimental: procesa un fotograma y no conserva la animación. Comprueba la salida antes de publicar.",
     "badge": "Compresor"
   },
   "operation": {
@@ -26,7 +20,9 @@
       "title": "Archivos Seleccionados",
       "count": "{count} archivos",
       "remove": "Eliminar",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Nombre",
+      "dimensions": "Dimensiones"
     },
     "compress": {
       "start": "Comprimir {format}",
@@ -55,7 +51,8 @@
       "download": "Descargar",
       "compressMore": "Comprimir Más",
       "reset": "Reiniciar",
-      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB ({ratio}% reducción)"
+      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB ({ratio}% reducción)",
+      "sizeComparison": "Comparación de tamaño"
     },
     "settings": {
       "simple": "Simple",
@@ -66,11 +63,16 @@
       "qualityMedium": "Media",
       "qualityHigh": "Alta",
       "metadata": "Mantener Metadatos",
-      "metadataDesc": "EXIF, GPS, info de cámara"
+      "metadataDesc": "EXIF, GPS, info de cámara",
+      "keepMetadata": "Conservar metadatos",
+      "progressive": "JPEG progresivo",
+      "progressiveDesc": "Carga las imágenes de forma progresiva para mejorar el rendimiento web"
     },
     "actions": {
       "downloadAll": "Descargar Todo",
-      "reset": "Reiniciar"
+      "reset": "Reiniciar",
+      "compress": "Comprimir ahora",
+      "cancel": "Cancelar"
     },
     "error": {
       "title": "Error",
@@ -83,32 +85,36 @@
       "starting": "Iniciando compresión...",
       "processing": "Comprimiendo... {progress}%",
       "completed": "¡Compresión completada!"
+    },
+    "stats": {
+      "qualityUsed": "Calidad utilizada",
+      "processingTime": "Tiempo de procesamiento"
     }
   },
   "faq": {
-    "title": "Preguntas Frecuentes",
+    "title": "Preguntas frecuentes",
     "description": "Preguntas comunes sobre la compresión GIF.",
     "items": [
       {
         "question": "¿Cuál es la diferencia entre GIF y otros formatos?",
-        "answer": "GIF soporta animación y transparencia, haciéndolo ideal para gráficos simples con colores limitados y animaciones. PNG ofrece mejor compresión sin pérdida y transparencia alfa pero no soporta animación. JPEG es mejor para fotos pero no soporta transparencia ni animación."
+        "answer": "GIF admite animación y transparencia como formato. Esta herramienta es experimental y procesa un solo fotograma, así que usa un editor GIF dedicado cuando la animación importe. A diferencia de JPEG, GIF usa compresión sin pérdida para colores sólidos."
       },
       {
         "question": "¿Cuánto se pueden comprimir los archivos GIF?",
-        "answer": "La compresión GIF varía según la complejidad de la imagen. Gráficos simples con colores limitados pueden lograr reducción de tamaño del 50-80%. Los GIF animados pueden comprimirse en 30-60% mediante optimización de fotogramas y reducción de paleta de colores."
+        "answer": "La herramienta GIF actual es experimental y vuelve a codificar un solo fotograma. No garantiza un archivo más pequeño ni una salida GIF válida según el estándar; comprueba el resultado antes de usarlo."
       },
       {
         "question": "¿Debo usar GIF para fotos?",
-        "answer": "GIF no es ideal para fotos debido a su limitación de 256 colores, que puede causar pérdida significativa de calidad y bandas. Usa JPEG (con pérdida) o PNG (sin pérdida) para fotos. GIF es mejor para gráficos con colores limitados y animaciones."
+        "answer": "GIF no es ideal para fotos debido a su límite de 256 colores, que puede provocar una pérdida significativa de calidad y bandas de color. Usa JPEG para fotografías o formatos modernos como WebP/AVIF para una mejor compresión con color completo."
       },
       {
-        "question": "¿Cómo optimizo animaciones GIF?",
-        "answer": "Optimiza animaciones GIF reduciendo la paleta de colores, ajustando la tasa de fotogramas, eliminando fotogramas innecesarios y usando optimización de fotogramas que almacena solo diferencias entre fotogramas. Minimizar el dithering y limitar el conteo de bucles puede reducir aún más el tamaño del archivo."
+        "question": "¿Esta herramienta conserva las animaciones GIF?",
+        "answer": "No. El compresor actual decodifica un solo fotograma y no conserva los fotogramas de animación. Usa un editor GIF dedicado para animaciones."
       }
     ]
   },
   "quickLinks": {
-    "title": "Herramientas Relacionadas",
+    "title": "Herramientas relacionadas",
     "description": "Explora más herramientas de compresión y conversión de imágenes",
     "items": [
       {
@@ -117,13 +123,13 @@
         "url": "/compressor/compress-png"
       },
       {
-        "title": "Compresor WebP",
-        "description": "Comprime imágenes WebP",
+        "title": "Compresor JPEG",
+        "description": "Comprime imágenes JPEG",
         "url": "/compressor/compress-jpeg"
       },
       {
-        "title": "Compresor AVIF",
-        "description": "Comprime imágenes AVIF",
+        "title": "Compresor WebP",
+        "description": "Comprime imágenes WebP",
         "url": "/compressor/compress-webp"
       }
     ]

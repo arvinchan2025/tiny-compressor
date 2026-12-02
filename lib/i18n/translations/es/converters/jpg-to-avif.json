@@ -1,130 +1,130 @@
 {
   "seo": {
-    "title": "JPG to AVIF Converter - Convert JPG Images Online",
-    "description": "Convierte imágenes JPG a formato AVIF online. Nota: la codificación AVIF depende del soporte de tu navegador y puede fallar; esta función es experimental.",
-    "keywords": "JPG to AVIF, convert JPG, image converter, online tool"
+    "title": "Convertidor de JPG a AVIF - Convierte imágenes JPG online",
+    "description": "Convierte imágenes JPG a AVIF. Nota: la codificación AVIF depende del soporte del navegador y puede no estar disponible en todos los navegadores.",
+    "keywords": "JPG a AVIF, convertir JPG, convertidor de imágenes, herramienta online"
   },
   "hero": {
-    "title": "JPG to AVIF Converter",
-    "subtitle": "Convert JPG images to AVIF format online",
-    "description": "Convierte imágenes JPG a formato AVIF de próxima generación para una compresión excepcional y calidad superior. Nota: la codificación AVIF depende del soporte de tu navegador y puede fallar; esta función es experimental."
+    "title": "Convertidor de JPG a AVIF",
+    "subtitle": "Convierte imágenes JPG a formato AVIF online",
+    "description": "Convierte imágenes JPG al formato AVIF de nueva generación para una compresión excepcional y una calidad superior. La codificación AVIF es experimental y depende del soporte de tu navegador; puede no completarse si AVIF no es compatible.",
+    "badge": "Convertidor"
   },
   "faq": {
-    "title": "Frequently Asked Questions",
-    "description": "Common questions about JPG to AVIF conversion",
+    "title": "Preguntas frecuentes",
+    "description": "Preguntas comunes sobre la conversión de JPG a AVIF",
     "items": [
       {
-        "question": "Will converting JPG to AVIF improve image quality?",
-        "answer": "Converting JPG to AVIF won't restore quality lost in original JPG compression, but AVIF's advanced algorithms can maintain or improve perceived quality. At the same file size, AVIF often looks significantly better than JPG. At 50-60% smaller size, AVIF can match JPG quality. For best results, convert from highest quality JPG available. AVIF's superior compression technology reduces artifacts and banding."
+        "question": "¿Convertir JPG a AVIF mejora la calidad de la imagen?",
+        "answer": "Convertir JPG a AVIF no recupera la calidad perdida en la compresión JPG original, pero los algoritmos avanzados de AVIF pueden mantener o mejorar la calidad percibida. Con el mismo tamaño de archivo, AVIF suele verse notablemente mejor que JPG. Con un tamaño menor, AVIF puede igualar la calidad de JPG. Para mejores resultados, convierte desde el JPG de mayor calidad disponible. La tecnología de compresión superior de AVIF reduce artefactos y bandas."
       },
       {
-        "question": "How much smaller are AVIF files compared to JPG?",
-        "answer": "AVIF provides 50-60% better compression than JPG at equivalent quality. For example, a 1MB JPG photo might become 400-500KB as AVIF with same or better visual quality. Actual savings depend on image content - photos with gradients and textures see excellent compression. You can choose better quality at same size, or same quality at dramatically smaller size. AVIF is the best-compressing image format available."
+        "question": "¿Cuánto más pequeños son los archivos AVIF comparados con JPG?",
+        "answer": "AVIF ofrece una compresión más eficiente que JPG con calidad equivalente. El ahorro real depende del contenido: las fotos con degradados y texturas se comprimen muy bien. Puedes elegir mejor calidad con el mismo tamaño, o la misma calidad con un tamaño mucho menor. AVIF ofrece una de las compresiones más eficientes disponibles."
       },
       {
-        "question": "Which browsers support AVIF format?",
-        "answer": "AVIF has 92%+ browser support as of 2024. Supported by Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024), and Opera 71+ (2020). Mobile support includes Chrome Android, Safari iOS 16+, and Samsung Internet 14+. For older browsers, implement <picture> element with AVIF primary, WebP/JPG fallback for universal compatibility."
+        "question": "¿Qué navegadores admiten el formato AVIF?",
+        "answer": "AVIF tiene una amplia compatibilidad desde 2024. Es compatible con Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024) y Opera 71+ (2020). En móviles, es compatible con Chrome Android, Safari iOS 16+ y Samsung Internet 14+. Para navegadores antiguos, usa el elemento <picture> con AVIF como principal y WebP/JPG como alternativa."
       },
       {
-        "question": "Can I convert JPG to AVIF without quality loss?",
-        "answer": "Since JPG is already lossy, converting to AVIF preserves current quality but cannot restore lost data. For best results: 1) Convert from highest quality JPG, 2) Use AVIF quality 50-60 to match or exceed JPG quality, 3) Compare visually before deploying. AVIF's lossless mode is available but results in larger files. For photos, lossy AVIF at quality 50-60 provides excellent results at 50-60% smaller size."
+        "question": "¿Puedo convertir JPG a AVIF sin pérdida de calidad?",
+        "answer": "Como JPG ya tiene pérdida, convertir a AVIF conserva la calidad actual, pero no puede recuperar los datos perdidos. Para mejores resultados: 1) convierte desde el JPG de mayor calidad, 2) usa calidad AVIF 50-60 para igualar o superar la calidad JPG, 3) compara visualmente antes de publicar. El modo sin pérdida de AVIF está disponible, pero produce archivos más grandes. Para fotos, AVIF con pérdida a calidad 50-60 ofrece excelentes resultados con un tamaño menor."
       },
       {
-        "question": "Should I convert all JPG images to AVIF?",
-        "answer": "For modern websites, yes - AVIF provides exceptional performance benefits with 92%+ browser support. However: 1) Implement progressive enhancement (AVIF → WebP → JPG fallback), 2) Keep JPG for emails and universal compatibility, 3) Monitor your audience's browser support, 4) Use quality 50-55 for general content, 55-60 for premium. AVIF is ideal for sites prioritizing performance with modern browser support."
+        "question": "¿Debo convertir todas mis imágenes JPG a AVIF?",
+        "answer": "Para sitios web modernos, sí: AVIF ofrece beneficios de rendimiento excepcionales con una amplia compatibilidad. Sin embargo: 1) implementa una mejora progresiva (AVIF → WebP → JPG como alternativa), 2) conserva JPG para correo electrónico y compatibilidad universal, 3) revisa la compatibilidad de navegadores de tu audiencia, 4) usa calidad 50-55 para contenido general y 55-60 para contenido premium. AVIF es ideal para sitios que priorizan rendimiento con navegadores modernos."
       },
       {
-        "question": "Is JPG to AVIF conversion free and secure?",
-        "answer": "Yes, our JPG to AVIF converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. This ensures 100% privacy and security, with no server uploads, data collection, or third-party access. AVIF encoding is performed entirely client-side using advanced compression algorithms."
+        "question": "¿La conversión de JPG a AVIF es gratuita y segura?",
+        "answer": "Sí. Nuestro convertidor de JPG a AVIF es totalmente gratuito, sin registro, marcas de agua ni pago. Toda la conversión ocurre localmente en tu navegador mediante las API de imagen del navegador; tus imágenes nunca salen de tu dispositivo. Los archivos permanecen en tu navegador, sin subidas a servidores, recopilación de datos ni acceso de terceros. La codificación AVIF se realiza completamente en el lado del cliente."
       }
     ]
   },
   "quickLinks": {
-    "title": "Related Tools",
-    "description": "Explore more image conversion and compression tools",
+    "title": "Herramientas relacionadas",
+    "description": "Explora más herramientas de conversión y compresión de imágenes",
     "items": [
       {
-        "title": "AVIF to JPG Converter",
-        "description": "Convert AVIF images back to JPG format",
+        "title": "Convertidor de AVIF a JPG",
+        "description": "Convierte imágenes AVIF de vuelta a JPG",
         "url": "/converter/convert-avif-to-jpg"
       },
       {
-        "title": "Compress JPG",
-        "description": "Optimize JPG files for smaller sizes",
+        "title": "Comprimir JPG",
+        "description": "Optimiza archivos JPG para tamaños más pequeños",
         "url": "/compressor/compress-jpeg"
       },
       {
-        "title": "Compress AVIF",
-        "description": "Further optimize AVIF files",
+        "title": "Comprimir AVIF",
+        "description": "Optimiza aún más los archivos AVIF",
         "url": "/compressor/compress-avif"
       }
     ]
   },
   "operation": {
     "upload": {
-      "title": "Arrastra y suelta archivo JPG/JPEG aquí o haz clic para seleccionar",
-      "subtitle": "Soporta formato JPG/JPEG, máx 50MB",
-      "selectFiles": "Seleccionar Archivo JPG/JPEG"
+      "title": "Arrastra y suelta un archivo JPG/JPEG aquí o haz clic para seleccionar",
+      "subtitle": "Compatible con formato JPG/JPEG, máx. 50 MB",
+      "selectFiles": "Seleccionar archivo JPG/JPEG"
     },
     "errors": {
-      "maxFiles": "Maximum {maxFiles} files allowed",
-      "fileTooLarge": "File {fileName} is too large, please select files smaller than 50MB",
-      "unsupportedFormat": "Unsupported file format: {fileName}. Only JPG/JPEG files are supported.",
-      "uploadFailed": "File upload failed",
-      "conversionFailed": "Conversion failed. Please try again."
+      "fileTooLarge": "El archivo {fileName} es demasiado grande; selecciona archivos menores de 50 MB",
+      "unsupportedFormat": "Formato de archivo no compatible: {fileName}. Solo se admiten archivos JPG/JPEG.",
+      "uploadFailed": "Error al subir el archivo",
+      "conversionFailed": "La conversión falló. Inténtalo de nuevo."
     },
     "files": {
-      "title": "Selected JPG Files",
-      "count": "{count} files selected",
-      "reset": "Reset All",
-      "remove": "Remove",
+      "title": "Archivos JPG seleccionados",
+      "count": "{count} archivos seleccionados",
+      "reset": "Restablecer todo",
+      "remove": "Eliminar",
       "sizeInfo": "{size} MB"
     },
     "convert": {
-      "start": "Convert to AVIF",
-      "simpleStart": "Quick Convert JPG to AVIF",
-      "advancedStart": "Convert JPG to AVIF (Advanced)",
-      "processing": "Converting to AVIF... {progress}%"
+      "start": "Convertir a AVIF",
+      "simpleStart": "Conversión rápida de JPG to AVIF",
+      "advancedStart": "Convertir JPG to AVIF (avanzado)",
+      "processing": "Convirtiendo to AVIF... {progress}%"
     },
     "progress": {
-      "label": "Conversion Progress",
-      "status": "Converting JPG to AVIF... {progress}% complete"
+      "label": "Progreso de conversión",
+      "status": "Convirtiendo JPG to AVIF... {progress}% completado"
     },
     "settings": {
-      "title": "AVIF Conversion Settings",
+      "title": "Configuración de conversión a AVIF",
       "simple": "Simple",
-      "advanced": "Advanced",
-      "simpleTitle": "Quick Settings",
-      "advancedTitle": "Advanced AVIF Settings",
-      "quality": "Quality",
-      "qualityHighest": "Highest (Quality 60)",
-      "qualityHigh": "High (Quality 55)",
-      "qualityMedium": "Balanced (Quality 50)",
-      "qualityLow": "Small Size (Quality 45)",
-      "qualityLowest": "Smallest (Quality 40)",
-      "speed": "Encoding Speed",
-      "speedFastest": "Fastest (Speed 8)",
-      "speedBalanced": "Balanced (Speed 6)",
-      "speedBest": "Best Quality (Speed 4)",
-      "colorDepth": "Color Depth",
-      "colorDepth8": "8-bit (Standard)",
-      "colorDepth10": "10-bit (HDR)",
-      "colorDepth12": "12-bit (Professional)",
-      "metadata": "Preserve Metadata",
-      "optimize": "Optimize for Web",
-      "presetWeb": "Web Optimized",
-      "presetWebDesc": "Quality 50, 50-60% smaller",
-      "presetBalanced": "Balanced",
-      "presetBalancedDesc": "Quality 55, excellent quality",
-      "presetQuality": "High Quality",
-      "presetQualityDesc": "Quality 60, best quality"
+      "advanced": "Avanzado",
+      "simpleTitle": "Configuración rápida",
+      "advancedTitle": "Configuración avanzada de AVIF",
+      "quality": "Calidad",
+      "qualityHighest": "Máxima (calidad 60)",
+      "qualityHigh": "Alta (calidad 55)",
+      "qualityMedium": "Equilibrado (calidad 50)",
+      "qualityLow": "Tamaño pequeño (calidad 45)",
+      "qualityLowest": "Mínimo (calidad 40)",
+      "speed": "Velocidad de codificación",
+      "speedFastest": "Más rápido (velocidad 8)",
+      "speedBalanced": "Equilibrado (velocidad 6)",
+      "speedBest": "Mejor calidad (velocidad 4)",
+      "colorDepth": "Profundidad de color",
+      "colorDepth8": "8 bits (estándar)",
+      "colorDepth10": "10 bits (HDR)",
+      "colorDepth12": "12 bits (profesional)",
+      "metadata": "Conservar metadatos",
+      "optimize": "Optimizar para web",
+      "presetWeb": "Optimizado para web",
+      "presetWebDesc": "Calidad 50, archivo más pequeño",
+      "presetBalanced": "Equilibrado",
+      "presetBalancedDesc": "Calidad 55, calidad excelente",
+      "presetQuality": "Alta calidad",
+      "presetQualityDesc": "Calidad 60, mejor calidad"
     },
-    "downloadAll": "Download All AVIF Files",
+    "downloadAll": "Descargar todos los archivos AVIF",
     "results": {
-      "title": "AVIF Conversion Results",
-      "count": "{count} JPG files converted to AVIF",
-      "sizeInfo": "Original JPG: {original} MB → AVIF: {converted} MB ({change}% reduction)",
-      "download": "Download AVIF"
+      "title": "Resultados de conversión a AVIF",
+      "count": "{count} archivos JPG convertidos a AVIF",
+      "sizeInfo": "Original JPG: {original} MB → AVIF: {converted} MB ({change}% de reducción)",
+      "download": "Descargar AVIF"
     }
   }
 }

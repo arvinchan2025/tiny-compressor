@@ -1,151 +1,125 @@
 {
   "seo": {
-    "title": "PNG to AVIF Converter - Convert PNG Images Online",
-    "description": "Convierte imágenes PNG a formato AVIF online. Nota: la codificación AVIF depende del soporte de tu navegador y puede fallar; esta función es experimental.",
+    "title": "Convertidor de PNG a AVIF - Convierte imágenes PNG online",
+    "description": "Convierte imágenes PNG a AVIF. Nota: la codificación AVIF depende del soporte del navegador y puede no estar disponible en todos los navegadores.",
     "keywords": "PNG a AVIF, convertir PNG, convertidor de imágenes, herramienta online"
   },
   "hero": {
-    "title": "PNG to AVIF Converter",
-    "subtitle": "Convert PNG images to AVIF format online",
-    "description": "Convierte imágenes PNG a formato AVIF para una compresión de próxima generación y calidad superior. Nota: la codificación AVIF depende del soporte de tu navegador y puede fallar; esta función es experimental.",
+    "title": "Convertidor de PNG a AVIF",
+    "subtitle": "Convierte imágenes PNG a formato AVIF online",
+    "description": "Convierte imágenes PNG a formato AVIF para compresión de nueva generación y calidad superior manteniendo el soporte de transparencia. La codificación AVIF es experimental y depende del soporte de tu navegador; puede no completarse si AVIF no es compatible.",
     "badge": "Convertidor"
   },
   "faq": {
-    "title": "Preguntas Frecuentes",
-    "description": "Preguntas comunes sobre conversión PNG a AVIF.",
+    "title": "Preguntas frecuentes",
+    "description": "Preguntas comunes sobre la conversión de PNG a AVIF",
     "items": [
       {
         "question": "¿Qué es AVIF y por qué es mejor que PNG?",
-        "answer": "AVIF (AV1 Image File Format) es un formato de imagen de próxima generación basado en el códec de video AV1. Proporciona compresión 50-70% mejor que PNG con misma o mejor calidad. AVIF soporta HDR, amplia gama de colores y compresión alfa más eficiente. Es libre de regalías y diseñado para rendimiento web moderno."
+        "answer": "AVIF (AV1 Image File Format) es un formato de imagen de nueva generación basado en el códec de video AV1. Ofrece una compresión más eficiente que PNG manteniendo o mejorando la calidad. AVIF admite HDR, gama de color amplia (10/12 bits) y una compresión de canal alfa más eficiente. No tiene regalías y está diseñado para el rendimiento web moderno."
       },
       {
-        "question": "¿Qué navegadores soportan AVIF?",
-        "answer": "AVIF tiene soporte de navegadores 92%+ a partir de 2024. Soportado por Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024), Opera 71+ (2020). El soporte móvil incluye Chrome Android, Safari iOS 16+, Samsung Internet 14+. Para navegadores antiguos, implementa mejora progresiva con elemento <picture>: AVIF → WebP → respaldo PNG."
+        "question": "¿Qué navegadores admiten el formato AVIF?",
+        "answer": "AVIF tiene una amplia compatibilidad desde 2024. Es compatible con Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024) y Opera 71+ (2020). En móviles, es compatible con Chrome Android, Safari iOS 16+ y Samsung Internet 14+. Para navegadores antiguos, usa una mejora progresiva con el elemento <picture>: AVIF → WebP → PNG como alternativa."
       },
       {
-        "question": "¿Qué tan más pequeños son los archivos AVIF comparados con PNG?",
-        "answer": "AVIF proporciona compresión 50-70% mejor que PNG en promedio. AVIF sin pérdida es 30-50% más pequeño que PNG con misma calidad. AVIF con pérdida (calidad 50-60) es 70-80% más pequeño mientras mantiene excelente calidad visual. Por ejemplo, un PNG de 1MB puede convertirse en 300-500KB como AVIF sin pérdida, o 200-300KB como AVIF con pérdida. Los ahorros reales dependen del contenido y complejidad de imagen."
+        "question": "¿Cuánto más pequeños son los archivos AVIF comparados con PNG?",
+        "answer": "AVIF ofrece una compresión más eficiente que PNG de media. AVIF sin pérdida suele ser más pequeño que PNG con calidad idéntica, y AVIF con pérdida (calidad 50-60) puede ser más pequeño manteniendo una calidad visual excelente. El ahorro real depende del contenido y la complejidad de la imagen."
       },
       {
-        "question": "¿AVIF soporta transparencia?",
-        "answer": "Sí, AVIF soporta completamente transparencia de canal alfa en modos con y sin pérdida. La compresión alfa de AVIF es realmente más eficiente que PNG, logrando datos alfa 50-60% más pequeños. Soporta alfa de 8 bits (256 niveles) como PNG, más modos de predicción avanzados para mejor compresión. La calidad de transparencia se mantiene o mejora comparada con PNG."
+        "question": "¿AVIF admite transparencia como PNG?",
+        "answer": "Sí. AVIF admite completamente transparencia con canal alfa tanto en modo sin pérdida como con pérdida. La compresión alfa de AVIF es más eficiente que la de PNG, ya que logra datos alfa más pequeños. Admite alfa de 8 bits (256 niveles) como PNG, además de modos de predicción avanzados para una mejor compresión. La calidad de transparencia se mantiene o mejora respecto a PNG."
       },
       {
-        "question": "¿Debo usar AVIF para todas las imágenes?",
-        "answer": "Para aplicaciones web modernas, sí - AVIF ofrece ventajas significativas de rendimiento. Sin embargo, considera: 1) implementar mejora progresiva (AVIF → WebP → PNG) para navegadores antiguos, 2) mantener PNG para correo y necesidades de compatibilidad universal, 3) usar AVIF sin pérdida para gráficos/logos, con pérdida para fotos, 4) monitorear soporte de navegadores de tu audiencia. AVIF es ideal para sitios que priorizan rendimiento con soporte de navegadores 92%+."
+        "question": "¿Debo convertir todas mis imágenes PNG a AVIF?",
+        "answer": "Para aplicaciones web modernas, sí: AVIF ofrece beneficios de rendimiento significativos. Sin embargo, considera: 1) implementar una mejora progresiva (AVIF → WebP → PNG) para navegadores antiguos, 2) conservar PNG para correo electrónico y compatibilidad universal, 3) usar AVIF sin pérdida para gráficos y logotipos, y con pérdida para fotos, 4) revisar la compatibilidad de navegadores de tu audiencia. AVIF es ideal para sitios que priorizan rendimiento con amplia compatibilidad."
       },
       {
-        "question": "¿Es gratuito usar este convertidor PNG a AVIF?",
-        "answer": "Sí, nuestro convertidor PNG a AVIF es completamente gratuito sin registro, marcas de agua ni pago. Toda conversión se ejecuta localmente en tu navegador usando WebAssembly - las imágenes nunca dejan tu dispositivo. Esto garantiza 100% de privacidad y seguridad sin subidas a servidor, recopilación de datos o acceso de terceros a tus archivos. La codificación AVIF es completamente del lado del cliente."
+        "question": "¿La conversión de PNG a AVIF es gratuita y segura?",
+        "answer": "Sí. Nuestro convertidor de PNG a AVIF es totalmente gratuito, sin registro, marcas de agua ni pago. Toda la conversión ocurre localmente en tu navegador mediante las API de imagen del navegador; tus imágenes nunca salen de tu dispositivo. Los archivos permanecen en tu navegador, sin subidas a servidores, recopilación de datos ni acceso de terceros. La codificación AVIF se realiza completamente en el lado del cliente."
       }
     ]
   },
   "quickLinks": {
-    "title": "Herramientas Relacionadas",
+    "title": "Herramientas relacionadas",
     "description": "Explora más herramientas de conversión y compresión de imágenes",
     "items": [
       {
-        "title": "Convertidor PNG a WebP",
-        "description": "Convierte PNG a WebP",
+        "title": "Convertidor de AVIF a PNG",
+        "description": "Convierte imágenes AVIF de vuelta a PNG",
         "url": "/converter/convert-avif-to-png"
       },
       {
-        "title": "Compresor AVIF",
-        "description": "Optimiza archivos AVIF",
+        "title": "Comprimir AVIF",
+        "description": "Optimiza aún más los archivos AVIF",
         "url": "/compressor/compress-avif"
       },
       {
-        "title": "Compresor PNG",
-        "description": "Optimiza archivos PNG",
+        "title": "Convertidor de PNG a WebP",
+        "description": "Convierte PNG a formato WebP",
         "url": "/converter/convert-png-to-webp"
       }
     ]
   },
   "operation": {
     "upload": {
-      "title": "Arrastra y suelta archivo PNG aquí o haz clic para seleccionar",
-      "subtitle": "Soporta formato PNG, máx 50MB",
-      "selectFiles": "Seleccionar Archivo PNG"
+      "title": "Arrastra y suelta un archivo PNG aquí o haz clic para seleccionar",
+      "subtitle": "Compatible con formato PNG, máx. 50 MB",
+      "selectFiles": "Seleccionar archivo PNG"
     },
     "errors": {
-      "maxFiles": "Maximum {maxFiles} files allowed",
-      "fileTooLarge": "File {fileName} is too large, please select files smaller than 50MB",
-      "unsupportedFormat": "Unsupported file format: {fileName}. Only PNG files are supported.",
-      "uploadFailed": "File upload failed",
-      "conversionFailed": "Conversion failed. Please try again."
+      "fileTooLarge": "El archivo {fileName} es demasiado grande; selecciona archivos menores de 50 MB",
+      "unsupportedFormat": "Formato de archivo no compatible: {fileName}. Solo se admiten archivos PNG.",
+      "uploadFailed": "Error al subir el archivo",
+      "conversionFailed": "La conversión falló. Inténtalo de nuevo."
     },
     "files": {
-      "title": "Archivos Seleccionados",
-      "count": "{count} archivos",
-      "reset": "Reset All",
-      "remove": "Eliminar",
-      "sizeInfo": "{size} MB"
+      "title": "Archivos PNG seleccionados"
     },
     "convert": {
-      "start": "Convertir a {format}",
-      "simpleStart": "Quick Convert PNG to AVIF",
-      "advancedStart": "Convert PNG to AVIF (Advanced)",
-      "processing": "Convirtiendo... {progress}%"
+      "start": "Convertir a AVIF",
+      "simpleStart": "Conversión rápida de PNG to AVIF",
+      "advancedStart": "Convertir PNG to AVIF (avanzado)",
+      "processing": "Convirtiendo to AVIF... {progress}%"
     },
     "progress": {
-      "label": "Procesando...",
-      "status": "Converting PNG to AVIF... {progress}% complete",
-      "converting": "Convirtiendo tu imagen..."
+      "label": "Progreso de conversión",
+      "status": "Convirtiendo PNG to AVIF... {progress}% completado"
     },
     "settings": {
-      "title": "AVIF Conversion Settings",
-      "simple": "Simple",
-      "advanced": "Avanzado",
-      "simpleTitle": "Quick Settings",
-      "advancedTitle": "Configuraciones Avanzadas",
-      "quality": "Calidad",
-      "qualityLossless": "Lossless (Perfect Quality)",
-      "qualityHighest": "Highest (Quality 63)",
-      "qualityHigh": "Alta",
-      "qualityMedium": "Media",
-      "qualityLow": "Baja",
-      "compressionMode": "Compression Mode",
-      "compressionLossless": "Lossless (30-50% smaller)",
-      "compressionLossy": "Lossy (70-80% smaller)",
-      "speed": "Encoding Speed",
-      "speedFastest": "Fastest (Speed 8)",
-      "speedBalanced": "Balanced (Speed 6)",
-      "speedBest": "Best Quality (Speed 4)",
-      "colorDepth": "Color Depth",
-      "colorDepth8": "8-bit (Standard)",
-      "colorDepth10": "10-bit (HDR)",
-      "colorDepth12": "12-bit (Professional)",
-      "metadata": "Mantener Metadatos",
-      "optimize": "Optimize for Web",
-      "presetLossless": "Lossless",
-      "presetLosslessDesc": "Perfect quality, 30-50% smaller than PNG",
-      "presetBalanced": "Balanced",
-      "presetBalancedDesc": "Excellent quality, 60-70% smaller",
-      "presetSmall": "Maximum Compression",
-      "presetSmallDesc": "Good quality, 70-80% smaller",
-      "metadataDesc": "EXIF, GPS, info de cámara"
+      "title": "Configuración de conversión a AVIF",
+      "advancedTitle": "Configuración avanzada de AVIF",
+      "qualityLossless": "Sin pérdida (calidad perfecta)",
+      "qualityHighest": "Máxima (calidad 63)",
+      "qualityHigh": "Alta (calidad 55)",
+      "qualityMedium": "Equilibrado (calidad 50)",
+      "qualityLow": "Tamaño pequeño (calidad 45)",
+      "compressionMode": "Modo de compresión",
+      "compressionLossless": "Sin pérdida",
+      "compressionLossy": "Con pérdida, archivo más pequeño",
+      "speed": "Velocidad de codificación",
+      "speedFastest": "Más rápido (velocidad 8)",
+      "speedBalanced": "Equilibrado (velocidad 6)",
+      "speedBest": "Mejor calidad (velocidad 4)",
+      "colorDepth": "Profundidad de color",
+      "colorDepth8": "8 bits (estándar)",
+      "colorDepth10": "10 bits (HDR)",
+      "colorDepth12": "12 bits (profesional)",
+      "metadata": "Conservar metadatos",
+      "optimize": "Optimizar para web",
+      "presetLossless": "Sin pérdida",
+      "presetLosslessDesc": "Calidad perfecta, sin pérdida",
+      "presetBalanced": "Equilibrado",
+      "presetBalancedDesc": "Calidad excelente, archivo más pequeño",
+      "presetSmall": "Compresión máxima",
+      "presetSmallDesc": "Buena calidad, archivo más pequeño"
     },
-    "downloadAll": "Download All AVIF Files",
+    "downloadAll": "Descargar todos los archivos AVIF",
     "results": {
-      "title": "¡Conversión completada! 🎉",
-      "count": "{count} PNG files converted to AVIF",
-      "sizeInfo": "Original: {original} MB → Convertido: {converted} MB",
-      "download": "Descargar",
-      "subtitle": "Tu imagen ha sido convertida exitosamente",
-      "original": "Original",
-      "converted": "Convertido",
-      "saved": "Ahorrado",
-      "time": "Tiempo",
-      "format": "Formato",
-      "sizeReduction": "Reducción de Tamaño",
-      "sizeIncrease": "Aumento de Tamaño",
-      "greatJob": "¡Excelente!",
-      "considerAdjusting": "Considera ajustar configuraciones",
-      "savedSpace": "Ahorrado {amount} MB",
-      "successMessage": "¡Conversión exitosa!",
-      "successDescription": "Tu imagen ha sido convertida a formato {format} exitosamente.",
-      "convertMore": "Convertir Más",
-      "reset": "Reiniciar"
+      "title": "Resultados de conversión a AVIF",
+      "count": "{count} archivos PNG convertidos a AVIF",
+      "sizeInfo": "Original PNG: {original} MB → AVIF: {converted} MB ({change}% de reducción)",
+      "download": "Descargar AVIF"
     }
   }
 }

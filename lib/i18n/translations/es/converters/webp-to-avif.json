@@ -1,61 +1,61 @@
 {
   "seo": {
-    "title": "WebP to AVIF Converter - Convert WebP Images Online",
-    "description": "Convierte imágenes WebP a formato AVIF online. Nota: la codificación AVIF depende del soporte de tu navegador y puede fallar; esta función es experimental.",
+    "title": "Convertidor de WebP a AVIF - Convierte imágenes WebP online",
+    "description": "Convierte imágenes WebP a AVIF. Nota: la codificación AVIF depende del soporte del navegador y puede no estar disponible en todos los navegadores.",
     "keywords": "WebP a AVIF, convertir WebP, convertidor de imágenes, herramienta online"
   },
   "hero": {
-    "title": "WebP to AVIF Converter",
-    "subtitle": "Convert WebP images to AVIF format online",
-    "description": "Convierte imágenes WebP a formato AVIF de próxima generación para una compresión aún mejor. Nota: la codificación AVIF depende del soporte de tu navegador y puede fallar; esta función es experimental.",
+    "title": "Convertidor de WebP a AVIF",
+    "subtitle": "Convierte imágenes WebP a formato AVIF online",
+    "description": "Convierte imágenes WebP al formato AVIF de nueva generación para una compresión aún mejor y una calidad superior. La codificación AVIF es experimental y depende del soporte de tu navegador; puede no completarse si AVIF no es compatible.",
     "badge": "Convertidor"
   },
   "faq": {
-    "title": "Preguntas Frecuentes",
-    "description": "Preguntas comunes sobre conversión WebP a AVIF.",
+    "title": "Preguntas frecuentes",
+    "description": "Preguntas comunes sobre la conversión de WebP a AVIF",
     "items": [
       {
-        "question": "¿Por qué convertir WebP a AVIF?",
-        "answer": "AVIF proporciona compresión 20-30% mejor que WebP con misma o mejor calidad. WebP ya es mejor que PNG y JPEG, pero AVIF va más allá con códec AV1 avanzado. AVIF soporta HDR, amplia gama de colores y compresión alfa más eficiente. Es el formato de imagen de próxima generación para rendimiento web de vanguardia."
+        "question": "¿Por qué convertir WebP a AVIF si WebP ya es bueno?",
+        "answer": "AVIF puede producir un archivo más pequeño para algunas imágenes, con soporte para HDR y color de 10 bits. Los resultados dependen del origen y del codificador AVIF del navegador, así que compara la salida antes de reemplazar WebP."
       },
       {
-        "question": "¿Qué tan más pequeños son los archivos AVIF comparados con WebP?",
-        "answer": "AVIF proporciona compresión 20-30% mejor que WebP con calidad equivalente. Por ejemplo, un WebP de 500KB puede convertirse en 350-400KB como AVIF. Convertir WebP sin pérdida a AVIF sin pérdida ve reducción del 15-25%. Convertir WebP con pérdida a AVIF con pérdida ve reducción del 20-35%. Los ahorros reales dependen de la complejidad de imagen y configuraciones de calidad elegidas."
+        "question": "¿Cuánto más pequeños son los archivos AVIF comparados con WebP?",
+        "answer": "El ahorro varía según el contenido de la imagen y el codificador del navegador. La herramienta muestra el tamaño real antes y después; no asumas que AVIF siempre será más pequeño."
       },
       {
-        "question": "¿AVIF soporta transparencia como WebP?",
-        "answer": "Sí, AVIF soporta completamente transparencia de canal alfa en modos con y sin pérdida. La compresión alfa de AVIF es más eficiente que WebP, logrando archivos 15-25% más pequeños con misma calidad de transparencia. Soporta 256 niveles de transparencia y proporciona modos de predicción avanzados para sombras suaves y transiciones alfa graduales."
+        "question": "¿Qué navegadores admiten el formato AVIF?",
+        "answer": "La codificación y decodificación AVIF dependen de la versión y la plataforma del navegador. Conserva una alternativa WebP o JPG y verifica el tipo MIME real de la salida antes de publicar."
       },
       {
-        "question": "¿Convertir WebP a AVIF afecta la calidad de imagen?",
-        "answer": "Si conviertes WebP sin pérdida a AVIF sin pérdida, la calidad se preserva perfectamente. Si conviertes WebP con pérdida a AVIF, la calidad actual se preserva pero los datos ya perdidos en compresión WebP original no pueden restaurarse. Para mejores resultados, siempre guarda imágenes originales sin comprimir y codifica directamente a AVIF. Si solo tienes WebP, convertir a AVIF puede reducir aún más el tamaño de archivo mientras mantiene calidad similar."
+        "question": "¿Convertir WebP a AVIF afecta la calidad de la imagen?",
+        "answer": "La calidad depende del WebP de origen y de la calidad de salida elegida. Los datos de WebP con pérdida no se pueden recuperar; compara el resultado antes de publicar y conserva el original."
       },
       {
-        "question": "¿Debo usar AVIF en lugar de WebP para todas las imágenes?",
-        "answer": "Para aplicaciones web modernas, sí - AVIF ofrece ventajas adicionales de rendimiento sobre WebP. Sin embargo, considera: 1) WebP tiene soporte de navegadores más amplio (95% vs 92%), 2) codificación WebP es más rápida, 3) algunas herramientas aún carecen de soporte AVIF. Usa AVIF para sitios de vanguardia que priorizan rendimiento, proporciona respaldo WebP para compatibilidad más amplia. Implementa mejora progresiva: AVIF → WebP → PNG."
+        "question": "¿Debo actualizar todas mis imágenes WebP a AVIF?",
+        "answer": "No de forma automática. Prueba imágenes representativas, conserva una alternativa WebP y confirma la compatibilidad del navegador y el tamaño real de salida antes de migrar una biblioteca."
       },
       {
-        "question": "¿Es gratuito usar este convertidor WebP a AVIF?",
-        "answer": "Sí, nuestro convertidor WebP a AVIF es completamente gratuito sin registro ni pago. Toda conversión se ejecuta localmente en tu navegador usando WebAssembly - las imágenes nunca dejan tu dispositivo. Esto garantiza 100% de privacidad y seguridad sin subidas a servidor ni recopilación de datos. La decodificación WebP y codificación AVIF son completamente del lado del cliente."
+        "question": "¿La conversión de WebP a AVIF es gratuita y segura?",
+        "answer": "Toda la conversión ocurre localmente en tu navegador mediante las API de imagen del navegador; tus imágenes nunca salen de tu dispositivo. La herramienta no sube archivos ni recopila datos de imágenes."
       }
     ]
   },
   "quickLinks": {
-    "title": "Herramientas Relacionadas",
+    "title": "Herramientas relacionadas",
     "description": "Explora más herramientas de conversión y compresión de imágenes",
     "items": [
       {
-        "title": "Convertidor PNG a AVIF",
-        "description": "Convierte PNG a AVIF",
+        "title": "Convertidor de AVIF a WebP",
+        "description": "Convierte imágenes AVIF de vuelta a WebP",
         "url": "/converter/convert-avif-to-webp"
       },
       {
-        "title": "Compresor AVIF",
-        "description": "Optimiza archivos AVIF",
+        "title": "Comprimir AVIF",
+        "description": "Optimiza aún más los archivos AVIF",
         "url": "/compressor/compress-avif"
       },
       {
-        "title": "Compresor WebP",
+        "title": "Comprimir WebP",
         "description": "Optimiza archivos WebP",
         "url": "/compressor/compress-webp"
       }
@@ -63,86 +63,68 @@
   },
   "operation": {
     "upload": {
-      "title": "Arrastra y suelta archivo WebP aquí o haz clic para seleccionar",
-      "subtitle": "Soporta formato WebP, máx 50MB",
-      "selectFiles": "Seleccionar Archivo WebP"
+      "title": "Arrastra y suelta un archivo WebP aquí o haz clic para seleccionar",
+      "subtitle": "Compatible con formato WebP, máx. 50 MB",
+      "selectFiles": "Seleccionar archivo WebP"
     },
     "errors": {
-      "maxFiles": "Maximum {maxFiles} files allowed",
-      "fileTooLarge": "File {fileName} is too large, please select files smaller than 50MB",
-      "unsupportedFormat": "Unsupported file format: {fileName}. Only WebP files are supported.",
-      "uploadFailed": "File upload failed",
-      "conversionFailed": "Conversion failed. Please try again."
+      "fileTooLarge": "El archivo {fileName} es demasiado grande; selecciona archivos menores de 50 MB",
+      "unsupportedFormat": "Formato de archivo no compatible: {fileName}. Solo se admiten archivos WebP.",
+      "uploadFailed": "Error al subir el archivo",
+      "conversionFailed": "La conversión falló. Inténtalo de nuevo."
     },
     "files": {
-      "title": "Archivos Seleccionados",
-      "count": "{count} archivos",
-      "reset": "Reset All",
+      "title": "Archivos WebP seleccionados",
+      "count": "{count} archivos seleccionados",
+      "reset": "Restablecer todo",
       "remove": "Eliminar",
       "sizeInfo": "{size} MB"
     },
     "convert": {
-      "start": "Convertir a {format}",
-      "simpleStart": "Quick Convert WebP to AVIF",
-      "advancedStart": "Convert WebP to AVIF (Advanced)",
-      "processing": "Convirtiendo... {progress}%"
+      "start": "Convertir a AVIF",
+      "simpleStart": "Conversión rápida de WebP to AVIF",
+      "advancedStart": "Convertir WebP to AVIF (avanzado)",
+      "processing": "Convirtiendo to AVIF... {progress}%"
     },
     "progress": {
-      "label": "Procesando...",
-      "status": "Converting WebP to AVIF... {progress}% complete",
-      "converting": "Convirtiendo tu imagen..."
+      "label": "Progreso de conversión",
+      "status": "Convirtiendo WebP to AVIF... {progress}% completado"
     },
     "settings": {
-      "title": "AVIF Conversion Settings",
+      "title": "Configuración de conversión a AVIF",
       "simple": "Simple",
       "advanced": "Avanzado",
-      "simpleTitle": "Quick Settings",
-      "advancedTitle": "Configuraciones Avanzadas",
+      "simpleTitle": "Configuración rápida",
+      "advancedTitle": "Configuración avanzada de AVIF",
       "quality": "Calidad",
-      "qualityHighest": "Highest (Quality 60)",
-      "qualityHigh": "Alta",
-      "qualityMedium": "Media",
-      "qualityLow": "Baja",
-      "qualityLowest": "Smallest (Quality 40)",
-      "speed": "Encoding Speed",
-      "speedFastest": "Fastest (Speed 8)",
-      "speedBalanced": "Balanced (Speed 6)",
-      "speedBest": "Best Quality (Speed 4)",
-      "colorDepth": "Color Depth",
-      "colorDepth8": "8-bit (Standard)",
-      "colorDepth10": "10-bit (HDR)",
-      "colorDepth12": "12-bit (Professional)",
-      "metadata": "Mantener Metadatos",
-      "optimize": "Optimize for Web",
-      "presetWeb": "Web Optimized",
-      "presetWebDesc": "Quality 50, 20-30% smaller than WebP",
-      "presetBalanced": "Balanced",
-      "presetBalancedDesc": "Quality 55, excellent quality",
-      "presetQuality": "High Quality",
-      "presetQualityDesc": "Quality 60, best quality",
-      "metadataDesc": "EXIF, GPS, info de cámara"
+      "qualityHighest": "Máxima (calidad 60)",
+      "qualityHigh": "Alta (calidad 55)",
+      "qualityMedium": "Equilibrado (calidad 50)",
+      "qualityLow": "Tamaño pequeño (calidad 45)",
+      "qualityLowest": "Mínimo (calidad 40)",
+      "speed": "Velocidad de codificación",
+      "speedFastest": "Más rápido (velocidad 8)",
+      "speedBalanced": "Equilibrado (velocidad 6)",
+      "speedBest": "Mejor calidad (velocidad 4)",
+      "colorDepth": "Profundidad de color",
+      "colorDepth8": "8 bits (estándar)",
+      "colorDepth10": "10 bits (HDR)",
+      "colorDepth12": "12 bits (profesional)",
+      "metadata": "Conservar metadatos",
+      "optimize": "Optimizar para web",
+      "presetWeb": "Optimizado para web",
+      "presetWebDesc": "Calidad 50, archivo más pequeño",
+      "presetBalanced": "Equilibrado",
+      "presetBalancedDesc": "Calidad 55, calidad excelente",
+      "presetQuality": "Alta calidad",
+      "presetQualityDesc": "Calidad 60, mejor calidad"
     },
-    "downloadAll": "Download All AVIF Files",
+    "downloadAll": "Descargar todos los archivos AVIF",
     "results": {
-      "title": "¡Conversión completada! 🎉",
-      "count": "{count} WebP files converted to AVIF",
-      "sizeInfo": "Original: {original} MB → Convertido: {converted} MB",
-      "download": "Descargar",
-      "subtitle": "Tu imagen ha sido convertida exitosamente",
-      "original": "Original",
-      "converted": "Convertido",
-      "saved": "Ahorrado",
-      "time": "Tiempo",
-      "format": "Formato",
-      "sizeReduction": "Reducción de Tamaño",
-      "sizeIncrease": "Aumento de Tamaño",
-      "greatJob": "¡Excelente!",
-      "considerAdjusting": "Considera ajustar configuraciones",
-      "savedSpace": "Ahorrado {amount} MB",
-      "successMessage": "¡Conversión exitosa!",
-      "successDescription": "Tu imagen ha sido convertida a formato {format} exitosamente.",
-      "convertMore": "Convertir Más",
-      "reset": "Reiniciar"
+      "title": "Resultados de conversión a AVIF",
+      "count": "{count} archivos WebP convertidos a AVIF",
+      "sizeInfo": "Original WebP: {original} MB → AVIF: {converted} MB ({change}% de reducción)",
+      "download": "Descargar AVIF"
     }
   }
 }

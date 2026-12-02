@@ -48,6 +48,15 @@ test.describe('WebP page depth', () => {
   });
 
   test('localized WebP depth headings render', async ({ page }) => {
+    await page.goto('/es/compressor/compress-webp');
+    await expect(
+      page.getByRole('heading', { name: 'El mismo WebP, 53 % más ligero.' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'WebP entra, WebP sale.' })
+    ).toBeVisible();
+    await expect(page.locator('#faq details')).toHaveCount(12);
+
     await page.goto('/fr/compressor/compress-webp');
     await expect(
       page.getByRole('heading', { name: 'Le même WebP, 53 % plus léger.' })

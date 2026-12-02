@@ -1,123 +1,123 @@
 {
   "seo": {
-    "title": "HEIC to JPG Converter - Convert HEIC Images Online",
-    "description": "Convierte imágenes HEIC a formato JPG online. Nota: la conversión HEIC es experimental y requiere soporte de decodificación HEIC del navegador.",
-    "keywords": "HEIC to JPG, convert HEIC, image converter, online tool"
+    "title": "Convertidor de HEIC a JPG - Ruta experimental",
+    "description": "La conversión HEIC es experimental y no está disponible sin un decodificador HEIC. Esta ruta no incluye uno y no sube archivos.",
+    "keywords": "HEIC a JPG, convertir HEIC, convertidor de imágenes, herramienta online"
   },
   "hero": {
-    "title": "HEIC to JPG Converter",
-    "subtitle": "Convert HEIC images to JPG format online",
-    "description": "Convierte imágenes Apple HEIC/HEIF a formato JPG para compatibilidad universal. Esta función es experimental: la decodificación HEIC depende del soporte de tu navegador y no está garantizada."
+    "title": "Convertidor de HEIC a JPG",
+    "subtitle": "La conversión HEIC es experimental; el flujo actual no incluye un decodificador HEIC.",
+    "description": "Esta ruta documenta la conversión de HEIC a JPG, pero es experimental: el flujo actual del navegador no incluye un decodificador HEIC, por lo que la conversión puede no estar disponible. No se sube ningún archivo.",
+    "badge": "Convertidor"
   },
   "faq": {
-    "title": "Frequently Asked Questions",
-    "description": "Common questions about HEIC to JPG conversion",
+    "title": "Preguntas frecuentes",
+    "description": "Preguntas comunes sobre la conversión de HEIC a JPG",
     "items": [
       {
-        "question": "What is HEIC format and why does Apple use it?",
-        "answer": "HEIC (High Efficiency Image Container) is Apple's default photo format since iOS 11 (2017). It uses HEVC (H.265) compression, providing 40-50% better compression than JPG with same quality. Apple adopted HEIC to save iCloud storage and improve photo quality. However, HEIC has limited compatibility outside Apple ecosystem, making JPG conversion necessary for cross-platform sharing."
+        "question": "¿Qué es el formato HEIC y por qué lo usa Apple?",
+        "answer": "HEIC (High Efficiency Image Container) es el formato de foto predeterminado de Apple desde iOS 11 (2017). Usa compresión HEVC (H.265), que ofrece una compresión más eficiente que JPG con la misma calidad. Apple adoptó HEIC para ahorrar almacenamiento en iCloud y mejorar la calidad de las fotos. Sin embargo, HEIC tiene compatibilidad limitada fuera del ecosistema Apple, por lo que la conversión a JPG es necesaria para compartir entre plataformas."
       },
       {
-        "question": "Will converting HEIC to JPG reduce image quality?",
-        "answer": "Converting HEIC to JPG preserves visual quality when using high JPG quality settings (85-95). File size will increase 1.5-2x since JPG's compression is less efficient than HEVC. Use quality 85-90 for general use, 90-95 for important photos. The quality loss is minimal and imperceptible for most uses. Tradeoff is universal compatibility vs file size."
+        "question": "¿Convertir HEIC a JPG reducirá la calidad de la imagen?",
+        "answer": "El flujo actual no incluye un decodificador HEIC, así que esta conversión no está disponible de forma predeterminada. Si algún navegador llegara a exponer la decodificación HEIC, la salida JPG se recodificaría y podría ser más grande; los ajustes de calidad se aplicarían a esa salida JPG. No dependas de esta ruta."
       },
       {
-        "question": "Why can't I open HEIC files on Windows or Android?",
-        "answer": "HEIC requires HEVC (H.265) codec which isn't natively supported on Windows (requires codec pack) or Android. Apple uses HEIC for better compression but it's proprietary to Apple ecosystem. Converting to JPG ensures universal compatibility. JPG works on all devices without additional software. This is why HEIC to JPG conversion is essential for cross-platform photo sharing."
+        "question": "¿Por qué no puedo abrir archivos HEIC en Windows o Android?",
+        "answer": "HEIC requiere decodificación HEVC (H.265), que no está disponible de forma nativa en todos los dispositivos Windows o Android. Esta herramienta no incluye actualmente un decodificador HEIC. Usa un códec del sistema operativo, un conversor de escritorio o un servicio en la nube compatible con HEIC."
       },
       {
-        "question": "How do I convert iPhone photos to JPG automatically?",
-        "answer": "En el iPhone: Configuración → Cámara → Formatos → elige 'Más Compatible' para guardar las fotos en JPG en lugar de HEIC. Ten en cuenta que la conversión HEIC en este sitio es experimental, depende de que tu navegador admita la decodificación HEIC y es posible que no esté disponible. Como alternativa, usa programas de escritorio o servicios en la nube que decodifiquen HEIC."
+        "question": "¿Cómo convierto fotos de iPhone a JPG automáticamente?",
+        "answer": "En iPhone, ve a Ajustes → Cámara → Formatos → «Más compatible» para capturar nuevas fotos como JPG. Para fotos HEIC existentes, esta ruta es experimental y no está disponible sin decodificación HEIC en el navegador; usa una herramienta de escritorio o en la nube con decodificador."
       },
       {
-        "question": "Can I convert HEIC back to original quality?",
-        "answer": "No, converting HEIC to JPG and back won't restore original quality. Each conversion between lossy formats causes cumulative quality loss. Always keep original HEIC files as backup if staying in Apple ecosystem. If you need to share photos, convert HEIC to JPG once at high quality (90-95) and keep both versions. Don't convert back and forth."
+        "question": "¿Puedo convertir HEIC a la calidad original?",
+        "answer": "Ninguna conversión puede recuperar datos ya perdidos por compresión con pérdida. Conserva los archivos HEIC originales como copia de seguridad y usa una herramienta con decodificador si necesitas una copia JPG."
       },
       {
-        "question": "Is HEIC to JPG conversion free and secure?",
-        "answer": "Yes, our HEIC to JPG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your photos never leave your device. This ensures 100% privacy and security, with no server uploads, data collection, or third-party access. HEIC decoding and JPG encoding are performed entirely client-side."
+        "question": "¿La conversión de HEIC a JPG es gratuita y segura?",
+        "answer": "Esta ruta no sube ningún archivo. Sin embargo, el flujo actual no incluye un decodificador HEIC, por lo que la conversión no está disponible. Usa una herramienta local o de escritorio con decodificador para archivos HEIC."
       }
     ]
   },
   "quickLinks": {
-    "title": "Related Tools",
-    "description": "Explore more image conversion and compression tools",
+    "title": "Herramientas relacionadas",
+    "description": "Explora más herramientas de conversión y compresión de imágenes",
     "items": [
       {
-        "title": "JPG to PNG Converter",
-        "description": "Convert JPG to PNG format",
+        "title": "Convertidor de JPG a PNG",
+        "description": "Convierte JPG a formato PNG",
         "url": "/converter/convert-jpg-to-png"
       },
       {
-        "title": "Compress JPG",
-        "description": "Optimize JPG files for smaller sizes",
+        "title": "Comprimir JPG",
+        "description": "Optimiza archivos JPG para tamaños más pequeños",
         "url": "/compressor/compress-jpeg"
       },
       {
-        "title": "JPG to WebP Converter",
-        "description": "Convert JPG to modern WebP format",
+        "title": "Convertidor de JPG a WebP",
+        "description": "Convierte JPG al formato WebP moderno",
         "url": "/converter/convert-jpg-to-webp"
       }
     ]
   },
   "operation": {
     "upload": {
-      "title": "Arrastra y suelta archivo HEIC/HEIF aquí o haz clic para seleccionar",
-      "subtitle": "Soporta formato HEIC/HEIF, máx 50MB",
-      "selectFiles": "Seleccionar Archivo HEIC/HEIF"
+      "title": "Arrastra y suelta un archivo HEIC/HEIF aquí o haz clic para seleccionar",
+      "subtitle": "Compatible con formato HEIC/HEIF, máx. 50 MB",
+      "selectFiles": "Seleccionar archivo HEIC/HEIF"
     },
     "errors": {
-      "maxFiles": "Maximum {maxFiles} files allowed",
-      "fileTooLarge": "File {fileName} is too large, please select files smaller than 50MB",
-      "unsupportedFormat": "Unsupported file format: {fileName}. Only HEIC/HEIF files are supported.",
-      "uploadFailed": "File upload failed",
-      "conversionFailed": "Conversion failed. Please try again."
+      "fileTooLarge": "El archivo {fileName} es demasiado grande; selecciona archivos menores de 50 MB",
+      "unsupportedFormat": "Formato de archivo no compatible: {fileName}. Solo se admiten archivos HEIC/HEIF.",
+      "uploadFailed": "Error al subir el archivo",
+      "conversionFailed": "La conversión falló. Inténtalo de nuevo."
     },
     "files": {
-      "title": "Selected HEIC Files",
-      "count": "{count} files selected",
-      "reset": "Reset All",
-      "remove": "Remove",
+      "title": "Archivos HEIC seleccionados",
+      "count": "{count} archivos seleccionados",
+      "reset": "Restablecer todo",
+      "remove": "Eliminar",
       "sizeInfo": "{size} MB"
     },
     "convert": {
-      "start": "Convert to JPG",
-      "simpleStart": "Quick Convert HEIC to JPG",
-      "advancedStart": "Convert HEIC to JPG (Advanced)",
-      "processing": "Converting to JPG... {progress}%"
+      "start": "Convertir a JPG",
+      "simpleStart": "Conversión rápida de HEIC to JPG",
+      "advancedStart": "Convertir HEIC to JPG (avanzado)",
+      "processing": "Convirtiendo to JPG... {progress}%"
     },
     "progress": {
-      "label": "Conversion Progress",
-      "status": "Converting HEIC to JPG... {progress}% complete"
+      "label": "Progreso de conversión",
+      "status": "Convirtiendo HEIC to JPG... {progress}% completado"
     },
     "settings": {
-      "title": "JPG Conversion Settings",
+      "title": "Configuración de conversión a JPG",
       "simple": "Simple",
-      "advanced": "Advanced",
-      "simpleTitle": "Quick Settings",
-      "advancedTitle": "Advanced JPG Settings",
-      "quality": "Quality",
-      "qualityHighest": "Highest (95)",
-      "qualityHigh": "High (90)",
-      "qualityMedium": "Balanced (85)",
-      "qualityLow": "Small Size (80)",
-      "qualityLowest": "Smallest (75)",
-      "progressive": "Progressive JPG",
-      "metadata": "Preserve Metadata",
-      "optimize": "Optimize for Web",
-      "presetSharing": "Photo Sharing",
-      "presetSharingDesc": "Quality 85, optimized for sharing",
+      "advanced": "Avanzado",
+      "simpleTitle": "Configuración rápida",
+      "advancedTitle": "Configuración avanzada de JPG",
+      "quality": "Calidad",
+      "qualityHighest": "Máxima (95)",
+      "qualityHigh": "Alta (90)",
+      "qualityMedium": "Equilibrado (85)",
+      "qualityLow": "Tamaño pequeño (80)",
+      "qualityLowest": "Mínimo (75)",
+      "progressive": "JPG progresivo",
+      "metadata": "Conservar metadatos",
+      "optimize": "Optimizar para web",
+      "presetSharing": "Compartir fotos",
+      "presetSharingDesc": "Calidad 85, optimizada para compartir",
       "presetWeb": "Web",
-      "presetWebDesc": "Quality 85, optimized for web",
-      "presetPrint": "Print",
-      "presetPrintDesc": "Quality 95, high quality for print"
+      "presetWebDesc": "Calidad 85, optimizada para web",
+      "presetPrint": "Impresión",
+      "presetPrintDesc": "Calidad 95, alta calidad para impresión"
     },
-    "downloadAll": "Download All JPG Files",
+    "downloadAll": "Descargar todos los archivos JPG",
     "results": {
-      "title": "JPG Conversion Results",
-      "count": "{count} HEIC files converted to JPG",
-      "sizeInfo": "Original HEIC: {original} MB → JPG: {converted} MB ({change}% increase)",
-      "download": "Download JPG"
+      "title": "Resultados de conversión a JPG",
+      "count": "{count} archivos HEIC convertidos a JPG",
+      "sizeInfo": "Original HEIC: {original} MB → JPG: {converted} MB ({change}% de aumento)",
+      "download": "Descargar JPG"
     }
   }
 }

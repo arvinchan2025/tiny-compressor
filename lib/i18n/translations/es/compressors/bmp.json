@@ -1,19 +1,19 @@
 {
   "seo": {
-    "title": "Compresor BMP - Comprimir Imágenes Bitmap BMP Online",
-    "description": "Comprime imágenes BMP online con optimización avanzada. Reduce el tamaño de archivo preservando calidad. Convierte a formatos modernos.",
+    "title": "Compresor BMP - Comprime imágenes bitmap BMP online",
+    "description": "Comprime imágenes BMP online con optimización avanzada. Reduce el tamaño del archivo manteniendo la calidad y admitiendo varias profundidades de color.",
     "keywords": [
-      "BMP compressor",
-      "bitmap compression",
-      "BMP optimization",
-      "image compression",
-      "online tool"
+      "compresor BMP",
+      "compresión bitmap",
+      "optimización BMP",
+      "compresión de imágenes",
+      "herramienta online"
     ]
   },
   "hero": {
-    "title": "BMP Compressor",
+    "title": "Compresor BMP",
     "subtitle": "Comprime imágenes bitmap BMP con optimización avanzada",
-    "description": "Compress BMP images online with intelligent optimization that reduces file size while preserving image quality and supporting various color depths.",
+    "description": "Comprime imágenes BMP online con optimización inteligente que reduce el tamaño del archivo manteniendo la calidad y admitiendo varias profundidades de color.",
     "badge": "Compresor"
   },
   "operation": {
@@ -26,7 +26,9 @@
       "title": "Archivos Seleccionados",
       "count": "{count} archivos",
       "remove": "Eliminar",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Nombre",
+      "dimensions": "Dimensiones"
     },
     "compress": {
       "start": "Comprimir {format}",
@@ -55,7 +57,8 @@
       "successMessage": "¡Gran compresión!",
       "successDescription": "Tu imagen ahora es {ratio}% más pequeña mientras mantiene excelente calidad. ¡Optimizada para uso web!",
       "compressMore": "Comprimir Más",
-      "reset": "Reiniciar"
+      "reset": "Reiniciar",
+      "sizeComparison": "Comparación de tamaño"
     },
     "settings": {
       "simple": "Simple",
@@ -66,11 +69,16 @@
       "qualityLow": "Baja",
       "qualityMedium": "Media",
       "qualityHigh": "Alta",
-      "metadataDesc": "EXIF, GPS, info de cámara"
+      "metadataDesc": "EXIF, GPS, info de cámara",
+      "keepMetadata": "Conservar metadatos",
+      "progressive": "JPEG progresivo",
+      "progressiveDesc": "Carga las imágenes de forma progresiva para mejorar el rendimiento web"
     },
     "actions": {
       "downloadAll": "Descargar Todo",
-      "reset": "Reiniciar"
+      "reset": "Reiniciar",
+      "compress": "Comprimir ahora",
+      "cancel": "Cancelar"
     },
     "error": {
       "title": "Error",
@@ -83,32 +91,40 @@
       "starting": "Iniciando compresión...",
       "processing": "Comprimiendo... {progress}%",
       "completed": "¡Compresión completada!"
+    },
+    "stats": {
+      "qualityUsed": "Calidad utilizada",
+      "processingTime": "Tiempo de procesamiento"
     }
   },
   "faq": {
-    "title": "Preguntas Frecuentes",
+    "title": "Preguntas frecuentes",
     "description": "Preguntas comunes sobre la compresión BMP.",
     "items": [
       {
-        "question": "¿Para qué se usa BMP?",
-        "answer": "BMP (Bitmap) se usa principalmente para compatibilidad con sistemas heredados, almacenamiento de gráficos simples y aplicaciones que requieren formato BMP. Común para gráficos de sistema Windows, iconos y software antiguo. Para uso moderno, usa PNG o WebP para mejor compresión."
+        "question": "¿Para qué se usa el formato BMP?",
+        "answer": "BMP (Bitmap) se usa principalmente para compatibilidad con sistemas heredados, almacenamiento de gráficos simples y aplicaciones que requieren datos bitmap sin comprimir. Es ampliamente compatible con aplicaciones de Windows, pero produce archivos grandes en comparación con los formatos modernos."
       },
       {
         "question": "¿Cuánto se pueden comprimir los archivos BMP?",
-        "answer": "La compresión BMP nativa (RLE) típicamente logra reducción de tamaño del 20-50% para gráficos simples. Sin embargo, convertir BMP a PNG puede lograr reducción del 50-70% con calidad sin pérdida, o convertir a WebP puede lograr reducción del 70-85%."
+        "answer": "La compresión BMP nativa (RLE) puede producir archivos más pequeños para gráficos simples. Convertir a un formato moderno como PNG o WebP suele producir un archivo aún más pequeño."
       },
       {
         "question": "¿Debo usar BMP para fotos o imágenes web?",
-        "answer": "No. BMP produce tamaños de archivo muy grandes y no es adecuado para uso web o almacenamiento de fotos. Usa JPEG (50-80% más pequeño) para fotos, PNG (50-70% más pequeño) para gráficos, o WebP (70-85% más pequeño) para uso web moderno."
+        "answer": "No. BMP produce archivos muy grandes y no es adecuado para uso web ni para almacenar fotos. Usa JPEG para fotos, PNG para gráficos con transparencia o WebP para la mejor compresión con una calidad excelente."
       },
       {
         "question": "¿Cuál es la diferencia entre BMP y PNG?",
-        "answer": "PNG es completamente sin pérdida como BMP pero ofrece compresión mucho mejor (típicamente 50-70% más pequeño). PNG proporciona mejor soporte de transparencia, archivos más pequeños y compatibilidad web universal. Usa PNG a menos que necesites compatibilidad heredada."
+        "answer": "PNG ofrece una compresión muy superior y normalmente produce archivos más pequeños, además de ser completamente sin pérdida como BMP. PNG también admite transparencia, tiene mejor gestión del color y está optimizado para uso web. La principal ventaja de BMP es su compatibilidad universal con sistemas heredados."
+      },
+      {
+        "question": "¿Por qué el compresor BMP está marcado como experimental?",
+        "answer": "La decodificación y codificación BMP varían según el navegador. La herramienta puede conservar el archivo original cuando no puede producir un BMP válido más pequeño, así que comprueba la salida antes de publicar."
       }
     ]
   },
   "quickLinks": {
-    "title": "Herramientas Relacionadas",
+    "title": "Herramientas relacionadas",
     "description": "Explora más herramientas de compresión y conversión de imágenes",
     "items": [
       {
@@ -117,12 +133,12 @@
         "url": "/compressor/compress-png"
       },
       {
-        "title": "Compresor WebP",
-        "description": "Comprime imágenes WebP",
+        "title": "Compresor JPEG",
+        "description": "Comprime fotos JPEG de forma eficiente",
         "url": "/compressor/compress-jpeg"
       },
       {
-        "title": "Compresor AVIF",
+        "title": "Compresor WebP",
         "description": "Formato moderno con compresión superior",
         "url": "/compressor/compress-webp"
       }
