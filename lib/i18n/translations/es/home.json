@@ -24,7 +24,8 @@
     "dropzone": {
       "title": "Arrastra y suelta una imagen aquí o haz clic para explorar",
       "subtitle": "Compatible con {formats} — procesado localmente en tu navegador",
-      "browse": "Explorar archivos"
+      "browse": "Explorar archivos",
+      "adding": "Agregando archivos…"
     },
     "emptyState": {
       "title": "Aún no se ha seleccionado ninguna imagen",
@@ -33,6 +34,11 @@
     "freeLocal": {
       "title": "100% gratis",
       "description": "Todo el procesamiento ocurre localmente en tu navegador — nada se sube a nuestros servidores"
+    },
+    "errors": {
+      "mixedFormats": "Selecciona imágenes del mismo formato. Comprime los formatos diferentes en lotes separados.",
+      "unsupported": "Formato no compatible. Elige JPG, PNG, WebP, AVIF, GIF o BMP.",
+      "failed": "No se pudieron agregar los archivos seleccionados. Inténtalo de nuevo."
     }
   },
   "features": {
@@ -196,7 +202,14 @@
       "subtitle": "Optimizar fotos y gráficos",
       "description": "Reduce el tamaño de archivos manteniendo la calidad para web, email y almacenamiento",
       "icon": "🗜️",
-      "features": ["PNG", "JPEG", "WebP", "AVIF", "GIF", "BMP"],
+      "features": [
+        "PNG",
+        "JPEG",
+        "WebP",
+        "AVIF",
+        "GIF",
+        "BMP"
+      ],
       "stats": "Hasta 95% de reducción",
       "buttonText": "Comprimir Imágenes"
     },
@@ -205,7 +218,12 @@
       "subtitle": "Transformar tipos de archivo",
       "description": "Convierte entre diferentes formatos de imagen con perfecta compatibilidad",
       "icon": "🔄",
-      "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
+      "features": [
+        "PNG↔JPG",
+        "WebP↔PNG",
+        "HEIC↔JPG",
+        "AVIF↔PNG"
+      ],
       "stats": "6 pares de conversión",
       "buttonText": "Convertir Imágenes"
     },
@@ -214,7 +232,11 @@
       "subtitle": "Reducir documentos",
       "description": "Reduce el tamaño de archivos PDF con compresión avanzada y eliminación de metadatos",
       "icon": "📄",
-      "features": ["PDF", "Compresión de imágenes", "Eliminación de metadatos"],
+      "features": [
+        "PDF",
+        "Compresión de imágenes",
+        "Eliminación de metadatos"
+      ],
       "stats": "Hasta 60% de reducción",
       "buttonText": "Comprimir PDF"
     },
@@ -223,7 +245,12 @@
       "subtitle": "Optimizar videos",
       "description": "Comprime archivos de video con tecnología FFmpeg y preajustes de calidad",
       "icon": "🎬",
-      "features": ["MP4", "AVI", "MOV", "WebM"],
+      "features": [
+        "MP4",
+        "AVI",
+        "MOV",
+        "WebM"
+      ],
       "stats": "Hasta 85% de reducción",
       "buttonText": "Comprimir Videos"
     },
@@ -232,7 +259,11 @@
       "subtitle": "Redimensionar a una dimensión máxima",
       "description": "Redimensiona imágenes a una dimensión máxima conservando la proporción. Gratis, rápido y local en el navegador.",
       "icon": "📐",
-      "features": ["Redimensionar el borde más largo", "Proporción conservada", "Local en el navegador"],
+      "features": [
+        "Redimensionar el borde más largo",
+        "Proporción conservada",
+        "Local en el navegador"
+      ],
       "stats": "Proporción conservada",
       "buttonText": "Redimensionar imágenes"
     },
@@ -313,6 +344,18 @@
       {
         "question": "¿TinyCompressor es realmente gratis?",
         "answer": "¡Sí! TinyCompressor es 100% gratis para siempre sin costos ocultos, suscripciones o límites de tamaño de archivo. No se requiere registro y no se añaden marcas de agua a tus archivos."
+      },
+      {
+        "question": "¿El procesamiento local en el navegador funciona con archivos muy grandes?",
+        "answer": "El procesamiento se ejecuta en tu dispositivo, por lo que las imágenes y videos grandes pueden verse limitados por la memoria disponible del navegador y el rendimiento del dispositivo. Si un archivo falla, prueba con un archivo más pequeño, cierra otras pestañas o procesa los archivos en lotes más pequeños."
+      },
+      {
+        "question": "¿Cómo equilibro la calidad de la imagen y el tamaño del archivo?",
+        "answer": "Usa el control de calidad y, cuando esté disponible, los ajustes de tamaño objetivo o dimensión máxima. Una calidad más baja o dimensiones menores suelen producir archivos más pequeños, mientras que una calidad más alta conserva más detalle. JPEG es adecuado para fotos, PNG para transparencia y gráficos sin pérdida, y WebP o AVIF están orientados a la entrega web moderna."
+      },
+      {
+        "question": "¿Convertir HEIC, WebP o AVIF pierde calidad o metadatos?",
+        "answer": "Actualmente no se admite la entrada HEIC. La conversión a WebP vuelve a codificar la imagen, por lo que puede haber cierta pérdida de calidad según los ajustes elegidos. La salida AVIF depende del soporte del navegador. La gestión de metadatos depende de la herramienta y de si la opción Conservar metadatos está activada."
       }
     ]
   }

@@ -10,6 +10,7 @@ import {
   HOME_USE_CASES,
   QUICK_COMPRESS_TEXT,
 } from './homeV2Content';
+import { HOME_ES } from './homeContent.es';
 import { HOME_RU } from './homeContent.ru';
 
 type Widen<T> = T extends string
@@ -315,6 +316,9 @@ export function getHomeContent(locale: Locale): HomeContent {
   }
   if (locale === 'ru') {
     return HOME_RU;
+  }
+  if (locale === 'es') {
+    return HOME_ES;
   }
   return HOME_EN;
 }

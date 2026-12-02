@@ -59,5 +59,13 @@
       "processing": "Redimensionando... {progress}%",
       "completed": "¡Redimensionado completado!"
     }
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "description": "Preguntas comunes sobre el redimensionamiento de imágenes"
+  },
+  "quickLinks": {
+    "title": "Enlaces rápidos",
+    "description": "Otras herramientas que pueden ayudarte con tus imágenes"
   }
 }

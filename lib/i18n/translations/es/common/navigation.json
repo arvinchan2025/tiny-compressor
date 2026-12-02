@@ -8,7 +8,10 @@
     "converter": "Convertidor",
     "language": "Idioma",
     "menu": "Menú",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "tools": "Herramientas",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
   },
   "breadcrumbs": {
     "home": "Inicio",
@@ -573,7 +576,11 @@
         "description": "Convertir imágenes PNG a formato JPG con optimización inteligente de calidad",
         "icon": "📷",
         "gradient": "from-blue-500 to-green-500",
-        "features": ["PNG", "JPG", "Control de calidad"],
+        "features": [
+          "PNG",
+          "JPG",
+          "Control de calidad"
+        ],
         "stats": "Calidad perfecta",
         "popular": true
       },
@@ -584,7 +591,11 @@
         "description": "Convertir imágenes PNG a formato WebP moderno para mejor rendimiento web",
         "icon": "🌐",
         "gradient": "from-blue-500 to-purple-500",
-        "features": ["PNG", "WebP", "Optimizado para web"],
+        "features": [
+          "PNG",
+          "WebP",
+          "Optimizado para web"
+        ],
         "stats": "Hasta 90% más pequeño",
         "popular": false
       },
@@ -595,7 +606,11 @@
         "description": "Convertir imágenes PNG a formato AVIF ultra-moderno con compresión superior",
         "icon": "🚀",
         "gradient": "from-blue-500 to-orange-500",
-        "features": ["PNG", "AVIF", "Ultra compresión"],
+        "features": [
+          "PNG",
+          "AVIF",
+          "Ultra compresión"
+        ],
         "stats": "Hasta 95% más pequeño",
         "popular": false
       },
@@ -606,7 +621,11 @@
         "description": "Convertir imágenes JPG a formato PNG con capacidad de eliminación de fondo",
         "icon": "🖼️",
         "gradient": "from-green-500 to-blue-500",
-        "features": ["JPG", "PNG", "Transparencia"],
+        "features": [
+          "JPG",
+          "PNG",
+          "Transparencia"
+        ],
         "stats": "Calidad sin pérdidas",
         "popular": false
       },
@@ -617,7 +636,11 @@
         "description": "Convertir imágenes JPG a formato WebP para mejor rendimiento web",
         "icon": "🌐",
         "gradient": "from-green-500 to-purple-500",
-        "features": ["JPG", "WebP", "Optimizado para web"],
+        "features": [
+          "JPG",
+          "WebP",
+          "Optimizado para web"
+        ],
         "stats": "Hasta 85% más pequeño",
         "popular": false
       },
@@ -628,7 +651,11 @@
         "description": "Convertir imágenes JPG a formato AVIF con ratios de compresión superiores",
         "icon": "🚀",
         "gradient": "from-green-500 to-orange-500",
-        "features": ["JPG", "AVIF", "Ultra compresión"],
+        "features": [
+          "JPG",
+          "AVIF",
+          "Ultra compresión"
+        ],
         "stats": "Hasta 90% más pequeño",
         "popular": false
       },
@@ -639,7 +666,11 @@
         "description": "Convertir imágenes WebP a formato PNG para máxima compatibilidad",
         "icon": "🖼️",
         "gradient": "from-purple-500 to-blue-500",
-        "features": ["WebP", "PNG", "Universal"],
+        "features": [
+          "WebP",
+          "PNG",
+          "Universal"
+        ],
         "stats": "Compatibilidad completa",
         "popular": false
       },
@@ -650,7 +681,11 @@
         "description": "Convertir imágenes WebP a formato JPG para soporte de navegadores antiguos",
         "icon": "📷",
         "gradient": "from-purple-500 to-green-500",
-        "features": ["WebP", "JPG", "Soporte legacy"],
+        "features": [
+          "WebP",
+          "JPG",
+          "Soporte legacy"
+        ],
         "stats": "Compatible con navegadores",
         "popular": false
       },
@@ -661,7 +696,11 @@
         "description": "Convertir imágenes WebP a formato AVIF para aún mejor compresión",
         "icon": "🚀",
         "gradient": "from-purple-500 to-orange-500",
-        "features": ["WebP", "AVIF", "Próxima generación"],
+        "features": [
+          "WebP",
+          "AVIF",
+          "Próxima generación"
+        ],
         "stats": "Hasta 80% más pequeño",
         "popular": false
       },
@@ -672,7 +711,11 @@
         "description": "Convertir imágenes HEIC de dispositivos iOS a formato JPG para compatibilidad universal",
         "icon": "📱",
         "gradient": "from-pink-500 to-green-500",
-        "features": ["HEIC", "JPG", "Soporte iOS"],
+        "features": [
+          "HEIC",
+          "JPG",
+          "Soporte iOS"
+        ],
         "stats": "Formato universal",
         "popular": false
       }
@@ -683,97 +726,237 @@
       "png": {
         "subtitle": "Compresión sin pérdida",
         "description": "Optimiza imágenes PNG preservando transparencia y calidad",
-        "features": ["PNG", "Transparencia", "Sin pérdida"],
+        "features": [
+          "PNG",
+          "Transparencia",
+          "Sin pérdida"
+        ],
         "stats": "Hasta 95% de reducción",
         "buttonText": "Comprimir PNG"
       },
       "resize": {
         "subtitle": "Redimensionar a dimensión máxima",
         "description": "Redimensiona imágenes a una dimensión máxima conservando la proporción. Gratis, rápido y local en el navegador.",
-        "features": ["Redimensionar el borde más largo", "Proporción conservada", "Local en el navegador"],
+        "features": [
+          "Redimensionar el borde más largo",
+          "Proporción conservada",
+          "Local en el navegador"
+        ],
         "stats": "Proporción conservada",
         "buttonText": "Redimensionar ahora"
       },
       "jpeg": {
         "subtitle": "Compresión inteligente",
         "description": "Reduce tamaños de archivos JPEG con optimización inteligente de calidad",
-        "features": ["JPEG", "Control de calidad", "Procesamiento rápido"],
+        "features": [
+          "JPEG",
+          "Control de calidad",
+          "Procesamiento rápido"
+        ],
         "stats": "Hasta 85% de reducción",
         "buttonText": "Comprimir JPEG"
       },
       "webp": {
         "subtitle": "Formato moderno",
         "description": "Comprime imágenes WebP con algoritmos avanzados para optimización web",
-        "features": ["WebP", "Optimizado para web", "Alta calidad"],
+        "features": [
+          "WebP",
+          "Optimizado para web",
+          "Alta calidad"
+        ],
         "stats": "Hasta 90% de reducción",
         "buttonText": "Comprimir WebP"
       },
       "avif": {
         "subtitle": "Formato de próxima generación",
         "description": "Compresión AVIF ultra-moderna con relación calidad-tamaño superior",
-        "features": ["AVIF", "Ultra compresión", "Listo para el futuro"],
+        "features": [
+          "AVIF",
+          "Ultra compresión",
+          "Listo para el futuro"
+        ],
         "stats": "Hasta 95% de reducción",
         "buttonText": "Comprimir AVIF"
       },
       "gif": {
         "subtitle": "Soporte de animación",
         "description": "Comprime GIFs animados manteniendo reproducción suave",
-        "features": ["GIF", "Animación", "Optimización de color"],
+        "features": [
+          "GIF",
+          "Animación",
+          "Optimización de color"
+        ],
         "stats": "Hasta 70% de reducción",
         "buttonText": "Comprimir GIF"
       },
       "bmp": {
         "subtitle": "Optimización de mapa de bits",
         "description": "Reduce tamaños de archivos BMP preservando fidelidad de imagen",
-        "features": ["BMP", "Sin comprimir", "Alta fidelidad"],
+        "features": [
+          "BMP",
+          "Sin comprimir",
+          "Alta fidelidad"
+        ],
         "stats": "Hasta 80% de reducción",
         "buttonText": "Comprimir BMP"
       },
       "pdf": {
         "subtitle": "Compresión de documentos",
         "description": "Reduce tamaños de archivos PDF con compresión avanzada y eliminación de metadatos",
-        "features": ["PDF", "Eliminación de metadatos", "Compresión avanzada"],
+        "features": [
+          "PDF",
+          "Eliminación de metadatos",
+          "Compresión avanzada"
+        ],
         "stats": "Hasta 60% de reducción",
         "buttonText": "Comprimir PDF"
       },
       "video": {
         "subtitle": "Compresión de video",
         "description": "Comprime archivos de video con tecnología FFmpeg",
-        "features": ["MP4, WebM", "Presets de calidad", "Procesamiento del lado del cliente"],
+        "features": [
+          "MP4, WebM",
+          "Presets de calidad",
+          "Procesamiento del lado del cliente"
+        ],
         "stats": "Hasta 85% de reducción",
         "buttonText": "Comprimir Video"
       }
     },
     "heroStats": [
-      { "number": "95%", "label": "Reducción Máx", "color": "blue" },
-      { "number": "6+", "label": "Formatos", "color": "green" },
-      { "number": "Rápido", "label": "Procesamiento", "color": "purple" },
-      { "number": "100%", "label": "Gratuito para siempre", "color": "orange" }
+      {
+        "number": "95%",
+        "label": "Reducción Máx",
+        "color": "blue"
+      },
+      {
+        "number": "6+",
+        "label": "Formatos",
+        "color": "green"
+      },
+      {
+        "number": "Rápido",
+        "label": "Procesamiento",
+        "color": "purple"
+      },
+      {
+        "number": "100%",
+        "label": "Gratuito para siempre",
+        "color": "orange"
+      }
     ],
     "compressionTechniques": [
-      { "icon": "🧠", "title": "Selección Inteligente de Algoritmo", "description": "Selecciona automáticamente el mejor algoritmo de compresión basado en el tipo de imagen y resultado deseado para resultados óptimos.", "color": "blue" },
-      { "icon": "🎯", "title": "Preservación de Calidad", "description": "Algoritmos avanzados que mantienen la calidad visual durante la compresión reduciendo tamaños de archivo.", "color": "green" },
-      { "icon": "⚡", "title": "Optimización WebAssembly", "description": "Utiliza tecnología WebAssembly para rendimiento casi nativo y procesamiento de compresión más rápido.", "color": "purple" },
-      { "icon": "🔍", "title": "Gestión de Metadatos", "description": "Preservación y optimización inteligente de metadatos para EXIF, perfiles ICC y otros datos incorporados.", "color": "orange" },
-      { "icon": "🛡️", "title": "Soporte de Transparencia", "description": "Soporte completo para canales de transparencia en PNG, GIF y WebP con gestión inteligente de fondo.", "color": "pink" },
-      { "icon": "📐", "title": "Optimización de Calidad", "description": "Algoritmos de calidad inteligentes que se adaptan a las características de la imagen para relaciones tamaño-calidad óptimas.", "color": "indigo" }
+      {
+        "icon": "🧠",
+        "title": "Selección Inteligente de Algoritmo",
+        "description": "Selecciona automáticamente el mejor algoritmo de compresión basado en el tipo de imagen y resultado deseado para resultados óptimos.",
+        "color": "blue"
+      },
+      {
+        "icon": "🎯",
+        "title": "Preservación de Calidad",
+        "description": "Algoritmos avanzados que mantienen la calidad visual durante la compresión reduciendo tamaños de archivo.",
+        "color": "green"
+      },
+      {
+        "icon": "⚡",
+        "title": "Optimización WebAssembly",
+        "description": "Utiliza tecnología WebAssembly para rendimiento casi nativo y procesamiento de compresión más rápido.",
+        "color": "purple"
+      },
+      {
+        "icon": "🔍",
+        "title": "Gestión de Metadatos",
+        "description": "Preservación y optimización inteligente de metadatos para EXIF, perfiles ICC y otros datos incorporados.",
+        "color": "orange"
+      },
+      {
+        "icon": "🛡️",
+        "title": "Soporte de Transparencia",
+        "description": "Soporte completo para canales de transparencia en PNG, GIF y WebP con gestión inteligente de fondo.",
+        "color": "pink"
+      },
+      {
+        "icon": "📐",
+        "title": "Optimización de Calidad",
+        "description": "Algoritmos de calidad inteligentes que se adaptan a las características de la imagen para relaciones tamaño-calidad óptimas.",
+        "color": "indigo"
+      }
     ],
     "howItWorks": [
-      { "step": "01", "title": "Cargar Imágenes", "description": "Simplemente arrastra y suelta tus imágenes o haz clic para seleccionar. Soportamos todos los formatos de imagen comunes.", "icon": "📁" },
-      { "step": "02", "title": "Elegir Configuración", "description": "Selecciona nivel de compresión, calidad o formato objetivo con vista previa en tiempo real. Opciones avanzadas para resultados profesionales.", "icon": "⚙️" },
-      { "step": "03", "title": "Procesamiento y Descarga", "description": "Obtén imágenes optimizadas instantáneamente con estadísticas de compresión detalladas. Descarga por lotes con estructura de archivos organizada.", "icon": "💾" }
+      {
+        "step": "01",
+        "title": "Cargar Imágenes",
+        "description": "Simplemente arrastra y suelta tus imágenes o haz clic para seleccionar. Soportamos todos los formatos de imagen comunes.",
+        "icon": "📁"
+      },
+      {
+        "step": "02",
+        "title": "Elegir Configuración",
+        "description": "Selecciona nivel de compresión, calidad o formato objetivo con vista previa en tiempo real. Opciones avanzadas para resultados profesionales.",
+        "icon": "⚙️"
+      },
+      {
+        "step": "03",
+        "title": "Procesamiento y Descarga",
+        "description": "Obtén imágenes optimizadas instantáneamente con estadísticas de compresión detalladas. Descarga por lotes con estructura de archivos organizada.",
+        "icon": "💾"
+      }
     ],
     "bestPractices": [
-      { "category": "Fotos", "tips": ["Usa JPEG para fotos", "80-90% calidad para web", "60-80% para email", "95%+ para impresión"] },
-      { "category": "Gráficos", "tips": ["PNG para gráficos con transparencia", "WebP para navegadores modernos", "AVIF para compresión máxima", "GIF para animaciones"] }
+      {
+        "category": "Fotos",
+        "tips": [
+          "Usa JPEG para fotos",
+          "80-90% calidad para web",
+          "60-80% para email",
+          "95%+ para impresión"
+        ]
+      },
+      {
+        "category": "Gráficos",
+        "tips": [
+          "PNG para gráficos con transparencia",
+          "WebP para navegadores modernos",
+          "AVIF para compresión máxima",
+          "GIF para animaciones"
+        ]
+      },
+      {
+        "category": "Videos",
+        "tips": [
+          "MP4 es el formato más compatible entre plataformas",
+          "H.265 ofrece mejores ratios de compresión",
+          "Reduce la resolución para uso web",
+          "Ajusta el bitrate según el tipo de contenido"
+        ]
+      }
     ],
     "faq": [
-      { "question": "¿Es segura la compresión de imágenes?", "answer": "Sí, nuestra compresión es completamente segura. Todo el procesamiento ocurre localmente en tu navegador con tecnologías del lado del cliente. Tus archivos nunca abandonan tu dispositivo, garantizando máxima privacidad y seguridad." },
-      { "question": "¿Se verá afectada la calidad de la imagen?", "answer": "Nuestros algoritmos de compresión inteligentes están diseñados para mantener la calidad visual durante la compresión. Puedes elegir diferentes niveles de calidad para equilibrar precisión de compresión y tamaño de archivo." },
-      { "question": "¿Qué formatos de imagen son compatibles?", "answer": "Soportamos todos los formatos comunes incluyendo PNG, JPEG, WebP, AVIF, GIF y BMP. Puedes comprimir entre todos los formatos compatibles." },
-      { "question": "¿Qué tan rápido es el proceso de compresión?", "answer": "Nuestra compresión optimizada WebAssembly es extremadamente rápida. La mayoría de las imágenes se procesan en segundos, dependiendo del tamaño y complejidad de la imagen." },
-      { "question": "¿Hay límites de tamaño de archivo?", "answer": "Nuestra compresión basada en navegador funciona mejor con archivos bajo 100MB para rendimiento óptimo. Archivos más grandes pueden tomar más tiempo pero aún son compatibles." },
-      { "question": "¿Puedo comprimir múltiples imágenes simultáneamente?", "answer": "Actualmente nos enfocamos en compresión de imagen única para los mejores resultados de calidad. Las funcionalidades de compresión por lotes están planificadas para futuras actualizaciones." }
+      {
+        "question": "¿Es segura la compresión de imágenes?",
+        "answer": "Sí, nuestra compresión es completamente segura. Todo el procesamiento ocurre localmente en tu navegador con tecnologías del lado del cliente. Tus archivos nunca abandonan tu dispositivo, garantizando máxima privacidad y seguridad."
+      },
+      {
+        "question": "¿Se verá afectada la calidad de la imagen?",
+        "answer": "Nuestros algoritmos de compresión inteligentes están diseñados para mantener la calidad visual durante la compresión. Puedes elegir diferentes niveles de calidad para equilibrar precisión de compresión y tamaño de archivo."
+      },
+      {
+        "question": "¿Qué formatos de imagen son compatibles?",
+        "answer": "Soportamos todos los formatos comunes incluyendo PNG, JPEG, WebP, AVIF, GIF y BMP. Puedes comprimir entre todos los formatos compatibles."
+      },
+      {
+        "question": "¿Qué tan rápido es el proceso de compresión?",
+        "answer": "Nuestra compresión optimizada WebAssembly es extremadamente rápida. La mayoría de las imágenes se procesan en segundos, dependiendo del tamaño y complejidad de la imagen."
+      },
+      {
+        "question": "¿Hay límites de tamaño de archivo?",
+        "answer": "Nuestra compresión basada en navegador funciona mejor con archivos bajo 100MB para rendimiento óptimo. Archivos más grandes pueden tomar más tiempo pero aún son compatibles."
+      },
+      {
+        "question": "¿Puedo comprimir múltiples imágenes simultáneamente?",
+        "answer": "Actualmente nos enfocamos en compresión de imagen única para los mejores resultados de calidad. Las funcionalidades de compresión por lotes están planificadas para futuras actualizaciones."
+      }
     ],
     "sections": {
       "hero": {
@@ -814,5 +997,9 @@
       "title": "Elige Tu Herramienta de Compresión",
       "subtitle": "Herramientas de compresión de imágenes de grado profesional para diferentes formatos. Selecciona la herramienta perfecta para tus necesidades específicas de compresión."
     }
+  },
+  "toolsPage": {
+    "description": "Explora todas las herramientas de TinyCompressor por categoría: comprime imágenes JPEG, PNG, WebP, AVIF, GIF y BMP, redimensiona imágenes, comprime PDF y video, o convierte entre JPG, PNG y WebP. Todas las herramientas funcionan en tu navegador.",
+    "openTool": "Abrir herramienta"
   }
 }
