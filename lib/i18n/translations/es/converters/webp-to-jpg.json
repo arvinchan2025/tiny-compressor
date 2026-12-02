@@ -1,127 +1,127 @@
 {
   "seo": {
-    "title": "WebP to JPG Converter - Convert WebP Images Online",
-    "description": "Convert WebP images to JPG format online. Free, fast, and easy to use WebP to JPG converter.",
-    "keywords": "WebP to JPG, convert WebP, image converter, online tool"
+    "title": "Convertidor de WebP a JPG - Convierte imágenes WebP online",
+    "description": "Convierte imágenes WebP a JPG online. Compatibilidad universal y conversión local sin subir archivos.",
+    "keywords": "WebP a JPG, convertir WebP, convertidor de imágenes, herramienta online"
   },
   "hero": {
-    "title": "WebP to JPG Converter",
-    "subtitle": "Convert WebP images to JPG format online",
-    "description": "Convert WebP images to JPG format for universal compatibility and widespread use across all platforms and devices."
+    "title": "Convertidor de WebP a JPG",
+    "subtitle": "Convierte imágenes WebP a formato JPG online",
+    "description": "Convierte imágenes WebP a JPG para máxima compatibilidad con navegadores, correo y software de impresión.",
+    "badge": "Convertidor"
   },
   "faq": {
-    "title": "Frequently Asked Questions",
-    "description": "Common questions about WebP to JPG conversion",
+    "title": "Preguntas frecuentes",
+    "description": "Preguntas comunes sobre la conversión de WebP a JPG",
     "items": [
       {
-        "question": "Why convert WebP to JPG if WebP is better?",
-        "answer": "Convert WebP to JPG for universal compatibility. While WebP has 95%+ browser support, JPG has 100% support across all browsers (since 1995), email clients, social media, print software, and devices. JPG is essential for emails, print workflows, older browsers, and scenarios where guaranteed compatibility matters more than file size."
+        "question": "¿Por qué convertir WebP a JPG si WebP es mejor?",
+        "answer": "Convierte WebP a JPG para tener compatibilidad universal. Aunque WebP tiene una amplia compatibilidad, JPG es compatible con navegadores (desde 1995), clientes de correo, redes sociales, software de impresión y dispositivos. JPG es esencial para correo electrónico, flujos de impresión, navegadores antiguos y situaciones donde la compatibilidad garantizada importa más que el tamaño del archivo."
       },
       {
-        "question": "Will converting WebP to JPG affect image quality?",
-        "answer": "Quality depends on the original WebP: 1) Lossy WebP → JPG: Current quality preserved, no additional loss if using high JPG quality (85-95). 2) Lossless WebP → JPG: Slight quality loss since JPG is always lossy, but typically imperceptible at quality 90-95. Use highest JPG quality setting for best results."
+        "question": "¿Convertir WebP a JPG afecta la calidad de la imagen?",
+        "answer": "La calidad depende del WebP original: 1) WebP con pérdida → JPG: se conserva la calidad actual, sin pérdida adicional si usas alta calidad JPG (85-95). 2) WebP sin pérdida → JPG: se produce una ligera pérdida de calidad porque JPG siempre tiene pérdida, pero normalmente es imperceptible con calidad 90-95. Usa la calidad JPG más alta para mejores resultados."
       },
       {
-        "question": "What happens to transparency when converting WebP to JPG?",
-        "answer": "JPG doesn't support transparency. During conversion, transparent areas are filled with a solid background color (typically white or black). If your WebP has transparency, consider converting to PNG instead to preserve it. For photos without important transparency, JPG is fine and results in smaller files than PNG."
+        "question": "¿Qué pasa con la transparencia al convertir WebP a JPG?",
+        "answer": "JPG no admite transparencia. Durante la conversión, las zonas transparentes se rellenan con un color de fondo sólido (normalmente blanco o negro). Si tu WebP tiene transparencia, considera convertirlo a PNG para conservarla. Para fotos sin transparencia importante, JPG está bien y produce archivos más pequeños que PNG."
       },
       {
-        "question": "How do file sizes compare between WebP and JPG?",
-        "answer": "WebP is typically 25-35% smaller than JPG at equivalent quality. Converting WebP to JPG will increase file size. For example, a 500KB WebP might become 650-750KB as JPG. This size increase is the tradeoff for universal compatibility. JPG's larger size is acceptable for emails, print, and scenarios where compatibility is critical."
+        "question": "¿Cómo se comparan los tamaños de archivo entre WebP y JPG?",
+        "answer": "WebP suele ser más pequeño que JPG con calidad equivalente. Convertir WebP a JPG normalmente aumentará el tamaño del archivo. Este aumento es el precio de la compatibilidad universal. El mayor tamaño de JPG es aceptable para correo electrónico, impresión y situaciones donde la compatibilidad es crítica."
       },
       {
-        "question": "Which browsers and software support JPG format?",
-        "answer": "JPG has 100% universal support. Supported by all browsers since 1995, all email clients, all social media platforms, all design software, all operating systems, and all image viewers. JPG is the most compatible image format ever created. It's the safe choice when you need guaranteed compatibility across all platforms and devices."
+        "question": "¿Qué navegadores y software admiten el formato JPG?",
+        "answer": "JPG tiene una amplia compatibilidad. Es compatible con todos los navegadores desde 1995, todos los clientes de correo, todas las plataformas sociales, todo el software de diseño, todos los sistemas operativos y todos los visores de imágenes. JPG es el formato de imagen más compatible jamás creado. Es la opción segura cuando necesitas compatibilidad garantizada en todas las plataformas y dispositivos."
       },
       {
-        "question": "Is WebP to JPG conversion free and secure?",
-        "answer": "Yes, our WebP to JPG converter is completely free with no registration, watermarks, or payment required. All conversion happens locally in your browser using WebAssembly - your images never leave your device. This ensures 100% privacy and security, with no server uploads, data collection, or third-party access. WebP decoding and JPG encoding are performed entirely client-side."
+        "question": "¿La conversión de WebP a JPG es gratuita y segura?",
+        "answer": "Sí. Nuestro convertidor de WebP a JPG es totalmente gratuito, sin registro, marcas de agua ni pago. Toda la conversión ocurre localmente en tu navegador mediante las API de imagen del navegador; tus imágenes nunca salen de tu dispositivo. Los archivos permanecen en tu navegador, sin subidas a servidores, recopilación de datos ni acceso de terceros. La decodificación WebP y la codificación JPG se realizan completamente en el lado del cliente."
       }
     ]
   },
   "quickLinks": {
-    "title": "Related Tools",
-    "description": "Explore more image conversion and compression tools",
+    "title": "Herramientas relacionadas",
+    "description": "Explora más herramientas de conversión y compresión de imágenes",
     "items": [
       {
-        "title": "JPG to WebP Converter",
-        "description": "Convert JPG images to modern WebP format",
+        "title": "Convertidor de JPG a WebP",
+        "description": "Convierte JPG a WebP para imágenes web más ligeras",
         "url": "/converter/convert-jpg-to-webp"
       },
       {
-        "title": "Compress JPG",
-        "description": "Optimize JPG files for smaller sizes",
+        "title": "Comprimir JPG",
+        "description": "Optimiza aún más los archivos JPG",
         "url": "/compressor/compress-jpeg"
       },
       {
-        "title": "Compress WebP",
-        "description": "Further optimize WebP files",
+        "title": "Comprimir WebP",
+        "description": "Optimiza archivos WebP para tamaños aún menores",
         "url": "/compressor/compress-webp"
       }
     ]
   },
   "operation": {
     "upload": {
-      "title": "Arrastra y suelta archivo WebP aquí o haz clic para seleccionar",
-      "subtitle": "Soporta formato WebP, máx 50MB",
-      "selectFiles": "Seleccionar Archivo WebP"
+      "title": "Arrastra y suelta un archivo WebP aquí o haz clic para seleccionar",
+      "subtitle": "Compatible con formato WebP, máx. 50 MB",
+      "selectFiles": "Seleccionar archivo WebP"
     },
     "errors": {
-      "maxFiles": "Maximum {maxFiles} files allowed",
-      "fileTooLarge": "File {fileName} is too large, please select files smaller than 50MB",
-      "unsupportedFormat": "Unsupported file format: {fileName}. Only WebP files are supported.",
-      "uploadFailed": "File upload failed",
-      "conversionFailed": "Conversion failed. Please try again."
+      "fileTooLarge": "El archivo {fileName} es demasiado grande; selecciona archivos menores de 50 MB",
+      "unsupportedFormat": "Formato de archivo no compatible: {fileName}. Solo se admiten archivos WebP.",
+      "uploadFailed": "Error al subir el archivo",
+      "conversionFailed": "La conversión falló. Inténtalo de nuevo."
     },
     "files": {
-      "title": "Selected WebP Files",
-      "count": "{count} files selected",
-      "reset": "Reset All",
-      "remove": "Remove",
+      "title": "Archivos WebP seleccionados",
+      "count": "{count} archivos seleccionados",
+      "reset": "Restablecer todo",
+      "remove": "Eliminar",
       "sizeInfo": "{size} MB"
     },
     "convert": {
-      "start": "Convert to JPG",
-      "simpleStart": "Quick Convert WebP to JPG",
-      "advancedStart": "Convert WebP to JPG (Advanced)",
-      "processing": "Converting to JPG... {progress}%"
+      "start": "Convertir a JPG",
+      "simpleStart": "Conversión rápida de WebP to JPG",
+      "advancedStart": "Convertir WebP to JPG (avanzado)",
+      "processing": "Convirtiendo to JPG... {progress}%"
     },
     "progress": {
-      "label": "Conversion Progress",
-      "status": "Converting WebP to JPG... {progress}% complete"
+      "label": "Progreso de conversión",
+      "status": "Convirtiendo WebP to JPG... {progress}% completado"
     },
     "settings": {
-      "title": "JPG Conversion Settings",
+      "title": "Configuración de conversión a JPG",
       "simple": "Simple",
-      "advanced": "Advanced",
-      "simpleTitle": "Quick Settings",
-      "advancedTitle": "Advanced JPG Settings",
-      "quality": "Quality",
-      "qualityHighest": "Highest (95)",
-      "qualityHigh": "High (90)",
-      "qualityMedium": "Balanced (85)",
-      "qualityLow": "Small Size (80)",
-      "qualityLowest": "Smallest (75)",
-      "backgroundColor": "Background Color (for transparency)",
-      "backgroundWhite": "White",
-      "backgroundBlack": "Black",
-      "backgroundCustom": "Custom",
-      "progressive": "Progressive JPG",
-      "metadata": "Preserve Metadata",
-      "optimize": "Optimize for Web",
-      "presetEmail": "Email",
-      "presetEmailDesc": "Quality 85, optimized for email",
+      "advanced": "Avanzado",
+      "simpleTitle": "Configuración rápida",
+      "advancedTitle": "Configuración avanzada de JPG",
+      "quality": "Calidad",
+      "qualityHighest": "Máxima (95)",
+      "qualityHigh": "Alta (90)",
+      "qualityMedium": "Equilibrado (85)",
+      "qualityLow": "Tamaño pequeño (80)",
+      "qualityLowest": "Mínimo (75)",
+      "backgroundColor": "Color de fondo (para transparencia)",
+      "backgroundWhite": "Blanco",
+      "backgroundBlack": "Negro",
+      "backgroundCustom": "Personalizado",
+      "progressive": "JPG progresivo",
+      "metadata": "Conservar metadatos",
+      "optimize": "Optimizar para web",
+      "presetEmail": "Correo electrónico",
+      "presetEmailDesc": "Calidad 85, optimizada para correo",
       "presetWeb": "Web",
-      "presetWebDesc": "Quality 85, optimized for web",
-      "presetPrint": "Print",
-      "presetPrintDesc": "Quality 95, high quality for print"
+      "presetWebDesc": "Calidad 85, optimizada para web",
+      "presetPrint": "Impresión",
+      "presetPrintDesc": "Calidad 95, alta calidad para impresión"
     },
-    "downloadAll": "Download All JPG Files",
+    "downloadAll": "Descargar todos los archivos JPG",
     "results": {
-      "title": "JPG Conversion Results",
-      "count": "{count} WebP files converted to JPG",
-      "sizeInfo": "Original WebP: {original} MB → JPG: {converted} MB ({change}% increase)",
-      "download": "Download JPG"
+      "title": "Resultados de conversión a JPG",
+      "count": "{count} archivos WebP convertidos a JPG",
+      "sizeInfo": "Original WebP: {original} MB → JPG: {converted} MB ({change}% de aumento)",
+      "download": "Descargar JPG"
     }
   }
 }

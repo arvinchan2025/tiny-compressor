@@ -41,7 +41,7 @@
     ]
   },
   "quickLinks": {
-    "title": "Explore More Tools",
+    "title": "Explorar más herramientas",
     "items": [
       {
         "title": "Compresor PNG",
@@ -54,7 +54,7 @@
         "path": "/convertidor/convert-avif-to-jpeg"
       },
       {
-        "title": "Image Converter",
+        "title": "Convertidor de imágenes",
         "description": "Convierte entre diferentes formatos de imagen",
         "path": "/convertidor"
       }
@@ -71,7 +71,9 @@
       "title": "Archivos Seleccionados",
       "count": "{count} archivos",
       "remove": "Eliminar",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Nombre",
+      "dimensions": "Dimensiones"
     },
     "compress": {
       "start": "Comprimir {format}",
@@ -100,7 +102,8 @@
       "download": "Descargar",
       "compressMore": "Comprimir Más",
       "reset": "Reiniciar",
-      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB ({ratio}% reducción)"
+      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB ({ratio}% reducción)",
+      "sizeComparison": "Comparación de tamaño"
     },
     "settings": {
       "simple": "Simple",
@@ -111,11 +114,16 @@
       "qualityMedium": "Media",
       "qualityHigh": "Alta",
       "metadata": "Mantener Metadatos",
-      "metadataDesc": "EXIF, GPS, info de cámara"
+      "metadataDesc": "EXIF, GPS, info de cámara",
+      "keepMetadata": "Conservar metadatos",
+      "progressive": "JPEG progresivo",
+      "progressiveDesc": "Carga las imágenes de forma progresiva para mejorar el rendimiento web"
     },
     "actions": {
       "downloadAll": "Descargar Todo",
-      "reset": "Reiniciar"
+      "reset": "Reiniciar",
+      "compress": "Comprimir ahora",
+      "cancel": "Cancelar"
     },
     "error": {
       "title": "Error",
@@ -128,6 +136,10 @@
       "starting": "Iniciando compresión...",
       "processing": "Comprimiendo... {progress}%",
       "completed": "¡Compresión completada!"
+    },
+    "stats": {
+      "qualityUsed": "Calidad utilizada",
+      "processingTime": "Tiempo de procesamiento"
     }
   }
 }

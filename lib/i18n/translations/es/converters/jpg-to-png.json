@@ -1,51 +1,67 @@
 {
   "seo": {
-    "title": "JPEG to PNG Converter - Convert JPEG Images Online",
-    "description": "Convierte imágenes JPEG a formato PNG online. Convertidor JPEG a PNG gratuito, rápido y fácil de usar.",
-    "keywords": "JPEG a PNG, convertir JPEG, convertidor de imágenes, herramienta online"
+    "title": "Convertidor de JPG a PNG - Convierte imágenes JPG online",
+    "description": "Convierte imágenes JPG a PNG online. Convertidor gratuito que funciona en tu navegador, sin subir archivos ni registrarte.",
+    "keywords": "JPG a PNG, convertir JPG, convertidor de imágenes, herramienta online"
   },
   "hero": {
-    "title": "JPEG to PNG Converter",
-    "subtitle": "Convert JPEG images to PNG format online",
-    "description": "Convierte imágenes JPEG a formato PNG para restaurar calidad sin pérdida y agregar transparencia.",
+    "title": "Convertidor de JPG a PNG",
+    "subtitle": "Convierte imágenes JPG a formato PNG online",
+    "description": "Convierte imágenes JPG a PNG para conservar la calidad sin pérdida y añadir transparencia.",
     "badge": "Convertidor"
   },
   "faq": {
-    "title": "Preguntas Frecuentes",
-    "description": "Preguntas comunes sobre conversión JPG a PNG.",
+    "title": "Preguntas frecuentes",
+    "description": "Preguntas comunes sobre la conversión de JPG a PNG",
     "items": [
       {
-        "question": "¿Convertir JPEG a PNG mejorará la calidad de imagen?",
-        "answer": "No, convertir JPEG a PNG no puede restaurar calidad ya perdida durante compresión JPEG. La compresión con pérdida de JPEG descarta datos de imagen permanentemente. Sin embargo, convertir a PNG previene pérdida de calidad adicional durante ediciones y guardados subsecuentes. Piénsalo como 'congelar' el nivel de calidad actual - no obtienes mejor calidad, pero no pierdes más."
+        "question": "¿Convertir JPEG a PNG mejora la calidad de la imagen?",
+        "answer": "No. Convertir JPEG a PNG no puede recuperar la calidad que ya se perdió durante la compresión JPEG. La compresión con pérdida de JPEG descarta datos de imagen de forma permanente. Sin embargo, convertir a PNG evita más pérdida de calidad en ediciones y guardados posteriores. Es como «congelar» el nivel de calidad actual: no obtendrás mejor calidad, pero tampoco perderás más."
       },
       {
-        "question": "¿Por qué convertir JPEG a PNG si la calidad no puede restaurarse?",
-        "answer": "Convierte JPEG a PNG cuando: 1) necesitas agregar transparencia (fotos de productos, logos), 2) imagen será editada múltiples veces (cada guardado JPEG pierde más calidad), 3) trabajas con gráficos/texto que necesitan bordes nítidos (capturas, diagramas), 4) preparas para flujos de trabajo de impresión, 5) propósitos de archivo para prevenir degradación adicional. La compresión sin pérdida de PNG es ideal para gráficos guardados incorrectamente como JPEG."
+        "question": "¿Por qué convertir JPEG a PNG si no se puede recuperar la calidad?",
+        "answer": "Convierte JPEG a PNG cuando: 1) necesites añadir transparencia (fotos de productos, logotipos), 2) la imagen vaya a editarse varias veces (cada guardado JPEG pierde más calidad), 3) trabajes con gráficos o texto que necesiten bordes nítidos, 4) prepares flujos de impresión, 5) archives para evitar más degradación. La compresión sin pérdida de PNG es ideal para gráficos guardados por error como JPEG."
       },
       {
-        "question": "¿Qué tan más grandes serán los archivos PNG comparados con JPEG?",
-        "answer": "Los archivos PNG típicamente son 2-5 veces más grandes que archivos JPEG. Por ejemplo, una foto JPEG de 1MB puede convertirse en 3-5MB como PNG. El tamaño exacto depende de la complejidad de imagen - fotos con gradientes se expanden más, gráficos con colores sólidos comprimen mejor. Este aumento de tamaño es el compromiso por calidad sin pérdida y soporte de transparencia."
+        "question": "¿Cuánto más grandes serán los archivos PNG comparados con JPEG?",
+        "answer": "Depende de los píxeles y del codificador del navegador. En nuestra foto medida de 800 × 477, un JPG de 79,8 KB se convirtió en un PNG de 124,0 KB (55 % más grande). Los gráficos planos pueden aumentar más; las fotos varían."
       },
       {
-        "question": "¿Puedo agregar transparencia después de convertir JPEG a PNG?",
-        "answer": "¡Sí! La conversión misma no agrega transparencia, pero el formato PNG soporta canal alfa. Después de convertir, usa software de edición de fotos (Photoshop, GIMP, Photopea) para eliminar fondos o agregar transparencia. El PNG convertido comienza completamente opaco (sin transparencia) pero está listo para edición de transparencia con soporte alfa de 256 niveles."
+        "question": "¿Puedo añadir transparencia después de convertir JPEG a PNG?",
+        "answer": "Sí. La conversión en sí no añade transparencia, pero el formato PNG admite canales alfa. Después de convertir, usa un editor de fotos (Photoshop, GIMP, Photopea) para quitar fondos o añadir transparencia. El PNG convertido empieza totalmente opaco, pero está listo para editar transparencia con 256 niveles de alfa."
       },
       {
         "question": "¿Debo convertir todas mis fotos JPEG a PNG?",
-        "answer": "No, mantén fotos como JPEG para uso web. La compresión con pérdida de JPEG es ideal para fotografías donde tamaño de archivo 2-5x más pequeño es más importante que calidad perfecta. Solo convierte JPEG a PNG cuando: 1) necesitas agregar transparencia, 2) imagen necesita edición adicional, 3) trabajas con gráficos/texto (no fotos), o 4) tamaño de archivo no es preocupación. Para fotos web, usa JPEG o formatos modernos como WebP."
+        "answer": "No. Mantén las fotos como JPEG para uso web. La compresión con pérdida de JPEG es ideal para fotos donde un archivo más pequeño importa más que la calidad perfecta. Convierte JPEG a PNG solo si: 1) necesitas añadir transparencia, 2) la imagen requiere más edición, 3) trabajas con gráficos o texto (no fotos), o 4) el tamaño del archivo no es una preocupación. Para fotos web, usa JPEG o formatos modernos como WebP."
       },
       {
-        "question": "¿Es gratuita y segura la conversión JPEG a PNG?",
-        "answer": "Sí, nuestro convertidor JPEG a PNG es completamente gratuito sin registro, marcas de agua ni pago. Toda conversión se ejecuta localmente en tu navegador usando WebAssembly - las imágenes nunca dejan tu dispositivo. Esto garantiza 100% de privacidad y seguridad sin subidas a servidor, recopilación de datos o acceso de terceros a tus archivos."
+        "question": "¿La conversión de JPEG a PNG es gratuita y segura?",
+        "answer": "Sí. Nuestro convertidor de JPEG a PNG es totalmente gratuito, sin registro, marcas de agua ni pago. Toda la conversión ocurre localmente en tu navegador mediante las API de imagen del navegador; tus imágenes nunca salen de tu dispositivo. Los archivos permanecen en tu navegador, sin subidas a servidores, recopilación de datos ni acceso de terceros."
+      },
+      {
+        "question": "¿La conversión cambia las dimensiones?",
+        "answer": "No. El ancho y el alto se mantienen iguales. Solo cambian la codificación y el tamaño del archivo; PNG no vuelve a muestrear la imagen."
+      },
+      {
+        "question": "¿El convertidor conserva los metadatos?",
+        "answer": "No. La conversión pasa por el lienzo del navegador y no traslada los metadatos de la imagen al PNG."
+      },
+      {
+        "question": "¿Puedo convertir el PNG de vuelta a JPG?",
+        "answer": "Sí. Usa el convertidor de PNG a JPG cuando necesites un archivo web más pequeño. JPEG no conserva la transparencia."
+      },
+      {
+        "question": "¿Hay un ajuste de calidad para PNG?",
+        "answer": "No. PNG es sin pérdida, así que el tamaño de salida depende de los píxeles, no de un control de calidad. Usa el compresor JPG o WebP cuando necesites un archivo web más pequeño."
       }
     ]
   },
   "quickLinks": {
-    "title": "Herramientas Relacionadas",
+    "title": "Herramientas relacionadas",
     "description": "Explora más herramientas de conversión y compresión de imágenes",
     "items": [
       {
-        "title": "Convertidor PNG a JPG",
+        "title": "Convertidor de PNG a JPG",
         "description": "Convierte PNG a JPG para archivos más pequeños",
         "url": "/converter/convert-png-to-jpg"
       },
@@ -55,92 +71,70 @@
         "url": "/compressor/compress-png"
       },
       {
-        "title": "Compresor JPG",
-        "description": "Comprime imágenes JPG",
+        "title": "Convertidor de JPG a WebP",
+        "description": "Convierte JPG a WebP para imágenes web más ligeras",
         "url": "/converter/convert-jpg-to-webp"
       }
     ]
   },
   "operation": {
     "upload": {
-      "title": "Arrastra y suelta archivo JPEG/JPG aquí o haz clic para seleccionar",
-      "subtitle": "Soporta formato JPEG/JPG, máx 50MB",
-      "selectFiles": "Seleccionar Archivo JPEG/JPG"
+      "title": "Arrastra y suelta un archivo JPEG/JPG aquí o haz clic para seleccionar",
+      "subtitle": "Compatible con formato JPEG/JPG, máx. 50 MB",
+      "selectFiles": "Seleccionar archivo JPEG/JPG"
     },
     "errors": {
-      "maxFiles": "Maximum {maxFiles} files allowed",
-      "fileTooLarge": "File {fileName} is too large, please select files smaller than 50MB",
-      "unsupportedFormat": "Unsupported file format: {fileName}. Only JPEG/JPG files are supported.",
-      "uploadFailed": "File upload failed",
-      "conversionFailed": "Conversion failed. Please try again."
+      "fileTooLarge": "El archivo {fileName} es demasiado grande; selecciona archivos menores de 50 MB",
+      "unsupportedFormat": "Formato de archivo no compatible: {fileName}. Solo se admiten archivos JPEG/JPG.",
+      "uploadFailed": "Error al subir el archivo",
+      "conversionFailed": "La conversión falló. Inténtalo de nuevo."
     },
     "files": {
-      "title": "Archivos Seleccionados",
-      "count": "{count} archivos",
-      "reset": "Reset All",
+      "title": "Archivos JPEG seleccionados",
+      "count": "{count} archivos seleccionados",
+      "reset": "Restablecer todo",
       "remove": "Eliminar",
       "sizeInfo": "{size} MB"
     },
     "convert": {
-      "start": "Convertir a {format}",
-      "simpleStart": "Quick Convert JPEG to PNG",
-      "advancedStart": "Convert JPEG to PNG (Advanced)",
-      "processing": "Convirtiendo... {progress}%"
+      "start": "Convertir a PNG",
+      "simpleStart": "Conversión rápida de JPEG to PNG",
+      "advancedStart": "Convertir JPEG to PNG (avanzado)",
+      "processing": "Convirtiendo to PNG... {progress}%"
     },
     "progress": {
-      "label": "Procesando...",
-      "status": "Converting JPEG to PNG... {progress}% complete",
-      "converting": "Convirtiendo tu imagen..."
+      "label": "Progreso de conversión",
+      "status": "Convirtiendo JPEG to PNG... {progress}% completado"
     },
     "settings": {
-      "title": "PNG Conversion Settings",
+      "title": "Configuración de conversión a PNG",
       "simple": "Simple",
       "advanced": "Avanzado",
-      "simpleTitle": "Quick Settings",
-      "advancedTitle": "Configuraciones Avanzadas",
-      "compressionLevel": "Compression Level",
-      "compressionFastest": "Fastest (Level 1)",
-      "compressionBalanced": "Balanced (Level 6)",
-      "compressionBest": "Best Compression (Level 9)",
-      "colorDepth": "Color Depth",
-      "colorDepth24": "24-bit RGB",
-      "colorDepth32": "32-bit RGBA (with alpha)",
-      "interlace": "Interlaced PNG",
-      "metadata": "Mantener Metadatos",
-      "optimize": "Optimize for Web",
-      "presetFast": "Fast Conversion",
-      "presetFastDesc": "Quick conversión, larger files",
-      "presetBalanced": "Balanced",
-      "presetBalancedDesc": "Good compresión, reasonable speed",
-      "presetOptimal": "Maximum Compression",
-      "presetOptimalDesc": "Smallest PNG files, slower conversión",
-      "quality": "Calidad",
-      "qualityLow": "Baja",
-      "qualityMedium": "Media",
-      "qualityHigh": "Alta",
-      "metadataDesc": "EXIF, GPS, info de cámara"
+      "simpleTitle": "Configuración rápida",
+      "advancedTitle": "Configuración avanzada de PNG",
+      "compressionLevel": "Nivel de compresión",
+      "compressionFastest": "Más rápido (nivel 1)",
+      "compressionBalanced": "Equilibrado (nivel 6)",
+      "compressionBest": "Mejor compresión (nivel 9)",
+      "colorDepth": "Profundidad de color",
+      "colorDepth24": "RGB de 24 bits",
+      "colorDepth32": "RGBA de 32 bits (con alfa)",
+      "interlace": "PNG entrelazado",
+      "metadata": "Conservar metadatos",
+      "optimize": "Optimizar para web",
+      "presetFast": "Conversión rápida",
+      "presetFastDesc": "Conversión rápida, archivos más grandes",
+      "presetBalanced": "Equilibrado",
+      "presetBalancedDesc": "Buena compresión, velocidad razonable",
+      "presetOptimal": "Compresión máxima",
+      "presetOptimalDesc": "Archivos PNG más pequeños, conversión más lenta"
     },
-    "downloadAll": "Download All PNG Files",
+    "downloadAll": "Descargar todos los archivos PNG",
     "results": {
-      "title": "¡Conversión completada! 🎉",
-      "count": "{count} JPEG files converted to PNG",
-      "sizeInfo": "Original: {original} MB → Convertido: {converted} MB",
-      "download": "Descargar",
-      "subtitle": "Tu imagen ha sido convertida exitosamente",
-      "original": "Original",
-      "converted": "Convertido",
-      "saved": "Ahorrado",
-      "time": "Tiempo",
-      "format": "Formato",
-      "sizeReduction": "Reducción de Tamaño",
-      "sizeIncrease": "Aumento de Tamaño",
-      "greatJob": "¡Excelente!",
-      "considerAdjusting": "Considera ajustar configuraciones",
-      "savedSpace": "Ahorrado {amount} MB",
-      "successMessage": "¡Conversión exitosa!",
-      "successDescription": "Tu imagen ha sido convertida a formato {format} exitosamente.",
-      "convertMore": "Convertir Más",
-      "reset": "Reiniciar"
+      "title": "Resultados de conversión a PNG",
+      "count": "{count} archivos JPEG convertidos a PNG",
+      "sizeInfo": "Original JPEG: {original} MB → PNG: {converted} MB ({change}% de aumento)",
+      "download": "Descargar PNG"
     }
   }
 }

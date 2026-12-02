@@ -125,12 +125,51 @@ const RU: JpegTargetSizeContent = {
   ctaHref: '#tool',
 };
 
+const ES: JpegTargetSizeContent = {
+  eyebrow: 'Tamaño objetivo',
+  title: 'Comprimir JPEG a 50 KB, 100 KB, 200 KB o 500 KB',
+  subtitle:
+    'El tamaño objetivo no es un único ajuste del codificador. Estos rangos de calidad medidos muestran dónde empezar; después ajusta y comprueba el resultado real.',
+  items: [
+    {
+      title: 'Comprimir JPEG a 50 KB',
+      body: 'Para esta foto de 1600 × 953, q20 produjo 60,1 KB y q10 produjo 31,4 KB. Empieza alrededor de q10–q20; reducir las dimensiones suele ser mejor que bajar tanto la calidad.',
+      quality: 'q10–q20',
+      measured: '60,1 KB con q20 · 31,4 KB con q10',
+    },
+    {
+      title: 'Comprimir JPEG a 100 KB',
+      body: 'La misma foto produjo 106,6 KB con q40 y 85,1 KB con q30. Empieza entre q30 y q40; si aún supera 100 KB, reduce la dimensión máxima.',
+      quality: 'q30–q40',
+      measured: '106,6 KB con q40 · 85,1 KB con q30',
+    },
+    {
+      title: 'Comprimir JPEG a 200 KB',
+      body: 'Con q70 la foto produjo 179,4 KB; q60 produjo 148,9 KB y q80 produjo 251,8 KB. Empieza alrededor de q70 y comprueba la salida.',
+      quality: 'alrededor de q70',
+      measured: '179,4 KB con q70 · 148,9 KB con q60',
+    },
+    {
+      title: 'Comprimir JPEG a 500 KB',
+      body: 'Esta foto ya está por debajo de 500 KB con q90 (335,3 KB). Empieza con q90 para imágenes similares; los archivos más grandes o con más detalle pueden necesitar una calidad más baja.',
+      quality: 'q90 o superior',
+      measured: '335,3 KB con q90',
+    },
+  ],
+  note: 'Medido en la muestra de 378,3 KB y 1600 × 953 con Chromium. El tamaño objetivo depende del detalle y las dimensiones; el espacio de trabajo muestra el resultado real antes de descargar.',
+  ctaLabel: 'Probar con tu JPEG',
+  ctaHref: '#tool',
+};
+
 export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent {
   if (locale === 'fr') {
     return FR;
   }
   if (locale === 'ru') {
     return RU;
+  }
+  if (locale === 'es') {
+    return ES;
   }
   return EN;
 }

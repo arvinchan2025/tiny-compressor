@@ -347,12 +347,128 @@ const RU: ToolDepthContent = {
   },
 };
 
+const ES: ToolDepthContent = {
+  proof: {
+    eyebrow: 'Antes / después',
+    title: 'El mismo WebP, 53 % más ligero.',
+    subtitle:
+      'Un paisaje real de 1600 × 953, recodificado en el navegador con calidad 80. Arrastra el divisor para comparar el detalle, no una maqueta.',
+    beforeSrc: PROOF_BEFORE,
+    width: 1600,
+    height: 953,
+    afterSrc: PROOF_AFTER,
+    beforeAlt: 'Foto de paisaje WebP original antes de la compresión',
+    afterAlt: 'Foto de paisaje WebP comprimida después de la compresión',
+    beforeLabel: 'Original · 400,4 KB',
+    afterLabel: 'Comprimido · 186,5 KB',
+    dragLabel: 'Arrastra para comparar el WebP original y el comprimido',
+    dimensions: '1600 × 953 · calidad 80',
+    result: '400,4 KB → 186,5 KB · 53 % más pequeño',
+    note: 'Medido en la compilación actual de Chromium. El resultado depende de la imagen y del navegador.',
+    ctaLabel: 'Comprime tu propio WebP',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'Formatos compatibles',
+    title: 'WebP entra, WebP sale.',
+    subtitle:
+      'Esta página comprime archivos WebP existentes. Si tu origen es JPG o PNG, usa primero el convertidor.',
+    cards: [
+      {
+        title: 'WebP → WebP',
+        body: 'Las imágenes WebP siguen siendo WebP. El ancho y el alto se conservan a menos que establezcas una dimensión máxima.',
+        badge: 'Nativo',
+      },
+      {
+        title: 'JPG → WebP',
+        body: 'Convierte un JPG y luego comprime el WebP. Útil al reemplazar imágenes web antiguas.',
+        href: '/converter/convert-jpg-to-webp',
+        linkLabel: 'Abrir JPG → WebP',
+      },
+      {
+        title: 'PNG → WebP',
+        body: 'Convierte capturas y gráficos a WebP cuando quieras un recurso web más pequeño. La transparencia depende del codificador.',
+        href: '/converter/convert-png-to-webp',
+        linkLabel: 'Abrir PNG → WebP',
+      },
+      {
+        title: 'Compatibilidad del navegador',
+        body: 'La codificación WebP la realiza el navegador. Los navegadores basados en Chromium y Firefox pueden codificar WebP; Safari/WebKit puede no hacerlo. Si el codificador no está disponible, verifica el resultado antes de publicar.',
+        badge: 'Depende del codificador',
+      },
+    ],
+    note: 'Los archivos permanecen en tu dispositivo. No se necesita subir nada para comprimir o convertir.',
+  },
+  examples: {
+    eyebrow: 'Ejemplos de tamaño',
+    title: 'Mediciones reales, no estimaciones.',
+    subtitle:
+      'Cinco ejecuciones reales en esta página, con la calidad indicada. Cada resultado se muestra antes de descargarlo.',
+    columns: {
+      sample: 'Muestra',
+      dimensions: 'Dimensiones',
+      quality: 'Calidad',
+      before: 'Original',
+      after: 'Comprimido',
+      change: 'Ahorro',
+    },
+    rows: [
+      {
+        sample: 'Foto de paisaje',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '400,4 KB',
+        after: '296,2 KB',
+        change: '26 %',
+      },
+      {
+        sample: 'Foto de paisaje',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '400,4 KB',
+        after: '186,5 KB',
+        change: '53 %',
+      },
+      {
+        sample: 'Foto de paisaje',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '400,4 KB',
+        after: '122,2 KB',
+        change: '69 %',
+      },
+      {
+        sample: 'Gráfico de marca',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '43,2 KB',
+        after: '22,6 KB',
+        change: '48 %',
+      },
+      {
+        sample: 'Logotipo transparente',
+        dimensions: '1200 × 1200',
+        quality: '80',
+        before: '37,7 KB',
+        after: '25,7 KB',
+        change: '32 %',
+      },
+    ],
+    note: 'Medido con el codificador WebP de Chromium. Los resultados varían según la imagen, el navegador y los ajustes; el espacio de trabajo muestra el tamaño real antes y después.',
+    sourceNote:
+      'Foto de ejemplo de Unsplash. El logotipo y el gráfico de marca son recursos de TinyCompressor.',
+  },
+};
+
 export function getWebpPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
   }
   if (locale === 'ru') {
     return RU;
+  }
+  if (locale === 'es') {
+    return ES;
   }
   return EN;
 }

@@ -344,12 +344,128 @@ const RU: ToolDepthContent = {
   },
 };
 
+const ES: ToolDepthContent = {
+  proof: {
+    eyebrow: 'Antes / después',
+    title: 'El mismo JPEG, 33 % más ligero.',
+    subtitle:
+      'Una foto real de 1600 × 953, comprimida en el navegador con calidad 80. Arrastra el divisor para comparar el detalle, no una maqueta.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 1600,
+    height: 953,
+    beforeAlt: 'Foto de paisaje JPEG original antes de la compresión',
+    afterAlt: 'Foto de paisaje JPEG comprimida después de la compresión',
+    beforeLabel: 'Original · 378,3 KB',
+    afterLabel: 'Comprimido · 251,8 KB',
+    dragLabel: 'Arrastra para comparar el JPEG original y el comprimido',
+    dimensions: '1600 × 953 · calidad 80',
+    result: '378,3 KB → 251,8 KB · 33 % más pequeño',
+    note: 'Medido en la compilación actual de Chromium. El resultado depende de la imagen y del navegador.',
+    ctaLabel: 'Comprime tu propio JPEG',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'Formatos compatibles',
+    title: 'JPG entra, JPG sale.',
+    subtitle:
+      'Esta página comprime archivos JPEG y JPG, que son el mismo formato. Usa los convertidores cuando tu origen sea PNG o WebP.',
+    cards: [
+      {
+        title: 'JPG / JPEG → JPG',
+        body: 'La imagen sigue siendo JPEG. Las dimensiones se conservan a menos que establezcas una dimensión máxima.',
+        badge: 'Nativo',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'Convierte gráficos o capturas PNG a JPEG; la transparencia no se conserva.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'Abrir PNG → JPG',
+      },
+      {
+        title: 'WebP → JPG',
+        body: 'Convierte WebP a JPEG para una amplia compatibilidad; revisa la transparencia y la calidad.',
+        href: '/converter/convert-webp-to-jpg',
+        linkLabel: 'Abrir WebP → JPG',
+      },
+      {
+        title: 'Compatibilidad del navegador',
+        body: 'La codificación JPEG la realiza el navegador y es ampliamente compatible. Los resultados pueden variar según el navegador; comprueba la salida antes de publicar.',
+        badge: 'Depende del codificador',
+      },
+    ],
+    note: 'Los archivos permanecen en tu dispositivo. No se necesita subir nada para comprimir o convertir.',
+  },
+  examples: {
+    eyebrow: 'Ejemplos de tamaño',
+    title: 'Mediciones reales, no estimaciones.',
+    subtitle:
+      'Cinco ejecuciones reales en esta página, con la calidad indicada. Cada resultado se muestra antes de descargarlo.',
+    columns: {
+      sample: 'Muestra',
+      dimensions: 'Dimensiones',
+      quality: 'Calidad',
+      before: 'Original',
+      after: 'Comprimido',
+      change: 'Ahorro',
+    },
+    rows: [
+      {
+        sample: 'Foto de paisaje',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '378,3 KB',
+        after: '335,3 KB',
+        change: '11 %',
+      },
+      {
+        sample: 'Foto de paisaje',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '378,3 KB',
+        after: '251,8 KB',
+        change: '33 %',
+      },
+      {
+        sample: 'Foto de paisaje',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '378,3 KB',
+        after: '148,9 KB',
+        change: '61 %',
+      },
+      {
+        sample: 'Captura del espacio de trabajo',
+        dimensions: '716 × 1503',
+        quality: '80',
+        before: '78,6 KB',
+        after: '67,4 KB',
+        change: '14 %',
+      },
+      {
+        sample: 'Gráfico de marca',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '47,7 KB',
+        after: '42,6 KB',
+        change: '11 %',
+      },
+    ],
+    note: 'Medido con el codificador JPEG de Chromium. Los resultados varían según la imagen, el navegador y los ajustes; el espacio de trabajo muestra el tamaño real antes y después.',
+    sourceNote:
+      'Foto de ejemplo de Unsplash. La captura y el gráfico de marca son recursos de TinyCompressor.',
+  },
+};
+
 export function getJpegPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
   }
   if (locale === 'ru') {
     return RU;
+  }
+  if (locale === 'es') {
+    return ES;
   }
   return EN;
 }

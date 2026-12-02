@@ -1,146 +1,124 @@
 {
   "seo": {
-    "title": "WebP to PNG Converter - Convert WebP Images Online",
-    "description": "Convierte imágenes WebP a formato PNG online. Convertidor WebP a PNG gratuito, rápido y fácil de usar.",
+    "title": "Convertidor de WebP a PNG - Convierte imágenes WebP online",
+    "description": "Convierte imágenes WebP a PNG online. Compatibilidad universal y conversión local sin subir archivos.",
     "keywords": "WebP a PNG, convertir WebP, convertidor de imágenes, herramienta online"
   },
   "hero": {
-    "title": "WebP to PNG Converter",
-    "subtitle": "Convert WebP images to PNG format online",
-    "description": "Convierte imágenes WebP a formato PNG para mayor compatibilidad y calidad sin pérdida.",
+    "title": "Convertidor de WebP a PNG",
+    "subtitle": "Convierte imágenes WebP a formato PNG online",
+    "description": "Convierte imágenes WebP a PNG para compatibilidad universal y edición sin pérdida.",
     "badge": "Convertidor"
   },
   "faq": {
-    "title": "Preguntas Frecuentes",
-    "description": "Preguntas comunes sobre conversión WebP a PNG.",
+    "title": "Preguntas frecuentes",
+    "description": "Preguntas comunes sobre la conversión de WebP a PNG",
     "items": [
       {
-        "question": "¿Por qué convertir WebP a PNG?",
-        "answer": "Convierte WebP a PNG para compatibilidad universal. Aunque WebP tiene soporte de navegadores 95%+, PNG tiene soporte 100% en todos los navegadores, clientes de correo, herramientas de diseño y sistemas heredados. PNG es esencial para correo, flujos de trabajo de impresión, navegadores antiguos (IE11, Safari <14) y entornos empresariales con sistemas heredados. Elige PNG cuando la compatibilidad es más importante que el tamaño de archivo."
+        "question": "¿Por qué convertir WebP a PNG si WebP es mejor?",
+        "answer": "Convierte WebP a PNG para tener compatibilidad universal. Aunque WebP tiene una amplia compatibilidad, PNG es compatible con todos los navegadores, clientes de correo, herramientas de diseño y sistemas heredados. PNG es esencial para correo electrónico, flujos de impresión, navegadores antiguos (IE11, Safari <14) y entornos empresariales con sistemas heredados. Elige PNG cuando la compatibilidad importa más que el tamaño del archivo."
       },
       {
-        "question": "¿Convertir WebP a PNG afecta la calidad de imagen?",
-        "answer": "La calidad depende del WebP original: 1) WebP sin pérdida → PNG: preservación de calidad perfecta, sin pérdida de datos. 2) WebP con pérdida → PNG: la calidad actual se preserva pero los datos perdidos en compresión WebP original no pueden restaurarse. Convertir a PNG previene pérdida de calidad adicional y asegura compatibilidad. El tamaño de archivo aumentará 2-4 veces debido a la compresión menos eficiente de PNG."
+        "question": "¿Convertir WebP a PNG afecta la calidad de la imagen?",
+        "answer": "La calidad depende del WebP original: 1) WebP sin pérdida → PNG: conservación perfecta de la calidad, sin pérdida de datos. 2) WebP con pérdida → PNG: se conserva la calidad actual, pero no se pueden recuperar los datos perdidos en la compresión WebP original. Convertir a PNG evita más pérdida de calidad y garantiza compatibilidad. El tamaño del archivo puede aumentar debido a la compresión menos eficiente de PNG."
       },
       {
-        "question": "¿Qué tan más grandes serán los archivos PNG comparados con WebP?",
-        "answer": "Los archivos PNG típicamente son 2-4 veces más grandes que WebP. Por ejemplo, un WebP de 500KB puede convertirse en 1-2MB como PNG. WebP sin pérdida convierte a PNG de tamaño similar, pero WebP con pérdida produce PNG más grandes. Este aumento de tamaño es el compromiso por compatibilidad universal. El tamaño más grande de PNG es aceptable para correo, impresión y escenarios donde la compatibilidad es crítica."
+        "question": "¿Cuánto más grandes serán los archivos PNG comparados con WebP?",
+        "answer": "Los archivos PNG suelen ser más grandes que WebP. WebP sin pérdida se convierte en un PNG de tamaño similar, mientras que WebP con pérdida da como resultado un PNG más grande. Este aumento es el precio de la compatibilidad universal. El mayor tamaño de PNG es aceptable para correo electrónico, impresión y situaciones donde la compatibilidad es crítica."
       },
       {
-        "question": "¿Qué navegadores y software soportan formato PNG?",
-        "answer": "PNG tiene soporte universal 100%. Soportado por todos los navegadores desde IE6 (2001), todos los clientes de correo, todo el software de diseño (Photoshop, GIMP, Figma, Sketch), todos los sistemas operativos, todos los visores de imágenes. PNG es el formato de imagen más compatible para web, impresión y software. Elección segura cuando necesitas compatibilidad garantizada en todas las plataformas y dispositivos."
+        "question": "¿Qué navegadores y software admiten el formato PNG?",
+        "answer": "PNG tiene una amplia compatibilidad. Es compatible con todos los navegadores desde IE6 (2001), todos los clientes de correo, todo el software de diseño (Photoshop, GIMP, Figma, Sketch), todos los sistemas operativos y todos los visores de imágenes. PNG es el formato de imagen más compatible para web, impresión y software. Es la opción segura cuando necesitas compatibilidad garantizada en todas las plataformas y dispositivos."
       },
       {
         "question": "¿Puedo convertir WebP con pérdida a PNG sin pérdida de calidad?",
-        "answer": "Convertir WebP con pérdida a PNG preserva la calidad actual pero no puede restaurar datos perdidos durante compresión WebP original. Piénsalo como 'congelar' el estado actual - no perderás más calidad pero no puedes recuperar lo ya perdido. Para mejores resultados, siempre guarda imágenes originales sin comprimir. Si solo tienes WebP con pérdida, convertir a PNG previene degradación adicional."
+        "answer": "Convertir WebP con pérdida a PNG conserva la calidad actual, pero no puede recuperar los datos perdidos durante la compresión WebP original. Es como «congelar» el estado actual: no perderás más calidad, pero no puedes recuperar lo que ya se perdió. Para mejores resultados, conserva siempre las imágenes originales sin comprimir. Si solo tienes WebP con pérdida, convertir a PNG evita más degradación."
       },
       {
-        "question": "¿Es gratuito usar este convertidor WebP a PNG?",
-        "answer": "Sí, nuestro convertidor WebP a PNG es completamente gratuito sin registro, marcas de agua ni pago. Toda conversión se ejecuta localmente en tu navegador usando WebAssembly - las imágenes nunca dejan tu dispositivo. Esto garantiza 100% de privacidad y seguridad sin subidas a servidor, recopilación de datos o acceso de terceros. La decodificación WebP y codificación PNG son completamente del lado del cliente."
+        "question": "¿La conversión de WebP a PNG es gratuita y segura?",
+        "answer": "Sí. Nuestro convertidor de WebP a PNG es totalmente gratuito, sin registro, marcas de agua ni pago. Toda la conversión ocurre localmente en tu navegador mediante las API de imagen del navegador; tus imágenes nunca salen de tu dispositivo. Los archivos permanecen en tu navegador, sin subidas a servidores, recopilación de datos ni acceso de terceros. La decodificación WebP y la codificación PNG se realizan completamente en el lado del cliente."
       }
     ]
   },
   "quickLinks": {
-    "title": "Herramientas Relacionadas",
+    "title": "Herramientas relacionadas",
     "description": "Explora más herramientas de conversión y compresión de imágenes",
     "items": [
       {
-        "title": "Convertidor PNG a WebP",
+        "title": "Convertidor de PNG a WebP",
         "description": "Convierte PNG a WebP para archivos más pequeños",
         "url": "/converter/convert-png-to-webp"
       },
       {
-        "title": "Compresor PNG",
+        "title": "Comprimir PNG",
         "description": "Optimiza archivos PNG para tamaños más pequeños",
         "url": "/compressor/compress-png"
       },
       {
-        "title": "Compresor WebP",
-        "description": "Optimiza archivos WebP",
+        "title": "Comprimir WebP",
+        "description": "Optimiza archivos WebP para tamaños aún menores",
         "url": "/compressor/compress-webp"
       }
     ]
   },
   "operation": {
     "upload": {
-      "title": "Arrastra y suelta archivo WebP aquí o haz clic para seleccionar",
-      "subtitle": "Soporta formato WebP, máx 50MB",
-      "selectFiles": "Seleccionar Archivo WebP"
+      "title": "Arrastra y suelta un archivo WebP aquí o haz clic para seleccionar",
+      "subtitle": "Compatible con formato WebP, máx. 50 MB",
+      "selectFiles": "Seleccionar archivo WebP"
     },
     "errors": {
-      "maxFiles": "Maximum {maxFiles} files allowed",
-      "fileTooLarge": "File {fileName} is too large, please select files smaller than 50MB",
-      "unsupportedFormat": "Unsupported file format: {fileName}. Only WebP files are supported.",
-      "uploadFailed": "File upload failed",
-      "conversionFailed": "Conversion failed. Please try again."
+      "fileTooLarge": "El archivo {fileName} es demasiado grande; selecciona archivos menores de 50 MB",
+      "unsupportedFormat": "Formato de archivo no compatible: {fileName}. Solo se admiten archivos WebP.",
+      "uploadFailed": "Error al subir el archivo",
+      "conversionFailed": "La conversión falló. Inténtalo de nuevo."
     },
     "files": {
-      "title": "Archivos Seleccionados",
-      "count": "{count} archivos",
-      "reset": "Reset All",
+      "title": "Archivos WebP seleccionados",
+      "count": "{count} archivos seleccionados",
+      "reset": "Restablecer todo",
       "remove": "Eliminar",
       "sizeInfo": "{size} MB"
     },
     "convert": {
-      "start": "Convertir a {format}",
-      "simpleStart": "Quick Convert WebP to PNG",
-      "advancedStart": "Convert WebP to PNG (Advanced)",
-      "processing": "Convirtiendo... {progress}%"
+      "start": "Convertir a PNG",
+      "simpleStart": "Conversión rápida de WebP to PNG",
+      "advancedStart": "Convertir WebP to PNG (avanzado)",
+      "processing": "Convirtiendo to PNG... {progress}%"
     },
     "progress": {
-      "label": "Procesando...",
-      "status": "Converting WebP to PNG... {progress}% complete",
-      "converting": "Convirtiendo tu imagen..."
+      "label": "Progreso de conversión",
+      "status": "Convirtiendo WebP to PNG... {progress}% completado"
     },
     "settings": {
-      "title": "PNG Conversion Settings",
+      "title": "Configuración de conversión a PNG",
       "simple": "Simple",
       "advanced": "Avanzado",
-      "simpleTitle": "Quick Settings",
-      "advancedTitle": "Configuraciones Avanzadas",
-      "compressionLevel": "Compression Level",
-      "compressionFastest": "Fastest (Level 1)",
-      "compressionBalanced": "Balanced (Level 6)",
-      "compressionBest": "Best Compression (Level 9)",
-      "colorDepth": "Color Depth",
-      "colorDepth24": "24-bit RGB",
-      "colorDepth32": "32-bit RGBA (with alpha)",
-      "interlace": "Interlaced PNG",
-      "metadata": "Mantener Metadatos",
-      "optimize": "Optimize for Web",
-      "presetFast": "Fast Conversion",
-      "presetFastDesc": "Quick conversión, larger files",
-      "presetBalanced": "Balanced",
-      "presetBalancedDesc": "Good compresión, reasonable speed",
-      "presetOptimal": "Maximum Compression",
-      "presetOptimalDesc": "Smallest PNG files, slower conversión",
-      "quality": "Calidad",
-      "qualityLow": "Baja",
-      "qualityMedium": "Media",
-      "qualityHigh": "Alta",
-      "metadataDesc": "EXIF, GPS, info de cámara"
+      "simpleTitle": "Configuración rápida",
+      "advancedTitle": "Configuración avanzada de PNG",
+      "compressionLevel": "Nivel de compresión",
+      "compressionFastest": "Más rápido (nivel 1)",
+      "compressionBalanced": "Equilibrado (nivel 6)",
+      "compressionBest": "Mejor compresión (nivel 9)",
+      "colorDepth": "Profundidad de color",
+      "colorDepth24": "RGB de 24 bits",
+      "colorDepth32": "RGBA de 32 bits (con alfa)",
+      "interlace": "PNG entrelazado",
+      "metadata": "Conservar metadatos",
+      "optimize": "Optimizar para web",
+      "presetFast": "Conversión rápida",
+      "presetFastDesc": "Conversión rápida, archivos más grandes",
+      "presetBalanced": "Equilibrado",
+      "presetBalancedDesc": "Buena compresión, velocidad razonable",
+      "presetOptimal": "Compresión máxima",
+      "presetOptimalDesc": "Archivos PNG más pequeños, conversión más lenta"
     },
-    "downloadAll": "Download All PNG Files",
+    "downloadAll": "Descargar todos los archivos PNG",
     "results": {
-      "title": "¡Conversión completada! 🎉",
-      "count": "{count} WebP files converted to PNG",
-      "sizeInfo": "Original: {original} MB → Convertido: {converted} MB",
-      "download": "Descargar",
-      "subtitle": "Tu imagen ha sido convertida exitosamente",
-      "original": "Original",
-      "converted": "Convertido",
-      "saved": "Ahorrado",
-      "time": "Tiempo",
-      "format": "Formato",
-      "sizeReduction": "Reducción de Tamaño",
-      "sizeIncrease": "Aumento de Tamaño",
-      "greatJob": "¡Excelente!",
-      "considerAdjusting": "Considera ajustar configuraciones",
-      "savedSpace": "Ahorrado {amount} MB",
-      "successMessage": "¡Conversión exitosa!",
-      "successDescription": "Tu imagen ha sido convertida a formato {format} exitosamente.",
-      "convertMore": "Convertir Más",
-      "reset": "Reiniciar"
+      "title": "Resultados de conversión a PNG",
+      "count": "{count} archivos WebP convertidos a PNG",
+      "sizeInfo": "Original WebP: {original} MB → PNG: {converted} MB ({change}% de aumento)",
+      "download": "Descargar PNG"
     }
   }
 }

@@ -53,6 +53,42 @@
       {
         "question": "¿Están seguros mis datos al usar este compresor online?",
         "answer": "¡Absolutamente! Toda la compresión se ejecuta localmente en tu navegador usando JavaScript. Tus imágenes nunca salen de tu dispositivo ni se transmiten por internet. El procesamiento es completamente del lado del cliente, por lo que tus archivos permanecen completamente privados y seguros. Todos los datos se borran automáticamente al cerrar el navegador después de la compresión."
+      },
+      {
+        "question": "¿Cuánto puede reducir el tamaño de archivo este compresor JPEG?",
+        "answer": "Depende de la imagen, la calidad y el codificador del navegador. En nuestra foto medida de 1600 × 953, la calidad 80 produjo 251,8 KB a partir de 378,3 KB (33 % más pequeño); la calidad 60 produjo 148,9 KB (61 % más pequeño)."
+      },
+      {
+        "question": "¿Por qué mi JPEG comprimido es más grande?",
+        "answer": "Esta página conserva el original cuando el JPEG recodificado no es más pequeño. Prueba una calidad más baja o una imagen de origen distinta; los archivos ya optimizados pueden no reducirse."
+      },
+      {
+        "question": "¿La compresión JPEG elimina los metadatos?",
+        "answer": "Los metadatos se eliminan de forma predeterminada. Activa «Conservar metadatos» en Configuración avanzada si necesitas conservar EXIF; es posible que los codificadores del navegador no admitan todos los campos."
+      },
+      {
+        "question": "¿Puedo redimensionar mientras comprimo?",
+        "answer": "Sí. En Configuración avanzada, establece una dimensión máxima. El lado más largo se reduce proporcionalmente y el resultado sigue siendo JPEG."
+      },
+      {
+        "question": "¿Puedo convertir PNG o WebP a JPEG aquí?",
+        "answer": "Usa el convertidor PNG a JPG o WebP a JPG. Ambos funcionan localmente; la salida JPEG no conserva la transparencia."
+      },
+      {
+        "question": "¿Cómo comprimo un JPEG a 100 KB?",
+        "answer": "Para nuestra foto medida de 1600 × 953, q40 produjo 106,6 KB y q30 produjo 85,1 KB. Empieza entre q30 y q40; si el resultado aún supera 100 KB, reduce la dimensión máxima."
+      },
+      {
+        "question": "¿Cómo comprimo un JPEG a 200 KB?",
+        "answer": "La misma foto produjo 179,4 KB con q70, 148,9 KB con q60 y 251,8 KB con q80. Empieza alrededor de q70 y comprueba el resultado real antes de descargar."
+      },
+      {
+        "question": "¿Cómo comprimo un JPEG a 500 KB?",
+        "answer": "La muestra de 1600 × 953 ya estaba por debajo de 500 KB con q90 (335,3 KB). Empieza con q90 para imágenes similares; los archivos más grandes o con más detalle pueden necesitar una calidad más baja."
+      },
+      {
+        "question": "¿Puedo establecer un tamaño objetivo exacto para JPEG?",
+        "answer": "No hay un campo de tamaño objetivo exacto. El tamaño JPEG depende del detalle y las dimensiones, así que usa los rangos de calidad medidos, comprueba el resultado real y ajusta la calidad o la dimensión máxima según sea necesario."
       }
     ]
   },
@@ -87,7 +123,9 @@
       "title": "Archivos Seleccionados",
       "count": "{count} archivos",
       "remove": "Eliminar",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Nombre",
+      "dimensions": "Dimensiones"
     },
     "compress": {
       "start": "Comprimir {format}",
@@ -116,7 +154,8 @@
       "download": "Descargar",
       "compressMore": "Comprimir Más",
       "reset": "Reiniciar",
-      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB ({ratio}% reducción)"
+      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB ({ratio}% reducción)",
+      "sizeComparison": "Comparación de tamaño"
     },
     "settings": {
       "simple": "Simple",
@@ -127,11 +166,16 @@
       "qualityMedium": "Media",
       "qualityHigh": "Alta",
       "metadata": "Mantener Metadatos",
-      "metadataDesc": "EXIF, GPS, info de cámara"
+      "metadataDesc": "EXIF, GPS, info de cámara",
+      "keepMetadata": "Conservar metadatos",
+      "progressive": "JPEG progresivo",
+      "progressiveDesc": "Carga las imágenes de forma progresiva para mejorar el rendimiento web"
     },
     "actions": {
       "downloadAll": "Descargar Todo",
-      "reset": "Reiniciar"
+      "reset": "Reiniciar",
+      "compress": "Comprimir ahora",
+      "cancel": "Cancelar"
     },
     "error": {
       "title": "Error",
@@ -144,6 +188,10 @@
       "starting": "Iniciando compresión...",
       "processing": "Comprimiendo... {progress}%",
       "completed": "¡Compresión completada!"
+    },
+    "stats": {
+      "qualityUsed": "Calidad utilizada",
+      "processingTime": "Tiempo de procesamiento"
     }
   }
 }

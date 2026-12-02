@@ -36,6 +36,22 @@
       {
         "question": "¿Qué es FFmpeg.wasm?",
         "answer": "FFmpeg.wasm es una versión de la popular herramienta de procesamiento de video FFmpeg compilada a WebAssembly, permitiendo que se ejecute directamente en tu navegador."
+      },
+      {
+        "question": "¿Puedo comprimir varios videos a la vez?",
+        "answer": "Actualmente admitimos la compresión de un solo video para garantizar un rendimiento estable y evitar bloqueos del navegador. Puedes comprimir los videos uno a uno."
+      },
+      {
+        "question": "¿Por qué la primera compresión es lenta?",
+        "answer": "La primera ejecución del modo avanzado con FFmpeg descarga FFmpeg.wasm (unos 31 MB). Después queda en caché. El modo simple no descarga FFmpeg."
+      },
+      {
+        "question": "¿Qué preajuste de calidad debo elegir?",
+        "answer": "Calidad baja: ideal para compartir rápido y redes sociales con límites estrictos de tamaño. Calidad media: opción equilibrada para la mayoría de los casos. Calidad alta: cuando necesitas conservar detalle y no te importa un archivo más grande."
+      },
+      {
+        "question": "¿Puedo usarlo en dispositivos móviles?",
+        "answer": "Sí, pero el rendimiento será más lento en móviles, especialmente con videos grandes. Recomendamos usar un ordenador para obtener mejores resultados, sobre todo con videos de más de 100 MB."
       }
     ]
   },
@@ -55,6 +71,21 @@
       },
       {
         "title": "Todos los Compresores",
+        "description": "Ver todas las herramientas de compresión",
+        "url": "/compressor"
+      },
+      {
+        "title": "Compresor PDF",
+        "description": "Comprime archivos PDF",
+        "url": "/compressor/compress-pdf"
+      },
+      {
+        "title": "Convertidor de imágenes",
+        "description": "Convierte formatos de imagen",
+        "url": "/converter"
+      },
+      {
+        "title": "Todos los compresores",
         "description": "Ver todas las herramientas de compresión",
         "url": "/compressor"
       }
@@ -117,7 +148,8 @@
       "compressing": "Comprimiendo video...",
       "finalizing": "Finalizando video comprimido...",
       "engineInfo": "FFmpeg.wasm se está cargando con configuración predeterminada. La inicialización por primera vez puede tomar 2-10 minutos y solo ocurre una vez. Si estás usando un proxy, esto puede tardar más.",
-      "processingInfo": "Procesando tu video. Esto puede tomar varios minutos dependiendo del tamaño del video y la configuración de calidad."
+      "processingInfo": "Procesando tu video. Esto puede tomar varios minutos dependiendo del tamaño del video y la configuración de calidad.",
+      "compatible": "El formato de salida depende del motor y el códec seleccionados."
     },
     "status": {
       "processing": "Procesando... {progress}%",
