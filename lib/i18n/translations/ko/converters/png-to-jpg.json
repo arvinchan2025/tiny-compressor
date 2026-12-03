@@ -122,7 +122,9 @@
       "presetBalanced": "균형",
       "presetBalancedDesc": "좋은 품질, 작은 파일",
       "presetSmall": "작은 파일",
-      "presetSmallDesc": "최소 파일, 낮은 품질"
+      "presetSmallDesc": "최소 파일, 낮은 품질",
+      "maintainQuality": "품질 유지",
+      "maintainQualityDesc": "변환 중 원본 이미지 품질 유지"
     },
     "downloadAll": "모두 다운로드",
     "results": {
@@ -142,7 +144,13 @@
       "successDescription": "이미지가 변환되고 최적화되었습니다. 다운로드 준비 완료!",
       "download": "다운로드",
       "reset": "더 변환",
-      "sizeInfo": "원본: {original} MB → 변환됨: {converted} MB ({change}% {changeType})"
+      "sizeInfo": "원본: {original} MB → 변환됨: {converted} MB ({change}% {changeType})",
+      "newFormat": "새 형식",
+      "fileSize": "파일 크기"
+    },
+    "converting": {
+      "message": "PNG를 JPG로 변환 중...",
+      "progress": "변환 중... {progress}%"
     }
   }
 }

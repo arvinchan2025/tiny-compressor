@@ -116,7 +116,12 @@
       "presetBalanced": "균형",
       "presetBalancedDesc": "품질 55, 60-70% 작음",
       "presetSmall": "최대 압축",
-      "presetSmallDesc": "품질 45, 70-80% 작음"
+      "presetSmallDesc": "품질 45, 70-80% 작음",
+      "qualityLossless": "무손실(100%)",
+      "colorDepth": "색 심도",
+      "colorDepth8": "8비트(표준)",
+      "colorDepth10": "10비트(HDR)",
+      "colorDepth12": "12비트(전문가용)"
     },
     "downloadAll": "모든 AVIF 파일 다운로드",
     "results": {

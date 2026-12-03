@@ -570,6 +570,119 @@ const DE: ToolDepthContent = {
   },
 };
 
+const KO: ToolDepthContent = {
+  proof: {
+    eyebrow: '전후 비교',
+    title: '같은 JPEG, 33% 더 가볍게.',
+    subtitle:
+      '실제 1600 × 953 사진을 브라우저에서 품질 80으로 압축했습니다. 구분선을 드래그해 디테일을 비교하세요. 목업이 아닙니다.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 1600,
+    height: 953,
+    beforeAlt: '압축 전 원본 JPEG 풍경 사진',
+    afterAlt: '압축 후 JPEG 풍경 사진',
+    beforeLabel: '원본 · 378.3KB',
+    afterLabel: '압축됨 · 251.8KB',
+    dragLabel: '원본과 압축된 JPEG를 비교하려면 드래그하세요',
+    dimensions: '1600 × 953 · 품질 80',
+    result: '378.3KB → 251.8KB · 33% 더 작음',
+    note: '현재 Chromium 빌드에서 측정했습니다. 결과는 이미지와 브라우저에 따라 달라집니다.',
+    ctaLabel: '내 JPEG 압축하기',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: '지원 형식',
+    title: 'JPG 입력, JPG 출력.',
+    subtitle:
+      '이 페이지는 JPEG와 JPG 파일을 압축합니다. 두 확장자는 같은 형식입니다. 원본이 PNG 또는 WebP라면 변환기를 사용하세요.',
+    cards: [
+      {
+        title: 'JPG / JPEG → JPG',
+        body: '이미지는 JPEG로 유지됩니다. 최대 크기를 설정하지 않으면 크기가 유지됩니다.',
+        badge: '기본',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'PNG 그래픽이나 스크린샷을 JPEG로 변환하세요. 투명도는 유지되지 않습니다.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'PNG → JPG 열기',
+      },
+      {
+        title: 'WebP → JPG',
+        body: '폭넓은 호환성을 위해 WebP를 JPEG로 변환하세요. 투명도와 품질을 확인하세요.',
+        href: '/converter/convert-webp-to-jpg',
+        linkLabel: 'WebP → JPG 열기',
+      },
+      {
+        title: '브라우저 지원',
+        body: 'JPEG 인코딩은 브라우저에서 수행되며 폭넓게 지원됩니다. 결과는 브라우저 빌드에 따라 달라질 수 있으므로 게시 전에 출력을 확인하세요.',
+        badge: '인코더 의존',
+      },
+    ],
+    note: '파일은 기기에 남아 있습니다. 압축이나 변환에 업로드가 필요하지 않습니다.',
+  },
+  examples: {
+    eyebrow: '크기 예시',
+    title: '추정이 아닌 실제 측정.',
+    subtitle:
+      '이 페이지에서 표시된 품질로 실제 실행한 다섯 가지 결과입니다. 모든 결과는 다운로드 전에 표시됩니다.',
+    columns: {
+      sample: '샘플',
+      dimensions: '크기',
+      quality: '품질',
+      before: '원본',
+      after: '압축됨',
+      change: '절약',
+    },
+    rows: [
+      {
+        sample: '풍경 사진',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '378.3KB',
+        after: '335.3KB',
+        change: '11%',
+      },
+      {
+        sample: '풍경 사진',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '378.3KB',
+        after: '251.8KB',
+        change: '33%',
+      },
+      {
+        sample: '풍경 사진',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '378.3KB',
+        after: '148.9KB',
+        change: '61%',
+      },
+      {
+        sample: '작업 공간 스크린샷',
+        dimensions: '716 × 1503',
+        quality: '80',
+        before: '78.6KB',
+        after: '67.4KB',
+        change: '14%',
+      },
+      {
+        sample: '브랜드 그래픽',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '47.7KB',
+        after: '42.6KB',
+        change: '11%',
+      },
+    ],
+    note: 'Chromium의 JPEG 인코더로 측정했습니다. 결과는 이미지, 브라우저, 설정에 따라 달라지며 작업 공간에서 실제 전후 크기를 보여줍니다.',
+    sourceNote:
+      '샘플 사진은 Unsplash에서 제공했습니다. 스크린샷과 브랜드 그래픽은 TinyCompressor 자산입니다.',
+  },
+};
+
 export function getJpegPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
@@ -582,6 +695,9 @@ export function getJpegPageContent(locale: Locale): ToolDepthContent {
   }
   if (locale === 'de') {
     return DE;
+  }
+  if (locale === 'ko') {
+    return KO;
   }
   return EN;
 }

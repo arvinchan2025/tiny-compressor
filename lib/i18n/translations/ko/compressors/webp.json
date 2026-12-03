@@ -29,6 +29,38 @@
       {
         "question": "WebP를 사용하는 것이 안전합니까?",
         "answer": "네, WebP 압축은 전적으로 브라우저에서 발생합니다. 이미지는 로컬로 처리되며 서버에 업로드되지 않으므로 완전한 개인 정보 보호 및 보안이 보장됩니다."
+      },
+      {
+        "question": "WebP는 손실 압축인가요, 무손실 압축인가요?",
+        "answer": "이 압축기는 선택한 품질로 손실 WebP 인코딩을 사용합니다. 값이 낮을수록 파일이 작아지지만 디테일이 사라질 수 있습니다. WebP는 무손실 인코딩도 지원하지만 여기서는 사용하지 않습니다."
+      },
+      {
+        "question": "WebP 압축 시 투명도가 유지되나요?",
+        "answer": "WebP는 알파 투명도를 지원하지만 부드럽거나 부분적인 투명도는 브라우저 인코더에 따라 다릅니다. 투명한 가장자리가 있는 이미지는 게시 전에 결과를 확인하세요."
+      },
+      {
+        "question": "내 WebP는 얼마나 작아지나요?",
+        "answer": "이미지, 품질, 브라우저 인코더에 따라 다릅니다. 측정 예시에서 400.4KB 풍경 이미지는 품질 80에서 186.5KB가 되었습니다(53% 더 작음). 작업 공간에서 다운로드 전에 실제 결과를 보여줍니다."
+      },
+      {
+        "question": "압축한 WebP가 더 크면 어떻게 하나요?",
+        "answer": "다시 인코딩한 WebP가 더 작지 않으면 이 페이지는 원본을 유지합니다. 더 낮은 품질을 시도하거나 원본이 이미 많이 압축되어 있다면 다른 형식으로 변환하세요."
+      },
+      {
+        "question": "여기서 JPG나 PNG를 WebP로 변환할 수 있나요?",
+        "answer": "JPG to WebP 또는 PNG to WebP 변환기를 사용하세요. 둘 다 브라우저에서 로컬로 실행됩니다. 변환 후 더 작은 파일이 필요하면 WebP 압축기를 다시 여세요."
+      },
+      {
+        "question": "압축기가 메타데이터를 유지하나요?",
+        "answer": "메타데이터는 기본적으로 제거됩니다. EXIF 데이터를 유지해야 하면 고급 설정에서 ‘메타데이터 유지’를 활성화하세요. 브라우저 인코더는 모든 필드를 지원하지 않을 수 있습니다."
+      },
+      {
+        "question": "어떤 브라우저에서 WebP를 압축할 수 있나요?",
+        "answer": "WebP 인코딩은 브라우저에서 수행됩니다. Chromium 기반 브라우저와 Firefox는 WebP를 인코딩할 수 있지만 Safari/WebKit은 WebP 인코딩을 지원하지 않아 다른 형식을 반환할 수 있습니다. 결과를 확인하거나 WebP 인코딩을 지원하는 브라우저를 사용하세요."
+      },
+      {
+        "question": "압축하면서 크기도 조절할 수 있나요?",
+        "answer": "예. 고급 설정을 열고 최대 크기를 설정하세요. 가장 긴 변이 비례적으로 줄어들고 결과는 WebP로 유지됩니다."
       }
     ]
   },
@@ -50,7 +82,8 @@
         "description": "다양한 이미지 형식 간 변환",
         "path": "/converter"
       }
-    ]
+    ],
+    "description": "더 많은 이미지 압축 및 변환 도구를 살펴보세요"
   },
   "operation": {
     "upload": {
@@ -62,7 +95,9 @@
       "title": "선택된 파일",
       "count": "{count}개 파일",
       "remove": "제거",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "이름",
+      "dimensions": "크기"
     },
     "compress": {
       "start": "{format} 압축",
@@ -91,7 +126,8 @@
       "download": "다운로드",
       "compressMore": "더 압축",
       "reset": "재설정",
-      "sizeInfo": "원본: {original} MB → 압축됨: {compressed} MB ({ratio}% 감소)"
+      "sizeInfo": "원본: {original} MB → 압축됨: {compressed} MB ({ratio}% 감소)",
+      "sizeComparison": "크기 비교"
     },
     "settings": {
       "simple": "간단",
@@ -102,11 +138,16 @@
       "qualityMedium": "중간",
       "qualityHigh": "높음",
       "metadata": "메타데이터 유지",
-      "metadataDesc": "EXIF, GPS, 카메라 정보"
+      "metadataDesc": "EXIF, GPS, 카메라 정보",
+      "keepMetadata": "메타데이터 유지",
+      "progressive": "프로그레시브 JPEG",
+      "progressiveDesc": "웹 성능 향상을 위해 이미지를 점진적으로 로드"
     },
     "actions": {
       "downloadAll": "모두 다운로드",
-      "reset": "재설정"
+      "reset": "재설정",
+      "compress": "지금 압축",
+      "cancel": "취소"
     },
     "error": {
       "title": "오류",
@@ -119,6 +160,10 @@
       "starting": "압축 시작 중...",
       "processing": "압축 중... {progress}%",
       "completed": "압축 완료!"
+    },
+    "stats": {
+      "qualityUsed": "사용된 품질",
+      "processingTime": "처리 시간"
     }
   }
 }

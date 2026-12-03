@@ -197,6 +197,42 @@ const DE: JpegTargetSizeContent = {
   ctaHref: '#tool',
 };
 
+const KO: JpegTargetSizeContent = {
+  eyebrow: '목표 크기',
+  title: 'JPEG를 50KB, 100KB, 200KB 또는 500KB로 압축',
+  subtitle:
+    '목표 크기는 인코더의 단일 설정이 아닙니다. 측정된 품질 범위는 시작점을 보여주며, 이후 조정하고 실제 결과를 확인하세요.',
+  items: [
+    {
+      title: 'JPEG를 50KB로 압축',
+      body: '이 1600 × 953 사진에서 q20은 60.1KB, q10은 31.4KB를 만들었습니다. q10–q20 부근에서 시작하세요. 품질을 너무 낮추기보다 크기를 줄이는 편이 보통 더 좋습니다.',
+      quality: 'q10–q20',
+      measured: 'q20에서 60.1KB · q10에서 31.4KB',
+    },
+    {
+      title: 'JPEG를 100KB로 압축',
+      body: '같은 사진에서 q40은 106.6KB, q30은 85.1KB를 만들었습니다. q30–q40 부근에서 시작하고 결과가 여전히 100KB를 넘으면 최대 크기를 줄이세요.',
+      quality: 'q30–q40',
+      measured: 'q40에서 106.6KB · q30에서 85.1KB',
+    },
+    {
+      title: 'JPEG를 200KB로 압축',
+      body: 'q70에서 사진은 179.4KB, q60은 148.9KB, q80은 251.8KB를 만들었습니다. q70 부근에서 시작하고 출력을 확인하세요.',
+      quality: 'q70 부근',
+      measured: 'q70에서 179.4KB · q60에서 148.9KB',
+    },
+    {
+      title: 'JPEG를 500KB로 압축',
+      body: '이 사진은 q90에서 이미 500KB 미만(335.3KB)입니다. 비슷한 이미지는 q90에서 시작하세요. 더 크거나 디테일이 많은 파일은 더 낮은 품질이 필요할 수 있습니다.',
+      quality: 'q90 이상',
+      measured: 'q90에서 335.3KB',
+    },
+  ],
+  note: 'Chromium에서 378.3KB, 1600 × 953 샘플로 측정했습니다. 목표 크기는 디테일과 크기에 따라 달라지며 작업 공간에서 다운로드 전에 실제 결과를 보여줍니다.',
+  ctaLabel: '내 JPEG로 시도하기',
+  ctaHref: '#tool',
+};
+
 export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent {
   if (locale === 'fr') {
     return FR;
@@ -209,6 +245,9 @@ export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent 
   }
   if (locale === 'de') {
     return DE;
+  }
+  if (locale === 'ko') {
+    return KO;
   }
   return EN;
 }

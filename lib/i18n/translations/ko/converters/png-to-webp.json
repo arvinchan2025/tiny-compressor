@@ -117,7 +117,8 @@
       "presetBalanced": "균형",
       "presetBalancedDesc": "품질 85, 40-60% 작음",
       "presetSmall": "최대 압축",
-      "presetSmallDesc": "품질 75, 60-70% 작음"
+      "presetSmallDesc": "품질 75, 60-70% 작음",
+      "alphaQuality": "알파 품질"
     },
     "downloadAll": "모든 WebP 파일 다운로드",
     "results": {

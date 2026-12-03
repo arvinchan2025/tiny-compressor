@@ -573,6 +573,119 @@ const DE: ToolDepthContent = {
   },
 };
 
+const KO: ToolDepthContent = {
+  proof: {
+    eyebrow: '전후 비교',
+    title: '같은 WebP, 53% 더 가볍게.',
+    subtitle:
+      '실제 1600 × 953 풍경 이미지를 브라우저에서 품질 80으로 다시 인코딩했습니다. 구분선을 드래그해 디테일을 비교하세요. 목업이 아닙니다.',
+    beforeSrc: PROOF_BEFORE,
+    width: 1600,
+    height: 953,
+    afterSrc: PROOF_AFTER,
+    beforeAlt: '압축 전 원본 WebP 풍경 사진',
+    afterAlt: '압축 후 WebP 풍경 사진',
+    beforeLabel: '원본 · 400.4KB',
+    afterLabel: '압축됨 · 186.5KB',
+    dragLabel: '원본과 압축된 WebP를 비교하려면 드래그하세요',
+    dimensions: '1600 × 953 · 품질 80',
+    result: '400.4KB → 186.5KB · 53% 더 작음',
+    note: '현재 Chromium 빌드에서 측정했습니다. 결과는 이미지와 브라우저에 따라 달라집니다.',
+    ctaLabel: '내 WebP 압축하기',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: '지원 형식',
+    title: 'WebP 입력, WebP 출력.',
+    subtitle:
+      '이 페이지는 기존 WebP 파일을 압축합니다. 원본이 JPG 또는 PNG라면 먼저 변환기를 사용하세요.',
+    cards: [
+      {
+        title: 'WebP → WebP',
+        body: 'WebP 이미지는 WebP로 유지됩니다. 최대 크기를 설정하지 않으면 너비와 높이가 유지됩니다.',
+        badge: '기본',
+      },
+      {
+        title: 'JPG → WebP',
+        body: 'JPG를 변환한 뒤 WebP를 압축하세요. 오래된 웹 이미지를 교체할 때 유용합니다.',
+        href: '/converter/convert-jpg-to-webp',
+        linkLabel: 'JPG → WebP 열기',
+      },
+      {
+        title: 'PNG → WebP',
+        body: '더 작은 웹 자산이 필요하면 스크린샷과 그래픽을 WebP로 변환하세요. 투명도는 인코더에 따라 다릅니다.',
+        href: '/converter/convert-png-to-webp',
+        linkLabel: 'PNG → WebP 열기',
+      },
+      {
+        title: '브라우저 지원',
+        body: 'WebP 인코딩은 브라우저에서 수행됩니다. Chromium 기반 브라우저와 Firefox는 WebP를 인코딩할 수 있지만 Safari/WebKit은 지원하지 않을 수 있습니다. 인코더를 사용할 수 없으면 게시 전에 결과를 확인하세요.',
+        badge: '인코더 의존',
+      },
+    ],
+    note: '파일은 기기에 남아 있습니다. 압축이나 변환에 업로드가 필요하지 않습니다.',
+  },
+  examples: {
+    eyebrow: '크기 예시',
+    title: '추정이 아닌 실제 측정.',
+    subtitle:
+      '이 페이지에서 표시된 품질로 실제 실행한 다섯 가지 결과입니다. 모든 결과는 다운로드 전에 표시됩니다.',
+    columns: {
+      sample: '샘플',
+      dimensions: '크기',
+      quality: '품질',
+      before: '원본',
+      after: '압축됨',
+      change: '절약',
+    },
+    rows: [
+      {
+        sample: '풍경 사진',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '400.4KB',
+        after: '296.2KB',
+        change: '26%',
+      },
+      {
+        sample: '풍경 사진',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '400.4KB',
+        after: '186.5KB',
+        change: '53%',
+      },
+      {
+        sample: '풍경 사진',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '400.4KB',
+        after: '122.2KB',
+        change: '69%',
+      },
+      {
+        sample: '브랜드 그래픽',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '43.2KB',
+        after: '22.6KB',
+        change: '48%',
+      },
+      {
+        sample: '투명 로고',
+        dimensions: '1200 × 1200',
+        quality: '80',
+        before: '37.7KB',
+        after: '25.7KB',
+        change: '32%',
+      },
+    ],
+    note: 'Chromium의 WebP 인코더로 측정했습니다. 결과는 이미지, 브라우저, 설정에 따라 달라지며 작업 공간에서 실제 전후 크기를 보여줍니다.',
+    sourceNote:
+      '샘플 사진은 Unsplash에서 제공했습니다. 로고와 브랜드 그래픽은 TinyCompressor 자산입니다.',
+  },
+};
+
 export function getWebpPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
@@ -585,6 +698,9 @@ export function getWebpPageContent(locale: Locale): ToolDepthContent {
   }
   if (locale === 'de') {
     return DE;
+  }
+  if (locale === 'ko') {
+    return KO;
   }
   return EN;
 }

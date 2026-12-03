@@ -108,7 +108,10 @@
       "presetBalanced": "균형",
       "presetBalancedDesc": "좋은 압축, 합리적인 속도",
       "presetOptimal": "최대 압축",
-      "presetOptimalDesc": "최소 PNG 파일, 느린 변환"
+      "presetOptimalDesc": "최소 PNG 파일, 느린 변환",
+      "colorDepth": "색 심도",
+      "colorDepth24": "24비트 RGB",
+      "colorDepth32": "32비트 RGBA(알파 포함)"
     },
     "downloadAll": "모든 PNG 파일 다운로드",
     "results": {

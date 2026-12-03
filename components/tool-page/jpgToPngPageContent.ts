@@ -595,6 +595,124 @@ const DE: ToolDepthContent = {
   },
 };
 
+const KO: ToolDepthContent = {
+  proof: {
+    eyebrow: '전후 비교',
+    title: '같은 픽셀. 더 큰 파일.',
+    subtitle:
+      '실제 800 × 477 JPG를 브라우저에서 PNG로 변환했습니다. 이미지는 같아 보이지만 PNG는 무손실이라 보통 더 큽니다.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 800,
+    height: 477,
+    beforeAlt: 'PNG 변환 전 원본 JPG 풍경 사진',
+    afterAlt: '무손실 PNG로 변환한 결과',
+    beforeLabel: 'JPG · 79.8KB',
+    afterLabel: 'PNG · 124.0KB',
+    dragLabel: 'JPG와 변환된 PNG를 비교하려면 드래그하세요',
+    dimensions: '800 × 477 · 무손실 출력',
+    result: '79.8KB → 124.0KB · 55% 더 큼',
+    note: '변환은 JPG에서 이미 손실된 디테일을 복원하지 않습니다. 더 작은 웹 파일이 아니라 편집, 투명도 또는 호환성을 위해 PNG를 사용하세요.',
+    ctaLabel: '내 JPG 변환하기',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: '지원 형식',
+    title: 'JPG 입력, PNG 출력.',
+    subtitle:
+      'JPG를 무손실 PNG로 변환합니다. 더 작은 웹 파일이 필요하면 반대 변환기를 사용하세요.',
+    cards: [
+      {
+        title: 'JPG / JPEG → PNG',
+        body: '디코딩된 픽셀이 무손실로 기록됩니다. 너비와 높이는 유지되며 출력은 보통 더 큽니다.',
+        badge: '무손실',
+      },
+      {
+        title: 'PNG → JPG',
+        body: '더 작은 웹 사진이 필요하세요? PNG를 JPG로 변환하세요. 투명도는 유지되지 않습니다.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'PNG → JPG 열기',
+      },
+      {
+        title: 'WebP → PNG',
+        body: '무손실 PNG 복사본이 필요하면 WebP를 PNG로 변환하세요.',
+        href: '/converter/convert-webp-to-png',
+        linkLabel: 'WebP → PNG 열기',
+      },
+      {
+        title: '투명도',
+        body: 'JPG에는 알파 채널이 없습니다. PNG는 완전히 불투명하게 시작하며 필요하면 나중에 편집기에서 투명도를 추가하세요.',
+        badge: 'JPG에 알파 없음',
+      },
+    ],
+    note: '파일은 기기에 남아 있습니다. 변환에 업로드가 필요하지 않습니다.',
+  },
+  examples: {
+    eyebrow: '크기 예시',
+    title: '추정이 아닌 실제 측정.',
+    subtitle:
+      '이 페이지에서 실제로 수행한 다섯 가지 변환입니다. PNG는 무손실이므로 출력 크기는 품질 설정이 아니라 픽셀에 따라 달라집니다.',
+    columns: {
+      sample: '샘플',
+      dimensions: '크기',
+      quality: 'JPG 품질',
+      before: 'JPG',
+      after: 'PNG',
+      change: '크기 변화',
+    },
+    rows: [
+      {
+        sample: '풍경 사진',
+        dimensions: '800 × 477',
+        quality: '90',
+        before: '79.8KB',
+        after: '124.0KB',
+        change: '55% 더 큼',
+        changeTone: 'warning',
+      },
+      {
+        sample: '풍경 사진',
+        dimensions: '800 × 477',
+        quality: '60',
+        before: '29.2KB',
+        after: '110.5KB',
+        change: '278% 더 큼',
+        changeTone: 'warning',
+      },
+      {
+        sample: '풍경 사진',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '251.8KB',
+        after: '497.3KB',
+        change: '97% 더 큼',
+        changeTone: 'warning',
+      },
+      {
+        sample: '브랜드 그래픽',
+        dimensions: '1200 × 630',
+        quality: '90',
+        before: '47.7KB',
+        after: '84.6KB',
+        change: '77% 더 큼',
+        changeTone: 'warning',
+      },
+      {
+        sample: '작업 공간 스크린샷',
+        dimensions: '716 × 1503',
+        quality: '90',
+        before: '78.6KB',
+        after: '111.1KB',
+        change: '41% 더 큼',
+        changeTone: 'warning',
+      },
+    ],
+    note: '현재 브라우저의 PNG 인코더로 측정했습니다. 결과는 이미지와 브라우저에 따라 달라지며 작업 공간에서 실제 전후 크기를 보여줍니다.',
+    sourceNote:
+      '샘플 사진은 Unsplash에서 제공했습니다. 스크린샷과 브랜드 그래픽은 TinyCompressor 자산입니다.',
+  },
+};
+
 export function getJpgToPngPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
@@ -607,6 +725,9 @@ export function getJpgToPngPageContent(locale: Locale): ToolDepthContent {
   }
   if (locale === 'de') {
     return DE;
+  }
+  if (locale === 'ko') {
+    return KO;
   }
   return EN;
 }
