@@ -457,6 +457,119 @@ const ES: ToolDepthContent = {
   },
 };
 
+const DE: ToolDepthContent = {
+  proof: {
+    eyebrow: 'Vorher / Nachher',
+    title: 'Dasselbe JPEG, 33 % leichter.',
+    subtitle:
+      'Ein echtes Foto mit 1600 × 953, im Browser mit Qualität 80 komprimiert. Ziehen Sie den Trenner, um Details zu vergleichen — kein Mock-up.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 1600,
+    height: 953,
+    beforeAlt: 'Original-JPEG-Landschaftsfoto vor der Komprimierung',
+    afterAlt: 'Komprimiertes JPEG-Landschaftsfoto nach der Komprimierung',
+    beforeLabel: 'Original · 378,3 KB',
+    afterLabel: 'Komprimiert · 251,8 KB',
+    dragLabel: 'Ziehen, um Original und komprimiertes JPEG zu vergleichen',
+    dimensions: '1600 × 953 · Qualität 80',
+    result: '378,3 KB → 251,8 KB · 33 % kleiner',
+    note: 'Gemessen im aktuellen Chromium-Build. Ihr Ergebnis hängt vom Bild und Browser ab.',
+    ctaLabel: 'Eigenes JPEG komprimieren',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'Unterstützte Formate',
+    title: 'JPG rein, JPG raus.',
+    subtitle:
+      'Diese Seite komprimiert JPEG- und JPG-Dateien, also dasselbe Format. Verwenden Sie die Konverter, wenn Ihre Quelle PNG oder WebP ist.',
+    cards: [
+      {
+        title: 'JPG / JPEG → JPG',
+        body: 'Das Bild bleibt JPEG. Die Abmessungen bleiben erhalten, sofern Sie keine maximale Abmessung festlegen.',
+        badge: 'Nativ',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'Konvertieren Sie PNG-Grafiken oder Screenshots zu JPEG; Transparenz bleibt nicht erhalten.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'PNG → JPG öffnen',
+      },
+      {
+        title: 'WebP → JPG',
+        body: 'Konvertieren Sie WebP zu JPEG für breite Kompatibilität; prüfen Sie Transparenz und Qualität.',
+        href: '/converter/convert-webp-to-jpg',
+        linkLabel: 'WebP → JPG öffnen',
+      },
+      {
+        title: 'Browser-Unterstützung',
+        body: 'Die JPEG-Kodierung erfolgt durch den Browser und wird breit unterstützt. Ergebnisse können je nach Browser-Build variieren; prüfen Sie die Ausgabe vor der Veröffentlichung.',
+        badge: 'Encoder-abhängig',
+      },
+    ],
+    note: 'Dateien bleiben auf Ihrem Gerät. Für Komprimierung oder Konvertierung ist kein Upload nötig.',
+  },
+  examples: {
+    eyebrow: 'Größenbeispiele',
+    title: 'Echte Messungen, keine Schätzungen.',
+    subtitle:
+      'Fünf tatsächliche Läufe auf dieser Seite mit der angegebenen Qualität. Jedes Ergebnis wird vor dem Herunterladen angezeigt.',
+    columns: {
+      sample: 'Beispiel',
+      dimensions: 'Abmessungen',
+      quality: 'Qualität',
+      before: 'Original',
+      after: 'Komprimiert',
+      change: 'Gespart',
+    },
+    rows: [
+      {
+        sample: 'Landschaftsfoto',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '378,3 KB',
+        after: '335,3 KB',
+        change: '11 %',
+      },
+      {
+        sample: 'Landschaftsfoto',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '378,3 KB',
+        after: '251,8 KB',
+        change: '33 %',
+      },
+      {
+        sample: 'Landschaftsfoto',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '378,3 KB',
+        after: '148,9 KB',
+        change: '61 %',
+      },
+      {
+        sample: 'Arbeitsbereich-Screenshot',
+        dimensions: '716 × 1503',
+        quality: '80',
+        before: '78,6 KB',
+        after: '67,4 KB',
+        change: '14 %',
+      },
+      {
+        sample: 'Markengrafik',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '47,7 KB',
+        after: '42,6 KB',
+        change: '11 %',
+      },
+    ],
+    note: 'Gemessen mit dem JPEG-Encoder von Chromium. Ergebnisse variieren je nach Bild, Browser und Einstellungen; der Arbeitsbereich zeigt die tatsächliche Vorher/Nachher-Größe.',
+    sourceNote:
+      'Beispielfoto von Unsplash. Screenshot und Markengrafik sind TinyCompressor-Assets.',
+  },
+};
+
 export function getJpegPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
@@ -466,6 +579,9 @@ export function getJpegPageContent(locale: Locale): ToolDepthContent {
   }
   if (locale === 'es') {
     return ES;
+  }
+  if (locale === 'de') {
+    return DE;
   }
   return EN;
 }

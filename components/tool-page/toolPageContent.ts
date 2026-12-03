@@ -5,6 +5,7 @@
  */
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 
+import { getToolSpecsDe } from './toolPageContent.de';
 import { getToolSpecsEs } from './toolPageContent.es';
 import { getToolSpecsFr } from './toolPageContent.fr';
 import { getToolSpecsRu } from './toolPageContent.ru';
@@ -50,7 +51,8 @@ function localized(
   en: string,
   fr: string,
   ru: string,
-  es: string
+  es: string,
+  de: string
 ): string {
   if (locale === 'fr') {
     return fr;
@@ -60,6 +62,9 @@ function localized(
   }
   if (locale === 'es') {
     return es;
+  }
+  if (locale === 'de') {
+    return de;
   }
   return en;
 }
@@ -72,8 +77,8 @@ export function getToolBreadcrumb(
 ): { label: string; href: string }[] {
   const categoryLabel =
     category === 'converters'
-      ? localized(locale, 'Converter', 'Convertisseur', 'Конвертер', 'Convertidor')
-      : localized(locale, 'Compressor', 'Compresseur', 'Компрессор', 'Compresor');
+      ? localized(locale, 'Converter', 'Convertisseur', 'Конвертер', 'Convertidor', 'Konverter')
+      : localized(locale, 'Compressor', 'Compresseur', 'Компрессор', 'Compresor', 'Kompressor');
   const categoryPath = category === 'converters' ? '/converter' : '/compressor';
   const pageLabel =
     category === 'converters'
@@ -82,7 +87,8 @@ export function getToolBreadcrumb(
           `${label(format)} to ${label(targetFormat)}`,
           `${label(format)} vers ${label(targetFormat)}`,
           `${label(format)} в ${label(targetFormat)}`,
-          `${label(format)} a ${label(targetFormat)}`
+          `${label(format)} a ${label(targetFormat)}`,
+          `${label(format)} zu ${label(targetFormat)}`
         )
       : format === 'resize'
         ? localized(
@@ -90,7 +96,8 @@ export function getToolBreadcrumb(
             'Image Resizer',
             'Redimensionneur d’images',
             'Изменение размера изображения',
-            'Redimensionador de imágenes'
+            'Redimensionador de imágenes',
+            'Bild-Resizer'
           )
         : format === 'pdf' || format === 'video'
           ? localized(
@@ -98,19 +105,21 @@ export function getToolBreadcrumb(
               `${label(format)} Compressor`,
               `Compresseur ${format === 'pdf' ? 'PDF' : 'vidéo'}`,
               `Компрессор ${format === 'pdf' ? 'PDF' : 'видео'}`,
-              `Compresor ${format === 'pdf' ? 'PDF' : 'de video'}`
+              `Compresor ${format === 'pdf' ? 'PDF' : 'de video'}`,
+              `${format === 'pdf' ? 'PDF' : 'Video'}-Kompressor`
             )
           : localized(
               locale,
               `${label(format)} Image Compressor`,
               `Compresseur d’images ${label(format)}`,
               `Компрессор изображений ${label(format)}`,
-              `Compresor de imágenes ${label(format)}`
+              `Compresor de imágenes ${label(format)}`,
+              `${label(format)}-Bildkompressor`
             );
 
   return [
     {
-      label: localized(locale, 'Home', 'Accueil', 'Главная', 'Inicio'),
+      label: localized(locale, 'Home', 'Accueil', 'Главная', 'Inicio', 'Startseite'),
       href: '/',
     },
     { label: categoryLabel, href: categoryPath },
@@ -160,7 +169,7 @@ export function getToolTabs(
         active: format === 'pdf',
       },
       {
-        label: localized(locale, 'Video', 'Vidéo', 'Видео', 'Video'),
+        label: localized(locale, 'Video', 'Vidéo', 'Видео', 'Video', 'Video'),
         href: getLocalizedPath('/compressor/compress-video', locale),
         active: format === 'video',
       },
@@ -193,7 +202,8 @@ export function getToolTabs(
       'Resize',
       'Redimensionner',
       'Изменить размер',
-      'Redimensionar'
+      'Redimensionar',
+      'Skalieren'
     ),
     href: getLocalizedPath('/compressor/resize', locale),
     active: format === 'resize',
@@ -222,6 +232,9 @@ export function getToolSpecs(
   }
   if (locale === 'es') {
     return getToolSpecsEs(category, format, targetFormat);
+  }
+  if (locale === 'de') {
+    return getToolSpecsDe(category, format, targetFormat);
   }
 
   const subtitle =

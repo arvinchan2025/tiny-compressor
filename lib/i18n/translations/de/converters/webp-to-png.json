@@ -100,7 +100,7 @@
       "compressionFastest": "Schnellste (Stufe 1)",
       "compressionBalanced": "Ausgeglichen (Stufe 6)",
       "compressionBest": "Beste Kompression (Stufe 9)",
-      "interlace": "Interlaced PNG",
+      "interlace": "Interlaced PNG (Zeilensprung)",
       "metadata": "Metadaten Beibehalten",
       "optimize": "Für Web Optimieren",
       "presetFast": "Schnelle Konvertierung",
@@ -108,7 +108,10 @@
       "presetBalanced": "Ausgeglichen",
       "presetBalancedDesc": "Gute Kompression, angemessene Geschwindigkeit",
       "presetOptimal": "Maximale Kompression",
-      "presetOptimalDesc": "Kleinste PNG-Dateien, langsamere Konvertierung"
+      "presetOptimalDesc": "Kleinste PNG-Dateien, langsamere Konvertierung",
+      "colorDepth": "Farbtiefe",
+      "colorDepth24": "24-Bit RGB",
+      "colorDepth32": "32-Bit RGBA (mit Alpha)"
     },
     "downloadAll": "Alle PNG-Dateien Herunterladen",
     "results": {

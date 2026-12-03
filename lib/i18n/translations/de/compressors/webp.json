@@ -29,6 +29,38 @@
       {
         "question": "Ist WebP sicher zu verwenden?",
         "answer": "Ja, WebP-Kompression erfolgt vollständig in Ihrem Browser. Ihre Bilder werden lokal verarbeitet und niemals auf einen Server hochgeladen, gewährleistet vollständige Privatsphäre und Sicherheit."
+      },
+      {
+        "question": "Ist WebP verlustbehaftet oder verlustfrei?",
+        "answer": "Dieser Kompressor verwendet verlustbehaftete WebP-Kodierung mit der gewählten Qualität. Niedrigere Werte verkleinern die Datei, können aber Details entfernen. WebP unterstützt auch verlustfreie Kodierung, aber dieser Modus wird hier nicht verwendet."
+      },
+      {
+        "question": "Behält die WebP-Komprimierung Transparenz?",
+        "answer": "WebP unterstützt Alpha-Transparenz, aber weiche oder teilweise Transparenz hängt vom Browser-Encoder ab. Prüfen Sie das Ergebnis, bevor Sie ein Bild mit transparenten Kanten veröffentlichen."
+      },
+      {
+        "question": "Wie viel kleiner wird mein WebP?",
+        "answer": "Das hängt vom Bild, der Qualität und dem Browser-Encoder ab. In unserem gemessenen Beispiel wurde eine Landschaft mit 400,4 KB bei Qualität 80 zu 186,5 KB (53 % kleiner). Der Arbeitsbereich zeigt das echte Ergebnis vor dem Herunterladen."
+      },
+      {
+        "question": "Was, wenn das komprimierte WebP größer ist?",
+        "answer": "Diese Seite behält das Original, wenn das neu kodierte WebP nicht kleiner ist. Versuchen Sie eine niedrigere Qualität oder konvertieren Sie das Bild in ein anderes Format, wenn die Quelle bereits stark komprimiert ist."
+      },
+      {
+        "question": "Kann ich hier JPG oder PNG zu WebP konvertieren?",
+        "answer": "Verwenden Sie den JPG-zu-WebP- oder PNG-zu-WebP-Konverter. Beide laufen lokal in Ihrem Browser; öffnen Sie den WebP-Kompressor nach der Konvertierung erneut, wenn Sie eine kleinere Datei benötigen."
+      },
+      {
+        "question": "Behält der Kompressor Metadaten?",
+        "answer": "Metadaten werden standardmäßig entfernt. Aktivieren Sie „Metadaten behalten“ in den erweiterten Einstellungen, wenn EXIF-Daten erhalten bleiben sollen; der Browser-Encoder unterstützt möglicherweise nicht jedes Feld."
+      },
+      {
+        "question": "Welche Browser können WebP komprimieren?",
+        "answer": "Die WebP-Kodierung erfolgt durch Ihren Browser. Chromium-basierte Browser und Firefox können WebP kodieren; Safari/WebKit unterstützt die WebP-Kodierung möglicherweise nicht und kann ein anderes Format zurückgeben. Prüfen Sie das Ergebnis oder verwenden Sie einen Browser mit WebP-Kodierungsunterstützung."
+      },
+      {
+        "question": "Kann ich beim Komprimieren auch die Größe ändern?",
+        "answer": "Ja. Öffnen Sie die erweiterten Einstellungen und legen Sie eine maximale Abmessung fest. Die längste Kante wird proportional verkleinert und das Ergebnis bleibt WebP."
       }
     ]
   },
@@ -50,7 +82,8 @@
         "description": "Zwischen verschiedenen Bildformaten konvertieren",
         "path": "/converter"
       }
-    ]
+    ],
+    "description": "Entdecken Sie weitere Bildkomprimierungs- und Konvertierungswerkzeuge"
   },
   "operation": {
     "upload": {
@@ -62,7 +95,9 @@
       "title": "Ausgewählte Dateien",
       "count": "{count} Dateien",
       "remove": "Entfernen",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Name",
+      "dimensions": "Abmessungen"
     },
     "compress": {
       "start": "{format} Komprimieren",
@@ -91,7 +126,8 @@
       "download": "Herunterladen",
       "compressMore": "Mehr Komprimieren",
       "reset": "Zurücksetzen",
-      "sizeInfo": "Original: {original} MB → Komprimiert: {compressed} MB ({ratio}% Reduktion)"
+      "sizeInfo": "Original: {original} MB → Komprimiert: {compressed} MB ({ratio}% Reduktion)",
+      "sizeComparison": "Größenvergleich"
     },
     "settings": {
       "simple": "Einfach",
@@ -102,11 +138,16 @@
       "qualityMedium": "Mittel",
       "qualityHigh": "Hoch",
       "metadata": "Metadaten Beibehalten",
-      "metadataDesc": "EXIF, GPS, Kamera-Info"
+      "metadataDesc": "EXIF, GPS, Kamera-Info",
+      "keepMetadata": "Metadaten behalten",
+      "progressive": "Progressive JPEG",
+      "progressiveDesc": "Bilder progressiv laden für bessere Web-Performance"
     },
     "actions": {
       "downloadAll": "Alle Herunterladen",
-      "reset": "Zurücksetzen"
+      "reset": "Zurücksetzen",
+      "compress": "Jetzt komprimieren",
+      "cancel": "Abbrechen"
     },
     "error": {
       "title": "Fehler",
@@ -119,6 +160,10 @@
       "starting": "Kompression wird gestartet...",
       "processing": "Komprimierung... {progress}%",
       "completed": "Kompression abgeschlossen!"
+    },
+    "stats": {
+      "qualityUsed": "Verwendete Qualität",
+      "processingTime": "Verarbeitungszeit"
     }
   }
 }

@@ -477,6 +477,124 @@ const ES: ToolDepthContent = {
   },
 };
 
+const DE: ToolDepthContent = {
+  proof: {
+    eyebrow: 'Vorher / Nachher',
+    title: 'Gleiche Pixel. Größere Datei.',
+    subtitle:
+      'Ein echtes JPG mit 800 × 477, im Browser zu PNG konvertiert. Das Bild sieht gleich aus; PNG ist verlustfrei und normalerweise größer.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 800,
+    height: 477,
+    beforeAlt: 'Original-JPG-Landschaftsfoto vor der PNG-Konvertierung',
+    afterAlt: 'Konvertierungsergebnis als verlustfreies PNG',
+    beforeLabel: 'JPG · 79,8 KB',
+    afterLabel: 'PNG · 124,0 KB',
+    dragLabel: 'Ziehen, um JPG und konvertiertes PNG zu vergleichen',
+    dimensions: '800 × 477 · verlustfreie Ausgabe',
+    result: '79,8 KB → 124,0 KB · 55 % größer',
+    note: 'Die Konvertierung stellt bereits im JPG verlorene Details nicht wieder her. Verwenden Sie PNG zum Bearbeiten, für Transparenz oder Kompatibilität, nicht für kleinere Web-Dateien.',
+    ctaLabel: 'Eigenes JPG konvertieren',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'Unterstützte Formate',
+    title: 'JPG rein, PNG raus.',
+    subtitle:
+      'Konvertieren Sie ein JPG in ein verlustfreies PNG. Verwenden Sie den umgekehrten Konverter, wenn Sie eine kleinere Web-Datei benötigen.',
+    cards: [
+      {
+        title: 'JPG / JPEG → PNG',
+        body: 'Die dekodierten Pixel werden verlustfrei geschrieben. Breite und Höhe bleiben gleich; die Ausgabe ist oft größer.',
+        badge: 'Verlustfrei',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'Brauchen Sie ein kleineres Web-Foto? Konvertieren Sie PNG zu JPG; Transparenz bleibt nicht erhalten.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'PNG → JPG öffnen',
+      },
+      {
+        title: 'WebP → PNG',
+        body: 'Konvertieren Sie WebP zu PNG, wenn Sie eine verlustfreie PNG-Kopie benötigen.',
+        href: '/converter/convert-webp-to-png',
+        linkLabel: 'WebP → PNG öffnen',
+      },
+      {
+        title: 'Transparenz',
+        body: 'JPG hat keinen Alpha-Kanal. Das PNG startet vollständig opak; fügen Sie Transparenz bei Bedarf später in einem Editor hinzu.',
+        badge: 'Kein Alpha in JPG',
+      },
+    ],
+    note: 'Dateien bleiben auf Ihrem Gerät. Für die Konvertierung ist kein Upload nötig.',
+  },
+  examples: {
+    eyebrow: 'Größenbeispiele',
+    title: 'Echte Messungen, keine Schätzungen.',
+    subtitle:
+      'Fünf tatsächliche Konvertierungen auf dieser Seite. PNG ist verlustfrei, daher hängt die Ausgabegröße von den Pixeln ab, nicht von einer Qualitätseinstellung.',
+    columns: {
+      sample: 'Beispiel',
+      dimensions: 'Abmessungen',
+      quality: 'JPG-Qualität',
+      before: 'JPG',
+      after: 'PNG',
+      change: 'Größenänderung',
+    },
+    rows: [
+      {
+        sample: 'Landschaftsfoto',
+        dimensions: '800 × 477',
+        quality: '90',
+        before: '79,8 KB',
+        after: '124,0 KB',
+        change: '55 % größer',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Landschaftsfoto',
+        dimensions: '800 × 477',
+        quality: '60',
+        before: '29,2 KB',
+        after: '110,5 KB',
+        change: '278 % größer',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Landschaftsfoto',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '251,8 KB',
+        after: '497,3 KB',
+        change: '97 % größer',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Markengrafik',
+        dimensions: '1200 × 630',
+        quality: '90',
+        before: '47,7 KB',
+        after: '84,6 KB',
+        change: '77 % größer',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Arbeitsbereich-Screenshot',
+        dimensions: '716 × 1503',
+        quality: '90',
+        before: '78,6 KB',
+        after: '111,1 KB',
+        change: '41 % größer',
+        changeTone: 'warning',
+      },
+    ],
+    note: 'Gemessen mit dem aktuellen PNG-Encoder des Browsers. Ergebnisse variieren je nach Bild und Browser; der Arbeitsbereich zeigt die tatsächliche Vorher/Nachher-Größe.',
+    sourceNote:
+      'Beispielfoto von Unsplash. Screenshot und Markengrafik sind TinyCompressor-Assets.',
+  },
+};
+
 export function getJpgToPngPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
@@ -486,6 +604,9 @@ export function getJpgToPngPageContent(locale: Locale): ToolDepthContent {
   }
   if (locale === 'es') {
     return ES;
+  }
+  if (locale === 'de') {
+    return DE;
   }
   return EN;
 }

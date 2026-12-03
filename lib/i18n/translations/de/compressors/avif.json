@@ -49,16 +49,17 @@
         "path": "/compressor/compress-webp"
       },
       {
-        "title": "JPEG Konverter",
-        "description": "In JPEG-Format konvertieren",
-        "path": "/converter/convert-avif-to-jpeg"
+        "title": "JPEG-Kompressor",
+        "description": "JPEG-Bilder komprimieren",
+        "path": "/compressor/compress-jpeg"
       },
       {
         "title": "Bild Konverter",
         "description": "Zwischen verschiedenen Bildformaten konvertieren",
         "path": "/converter"
       }
-    ]
+    ],
+    "description": "Entdecken Sie weitere Bildkomprimierungs- und Konvertierungswerkzeuge"
   },
   "operation": {
     "upload": {
@@ -70,7 +71,9 @@
       "title": "Ausgewählte Dateien",
       "count": "{count} Dateien",
       "remove": "Entfernen",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Name",
+      "dimensions": "Abmessungen"
     },
     "compress": {
       "start": "{format} Komprimieren",
@@ -99,7 +102,8 @@
       "download": "Herunterladen",
       "compressMore": "Mehr Komprimieren",
       "reset": "Zurücksetzen",
-      "sizeInfo": "Original: {original} MB → Komprimiert: {compressed} MB ({ratio}% Reduktion)"
+      "sizeInfo": "Original: {original} MB → Komprimiert: {compressed} MB ({ratio}% Reduktion)",
+      "sizeComparison": "Größenvergleich"
     },
     "settings": {
       "simple": "Einfach",
@@ -110,11 +114,16 @@
       "qualityMedium": "Mittel",
       "qualityHigh": "Hoch",
       "metadata": "Metadaten Beibehalten",
-      "metadataDesc": "EXIF, GPS, Kamera-Info"
+      "metadataDesc": "EXIF, GPS, Kamera-Info",
+      "keepMetadata": "Metadaten behalten",
+      "progressive": "Progressive JPEG",
+      "progressiveDesc": "Bilder progressiv laden für bessere Web-Performance"
     },
     "actions": {
       "downloadAll": "Alle Herunterladen",
-      "reset": "Zurücksetzen"
+      "reset": "Zurücksetzen",
+      "compress": "Jetzt komprimieren",
+      "cancel": "Abbrechen"
     },
     "error": {
       "title": "Fehler",
@@ -127,6 +136,10 @@
       "starting": "Kompression wird gestartet...",
       "processing": "Komprimierung... {progress}%",
       "completed": "Kompression abgeschlossen!"
+    },
+    "stats": {
+      "qualityUsed": "Verwendete Qualität",
+      "processingTime": "Verarbeitungszeit"
     }
   }
 }

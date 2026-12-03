@@ -36,6 +36,22 @@
       {
         "question": "Ist die JPEG zu PNG Konvertierung kostenlos und sicher?",
         "answer": "Ja, unser JPEG zu PNG Konverter ist vollständig kostenlos ohne Registrierung, Wasserzeichen oder Zahlungsanforderung. Alle Konvertierungen erfolgen lokal in Ihrem Browser mit WebAssembly - Ihre Bilder verlassen niemals Ihr Gerät. Dies gewährleistet 100% Privatsphäre und Sicherheit, ohne Server-Uploads, Datenerfassung oder Drittanbieter-Zugriff auf Ihre Dateien."
+      },
+      {
+        "question": "Ändert die Konvertierung die Abmessungen?",
+        "answer": "Nein. Breite und Höhe bleiben gleich. Nur Kodierung und Dateigröße ändern sich; PNG tastet das Bild nicht neu ab."
+      },
+      {
+        "question": "Behält der Konverter Metadaten?",
+        "answer": "Nein. Die Konvertierung läuft über das Browser-Canvas und überträgt keine Bildmetadaten in das PNG."
+      },
+      {
+        "question": "Kann ich das PNG wieder in JPG umwandeln?",
+        "answer": "Ja. Verwenden Sie den PNG-zu-JPG-Konverter, wenn Sie eine kleinere Web-Datei benötigen. JPEG behält keine Transparenz."
+      },
+      {
+        "question": "Gibt es eine Qualitätseinstellung für PNG?",
+        "answer": "Nein. PNG ist verlustfrei, daher hängt die Ausgabegröße von den Pixeln ab, nicht von einem Qualitätsregler. Verwenden Sie den JPG- oder WebP-Kompressor, wenn Sie eine kleinere Web-Datei benötigen."
       }
     ]
   },
@@ -103,7 +119,7 @@
       "colorDepth": "Farbtiefe",
       "colorDepth24": "24-Bit RGB",
       "colorDepth32": "32-Bit RGBA (mit Alpha)",
-      "interlace": "Interlaced PNG",
+      "interlace": "Interlaced PNG (Zeilensprung)",
       "metadata": "Metadaten Beibehalten",
       "optimize": "Für Web Optimieren",
       "presetFast": "Schnelle Konvertierung",

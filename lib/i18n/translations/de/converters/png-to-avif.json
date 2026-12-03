@@ -111,7 +111,12 @@
       "presetBalanced": "Ausgeglichen",
       "presetBalancedDesc": "Qualität 55, 60-70% kleiner",
       "presetSmall": "Maximum Kompression",
-      "presetSmallDesc": "Qualität 45, 70-80% kleiner"
+      "presetSmallDesc": "Qualität 45, 70-80% kleiner",
+      "qualityLossless": "Verlustfrei (100 %)",
+      "colorDepth": "Farbtiefe",
+      "colorDepth8": "8-Bit (Standard)",
+      "colorDepth10": "10-Bit (HDR)",
+      "colorDepth12": "12-Bit (Professionell)"
     },
     "downloadAll": "Alle AVIF-Dateien Herunterladen",
     "results": {

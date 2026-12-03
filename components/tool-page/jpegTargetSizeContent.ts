@@ -161,6 +161,42 @@ const ES: JpegTargetSizeContent = {
   ctaHref: '#tool',
 };
 
+const DE: JpegTargetSizeContent = {
+  eyebrow: 'Zielgröße',
+  title: 'JPEG auf 50 KB, 100 KB, 200 KB oder 500 KB komprimieren',
+  subtitle:
+    'Die Zielgröße ist keine einzelne Encoder-Einstellung. Diese gemessenen Qualitätsbereiche zeigen, wo Sie beginnen sollten; passen Sie anschließend an und prüfen Sie das echte Ergebnis.',
+  items: [
+    {
+      title: 'JPEG auf 50 KB komprimieren',
+      body: 'Für dieses Foto mit 1600 × 953 erzeugte q20 60,1 KB und q10 31,4 KB. Beginnen Sie etwa bei q10–q20; die Abmessungen zu reduzieren ist meist besser, als die Qualität so stark zu senken.',
+      quality: 'q10–q20',
+      measured: '60,1 KB bei q20 · 31,4 KB bei q10',
+    },
+    {
+      title: 'JPEG auf 100 KB komprimieren',
+      body: 'Dasselbe Foto erzeugte bei q40 106,6 KB und bei q30 85,1 KB. Beginnen Sie etwa bei q30–q40 und reduzieren Sie die maximale Abmessung, wenn das Ergebnis noch über 100 KB liegt.',
+      quality: 'q30–q40',
+      measured: '106,6 KB bei q40 · 85,1 KB bei q30',
+    },
+    {
+      title: 'JPEG auf 200 KB komprimieren',
+      body: 'Bei q70 erzeugte das Foto 179,4 KB; q60 erzeugte 148,9 KB und q80 251,8 KB. Beginnen Sie etwa bei q70 und prüfen Sie die Ausgabe.',
+      quality: 'etwa q70',
+      measured: '179,4 KB bei q70 · 148,9 KB bei q60',
+    },
+    {
+      title: 'JPEG auf 500 KB komprimieren',
+      body: 'Dieses Foto liegt bereits bei q90 unter 500 KB (335,3 KB). Beginnen Sie bei ähnlichen Bildern mit q90; größere oder detailliertere Dateien benötigen möglicherweise eine niedrigere Qualität.',
+      quality: 'q90 oder höher',
+      measured: '335,3 KB bei q90',
+    },
+  ],
+  note: 'Gemessen an der 378,3-KB-Stichprobe mit 1600 × 953 in Chromium. Die Zielgröße hängt von Details und Abmessungen ab; der Arbeitsbereich zeigt das echte Ergebnis vor dem Herunterladen.',
+  ctaLabel: 'Mit eigenem JPEG testen',
+  ctaHref: '#tool',
+};
+
 export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent {
   if (locale === 'fr') {
     return FR;
@@ -170,6 +206,9 @@ export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent 
   }
   if (locale === 'es') {
     return ES;
+  }
+  if (locale === 'de') {
+    return DE;
   }
   return EN;
 }

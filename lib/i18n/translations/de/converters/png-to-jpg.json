@@ -121,7 +121,9 @@
       "presetBalanced": "Ausgeglichen",
       "presetBalancedDesc": "Gute Qualität, kleinere Datei",
       "presetSmall": "Kleine Datei",
-      "presetSmallDesc": "Kleinere Datei, niedrigere Qualität"
+      "presetSmallDesc": "Kleinere Datei, niedrigere Qualität",
+      "maintainQuality": "Qualität beibehalten",
+      "maintainQualityDesc": "Originalbildqualität während der Konvertierung beibehalten"
     },
     "downloadAll": "Alle Herunterladen",
     "results": {
@@ -141,7 +143,13 @@
       "successDescription": "Ihr Bild wurde konvertiert und optimiert. Bereit zum Download!",
       "download": "Herunterladen",
       "reset": "Mehr Konvertieren",
-      "sizeInfo": "Original: {original} MB → Konvertiert: {converted} MB ({change}% {changeType})"
+      "sizeInfo": "Original: {original} MB → Konvertiert: {converted} MB ({change}% {changeType})",
+      "newFormat": "Neues Format",
+      "fileSize": "Dateigröße"
+    },
+    "converting": {
+      "message": "PNG wird zu JPG konvertiert...",
+      "progress": "Konvertierung... {progress}%"
     }
   }
 }

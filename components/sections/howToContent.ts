@@ -7,6 +7,7 @@
  */
 import type { Locale } from '@/lib/i18n';
 
+import { getToolHowToDe } from './howToContent.de';
 import { getToolHowToEs } from './howToContent.es';
 import { getToolHowToFr } from './howToContent.fr';
 import { getToolHowToRu } from './howToContent.ru';
@@ -241,6 +242,9 @@ export function getToolHowTo(params: GetToolHowToParams): ToolHowTo {
   }
   if (params.locale === 'es') {
     return getToolHowToEs(params);
+  }
+  if (params.locale === 'de') {
+    return getToolHowToDe(params);
   }
 
   return getToolHowToEn(params);
