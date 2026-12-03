@@ -1,19 +1,13 @@
 {
   "seo": {
-    "title": "GIF 압축 - 온라인 애니메이션 GIF 및 이미지 압축",
-    "description": "고급 최적화로 GIF 이미지를 온라인으로 압축하세요. 애니메이션 품질과 시각적 충실도를 보존하면서 파일 크기를 줄이세요.",
-    "keywords": [
-      "GIF 압축기",
-      "애니메이션 GIF",
-      "GIF 최적화",
-      "이미지 압축",
-      "온라인 도구"
-    ]
+    "title": "GIF 압축기 - 정적 GIF를 위한 실험적 도구",
+    "description": "브라우저에서 실험적으로 GIF를 다시 인코딩합니다. 현재 도구는 단일 프레임을 처리하며 애니메이션을 유지하지 않습니다.",
+    "keywords": "GIF 압축기, 정적 GIF, GIF 최적화, 이미지 압축, 온라인 도구"
   },
   "hero": {
     "title": "GIF 압축기",
-    "subtitle": "고급 최적화로 애니메이션 GIF 및 정적 이미지 압축",
-    "description": "애니메이션 품질과 시각적 충실도를 보존하면서 파일 크기를 줄이는 지능형 최적화로 GIF 이미지를 온라인으로 압축하세요.",
+    "subtitle": "브라우저에서 단일 GIF 프레임을 실험적으로 다시 인코딩합니다. 애니메이션은 유지되지 않습니다.",
+    "description": "GIF 압축기는 실험적입니다. 단일 프레임을 처리하며 애니메이션을 유지하지 않습니다. 게시 전에 출력을 확인하세요.",
     "badge": "압축기"
   },
   "operation": {
@@ -26,7 +20,9 @@
       "title": "선택된 파일",
       "count": "{count}개 파일",
       "remove": "제거",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "이름",
+      "dimensions": "크기"
     },
     "compress": {
       "start": "{format} 압축",
@@ -55,7 +51,8 @@
       "download": "다운로드",
       "compressMore": "더 압축",
       "reset": "재설정",
-      "sizeInfo": "원본: {original} MB → 압축됨: {compressed} MB ({ratio}% 감소)"
+      "sizeInfo": "원본: {original} MB → 압축됨: {compressed} MB ({ratio}% 감소)",
+      "sizeComparison": "크기 비교"
     },
     "settings": {
       "simple": "간단",
@@ -66,11 +63,16 @@
       "qualityMedium": "중간",
       "qualityHigh": "높음",
       "metadata": "메타데이터 유지",
-      "metadataDesc": "EXIF, GPS, 카메라 정보"
+      "metadataDesc": "EXIF, GPS, 카메라 정보",
+      "keepMetadata": "메타데이터 유지",
+      "progressive": "프로그레시브 JPEG",
+      "progressiveDesc": "웹 성능 향상을 위해 이미지를 점진적으로 로드"
     },
     "actions": {
       "downloadAll": "모두 다운로드",
-      "reset": "재설정"
+      "reset": "재설정",
+      "compress": "지금 압축",
+      "cancel": "취소"
     },
     "error": {
       "title": "오류",
@@ -83,6 +85,10 @@
       "starting": "압축 시작 중...",
       "processing": "압축 중... {progress}%",
       "completed": "압축 완료!"
+    },
+    "stats": {
+      "qualityUsed": "사용된 품질",
+      "processingTime": "처리 시간"
     }
   },
   "faq": {
@@ -90,20 +96,20 @@
     "description": "GIF 압축에 대한 일반적인 질문",
     "items": [
       {
-        "question": "GIF와 다른 형식의 차이점은 무엇입니까?",
-        "answer": "GIF는 애니메이션 및 투명도를 지원하므로 제한된 색상 및 애니메이션 콘텐츠의 간단한 그래픽에 이상적입니다. JPEG와 달리 단색에 무손실 압축을 사용하며 PNG와 달리 프레임 기반 애니메이션을 지원합니다."
+        "question": "GIF와 다른 형식의 차이점은 무엇인가요?",
+        "answer": "GIF는 형식 자체로 애니메이션과 투명도를 지원합니다. 이 도구는 실험적이며 단일 프레임을 처리하므로 애니메이션이 중요하면 전용 GIF 편집기를 사용하세요. JPEG와 달리 GIF는 단색에 무손실 압축을 사용합니다."
       },
       {
-        "question": "GIF 파일은 얼마나 압축될 수 있습니까?",
-        "answer": "GIF 압축은 이미지 복잡성에 따라 다릅니다. 제한된 색상의 간단한 그래픽은 50-80% 크기 감소를 달성할 수 있지만 복잡한 이미지나 사진은 256색 제한으로 인해 20-40% 감소만 볼 수 있습니다."
+        "question": "GIF 파일은 얼마나 압축할 수 있나요?",
+        "answer": "현재 GIF 도구는 실험적이며 단일 프레임을 다시 인코딩합니다. 더 작은 파일이나 표준을 충족하는 GIF 출력을 보장하지 않으므로 사용 전에 결과를 확인하세요."
       },
       {
-        "question": "사진에 GIF를 사용해야 합니까?",
-        "answer": "GIF는 256색 제한으로 인해 사진에 이상적이지 않으며 상당한 품질 손실 및 색상 밴딩을 초래할 수 있습니다. 사진에는 JPEG를 사용하거나 전체 색상 지원으로 더 나은 압축을 위해 WebP/AVIF와 같은 최신 형식을 사용하세요."
+        "question": "사진에 GIF를 사용해야 하나요?",
+        "answer": "GIF는 256색 제한으로 인해 사진에 적합하지 않으며 상당한 품질 손실과 색상 밴딩이 발생할 수 있습니다. 사진에는 JPEG를 사용하거나 전체 색상 지원과 더 나은 압축을 위해 WebP/AVIF 같은 최신 형식을 사용하세요."
       },
       {
-        "question": "GIF 애니메이션을 최적화하려면 어떻게 해야 합니까?",
-        "answer": "색상 팔레트를 줄이고 프레임 속도를 조정하고 불필요한 프레임을 제거하고 프레임 폐기 방법을 효율적으로 사용하고 애니메이션의 목적과 기간을 고려하여 GIF 애니메이션을 최적화하세요. 최상의 결과를 위해 애니메이션을 짧고 간단하게 유지하세요."
+        "question": "이 도구가 GIF 애니메이션을 유지하나요?",
+        "answer": "아니요. 현재 압축기는 단일 프레임을 디코딩하며 애니메이션 프레임을 유지하지 않습니다. 애니메이션에는 전용 GIF 편집기를 사용하세요."
       }
     ]
   },

@@ -1,47 +1,47 @@
 {
   "seo": {
-    "title": "HEIC to JPG 변환 - HEIC 이미지 온라인 변환",
-    "description": "HEIC를 JPG로 변환하는 방법을 안내합니다. 참고: HEIC 변환 기능은 실험적이며 브라우저의 HEIC 디코딩 지원이 필요합니다.",
-    "keywords": "HEIC to JPG, HEIC 변환, 이미지 변환 도구, 온라인 도구"
+    "title": "HEIC to JPG 변환 - 실험적 경로",
+    "description": "HEIC 변환은 실험적이며 HEIC 디코더 없이는 사용할 수 없습니다. 이 경로에는 디코더가 없고 파일을 업로드하지 않습니다.",
+    "keywords": "HEIC to JPG, HEIC 변환, 이미지 변환기, 온라인 도구"
   },
   "hero": {
     "title": "HEIC to JPG 변환",
-    "subtitle": "HEIC 이미지를 온라인으로 JPG 형식으로 변환",
-    "description": "Apple HEIC/HEIF 이미지를 JPG 형식으로 변환하여 범용 호환성을 확보하세요. 이 기능은 실험적입니다. HEIC 디코딩은 브라우저 지원에 따라 달라지며 항상 보장되지 않습니다."
+    "subtitle": "HEIC 변환은 실험적이며 현재 파이프라인에는 HEIC 디코더가 없습니다.",
+    "description": "이 경로는 HEIC to JPG 변환을 설명하지만 실험적입니다. 현재 브라우저 파이프라인에는 HEIC 디코더가 없어 변환을 사용할 수 없을 수 있습니다. 어떤 파일도 업로드되지 않습니다."
   },
   "faq": {
     "title": "자주 묻는 질문",
     "description": "HEIC to JPG 변환에 대한 일반적인 질문",
     "items": [
       {
-        "question": "HEIC 형식이란 무엇이며 Apple은 왜 이것을 사용합니까?",
-        "answer": "HEIC (High Efficiency Image Container)는 iOS 11 (2017) 이후 Apple의 기본 이미지 형식입니다. HEVC (H.265) 압축을 사용하여 동일한 품질에서 JPG보다 40-50% 우수한 압축을 제공합니다. Apple은 iCloud 저장 공간을 절약하고 이미지 품질을 향상시키기 위해 HEIC를 채택했습니다. 그러나 HEIC는 Apple 생태계 외부에서 제한적인 호환성을 가지므로 크로스 플랫폼 공유에는 JPG 변환이 필요합니다."
+        "question": "HEIC 형식은 무엇이며 Apple은 왜 사용하나요?",
+        "answer": "HEIC(High Efficiency Image Container)는 iOS 11(2017) 이후 Apple의 기본 사진 형식입니다. HEVC(H.265) 압축을 사용해 같은 품질에서 JPG보다 효율적입니다. Apple은 iCloud 저장 공간을 절약하고 사진 품질을 높이기 위해 HEIC를 도입했습니다. 하지만 HEIC는 Apple 생태계 밖에서 호환성이 제한적이어서 플랫폼 간 공유에는 JPG 변환이 필요합니다."
       },
       {
-        "question": "HEIC를 JPG로 변환하면 이미지 품질이 저하됩니까?",
-        "answer": "높은 JPG 품질 설정 (85-95)을 사용하면 HEIC를 JPG로 변환해도 시각적 품질이 유지됩니다. JPG 압축이 HEVC보다 효율이 낮기 때문에 파일 크기는 1.5-2배 증가합니다. 일반적인 사용에는 품질 85-90, 중요한 사진에는 90-95를 사용하세요. 품질 손실은 미미하며 대부분의 사용에서 인지할 수 없습니다. 트레이드오프는 보편적 호환성 대 파일 크기입니다."
+        "question": "HEIC를 JPG로 변환하면 이미지 품질이 떨어지나요?",
+        "answer": "현재 파이프라인에는 HEIC 디코더가 없어 이 변환은 기본적으로 사용할 수 없습니다. 브라우저가 HEIC 디코딩을 제공하게 되면 JPG 출력은 다시 인코딩되어 더 커질 수 있으며, 품질 설정은 해당 JPG 출력에 적용됩니다. 이 경로에 의존하지 마세요."
       },
       {
-        "question": "Windows 또는 Android에서 HEIC 파일을 열 수 없는 이유는 무엇입니까?",
-        "answer": "HEIC에는 Windows (코덱 팩 필요) 또는 Android (기본 지원 없음)에서 기본적으로 지원되지 않는 HEVC (H.265) 코덱이 필요합니다. Apple은 더 나은 압축을 위해 HEIC 형식을 사용하지만 Apple 생태계 전용입니다. JPG로 변환하면 보편적인 호환성이 보장됩니다. JPG는 추가 소프트웨어 없이 모든 장치에서 작동합니다. 이것이 크로스 플랫폼 사진 공유에 HEIC to JPG 변환이 필수적인 이유입니다."
+        "question": "Windows나 Android에서 HEIC 파일을 열 수 없는 이유는 무엇인가요?",
+        "answer": "HEIC는 HEVC(H.265) 디코딩이 필요하며 모든 Windows 또는 Android 기기에서 기본 제공되지 않습니다. 이 도구는 현재 HEIC 디코더를 포함하지 않습니다. OS 코덱, 데스크톱 변환기 또는 HEIC를 지원하는 클라우드 서비스를 사용하세요."
       },
       {
-        "question": "iPhone 사진을 자동으로 JPG로 변환하는 방법은 무엇입니까?",
-        "answer": "iPhone 설정 ← 카메라 ← 형식 ← 사진을 HEIC 대신 JPG로 저장하려면 '호환성 우선'을 선택하세요. 기존 HEIC 사진의 경우, 이 사이트의 HEIC 변환은 실험적이며 브라우저의 HEIC 디코딩 지원에 따라 달라지므로 사용할 수 없을 수도 있습니다. 대안으로 HEIC를 디코딩하는 데스크톱 소프트웨어나 클라우드 서비스를 이용하세요."
+        "question": "iPhone 사진을 자동으로 JPG로 변환하려면 어떻게 하나요?",
+        "answer": "iPhone에서 설정 → 카메라 → 포맷 → ‘높은 호환성’을 선택하면 새 사진이 JPG로 저장됩니다. 기존 HEIC 사진의 경우 이 경로는 실험적이며 브라우저 HEIC 디코딩 없이는 사용할 수 없습니다. 디코더를 지원하는 데스크톱 또는 클라우드 도구를 사용하세요."
       },
       {
-        "question": "HEIC를 원래 품질로 되돌릴 수 있습니까?",
-        "answer": "아니요, HEIC를 JPG로 변환한 다음 다시 변환해도 원래 품질이 복원되지 않습니다. 손실 형식 간의 각 변환은 누적 품질 손실을 유발합니다. Apple 생태계 내에 머무를 경우 항상 원본 HEIC 파일을 백업으로 유지하세요. 사진을 공유해야 하는 경우, 높은 품질 (90-95)로 한 번 HEIC를 JPG로 변환하고 두 버전을 모두 유지하세요. 앞뒤로 변환하지 마세요."
+        "question": "HEIC를 원래 품질로 되돌릴 수 있나요?",
+        "answer": "어떤 변환도 손실 압축으로 이미 손실된 데이터를 복원할 수 없습니다. 원본 HEIC 파일을 백업으로 보관하고 JPG 복사본이 필요하면 디코더를 지원하는 도구를 사용하세요."
       },
       {
-        "question": "HEIC to JPG 변환이 무료이고 안전합니까?",
-        "answer": "네, 당사의 HEIC to JPG 변환기는 등록, 워터마크, 결제 없이 완전 무료입니다. 모든 변환은 WebAssembly를 사용하여 브라우저 내에서 로컬로 발생하며 - 이미지는 장치를 떠나지 않습니다. 이는 서버 업로드, 데이터 수집, 제3자 액세스 없이 100% 개인 정보 보호 및 보안을 보장합니다. HEIC 디코딩 및 JPG 인코딩은 완전히 클라이언트 측에서 실행됩니다."
+        "question": "HEIC to JPG 변환은 무료이고 안전한가요?",
+        "answer": "이 경로는 파일을 업로드하지 않습니다. 그러나 현재 파이프라인에는 HEIC 디코더가 없어 변환을 사용할 수 없습니다. HEIC 파일에는 로컬 또는 데스크톱 디코더 도구를 사용하세요."
       }
     ]
   },
   "quickLinks": {
     "title": "관련 도구",
-    "description": "더 많은 이미지 변환 및 압축 도구 탐색",
+    "description": "더 많은 이미지 변환 및 압축 도구를 살펴보세요",
     "items": [
       {
         "title": "JPG to PNG 변환",
@@ -50,7 +50,7 @@
       },
       {
         "title": "JPG 압축",
-        "description": "더 작은 크기로 JPG 파일 최적화",
+        "description": "더 작은 크기를 위해 JPG 파일 최적화",
         "url": "/compressor/compress-jpeg"
       },
       {

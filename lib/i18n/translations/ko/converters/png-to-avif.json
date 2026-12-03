@@ -1,62 +1,62 @@
 {
   "seo": {
-    "title": "PNG to AVIF 변환 - PNG 이미지 온라인 변환",
-    "description": "PNG 이미지를 온라인으로 AVIF 형식으로 변환하세요. 참고: AVIF 인코딩은 브라우저 지원에 따라 달라지며, 실패할 수 있고 실험적일 수 있습니다.",
-    "keywords": "PNG to AVIF, PNG 변환, 이미지 변환 도구, 온라인 도구"
+    "title": "PNG to AVIF 변환 - PNG 이미지를 온라인으로 변환",
+    "description": "PNG 이미지를 AVIF로 변환하세요. 참고: AVIF 인코딩은 브라우저 지원에 따라 달라지며 모든 브라우저에서 사용할 수 없습니다.",
+    "keywords": "PNG to AVIF, PNG 변환, 이미지 변환기, 온라인 도구"
   },
   "hero": {
     "title": "PNG to AVIF 변환",
     "subtitle": "PNG 이미지를 온라인으로 AVIF 형식으로 변환",
-    "description": "투명도 지원을 유지하면서 PNG 이미지를 AVIF 형식으로 변환하세요. 단, AVIF 인코딩은 브라우저의 지원에 따라 달라지며, 브라우저에 따라 실패하거나 사용할 수 없을 수 있습니다."
+    "description": "PNG 이미지를 AVIF 형식으로 변환해 차세대 압축과 높은 품질을 얻고 투명도를 유지하세요. AVIF 인코딩은 실험적이며 브라우저 지원에 따라 달라지므로 AVIF가 지원되지 않으면 완료되지 않을 수 있습니다."
   },
   "faq": {
     "title": "자주 묻는 질문",
     "description": "PNG to AVIF 변환에 대한 일반적인 질문",
     "items": [
       {
-        "question": "PNG에서 변환할 때 AVIF는 투명도를 유지합니까?",
-        "answer": "네! AVIF는 투명도를 완전히 지원하며 종종 PNG보다 더 효율적으로 압축합니다. PNG의 알파 채널은 30-50% 우수한 압축으로 AVIF의 알파 채널로 변환됩니다. 투명한 배경이 있는 로고, UI 그래픽 및 제품 이미지에 완벽합니다. AVIF 무손실은 완벽한 투명도 품질을 유지합니다."
+        "question": "AVIF는 무엇이며 왜 PNG보다 나은가요?",
+        "answer": "AVIF(AV1 Image File Format)는 AV1 비디오 코덱 기반의 차세대 이미지 형식입니다. PNG보다 효율적인 압축을 제공하면서 품질을 유지하거나 향상시킵니다. AVIF는 HDR, 넓은 색 영역(10/12비트), 더 효율적인 알파 채널 압축을 지원합니다. 로열티가 없으며 최신 웹 성능을 위해 설계되었습니다."
       },
       {
-        "question": "PNG와 비교하여 AVIF 파일은 얼마나 작습니까?",
-        "answer": "AVIF는 동등한 품질에서 일반적으로 PNG보다 50-70% 작습니다. AVIF 무손실은 품질 손실 없이 40-60% 크기 감소를 달성합니다. 품질 50-60의 AVIF 손실은 최소한의 시각적 차이로 60-80% 감소를 제공합니다. 실제 절감은 이미지 콘텐츠에 따라 다릅니다 - 투명도가 있는 그래픽은 뛰어난 압축을 달성합니다."
+        "question": "어떤 브라우저가 AVIF 형식을 지원하나요?",
+        "answer": "AVIF는 2024년 기준 폭넓게 지원됩니다. Chrome 85+(2020), Firefox 93+(2021), Safari 16+(2022), Edge 121+(2024), Opera 71+(2020)에서 지원됩니다. 모바일은 Chrome Android, Safari iOS 16+, Samsung Internet 14+를 지원합니다. 구형 브라우저에는 <picture> 요소를 사용해 AVIF → WebP → PNG 대체 순서로 점진적 향상을 구현하세요."
       },
       {
-        "question": "어떤 브라우저가 AVIF 형식을 지원합니까?",
-        "answer": "AVIF는 2024년 기준 92%+ 브라우저 지원이 있습니다. Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024), Opera 71+ (2020)에서 지원됩니다. 모바일 지원에는 Chrome Android, Safari iOS 16+, Samsung Internet 14+가 포함됩니다. 이전 브라우저의 경우 AVIF 기본, WebP/PNG 폴백으로 <picture> 요소를 구현하세요."
+        "question": "AVIF 파일은 PNG보다 얼마나 작나요?",
+        "answer": "AVIF는 평균적으로 PNG보다 효율적인 압축을 제공합니다. 무손실 AVIF는 동일한 품질에서 PNG보다 작은 경우가 많고, 손실 AVIF(품질 50–60)는 우수한 시각적 품질을 유지하면서 더 작을 수 있습니다. 실제 절감은 이미지 내용과 복잡성에 따라 달라집니다."
       },
       {
-        "question": "AVIF 무손실 또는 손실을 사용해야 합니까?",
-        "answer": "완벽한 품질이 필요한 로고 및 그래픽의 경우 AVIF 무손실을 사용하세요 (PNG보다 40-60% 작음, 품질 손실 없음). 사진 및 덜 중요한 그래픽의 경우 품질 50-60의 AVIF 손실을 사용하세요 (60-80% 작음, 최소한의 시각적 차이). 배포 전에 시각적으로 비교하세요. AVIF 무손실은 여전히 PNG보다 훨씬 작습니다."
+        "question": "AVIF는 PNG처럼 투명도를 지원하나요?",
+        "answer": "예. AVIF는 무손실 및 손실 모드 모두에서 알파 채널 투명도를 완전히 지원합니다. AVIF의 알파 압축은 PNG보다 효율적이어서 알파 데이터가 더 작습니다. PNG처럼 8비트 알파(256단계)와 고급 예측 모드를 지원해 압축이 더 좋습니다. 투명도 품질은 PNG와 동등하거나 향상됩니다."
       },
       {
-        "question": "모든 PNG 그래픽을 AVIF로 변환할 수 있습니까?",
-        "answer": "최신 웹사이트의 경우, 예 - AVIF는 92%+ 브라우저 지원으로 극적인 크기 감소를 제공합니다. 프로그레시브 향상을 구현하세요: AVIF 폴백 → WebP → PNG로 보편적 호환성을 달성합니다. 최대 효과를 위해 큰 PNG (>50KB)를 우선순위에 두세요. 청중의 브라우저 분석을 모니터링하세요. AVIF는 투명도가 있는 웹 그래픽의 미래입니다."
+        "question": "모든 PNG 이미지를 AVIF로 변환해야 하나요?",
+        "answer": "최신 웹 애플리케이션에는 예: AVIF는 상당한 성능 이점을 제공합니다. 그러나 1) 구형 브라우저를 위한 점진적 향상(AVIF → WebP → PNG)을 구현하고, 2) 이메일과 범용 호환성을 위해 PNG를 유지하고, 3) 그래픽/로고에는 무손실 AVIF, 사진에는 손실 AVIF를 사용하고, 4) 대상 브라우저 지원을 모니터링하세요. AVIF는 폭넓은 지원과 성능을 우선하는 사이트에 이상적입니다."
       },
       {
-        "question": "PNG to AVIF 변환이 무료이고 안전합니까?",
-        "answer": "네, 당사의 PNG to AVIF 변환기는 등록, 워터마크, 결제 없이 완전 무료입니다. 모든 변환은 WebAssembly를 사용하여 브라우저 내에서 로컬로 발생하며 - 이미지는 장치를 떠나지 않습니다. 이는 서버 업로드, 데이터 수집, 제3자 액세스 없이 100% 개인 정보 보호 및 보안을 보장합니다. AVIF 인코딩은 완전히 클라이언트 측에서 실행됩니다."
+        "question": "PNG to AVIF 변환은 무료이고 안전한가요?",
+        "answer": "예. PNG to AVIF 변환기는 완전히 무료이며 등록, 워터마크, 결제가 필요 없습니다. 모든 변환은 브라우저의 이미지 API를 사용해 로컬에서 이루어지며 이미지는 기기를 떠나지 않습니다. 파일은 브라우저에 남아 있고 서버 업로드, 데이터 수집, 제3자 접근이 없습니다. AVIF 인코딩은 전적으로 클라이언트 측에서 수행됩니다."
       }
     ]
   },
   "quickLinks": {
     "title": "관련 도구",
-    "description": "더 많은 이미지 변환 및 압축 도구 탐색",
+    "description": "더 많은 이미지 변환 및 압축 도구를 살펴보세요",
     "items": [
       {
-        "title": "AVIF to PNG 변환",
-        "description": "AVIF 이미지를 PNG 형식으로 되돌리기",
-        "url": "/converter/convert-avif-to-png"
+        "title": "AVIF 압축",
+        "description": "AVIF 파일을 더 최적화",
+        "url": "/compressor/compress-avif"
       },
       {
         "title": "PNG 압축",
-        "description": "PNG 파일을 더욱 최적화",
+        "description": "더 작은 크기를 위해 PNG 파일 최적화",
         "url": "/compressor/compress-png"
       },
       {
-        "title": "AVIF 압축",
-        "description": "더 작은 크기로 AVIF 파일 최적화",
-        "url": "/compressor/compress-avif"
+        "title": "PNG to WebP 변환",
+        "description": "PNG를 WebP 형식으로 변환",
+        "url": "/converter/convert-png-to-webp"
       }
     ]
   },
