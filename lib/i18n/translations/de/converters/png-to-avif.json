@@ -1,62 +1,62 @@
 {
   "seo": {
-    "title": "PNG zu AVIF Konverter - PNG Bilder Online Konvertieren",
-    "description": "Konvertieren Sie PNG-Bilder online in AVIF-Format. Hinweis: Die AVIF-Kodierung ist experimentell und hängt von der Browser-Unterstützung ab - die Umwandlung ist möglicherweise nicht verfügbar.",
+    "title": "PNG zu AVIF Konverter - PNG-Bilder online konvertieren",
+    "description": "Konvertieren Sie PNG-Bilder zu AVIF. Hinweis: Die AVIF-Kodierung hängt von der Browser-Unterstützung ab und ist nicht in allen Browsern verfügbar.",
     "keywords": "PNG zu AVIF, PNG konvertieren, Bildkonverter, Online-Tool"
   },
   "hero": {
     "title": "PNG zu AVIF Konverter",
-    "subtitle": "Konvertieren Sie PNG-Bilder online in AVIF-Format",
-    "description": "Konvertieren Sie PNG-Bilder in AVIF-Format für Kompression der nächsten Generation und überlegene Qualität bei Beibehaltung der Transparenz-Unterstützung. Hinweis: Die AVIF-Kodierung ist experimentell und hängt von der Browser-Unterstützung ab - sie kann fehlschlagen."
+    "subtitle": "Konvertieren Sie PNG-Bilder online in das AVIF-Format",
+    "description": "Konvertieren Sie PNG-Bilder in das AVIF-Format für Kompression der nächsten Generation und hohe Qualität bei Beibehaltung der Transparenz. Die AVIF-Kodierung ist experimentell und hängt von der Browser-Unterstützung ab; sie kann fehlschlagen, wenn AVIF nicht unterstützt wird."
   },
   "faq": {
-    "title": "Häufig Gestellte Fragen",
-    "description": "Häufige Fragen zur PNG zu AVIF Konvertierung",
+    "title": "Häufig gestellte Fragen",
+    "description": "Häufige Fragen zur PNG-zu-AVIF-Konvertierung",
     "items": [
       {
-        "question": "Erhält AVIF Transparenz bei Konvertierung von PNG?",
-        "answer": "Ja! AVIF unterstützt vollständig Transparenz und komprimiert sie oft effizienter als PNG. PNGs Alphakanal wird zu AVIFs Alphakanal konvertiert mit 30-50% besserer Kompression. Perfekt für Logos, UI-Grafiken und Produktbilder mit transparenten Hintergründen. Verlustfreies AVIF erhält perfekte Transparenz-Qualität."
+        "question": "Was ist AVIF und warum ist es besser als PNG?",
+        "answer": "AVIF (AV1 Image File Format) ist ein Bildformat der nächsten Generation auf Basis des AV1-Videocodecs. Es bietet eine effizientere Kompression als PNG bei gleicher oder besserer Qualität. AVIF unterstützt HDR, einen breiten Farbraum (10/12 Bit) und eine effizientere Alpha-Kanal-Kompression. Es ist lizenzgebührenfrei und für moderne Web-Performance ausgelegt."
+      },
+      {
+        "question": "Welche Browser unterstützen das AVIF-Format?",
+        "answer": "AVIF ist seit 2024 breit unterstützt. Unterstützt von Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024) und Opera 71+ (2020). Mobile Unterstützung umfasst Chrome Android, Safari iOS 16+ und Samsung Internet 14+. Für ältere Browser verwenden Sie progressive Verbesserung mit dem <picture>-Element: AVIF → WebP → PNG-Fallback."
       },
       {
         "question": "Wie viel kleiner sind AVIF-Dateien im Vergleich zu PNG?",
-        "answer": "AVIF ist typischerweise 50-70% kleiner als PNG bei gleichwertiger Qualität. Verlustfreies AVIF erreicht 40-60% Größenreduktion mit null Qualitätsverlust. Verlustbehaftetes AVIF bei Qualität 50-60 bietet 60-80% Reduktion mit minimaler visueller Differenz. Tatsächliche Einsparungen hängen von Bildinhalt ab - Grafiken mit Transparenz sehen ausgezeichnete Kompression."
+        "answer": "AVIF bietet im Durchschnitt eine effizientere Kompression als PNG. Verlustfreies AVIF ist bei identischer Qualität oft kleiner als PNG, und verlustbehaftetes AVIF (Qualität 50–60) kann bei ausgezeichneter visueller Qualität kleiner sein. Die tatsächliche Einsparung hängt vom Bildinhalt und der Komplexität ab."
       },
       {
-        "question": "Welche Browser unterstützen AVIF-Format?",
-        "answer": "AVIF hat 92%+ Browser-Unterstützung ab 2024. Unterstützt von Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024), Opera 71+ (2020). Mobile-Unterstützung umfasst Chrome Android, Safari iOS 16+, Samsung Internet 14+. Für ältere Browser implementieren Sie <picture>-Element mit AVIF primär, WebP/PNG-Fallback."
+        "question": "Unterstützt AVIF Transparenz wie PNG?",
+        "answer": "Ja. AVIF unterstützt vollständig Transparenz mit Alpha-Kanal sowohl im verlustfreien als auch im verlustbehafteten Modus. Die Alpha-Kompression von AVIF ist effizienter als die von PNG und erzeugt kleinere Alpha-Daten. Es unterstützt 8-Bit-Alpha (256 Stufen) wie PNG sowie fortschrittliche Prädiktionsmodi für bessere Kompression. Die Transparenzqualität bleibt im Vergleich zu PNG erhalten oder verbessert sich."
       },
       {
-        "question": "Sollte ich verlustfreies oder verlustbehaftetes AVIF verwenden?",
-        "answer": "Für Logos und Grafiken, die perfekte Qualität benötigen, verwenden Sie verlustfreies AVIF (40-60% kleiner als PNG, null Qualitätsverlust). Für Fotos und weniger kritische Grafiken verwenden Sie verlustbehaftetes AVIF bei Qualität 50-60 (60-80% kleiner, minimaler visueller Unterschied). Vergleichen Sie visuell vor Deployment. Verlustfreies AVIF ist immer noch erheblich kleiner als PNG."
+        "question": "Sollte ich alle PNG-Bilder zu AVIF konvertieren?",
+        "answer": "Für moderne Webanwendungen ja: AVIF bietet erhebliche Leistungsvorteile. Beachten Sie jedoch: 1) progressive Verbesserung implementieren (AVIF → WebP → PNG) für ältere Browser, 2) PNG für E-Mail und universelle Kompatibilität behalten, 3) verlustfreies AVIF für Grafiken/Logos und verlustbehaftetes AVIF für Fotos verwenden, 4) die Browser-Unterstützung Ihrer Zielgruppe beobachten. AVIF ist ideal für Websites, die Leistung mit breiter Unterstützung priorisieren."
       },
       {
-        "question": "Kann ich alle meine PNG-Grafiken zu AVIF konvertieren?",
-        "answer": "Für moderne Websites, ja - AVIF bietet dramatische Größenreduktion bei 92%+ Browser-Unterstützung. Implementieren Sie progressive Verbesserung: AVIF → WebP → PNG-Fallback für universelle Kompatibilität. Priorisieren Sie große PNGs (>50KB) für maximale Wirkung. Überwachen Sie Browser-Analytics Ihrer Zielgruppe. AVIF ist die Zukunft von Web-Grafiken mit Transparenz."
-      },
-      {
-        "question": "Ist PNG zu AVIF Konvertierung kostenlos und sicher?",
-        "answer": "Ja, unser PNG zu AVIF Konverter ist vollständig kostenlos ohne Registrierung, Wasserzeichen oder Zahlungsanforderung. Alle Konvertierungen erfolgen lokal in Ihrem Browser mit WebAssembly - Ihre Bilder verlassen niemals Ihr Gerät. Dies gewährleistet 100% Privatsphäre und Sicherheit, ohne Server-Uploads, Datenerfassung oder Drittanbieter-Zugriff. AVIF-Kodierung wird vollständig client-seitig durchgeführt."
+        "question": "Ist die PNG-zu-AVIF-Konvertierung kostenlos und sicher?",
+        "answer": "Ja. Unser PNG-zu-AVIF-Konverter ist vollständig kostenlos, ohne Registrierung, Wasserzeichen oder Zahlung. Die gesamte Konvertierung erfolgt lokal in Ihrem Browser über die Bild-APIs des Browsers; Ihre Bilder verlassen Ihr Gerät nie. Die Dateien bleiben in Ihrem Browser, ohne Server-Uploads, Datenerfassung oder Drittanbieter-Zugriff. Die AVIF-Kodierung erfolgt vollständig clientseitig."
       }
     ]
   },
   "quickLinks": {
     "title": "Verwandte Tools",
-    "description": "Entdecken Sie mehr Bildkonvertierungs- und Komprimierungswerkzeuge",
+    "description": "Entdecken Sie weitere Bildkonvertierungs- und Komprimierungswerkzeuge",
     "items": [
       {
-        "title": "AVIF zu PNG Konverter",
-        "description": "Konvertieren Sie AVIF-Bilder zurück in PNG-Format",
-        "url": "/converter/convert-avif-to-png"
+        "title": "AVIF komprimieren",
+        "description": "AVIF-Dateien weiter optimieren",
+        "url": "/compressor/compress-avif"
       },
       {
-        "title": "PNG Komprimieren",
-        "description": "Optimieren Sie PNG-Dateien weiter",
+        "title": "PNG komprimieren",
+        "description": "PNG-Dateien für kleinere Größen optimieren",
         "url": "/compressor/compress-png"
       },
       {
-        "title": "AVIF Komprimieren",
-        "description": "Optimieren Sie AVIF-Dateien für noch kleinere Größen",
-        "url": "/compressor/compress-avif"
+        "title": "PNG zu WebP Konverter",
+        "description": "PNG in das WebP-Format konvertieren",
+        "url": "/converter/convert-png-to-webp"
       }
     ]
   },

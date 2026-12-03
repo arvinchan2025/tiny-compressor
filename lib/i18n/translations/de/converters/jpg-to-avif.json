@@ -1,62 +1,62 @@
 {
   "seo": {
-    "title": "JPG zu AVIF Konverter - JPG Bilder Online Konvertieren",
-    "description": "Konvertieren Sie JPG-Bilder online in AVIF-Format. Hinweis: Die AVIF-Kodierung ist experimentell und hängt von der Browser-Unterstützung ab - die Umwandlung ist möglicherweise nicht verfügbar.",
+    "title": "JPG zu AVIF Konverter - JPG-Bilder online konvertieren",
+    "description": "Konvertieren Sie JPG-Bilder zu AVIF. Hinweis: Die AVIF-Kodierung hängt von der Browser-Unterstützung ab und ist nicht in allen Browsern verfügbar.",
     "keywords": "JPG zu AVIF, JPG konvertieren, Bildkonverter, Online-Tool"
   },
   "hero": {
     "title": "JPG zu AVIF Konverter",
-    "subtitle": "Konvertieren Sie JPG-Bilder online in AVIF-Format",
-    "description": "Konvertieren Sie JPG-Bilder in AVIF-Format der nächsten Generation für außergewöhnliche Kompression und überlegene Qualität. Hinweis: Die AVIF-Kodierung ist experimentell und hängt von der Browser-Unterstützung ab - sie kann fehlschlagen."
+    "subtitle": "Konvertieren Sie JPG-Bilder online in das AVIF-Format",
+    "description": "Konvertieren Sie JPG-Bilder in das AVIF-Format der nächsten Generation für außergewöhnliche Kompression und hohe Qualität. Die AVIF-Kodierung ist experimentell und hängt von der Browser-Unterstützung ab; sie kann fehlschlagen, wenn AVIF nicht unterstützt wird."
   },
   "faq": {
-    "title": "Häufig Gestellte Fragen",
-    "description": "Häufige Fragen zur JPG zu AVIF Konvertierung",
+    "title": "Häufig gestellte Fragen",
+    "description": "Häufige Fragen zur JPG-zu-AVIF-Konvertierung",
     "items": [
       {
         "question": "Wird die Konvertierung von JPG zu AVIF die Bildqualität verbessern?",
-        "answer": "Konvertierung von JPG zu AVIF stellt bei ursprünglicher JPG-Kompression verlorene Qualität nicht wieder her, aber AVIFs fortschrittliche Algorithmen können wahrgenommene Qualität erhalten oder verbessern. Bei gleicher Dateigröße sieht AVIF oft signifikant besser aus als JPG. Bei 50-60% kleinerer Größe kann AVIF JPG-Qualität erreichen. Für beste Ergebnisse konvertieren Sie von höchster verfügbarer JPG-Qualität. AVIFs überlegene Kompressionstechnologie reduziert Artefakte und Banding."
+        "answer": "Die Konvertierung von JPG zu AVIF stellt durch die ursprüngliche JPG-Kompression verlorene Qualität nicht wieder her, aber die fortschrittlichen Algorithmen von AVIF können die wahrgenommene Qualität erhalten oder verbessern. Bei gleicher Dateigröße sieht AVIF oft deutlich besser aus als JPG. Bei kleinerer Größe kann AVIF die JPG-Qualität erreichen. Für beste Ergebnisse konvertieren Sie vom höchstqualitativen verfügbaren JPG. Die überlegene Kompressionstechnologie von AVIF reduziert Artefakte und Banding."
       },
       {
         "question": "Wie viel kleiner sind AVIF-Dateien im Vergleich zu JPG?",
-        "answer": "AVIF bietet 50-60% bessere Kompression als JPG bei gleichwertiger Qualität. Zum Beispiel könnte ein 1MB JPG-Foto 400-500KB als AVIF werden mit gleicher oder besserer visueller Qualität. Tatsächliche Einsparungen hängen von Bildinhalt ab - Fotos mit Verläufen und Texturen sehen ausgezeichnete Kompression. Sie können bessere Qualität bei gleicher Größe wählen, oder gleiche Qualität bei dramatisch kleinerer Größe. AVIF ist das am besten komprimierende verfügbare Bildformat."
+        "answer": "AVIF bietet bei gleichwertiger Qualität eine effizientere Kompression als JPG. Die tatsächliche Einsparung hängt vom Bildinhalt ab: Fotos mit Verläufen und Texturen lassen sich sehr gut komprimieren. Sie können bessere Qualität bei gleicher Größe oder gleiche Qualität bei deutlich kleinerer Größe wählen. AVIF bietet eine der effizientesten verfügbaren Kompressionen."
       },
       {
-        "question": "Welche Browser unterstützen AVIF-Format?",
-        "answer": "AVIF hat 92%+ Browser-Unterstützung ab 2024. Unterstützt von Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024) und Opera 71+ (2020). Mobile-Unterstützung umfasst Chrome Android, Safari iOS 16+ und Samsung Internet 14+. Für ältere Browser implementieren Sie <picture>-Element mit AVIF primär, WebP/JPG-Fallback für universelle Kompatibilität."
+        "question": "Welche Browser unterstützen das AVIF-Format?",
+        "answer": "AVIF ist seit 2024 breit unterstützt. Unterstützt von Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024) und Opera 71+ (2020). Mobile Unterstützung umfasst Chrome Android, Safari iOS 16+ und Samsung Internet 14+. Für ältere Browser verwenden Sie das <picture>-Element mit AVIF als primäre und WebP/JPG als Fallback-Quelle."
       },
       {
-        "question": "Kann ich JPG zu AVIF ohne Qualitätsverlust konvertieren?",
-        "answer": "Da JPG bereits verlustbehaftet ist, erhält Konvertierung zu AVIF aktuelle Qualität, kann aber verlorene Daten nicht wiederherstellen. Für beste Ergebnisse: 1) Von höchster JPG-Qualität konvertieren, 2) AVIF-Qualität 50-60 verwenden, um JPG-Qualität zu erreichen oder zu übertreffen, 3) Visuell vergleichen vor Deployment. AVIFs verlustfreier Modus ist verfügbar, resultiert aber in größeren Dateien. Für Fotos liefert verlustbehaftetes AVIF bei Qualität 50-60 ausgezeichnete Ergebnisse bei 50-60% kleinerer Größe."
+        "question": "Kann ich JPG ohne Qualitätsverlust zu AVIF konvertieren?",
+        "answer": "Da JPG bereits verlustbehaftet ist, bewahrt die Konvertierung zu AVIF die aktuelle Qualität, kann aber verlorene Daten nicht wiederherstellen. Für beste Ergebnisse: 1) vom höchstqualitativen JPG konvertieren, 2) AVIF-Qualität 50–60 verwenden, um die JPG-Qualität zu erreichen oder zu übertreffen, 3) visuell vergleichen, bevor Sie veröffentlichen. Der verlustfreie Modus von AVIF ist verfügbar, erzeugt aber größere Dateien. Für Fotos liefert verlustbehaftetes AVIF bei Qualität 50–60 ausgezeichnete Ergebnisse bei kleinerer Dateigröße."
       },
       {
         "question": "Sollte ich alle JPG-Bilder zu AVIF konvertieren?",
-        "answer": "Für moderne Websites, ja - AVIF bietet außergewöhnliche Performance-Vorteile mit 92%+ Browser-Unterstützung. Jedoch: 1) Progressive Verbesserung implementieren (AVIF → WebP → JPG-Fallback), 2) JPG für E-Mails und universelle Kompatibilität behalten, 3) Browser-Unterstützung Ihrer Zielgruppe überwachen, 4) Qualität 50-55 für allgemeinen Inhalt verwenden, 55-60 für Premium. AVIF ist ideal für Sites, die Performance mit moderner Browser-Unterstützung priorisieren."
+        "answer": "Für moderne Websites ja: AVIF bietet außergewöhnliche Leistungsvorteile bei breiter Unterstützung. Beachten Sie jedoch: 1) progressive Verbesserung implementieren (AVIF → WebP → JPG-Fallback), 2) JPG für E-Mail und universelle Kompatibilität behalten, 3) die Browser-Unterstützung Ihrer Zielgruppe beobachten, 4) Qualität 50–55 für allgemeine Inhalte und 55–60 für Premium-Inhalte verwenden. AVIF ist ideal für Websites, die Leistung mit modernen Browsern priorisieren."
       },
       {
-        "question": "Ist die JPG zu AVIF Konvertierung kostenlos und sicher?",
-        "answer": "Ja, unser JPG zu AVIF Konverter ist vollständig kostenlos ohne Registrierung, Wasserzeichen oder Zahlungsanforderung. Alle Konvertierungen erfolgen lokal in Ihrem Browser mit WebAssembly - Ihre Bilder verlassen niemals Ihr Gerät. Dies gewährleistet 100% Privatsphäre und Sicherheit, ohne Server-Uploads, Datenerfassung oder Drittanbieter-Zugriff. AVIF-Kodierung wird vollständig client-seitig mit fortschrittlichen Kompressionsalgorithmen durchgeführt."
+        "question": "Ist die JPG-zu-AVIF-Konvertierung kostenlos und sicher?",
+        "answer": "Ja. Unser JPG-zu-AVIF-Konverter ist vollständig kostenlos, ohne Registrierung, Wasserzeichen oder Zahlung. Die gesamte Konvertierung erfolgt lokal in Ihrem Browser über die Bild-APIs des Browsers; Ihre Bilder verlassen Ihr Gerät nie. Die Dateien bleiben in Ihrem Browser, ohne Server-Uploads, Datenerfassung oder Drittanbieter-Zugriff. Die AVIF-Kodierung erfolgt vollständig clientseitig."
       }
     ]
   },
   "quickLinks": {
     "title": "Verwandte Tools",
-    "description": "Entdecken Sie mehr Bildkonvertierungs- und Komprimierungswerkzeuge",
+    "description": "Entdecken Sie weitere Bildkonvertierungs- und Komprimierungswerkzeuge",
     "items": [
       {
-        "title": "AVIF zu JPG Konverter",
-        "description": "Konvertieren Sie AVIF-Bilder zurück in JPG-Format",
-        "url": "/converter/convert-avif-to-jpg"
+        "title": "AVIF komprimieren",
+        "description": "AVIF-Dateien weiter optimieren",
+        "url": "/compressor/compress-avif"
       },
       {
-        "title": "JPG Komprimieren",
-        "description": "Optimieren Sie JPG-Dateien für kleinere Größen",
+        "title": "JPG komprimieren",
+        "description": "JPG-Dateien für kleinere Größen optimieren",
         "url": "/compressor/compress-jpeg"
       },
       {
-        "title": "AVIF Komprimieren",
-        "description": "Optimieren Sie AVIF-Dateien weiter",
-        "url": "/compressor/compress-avif"
+        "title": "Bildkonverter",
+        "description": "Zwischen Bildformaten konvertieren",
+        "url": "/converter"
       }
     ]
   },

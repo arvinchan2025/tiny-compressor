@@ -1,61 +1,61 @@
 {
   "seo": {
-    "title": "HEIC zu JPG Konverter - HEIC Bilder Online Konvertieren",
-    "description": "Erfahren Sie, wie Sie HEIC zu JPG für universelle Kompatibilität konvertieren. Hinweis: Die HEIC-Konvertierungsfunktion ist experimentell und erfordert Browser-Unterstützung für die HEIC-Dekodierung.",
+    "title": "HEIC zu JPG Konverter - Experimentelle Route",
+    "description": "Die HEIC-Konvertierung ist experimentell und ohne HEIC-Decoder nicht verfügbar. Diese Route enthält keinen Decoder und lädt keine Dateien hoch.",
     "keywords": "HEIC zu JPG, HEIC konvertieren, Bildkonverter, Online-Tool"
   },
   "hero": {
     "title": "HEIC zu JPG Konverter",
-    "subtitle": "Konvertieren Sie HEIC-Bilder online in JPG-Format",
-    "description": "Konvertieren Sie Apple HEIC/HEIF-Bilder in JPG-Format für universelle Kompatibilität. Diese Funktion ist experimentell - die HEIC-Dekodierung hängt von der Browser-Unterstützung ab und ist nicht garantiert."
+    "subtitle": "Die HEIC-Konvertierung ist experimentell; die aktuelle Pipeline enthält keinen HEIC-Decoder.",
+    "description": "Diese Route dokumentiert die HEIC-zu-JPG-Konvertierung, ist aber experimentell: Die aktuelle Browser-Pipeline enthält keinen HEIC-Decoder, daher ist die Konvertierung möglicherweise nicht verfügbar. Es wird keine Datei hochgeladen."
   },
   "faq": {
-    "title": "Häufig Gestellte Fragen",
-    "description": "Häufige Fragen zur HEIC zu JPG Konvertierung",
+    "title": "Häufig gestellte Fragen",
+    "description": "Häufige Fragen zur HEIC-zu-JPG-Konvertierung",
     "items": [
       {
         "question": "Was ist das HEIC-Format und warum verwendet Apple es?",
-        "answer": "HEIC (High Efficiency Image Container) ist Apples Standard-Fotoformat seit iOS 11 (2017). Es verwendet HEVC (H.265) Kompression, die 40-50% bessere Kompression als JPG bei gleicher Qualität bietet. Apple führte HEIC ein, um iCloud-Speicher zu sparen und Fotoqualität zu verbessern. HEIC hat jedoch begrenzte Kompatibilität außerhalb des Apple-Ökosystems, was JPG-Konvertierung für plattformübergreifendes Teilen notwendig macht."
+        "answer": "HEIC (High Efficiency Image Container) ist Apples Standard-Fotoformat seit iOS 11 (2017). Es verwendet HEVC (H.265)-Kompression, die bei gleicher Qualität effizienter als JPG ist. Apple führte HEIC ein, um iCloud-Speicher zu sparen und die Fotoqualität zu verbessern. HEIC hat jedoch außerhalb des Apple-Ökosystems begrenzte Kompatibilität, weshalb für plattformübergreifendes Teilen eine JPG-Konvertierung nötig ist."
       },
       {
         "question": "Wird die Konvertierung von HEIC zu JPG die Bildqualität reduzieren?",
-        "answer": "Die Konvertierung von HEIC zu JPG erhält visuelle Qualität bei Verwendung hoher JPG-Qualitätseinstellungen (85-95). Dateigröße wird um 1.5-2x zunehmen, da JPGs Kompression weniger effizient als HEVC ist. Verwenden Sie Qualität 85-90 für allgemeine Nutzung, 90-95 für wichtige Fotos. Der Qualitätsverlust ist minimal und für die meisten Zwecke nicht wahrnehmbar. Abwägung ist universelle Kompatibilität vs. Dateigröße."
+        "answer": "Die aktuelle Pipeline enthält keinen HEIC-Decoder, daher ist diese Konvertierung standardmäßig nicht verfügbar. Sollte ein Browser jemals HEIC-Dekodierung bereitstellen, würde die JPG-Ausgabe neu kodiert und könnte größer werden; die Qualitätseinstellungen würden für diese JPG-Ausgabe gelten. Verlassen Sie sich nicht auf diese Route."
       },
       {
         "question": "Warum kann ich HEIC-Dateien nicht auf Windows oder Android öffnen?",
-        "answer": "HEIC benötigt HEVC (H.265) Codec, der auf Windows (benötigt Codec-Pack) oder Android nicht nativ unterstützt wird. Apple verwendet HEIC für bessere Kompression, aber es ist proprietär für das Apple-Ökosystem. Konvertierung zu JPG gewährleistet universelle Kompatibilität. JPG funktioniert auf allen Geräten ohne zusätzliche Software. Deshalb ist HEIC zu JPG Konvertierung unverzichtbar für plattformübergreifendes Foto-Sharing."
+        "answer": "HEIC benötigt HEVC (H.265)-Dekodierung, die nicht auf jedem Windows- oder Android-Gerät nativ verfügbar ist. Dieses Tool enthält derzeit keinen HEIC-Decoder. Verwenden Sie einen Betriebssystem-Codec, einen Desktop-Konverter oder einen HEIC-fähigen Cloud-Dienst."
       },
       {
         "question": "Wie konvertiere ich iPhone-Fotos automatisch zu JPG?",
-        "answer": "iPhone Einstellungen → Kamera → Formate → Wählen Sie 'Maximale Kompatibilität', um Fotos als JPG statt HEIC zu speichern. Für bestehende HEIC-Fotos beachten Sie, dass die HEIC-Konvertierung auf dieser Website experimentell ist und von der Browser-Unterstützung für HEIC-Dekodierung abhängt - sie ist möglicherweise nicht verfügbar. Verwenden Sie alternativ Desktop-Software oder Cloud-Dienste, die HEIC dekodieren."
+        "answer": "Stellen Sie auf dem iPhone unter Einstellungen → Kamera → Formate die Option „Maximale Kompatibilität“ ein, um neue Fotos als JPG aufzunehmen. Für vorhandene HEIC-Fotos ist diese Route experimentell und ohne HEIC-Dekodierung im Browser nicht verfügbar; verwenden Sie ein Desktop- oder Cloud-Tool mit Decoder."
       },
       {
-        "question": "Kann ich HEIC zurück zur ursprünglichen Qualität konvertieren?",
-        "answer": "Nein, Konvertierung von HEIC zu JPG und zurück stellt nicht die ursprüngliche Qualität wieder her. Jede Konvertierung zwischen verlustbehafteten Formaten verursacht kumulativen Qualitätsverlust. Bewahren Sie immer Original-HEIC-Dateien als Backup auf, wenn Sie im Apple-Ökosystem bleiben. Wenn Sie Fotos teilen müssen, konvertieren Sie HEIC einmal zu JPG mit hoher Qualität (90-95) und behalten Sie beide Versionen. Konvertieren Sie nicht hin und her."
+        "question": "Kann ich HEIC in der ursprünglichen Qualität zurückkonvertieren?",
+        "answer": "Keine Konvertierung kann bereits durch verlustbehaftete Kompression verlorene Daten wiederherstellen. Bewahren Sie die Original-HEIC-Dateien als Backup auf und verwenden Sie ein Tool mit Decoder, wenn Sie eine JPG-Kopie benötigen."
       },
       {
-        "question": "Ist die HEIC zu JPG Konvertierung kostenlos und sicher?",
-        "answer": "Ja, unser HEIC zu JPG Konverter ist vollständig kostenlos ohne Registrierung, Wasserzeichen oder Zahlungsanforderung. Alle Konvertierungen erfolgen lokal in Ihrem Browser mit WebAssembly - Ihre Fotos verlassen niemals Ihr Gerät. Dies gewährleistet 100% Privatsphäre und Sicherheit, ohne Server-Uploads, Datenerfassung oder Drittanbieter-Zugriff. HEIC-Dekodierung und JPG-Kodierung werden vollständig client-seitig durchgeführt."
+        "question": "Ist die HEIC-zu-JPG-Konvertierung kostenlos und sicher?",
+        "answer": "Diese Route lädt keine Dateien hoch. Die aktuelle Pipeline enthält jedoch keinen HEIC-Decoder, daher ist die Konvertierung nicht verfügbar. Verwenden Sie für HEIC-Dateien ein lokales oder Desktop-Tool mit Decoder."
       }
     ]
   },
   "quickLinks": {
     "title": "Verwandte Tools",
-    "description": "Entdecken Sie mehr Bildkonvertierungs- und Komprimierungswerkzeuge",
+    "description": "Entdecken Sie weitere Bildkonvertierungs- und Komprimierungswerkzeuge",
     "items": [
       {
         "title": "JPG zu PNG Konverter",
-        "description": "Konvertieren Sie JPG in PNG-Format",
+        "description": "JPG in das PNG-Format konvertieren",
         "url": "/converter/convert-jpg-to-png"
       },
       {
-        "title": "JPG Komprimieren",
-        "description": "Optimieren Sie JPG-Dateien für kleinere Größen",
+        "title": "JPG komprimieren",
+        "description": "JPG-Dateien für kleinere Größen optimieren",
         "url": "/compressor/compress-jpeg"
       },
       {
         "title": "JPG zu WebP Konverter",
-        "description": "Konvertieren Sie JPG in modernes WebP-Format",
+        "description": "JPG in das moderne WebP-Format konvertieren",
         "url": "/converter/convert-jpg-to-webp"
       }
     ]

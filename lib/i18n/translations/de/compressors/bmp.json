@@ -1,19 +1,19 @@
 {
   "seo": {
-    "title": "BMP Kompressor - BMP Bitmap-Bilder Online Komprimieren",
-    "description": "Komprimieren Sie BMP-Bilder online mit fortschrittlicher Optimierung. Reduzieren Sie Dateigröße bei Beibehaltung der Qualität und Unterstützung verschiedener Farbtiefen.",
+    "title": "BMP Kompressor - BMP-Bitmap-Bilder online komprimieren",
+    "description": "Komprimieren Sie BMP-Bilder online mit fortschrittlicher Optimierung. Reduzieren Sie die Dateigröße bei Beibehaltung der Qualität und Unterstützung verschiedener Farbtiefen.",
     "keywords": [
       "BMP Kompressor",
       "Bitmap-Kompression",
-      "BMP Optimierung",
+      "BMP-Optimierung",
       "Bildkompression",
       "Online-Tool"
     ]
   },
   "hero": {
     "title": "BMP Kompressor",
-    "subtitle": "Komprimieren Sie BMP Bitmap-Bilder mit fortschrittlicher Optimierung",
-    "description": "Komprimieren Sie BMP-Bilder online mit intelligenter Optimierung, die Dateigröße reduziert bei Beibehaltung der Bildqualität und Unterstützung verschiedener Farbtiefen.",
+    "subtitle": "Komprimieren Sie BMP-Bitmap-Bilder mit fortschrittlicher Optimierung",
+    "description": "Komprimieren Sie BMP-Bilder online mit intelligenter Optimierung, die die Dateigröße reduziert, die Bildqualität beibehält und verschiedene Farbtiefen unterstützt.",
     "badge": "Kompressor"
   },
   "operation": {
@@ -26,7 +26,9 @@
       "title": "Ausgewählte Dateien",
       "count": "{count} Dateien",
       "remove": "Entfernen",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Name",
+      "dimensions": "Abmessungen"
     },
     "compress": {
       "start": "{format} Komprimieren",
@@ -38,18 +40,24 @@
     "results": {
       "title": "Kompressionsergebnisse",
       "sizeInfo": "Original: {original} MB → Komprimiert: {compressed} MB ({ratio}% Reduktion)",
-      "download": "Herunterladen"
+      "download": "Herunterladen",
+      "sizeComparison": "Größenvergleich"
     },
     "settings": {
       "simple": "Einfach",
       "advanced": "Erweitert",
       "advancedTitle": "Erweiterte Einstellungen",
       "quality": "Qualität",
-      "metadata": "Metadaten Beibehalten"
+      "metadata": "Metadaten Beibehalten",
+      "keepMetadata": "Metadaten behalten",
+      "progressive": "Progressive JPEG",
+      "progressiveDesc": "Bilder progressiv laden für bessere Web-Performance"
     },
     "actions": {
       "downloadAll": "Alle Herunterladen",
-      "reset": "Zurücksetzen"
+      "reset": "Zurücksetzen",
+      "compress": "Jetzt komprimieren",
+      "cancel": "Abbrechen"
     },
     "error": {
       "title": "Fehler"
@@ -58,27 +66,35 @@
       "starting": "Kompression wird gestartet...",
       "processing": "Komprimierung... {progress}%",
       "completed": "Kompression abgeschlossen!"
+    },
+    "stats": {
+      "qualityUsed": "Verwendete Qualität",
+      "processingTime": "Verarbeitungszeit"
     }
   },
   "faq": {
-    "title": "Häufig Gestellte Fragen",
-    "description": "Häufige Fragen zu BMP-Kompression",
+    "title": "Häufig gestellte Fragen",
+    "description": "Häufige Fragen zur BMP-Kompression",
     "items": [
       {
-        "question": "Wofür wird BMP-Format verwendet?",
-        "answer": "BMP (Bitmap) wird hauptsächlich für Legacy-System-Kompatibilität, einfache Grafikspeicherung und Anwendungen verwendet, die unkomprimierte Bitmap-Daten benötigen. Es ist weitverbreitet unterstützt über alle Windows-Anwendungen, produziert aber große Dateigrößen im Vergleich zu modernen Formaten."
+        "question": "Wofür wird das BMP-Format verwendet?",
+        "answer": "BMP (Bitmap) wird hauptsächlich für Kompatibilität mit Altsystemen, einfache Grafikspeicherung und Anwendungen verwendet, die unkomprimierte Bitmap-Daten benötigen. Es wird von Windows-Anwendungen breit unterstützt, erzeugt aber im Vergleich zu modernen Formaten große Dateien."
       },
       {
         "question": "Wie stark können BMP-Dateien komprimiert werden?",
-        "answer": "Native BMP-Kompression (RLE) erreicht typischerweise 20-50% Größenreduktion für einfache Grafiken. Jedoch kann Konvertierung von BMP zu modernen Formaten wie PNG 50-70% Reduktion erreichen, während Konvertierung zu WebP 70-90% Reduktion erreichen kann."
+        "answer": "Die native BMP-Kompression (RLE) kann bei einfachen Grafiken kleinere Dateien erzeugen. Die Konvertierung in ein modernes Format wie PNG oder WebP erzeugt in der Regel eine noch kleinere Datei."
       },
       {
         "question": "Sollte ich BMP für Fotos oder Web-Bilder verwenden?",
-        "answer": "Nein. BMP produziert sehr große Dateigrößen und ist ungeeignet für Web-Nutzung oder Foto-Speicherung. Verwenden Sie JPEG für Fotos, PNG für Grafiken mit Transparenz, oder WebP für beste Kompression mit ausgezeichneter Qualität."
+        "answer": "Nein. BMP erzeugt sehr große Dateien und eignet sich nicht für Web-Nutzung oder Foto-Speicherung. Verwenden Sie JPEG für Fotos, PNG für Grafiken mit Transparenz oder WebP für die beste Kompression mit ausgezeichneter Qualität."
       },
       {
         "question": "Was ist der Unterschied zwischen BMP und PNG?",
-        "answer": "PNG bietet weit überlegene Kompression (typischerweise 50-70% kleiner) bei vollständiger Verlustfreiheit wie BMP. PNG unterstützt auch Transparenz, hat besseres Farbmanagement und ist für Web-Nutzung optimiert. BMPs Hauptvorteil ist universelle Legacy-Kompatibilität."
+        "answer": "PNG bietet eine weit überlegene Kompression und erzeugt in der Regel kleinere Dateien, während es wie BMP vollständig verlustfrei ist. PNG unterstützt außerdem Transparenz, hat ein besseres Farbmanagement und ist für Web-Nutzung optimiert. BMPs Hauptvorteil ist die universelle Kompatibilität mit Altsystemen."
+      },
+      {
+        "question": "Warum ist der BMP-Kompressor als experimentell markiert?",
+        "answer": "BMP-Dekodierung und -Kodierung variieren je nach Browser. Das Tool behält möglicherweise die Originaldatei, wenn es kein kleineres gültiges BMP erzeugen kann; prüfen Sie die Ausgabe vor der Veröffentlichung."
       }
     ]
   },
