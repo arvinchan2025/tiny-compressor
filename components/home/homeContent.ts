@@ -12,6 +12,7 @@ import {
 } from './homeV2Content';
 import { HOME_DE } from './homeContent.de';
 import { HOME_ES } from './homeContent.es';
+import { HOME_KO } from './homeContent.ko';
 import { HOME_RU } from './homeContent.ru';
 
 type Widen<T> = T extends string
@@ -323,6 +324,9 @@ export function getHomeContent(locale: Locale): HomeContent {
   }
   if (locale === 'de') {
     return HOME_DE;
+  }
+  if (locale === 'ko') {
+    return HOME_KO;
   }
   return HOME_EN;
 }

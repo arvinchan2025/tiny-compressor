@@ -21,7 +21,8 @@
       "reset": "재설정",
       "cancel": "취소",
       "convertMore": "다시 변환",
-      "compressMore": "다시 압축"
+      "compressMore": "다시 압축",
+      "downloadAll": "모두 다운로드"
     },
     "status": {
       "processing": "처리 중... {progress}%"
@@ -59,7 +60,12 @@
       "advancedTitle": "고급 설정",
       "quality": "품질",
       "metadata": "메타데이터 보존",
-      "optimize": "웹 최적화"
+      "optimize": "웹 최적화",
+      "qualityMedium": "중간",
+      "keepMetadata": "메타데이터 유지",
+      "metadataDesc": "EXIF, GPS 및 카메라 정보 유지",
+      "progressive": "프로그레시브 JPEG",
+      "progressiveDesc": "웹 성능 향상을 위해 이미지를 점진적으로 로드"
     },
     "convert": {
       "start": "변환",
@@ -88,7 +94,18 @@
       "successDescription": "이미지가 변환되고 최적화되었습니다. 다운로드 준비가 완료되었습니다!",
       "download": "다운로드",
       "reset": "더 변환하기",
-      "sizeInfo": "원본: {original} MB → 변환됨: {converted} MB ({change}% {changeType})"
+      "sizeInfo": "원본: {original} MB → 변환됨: {converted} MB ({change}% {changeType})",
+      "title": "압축 완료! 🎉",
+      "compressed": "압축됨",
+      "saved": "절약됨",
+      "compressionRatio": "압축률",
+      "sizeReduction": "크기 감소",
+      "sizeIncrease": "크기 증가",
+      "greatJob": "잘했습니다!",
+      "considerAdjusting": "설정 조정을 고려하세요",
+      "savedSpace": "{amount} KB 절약",
+      "sizeComparison": "크기 비교",
+      "compressMore": "더 압축하기"
     },
     "errors": {
       "unknownError": "알 수 없는 오류가 발생했습니다",
@@ -96,7 +113,12 @@
       "fileTooLarge": "파일 {fileName}이(가) 너무 큽니다. 50MB 미만의 파일을 선택하세요",
       "unsupportedFormat": "지원되지 않는 파일 형식: {fileName}",
       "conversionFailed": "변환에 실패했습니다",
-      "processingFailed": "{fileName} 처리에 실패했습니다"
+      "processingFailed": "{fileName} 처리에 실패했습니다",
+      "metadataFailed": "비디오 메타데이터를 읽지 못했습니다. 파일이 손상되었을 수 있습니다",
+      "compressionFailed": "비디오 압축에 실패했습니다. 다른 품질 설정이나 파일을 시도하세요",
+      "loadFailed": "FFmpeg를 불러오지 못했습니다. 페이지를 새로고침한 후 다시 시도하세요",
+      "browserNotSupported": "이 브라우저는 비디오 압축을 지원하지 않습니다. Chrome, Edge 또는 Firefox의 최신 버전을 사용하세요",
+      "engineNotReady": "비디오 처리 엔진이 아직 로드 중입니다. 잠시 기다려 주세요..."
     },
     "error": {
       "title": "문제가 발생했습니다",
@@ -135,7 +157,8 @@
         "size": "크기",
         "dimensions": "치수",
         "remove": "제거",
-        "status": "상태"
+        "status": "상태",
+        "countOne": "파일 1개"
       },
       "results": {
         "title": "결과",
@@ -212,6 +235,102 @@
           "output": "결과"
         },
         "count": "자산 {count}개"
+      },
+      "startOne": "처리 시작 (파일 1개)",
+      "ui": {
+        "dropHint": "파일을 여기에 놓거나 찾아보기",
+        "browse": "파일 찾아보기",
+        "run": "실행",
+        "startAnother": "새 배치 시작",
+        "output": "결과",
+        "custom": "사용자 지정",
+        "defaults": "기본값",
+        "advanced": "고급 설정",
+        "hideAdvanced": "고급 설정 숨기기",
+        "metadata": "메타데이터",
+        "kept": "유지됨",
+        "removed": "제거됨",
+        "original": "원본",
+        "unsupported": "지원되지 않음",
+        "goodToKnow": "알아두면 좋은 점"
+      },
+      "intake": {
+        "formatNotAccepted": "허용되지 않는 형식",
+        "singleRejected": "«{{name}}» 파일은 {{format}} 파일이 아닙니다.",
+        "multiRejected": "이 페이지는 {{format}}만 허용하므로 {{label}} 파일 {{count}}개를 건너뛰었습니다.",
+        "dismiss": "형식 알림 닫기"
+      },
+      "pdf": {
+        "title": "PDF 작업 공간",
+        "add": "PDF 추가",
+        "replace": "PDF 교체",
+        "subtitle": "최대 100MB PDF · 브라우저에서 처리",
+        "choose": "PDF 선택",
+        "statusProcessing": "처리 중",
+        "statusCompleted": "완료",
+        "statusReady": "준비됨",
+        "statusNoFile": "파일 없음",
+        "removeMetadata": "문서 메타데이터 제거",
+        "removeMetadataDesc": "작성자, 제목, 소프트웨어 서명 및 기타 선택적 속성입니다. 포함된 이미지는 다시 인코딩되지 않습니다.",
+        "resetDefaults": "기본값으로 재설정",
+        "goodMetadataRemoved": "PDF를 재구성하기 전에 문서 메타데이터가 제거됩니다.",
+        "goodMetadataKept": "문서 메타데이터가 유지되며, PDF는 압축된 객체 스트림으로 재구성됩니다.",
+        "goodImages": "포함된 이미지와 텍스트는 다시 인코딩되지 않습니다.",
+        "goodNoOcr": "OCR 또는 텍스트 추출은 수행되지 않습니다.",
+        "goodOriginalKept": "재구성된 파일이 더 작지 않으면 원본이 유지됩니다.",
+        "rebuilding": "PDF 재구성 중",
+        "rebuildingDesc": "메타데이터를 제거하고 객체 스트림을 재구성합니다.",
+        "smaller": "{{percent}}% 더 작음",
+        "originalKept": "원본 유지",
+        "from": "{{size}} · {{ms}}ms",
+        "compressAnother": "다른 PDF 압축",
+        "singleFile": "PDF 1개 · {{size}}",
+        "beforeRun": "재구성 시 메타데이터가 제거됩니다. 포함된 이미지는 그대로 유지되므로 일부 PDF는 더 작아지지 않을 수 있습니다.",
+        "noFileHint": "PDF를 추가하면 출력 크기를 확인할 수 있습니다.",
+        "pageSingular": "{{count}}페이지",
+        "pagePlural": "{{count}}페이지"
+      },
+      "video": {
+        "title": "비디오 작업 공간",
+        "add": "비디오 추가",
+        "replace": "비디오 교체",
+        "subtitle": "MP4, WebM 또는 브라우저에서 디코딩 가능한 비디오 · 최대 500MB",
+        "choose": "비디오 선택",
+        "statusLoading": "FFmpeg 로드 중",
+        "statusProcessing": "처리 중",
+        "statusCompleted": "완료",
+        "statusReady": "준비됨",
+        "statusNoFile": "파일 없음",
+        "removeAria": "비디오 제거",
+        "good1": "기본 모드는 브라우저로 다시 인코딩하여 WebM을 출력합니다.",
+        "good2": "고급 FFmpeg 모드는 처음 사용할 때 약 31MB를 다운로드합니다.",
+        "good3": "브라우저가 코덱을 디코딩할 수 있으면 MP4와 WebM이 작동합니다.",
+        "good4": "이미 압축된 비디오는 더 커질 수 있습니다. 크기가 중요하면 원본을 유지하세요.",
+        "unsupportedTitle": "지원되지 않는 브라우저",
+        "unsupportedDesc": "이 브라우저는 압축기가 사용하는 비디오 API를 제공하지 않습니다. 최신 Chrome, Edge 또는 Firefox를 사용하세요.",
+        "reportedFormats": "감지된 형식: {{formats}}",
+        "ffmpegCached": "FFmpeg 런타임은 한 번 다운로드되며 브라우저에 캐시됩니다.",
+        "keepTabOpen": "재인코딩이 끝날 때까지 이 탭을 열어 두세요.",
+        "larger": "{{percent}}% 더 큼",
+        "noSizeChange": "크기 변화 없음",
+        "smaller": "{{percent}}% 더 작음",
+        "from": "{{size}} · {{s}}초",
+        "singleFile": "비디오 1개 · {{size}}",
+        "beforeRunSimple": "브라우저 인코더가 WebM 파일을 출력합니다. 이미 압축된 입력은 출력이 더 커질 수 있습니다.",
+        "beforeRunFfmpeg": "FFmpeg가 비디오를 다시 인코딩합니다. 첫 실행 시 약 31MB를 다운로드합니다.",
+        "outputLarger": "출력이 원본보다 큽니다. 크기가 중요하면 원본을 유지하세요.",
+        "noFileHint": "비디오를 추가하면 출력 크기를 확인할 수 있습니다."
+      },
+      "videoSettings": {
+        "qualityLow": "낮음",
+        "qualityMedium": "중간",
+        "qualityHigh": "높음",
+        "engine": "엔진",
+        "simple": "간단",
+        "ffmpeg": "FFmpeg",
+        "audio": "오디오",
+        "removed": "제거됨",
+        "resetDefaults": "기본값으로 재설정"
       }
     }
   }

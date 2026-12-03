@@ -24,7 +24,8 @@
     "dropzone": {
       "title": "여기에 이미지를 끌어다 놓거나 클릭하여 찾아보기",
       "subtitle": "{formats} 지원 — 브라우저에서 로컬로 처리",
-      "browse": "파일 찾아보기"
+      "browse": "파일 찾아보기",
+      "adding": "파일 추가 중…"
     },
     "emptyState": {
       "title": "아직 선택된 이미지가 없습니다",
@@ -33,6 +34,11 @@
     "freeLocal": {
       "title": "100% 무료",
       "description": "모든 처리는 브라우저에서 로컬로 수행 — 서버에 업로드되는 것이 없습니다"
+    },
+    "errors": {
+      "mixedFormats": "같은 형식의 이미지를 선택하세요. 다른 형식은 별도 배치로 압축하세요.",
+      "unsupported": "지원되지 않는 형식입니다. JPG, PNG, WebP, AVIF, GIF 또는 BMP를 선택하세요.",
+      "failed": "선택한 파일을 추가하지 못했습니다. 다시 시도하세요."
     }
   },
   "features": {
@@ -186,7 +192,14 @@
       "subtitle": "사진 및 그래픽 최적화",
       "description": "웹, 이메일, 저장을 위해 품질을 유지하면서 파일 크기를 줄이세요",
       "icon": "🗜️",
-      "features": ["PNG", "JPEG", "WebP", "AVIF", "GIF", "BMP"],
+      "features": [
+        "PNG",
+        "JPEG",
+        "WebP",
+        "AVIF",
+        "GIF",
+        "BMP"
+      ],
       "stats": "최대 95% 감소",
       "buttonText": "이미지 압축"
     },
@@ -195,7 +208,12 @@
       "subtitle": "파일 유형 변환",
       "description": "완벽한 호환성으로 다양한 이미지 형식 간 변환",
       "icon": "🔄",
-      "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
+      "features": [
+        "PNG↔JPG",
+        "WebP↔PNG",
+        "HEIC↔JPG",
+        "AVIF↔PNG"
+      ],
       "stats": "6개 변환 쌍",
       "buttonText": "이미지 변환"
     },
@@ -204,7 +222,11 @@
       "subtitle": "문서 축소",
       "description": "고급 압축 및 메타데이터 제거로 PDF 파일 크기 감소",
       "icon": "📄",
-      "features": ["PDF", "이미지 압축", "메타데이터 제거"],
+      "features": [
+        "PDF",
+        "이미지 압축",
+        "메타데이터 제거"
+      ],
       "stats": "최대 60% 감소",
       "buttonText": "PDF 압축"
     },
@@ -213,7 +235,12 @@
       "subtitle": "비디오 최적화",
       "description": "FFmpeg 기술과 품질 사전 설정으로 비디오 파일 압축",
       "icon": "🎬",
-      "features": ["MP4", "AVI", "MOV", "WebM"],
+      "features": [
+        "MP4",
+        "AVI",
+        "MOV",
+        "WebM"
+      ],
       "stats": "최대 85% 감소",
       "buttonText": "비디오 압축"
     },
@@ -222,7 +249,11 @@
       "subtitle": "최대 크기로 조절",
       "description": "가로세로 비율을 유지하면서 이미지를 최대 크기로 조절합니다. 무료, 빠르며 브라우저에서 로컬로 처리됩니다.",
       "icon": "📐",
-      "features": ["가장 긴 변 조절", "가로세로 비율 유지", "브라우저 로컬 처리"],
+      "features": [
+        "가장 긴 변 조절",
+        "가로세로 비율 유지",
+        "브라우저 로컬 처리"
+      ],
       "stats": "가로세로 비율 유지",
       "buttonText": "이미지 리사이즈"
     },
@@ -307,6 +338,14 @@
       {
         "question": "품질을 제어할 수 있나요?",
         "answer": "네, 실시간 미리보기와 함께 압축 수준, 품질 설정, 출력 형식에 대한 완전한 제어가 가능합니다."
+      },
+      {
+        "question": "이미지 품질과 파일 크기의 균형을 어떻게 맞추나요?",
+        "answer": "품질 제어와 사용 가능한 경우 목표 크기 또는 최대 크기 설정을 사용하세요. 품질을 낮추거나 크기를 줄이면 보통 파일이 작아지고, 품질을 높이면 더 많은 디테일이 유지됩니다. JPEG는 사진, PNG는 투명도와 무손실 그래픽, WebP 또는 AVIF는 최신 웹 전달에 적합합니다."
+      },
+      {
+        "question": "HEIC, WebP 또는 AVIF를 변환하면 품질이나 메타데이터가 손실되나요?",
+        "answer": "현재 HEIC 입력은 지원되지 않습니다. WebP 변환은 이미지를 다시 인코딩하므로 선택한 설정에 따라 일부 품질 손실이 있을 수 있습니다. AVIF 출력은 브라우저 지원에 따라 달라집니다. 메타데이터 처리는 도구와 메타데이터 유지 옵션 활성화 여부에 따라 다릅니다."
       }
     ]
   },
