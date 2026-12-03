@@ -19,7 +19,8 @@
       "reset": "Zurücksetzen",
       "cancel": "Abbrechen",
       "convert": "Konvertieren",
-      "downloadAll": "Alle Herunterladen"
+      "downloadAll": "Alle Herunterladen",
+      "compress": "Jetzt komprimieren"
     },
     "status": {
       "processing": "Verarbeitung... {{progress}}%"
@@ -59,7 +60,14 @@
       "advancedTitle": "Erweiterte Einstellungen",
       "quality": "Qualität",
       "metadata": "Metadaten Behalten",
-      "optimize": "Für Web Optimieren"
+      "optimize": "Für Web Optimieren",
+      "qualityLow": "Niedrig (kleinere Datei)",
+      "qualityMedium": "Mittel",
+      "qualityHigh": "Hoch (beste Qualität)",
+      "keepMetadata": "Metadaten behalten",
+      "metadataDesc": "EXIF-, GPS- und Kamerainformationen beibehalten",
+      "progressive": "Progressive JPEG",
+      "progressiveDesc": "Bilder progressiv laden für bessere Web-Performance"
     },
     "download": {
       "downloadAll": "Alle Dateien Herunterladen"
@@ -82,7 +90,18 @@
       "successDescription": "Ihr Bild wurde konvertiert und optimiert. Bereit zum Herunterladen!",
       "download": "Herunterladen",
       "reset": "Mehr Konvertieren",
-      "sizeInfo": "Original: {{original}} MB → Konvertiert: {{converted}} MB ({{change}}% {{changeType}})"
+      "sizeInfo": "Original: {{original}} MB → Konvertiert: {{converted}} MB ({{change}}% {{changeType}})",
+      "title": "Komprimierung abgeschlossen! 🎉",
+      "compressed": "Komprimiert",
+      "saved": "Gespart",
+      "compressionRatio": "Komprimierungsverhältnis",
+      "sizeReduction": "Größenreduzierung",
+      "sizeIncrease": "Größenzunahme",
+      "greatJob": "Gute Arbeit!",
+      "considerAdjusting": "Erwägen Sie, die Einstellungen anzupassen",
+      "savedSpace": "{amount} KB gespart",
+      "sizeComparison": "Größenvergleich",
+      "compressMore": "Weiter komprimieren"
     },
     "errors": {
       "unknownError": "Unbekannter Fehler aufgetreten",
@@ -136,7 +155,8 @@
         "size": "Größe",
         "dimensions": "Abmessungen",
         "remove": "Entfernen",
-        "status": "Status"
+        "status": "Status",
+        "countOne": "1 Datei"
       },
       "results": {
         "title": "Ergebnisse",
@@ -213,6 +233,102 @@
           "output": "Ausgabe"
         },
         "count": "{count} Assets"
+      },
+      "startOne": "Verarbeitung starten (1 Datei)",
+      "ui": {
+        "dropHint": "Dateien hier ablegen oder durchsuchen",
+        "browse": "Dateien durchsuchen",
+        "run": "Starten",
+        "startAnother": "Weitere Charge starten",
+        "output": "Ausgabe",
+        "custom": "Benutzerdefiniert",
+        "defaults": "Standardwerte",
+        "advanced": "Erweiterte Einstellungen",
+        "hideAdvanced": "Erweiterte Einstellungen ausblenden",
+        "metadata": "Metadaten",
+        "kept": "Behalten",
+        "removed": "Entfernt",
+        "original": "Original",
+        "unsupported": "Nicht unterstützt",
+        "goodToKnow": "Gut zu wissen"
+      },
+      "intake": {
+        "formatNotAccepted": "Format nicht akzeptiert",
+        "singleRejected": "„{{name}}“ ist keine {{format}}-Datei.",
+        "multiRejected": "{{count}} {{label}}-Dateien wurden übersprungen, da diese Seite nur {{format}} akzeptiert.",
+        "dismiss": "Formathinweis schließen"
+      },
+      "pdf": {
+        "title": "PDF-Arbeitsbereich",
+        "add": "PDF hinzufügen",
+        "replace": "PDF ersetzen",
+        "subtitle": "PDF bis 100 MB · im Browser verarbeitet",
+        "choose": "PDF auswählen",
+        "statusProcessing": "Verarbeitung",
+        "statusCompleted": "Abgeschlossen",
+        "statusReady": "Bereit",
+        "statusNoFile": "Keine Datei",
+        "removeMetadata": "Dokumentmetadaten entfernen",
+        "removeMetadataDesc": "Autor, Titel, Software-Signaturen und andere optionale Eigenschaften. Eingebettete Bilder werden nicht neu kodiert.",
+        "resetDefaults": "Auf Standardwerte zurücksetzen",
+        "goodMetadataRemoved": "Dokumentmetadaten werden entfernt, bevor das PDF neu erstellt wird.",
+        "goodMetadataKept": "Dokumentmetadaten bleiben erhalten; das PDF wird mit kompakten Objektstreams neu erstellt.",
+        "goodImages": "Eingebettete Bilder und Text werden nicht neu kodiert.",
+        "goodNoOcr": "Es wird kein OCR und keine Textextraktion durchgeführt.",
+        "goodOriginalKept": "Das Original bleibt erhalten, wenn die neu erstellte Datei nicht kleiner ist.",
+        "rebuilding": "PDF wird neu erstellt",
+        "rebuildingDesc": "Metadaten entfernen und Objektstreams neu erstellen.",
+        "smaller": "{{percent}} % kleiner",
+        "originalKept": "Original behalten",
+        "from": "von {{size}} · {{ms}} ms",
+        "compressAnother": "Weiteres PDF komprimieren",
+        "singleFile": "1 PDF · {{size}}",
+        "beforeRun": "Die Neuerstellung entfernt Metadaten. Eingebettete Bilder bleiben unverändert, daher werden manche PDFs nicht kleiner.",
+        "noFileHint": "Fügen Sie ein PDF hinzu, um die Ausgabegröße zu sehen.",
+        "pageSingular": "{{count}} Seite",
+        "pagePlural": "{{count}} Seiten"
+      },
+      "video": {
+        "title": "Video-Arbeitsbereich",
+        "add": "Video hinzufügen",
+        "replace": "Video ersetzen",
+        "subtitle": "MP4, WebM oder ein browserdekodierbares Video · bis 500 MB",
+        "choose": "Video auswählen",
+        "statusLoading": "FFmpeg wird geladen",
+        "statusProcessing": "Verarbeitung",
+        "statusCompleted": "Abgeschlossen",
+        "statusReady": "Bereit",
+        "statusNoFile": "Keine Datei",
+        "removeAria": "Video entfernen",
+        "good1": "Der Standardmodus kodiert mit Ihrem Browser neu und gibt WebM aus.",
+        "good2": "Der erweiterte FFmpeg-Modus lädt bei der ersten Verwendung etwa 31 MB herunter.",
+        "good3": "MP4 und WebM funktionieren, wenn der Browser ihre Codecs dekodieren kann.",
+        "good4": "Bereits komprimierte Videos können größer werden; behalten Sie das Original, wenn die Größe wichtig ist.",
+        "unsupportedTitle": "Browser nicht unterstützt",
+        "unsupportedDesc": "Dieser Browser stellt die vom Kompressor verwendeten Video-APIs nicht bereit. Verwenden Sie eine aktuelle Version von Chrome, Edge oder Firefox.",
+        "reportedFormats": "Gemeldete Formate: {{formats}}",
+        "ffmpegCached": "Die FFmpeg-Laufzeitumgebung wird einmal heruntergeladen und vom Browser zwischengespeichert.",
+        "keepTabOpen": "Lassen Sie diesen Tab geöffnet, bis die Neukodierung abgeschlossen ist.",
+        "larger": "{{percent}} % größer",
+        "noSizeChange": "Keine Größenänderung",
+        "smaller": "{{percent}} % kleiner",
+        "from": "von {{size}} · {{s}} s",
+        "singleFile": "1 Video · {{size}}",
+        "beforeRunSimple": "Der Browser-Encoder schreibt eine WebM-Datei. Bei bereits komprimierten Eingaben kann die Ausgabe größer sein.",
+        "beforeRunFfmpeg": "FFmpeg kodiert das Video neu. Der erste Lauf lädt etwa 31 MB herunter.",
+        "outputLarger": "Die Ausgabe ist größer als das Original. Behalten Sie das Original, wenn die Größe wichtig ist.",
+        "noFileHint": "Fügen Sie ein Video hinzu, um die Ausgabegröße zu sehen."
+      },
+      "videoSettings": {
+        "qualityLow": "Niedrig",
+        "qualityMedium": "Mittel",
+        "qualityHigh": "Hoch",
+        "engine": "Engine",
+        "simple": "Einfach",
+        "ffmpeg": "FFmpeg",
+        "audio": "Audio",
+        "removed": "Entfernt",
+        "resetDefaults": "Auf Standardwerte zurücksetzen"
       }
     }
   }

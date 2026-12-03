@@ -10,6 +10,7 @@ import {
   HOME_USE_CASES,
   QUICK_COMPRESS_TEXT,
 } from './homeV2Content';
+import { HOME_DE } from './homeContent.de';
 import { HOME_ES } from './homeContent.es';
 import { HOME_RU } from './homeContent.ru';
 
@@ -319,6 +320,9 @@ export function getHomeContent(locale: Locale): HomeContent {
   }
   if (locale === 'es') {
     return HOME_ES;
+  }
+  if (locale === 'de') {
+    return HOME_DE;
   }
   return HOME_EN;
 }

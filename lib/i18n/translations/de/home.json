@@ -24,7 +24,8 @@
     "dropzone": {
       "title": "Ziehen Sie ein Bild hierher oder klicken Sie zum Durchsuchen",
       "subtitle": "Unterstützt {formats} — lokal in Ihrem Browser verarbeitet",
-      "browse": "Dateien durchsuchen"
+      "browse": "Dateien durchsuchen",
+      "adding": "Dateien werden hinzugefügt…"
     },
     "emptyState": {
       "title": "Noch kein Bild ausgewählt",
@@ -33,6 +34,11 @@
     "freeLocal": {
       "title": "100% kostenlos",
       "description": "Die gesamte Verarbeitung erfolgt lokal in Ihrem Browser — nichts wird auf unsere Server hochgeladen"
+    },
+    "errors": {
+      "mixedFormats": "Bitte wählen Sie Bilder im selben Format. Komprimieren Sie verschiedene Formate in getrennten Chargen.",
+      "unsupported": "Nicht unterstütztes Format. Wählen Sie JPG, PNG, WebP, AVIF, GIF oder BMP.",
+      "failed": "Die ausgewählten Dateien konnten nicht hinzugefügt werden. Bitte versuchen Sie es erneut."
     }
   },
   "features": {
@@ -186,7 +192,14 @@
       "subtitle": "Fotos & Grafiken optimieren",
       "description": "Dateigrößen reduzieren und dabei Qualität für Web, E-Mail und Speicherung bewahren",
       "icon": "🗜️",
-      "features": ["PNG", "JPEG", "WebP", "AVIF", "GIF", "BMP"],
+      "features": [
+        "PNG",
+        "JPEG",
+        "WebP",
+        "AVIF",
+        "GIF",
+        "BMP"
+      ],
       "stats": "Bis zu 95% Reduktion",
       "buttonText": "Bilder komprimieren"
     },
@@ -195,7 +208,12 @@
       "subtitle": "Dateitypen transformieren",
       "description": "Zwischen verschiedenen Bildformaten mit perfekter Kompatibilität konvertieren",
       "icon": "🔄",
-      "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
+      "features": [
+        "PNG↔JPG",
+        "WebP↔PNG",
+        "HEIC↔JPG",
+        "AVIF↔PNG"
+      ],
       "stats": "6 nutzbare Paare",
       "buttonText": "Bilder konvertieren"
     },
@@ -204,7 +222,11 @@
       "subtitle": "Dokumente verkleinern",
       "description": "PDF-Dateigrößen mit erweiterter Komprimierung und Metadaten-Entfernung reduzieren",
       "icon": "📄",
-      "features": ["PDF", "Bildkomprimierung", "Metadaten-Entfernung"],
+      "features": [
+        "PDF",
+        "Bildkomprimierung",
+        "Metadaten-Entfernung"
+      ],
       "stats": "Bis zu 60% Reduktion",
       "buttonText": "PDFs komprimieren"
     },
@@ -213,7 +235,12 @@
       "subtitle": "Videos optimieren",
       "description": "Videodateien mit FFmpeg-Technologie und Qualitätsvoreinstellungen komprimieren",
       "icon": "🎬",
-      "features": ["MP4", "AVI", "MOV", "WebM"],
+      "features": [
+        "MP4",
+        "AVI",
+        "MOV",
+        "WebM"
+      ],
       "stats": "Bis zu 85% Reduktion",
       "buttonText": "Videos komprimieren"
     },
@@ -222,7 +249,11 @@
       "subtitle": "Auf maximale Abmessung skalieren",
       "description": "Ändern Sie die Größe von Bildern auf eine maximale Abmessung, während das Seitenverhältnis erhalten bleibt. Kostenlos, schnell und lokal im Browser.",
       "icon": "📐",
-      "features": ["Größe der längsten Kante", "Seitenverhältnis erhalten", "Browser-lokal"],
+      "features": [
+        "Größe der längsten Kante",
+        "Seitenverhältnis erhalten",
+        "Browser-lokal"
+      ],
       "stats": "Seitenverhältnis erhalten",
       "buttonText": "Bilder skalieren"
     },
@@ -307,6 +338,14 @@
       {
         "question": "Kann ich die Qualität kontrollieren?",
         "answer": "Ja, Sie haben vollständige Kontrolle über Komprimierungsstufen, Qualitätseinstellungen und Ausgabeformate mit Echtzeitvorschau."
+      },
+      {
+        "question": "Wie balanciere ich Bildqualität und Dateigröße?",
+        "answer": "Verwenden Sie die Qualitätssteuerung und, falls verfügbar, Zielgrößen- oder Maximalabmessungs-Einstellungen. Niedrigere Qualität oder kleinere Abmessungen erzeugen meist kleinere Dateien, während höhere Qualität mehr Details erhält. JPEG eignet sich für Fotos, PNG für Transparenz und verlustfreie Grafiken, WebP oder AVIF für moderne Web-Auslieferung."
+      },
+      {
+        "question": "Gehen beim Konvertieren von HEIC, WebP oder AVIF Qualität oder Metadaten verloren?",
+        "answer": "HEIC-Eingabe wird derzeit nicht unterstützt. Bei der WebP-Konvertierung wird das Bild neu kodiert, daher ist je nach gewählten Einstellungen ein gewisser Qualitätsverlust möglich. Die AVIF-Ausgabe hängt von der Browser-Unterstützung ab. Die Metadatenbehandlung hängt vom Tool und davon ab, ob die Option „Metadaten behalten“ aktiviert ist."
       }
     ]
   },

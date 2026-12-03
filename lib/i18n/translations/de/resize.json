@@ -59,5 +59,73 @@
       "processing": "Skaliere... {progress}%",
       "completed": "Größenänderung abgeschlossen!"
     }
+  },
+  "faq": {
+    "title": "Häufig gestellte Fragen",
+    "description": "Häufige Fragen zum Bild-Resizer.",
+    "items": [
+      {
+        "question": "Was bedeutet maximale Abmessung?",
+        "answer": "Das ist die maximal zulässige Länge der längsten Bildkante. Die kürzere Kante wird mit demselben Faktor skaliert, damit das Seitenverhältnis erhalten bleibt."
+      },
+      {
+        "question": "Bleibt beim Skalieren das Seitenverhältnis erhalten?",
+        "answer": "Ja. Der Skalierungsschritt skaliert das Bild nur; es wird nicht zugeschnitten oder verzerrt."
+      },
+      {
+        "question": "Werden meine Bilder hochgeladen?",
+        "answer": "Nein. Die Skalierung läuft in Ihrem Browser und das Bild wird nie an einen Server gesendet."
+      },
+      {
+        "question": "Welche Formate werden unterstützt?",
+        "answer": "JPEG, PNG, WebP, AVIF, GIF und BMP. Die AVIF-Ausgabe hängt vom AVIF-Encoder des Browsers ab."
+      },
+      {
+        "question": "Ist die skalierte Datei immer kleiner?",
+        "answer": "Nicht unbedingt. Weniger Pixel reduzieren die Größe meist, aber die Neukodierung kann die Dateigröße verändern. Vergleichen Sie Original- und skalierte Größe vor dem Herunterladen."
+      }
+    ]
+  },
+  "quickLinks": {
+    "title": "Verwandte Tools",
+    "description": "Entdecken Sie weitere Bildkomprimierungs- und Konvertierungswerkzeuge",
+    "items": [
+      {
+        "title": "PNG-Kompressor",
+        "description": "PNG-Bilder komprimieren",
+        "url": "/compressor/compress-png",
+        "icon": "🖼️"
+      },
+      {
+        "title": "JPEG-Kompressor",
+        "description": "JPEG-Bilder komprimieren",
+        "url": "/compressor/compress-jpeg",
+        "icon": "📷"
+      },
+      {
+        "title": "WebP-Kompressor",
+        "description": "WebP-Bilder komprimieren",
+        "url": "/compressor/compress-webp",
+        "icon": "🌐"
+      },
+      {
+        "title": "AVIF-Kompressor",
+        "description": "AVIF-Bilder komprimieren",
+        "url": "/compressor/compress-avif",
+        "icon": "⚡"
+      },
+      {
+        "title": "GIF-Kompressor",
+        "description": "GIF-Bilder verarbeiten",
+        "url": "/compressor/compress-gif",
+        "icon": "🎬"
+      },
+      {
+        "title": "Bildkonverter",
+        "description": "Zwischen Bildformaten konvertieren",
+        "url": "/converter",
+        "icon": "🔄"
+      }
+    ]
   }
 }
