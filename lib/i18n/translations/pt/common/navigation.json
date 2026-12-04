@@ -8,7 +8,10 @@
     "converter": "Conversor",
     "language": "Idioma",
     "menu": "Menu",
-    "close": "Fechar"
+    "close": "Fechar",
+    "tools": "Ferramentas",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
   },
   "breadcrumbs": {
     "home": "Início",
@@ -114,15 +117,18 @@
     "features": {
       "speed": {
         "title": "Ultra rápido",
-        "description": "Processe múltiplas imagens em segundos com nossos algoritmos otimizados"
+        "description": "Processe múltiplas imagens em segundos com nossos algoritmos otimizados",
+        "details": "Otimize um arquivo por vez com configurações de qualidade focadas"
       },
       "security": {
         "title": "Privacidade em primeiro lugar",
-        "description": "Suas imagens são processadas localmente no seu navegador - nenhum upload necessário"
+        "description": "Suas imagens são processadas localmente no seu navegador - nenhum upload necessário",
+        "details": "O processamento no lado do cliente garante privacidade total"
       },
       "quality": {
         "title": "Controle de qualidade",
-        "description": "Configurações avançadas para equilibrar tamanho do arquivo e qualidade da imagem"
+        "description": "Configurações avançadas para equilibrar tamanho do arquivo e qualidade da imagem",
+        "details": "Algoritmos avançados mantêm a qualidade visual"
       },
       "title": "Por que escolher nosso compressor de imagens?",
       "items": [
@@ -318,15 +324,18 @@
     "features": {
       "speed": {
         "title": "Ultra rápido",
-        "description": "Converta sua imagem rapidamente com nossos algoritmos otimizados"
+        "description": "Converta sua imagem rapidamente com nossos algoritmos otimizados",
+        "details": "Converta imagens em segundos com configurações de qualidade focadas"
       },
       "security": {
         "title": "Privacidade em primeiro lugar",
-        "description": "Suas imagens são processadas localmente no seu navegador - nenhum upload necessário"
+        "description": "Suas imagens são processadas localmente no seu navegador - nenhum upload necessário",
+        "details": "O processamento no lado do cliente garante privacidade total"
       },
       "quality": {
         "title": "Controle de qualidade",
-        "description": "Configurações avançadas para manter a qualidade da imagem durante a conversão"
+        "description": "Configurações avançadas para manter a qualidade da imagem durante a conversão",
+        "details": "Algoritmos avançados mantêm a qualidade da imagem"
       }
     },
     "stats": {
@@ -912,6 +921,15 @@
           "AVIF para compressão máxima",
           "GIF para animações"
         ]
+      },
+      {
+        "category": "Vídeos",
+        "tips": [
+          "MP4 é o mais compatível entre plataformas",
+          "H.265 oferece melhores taxas de compressão",
+          "Reduza a resolução para uso na web",
+          "Ajuste o bitrate conforme o tipo de conteúdo"
+        ]
       }
     ],
     "faq": [
@@ -1166,5 +1184,9 @@
         "popular": false
       }
     ]
+  },
+  "toolsPage": {
+    "description": "Navegue por todas as ferramentas do TinyCompressor por categoria: comprima imagens JPEG, PNG, WebP, AVIF, GIF e BMP, redimensione imagens, comprima PDF e vídeo, ou converta entre JPG, PNG e WebP. Todas as ferramentas rodam no seu navegador.",
+    "openTool": "Abrir ferramenta"
   }
 }

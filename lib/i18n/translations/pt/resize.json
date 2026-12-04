@@ -59,5 +59,73 @@
       "processing": "Redimensionando... {progress}%",
       "completed": "Redimensionamento concluído!"
     }
+  },
+  "faq": {
+    "title": "Perguntas frequentes",
+    "description": "Perguntas comuns sobre o redimensionador de imagens",
+    "items": [
+      {
+        "question": "O que significa dimensão máxima?",
+        "answer": "É o comprimento máximo permitido para o lado mais longo da imagem. O lado mais curto é escalado pelo mesmo fator para manter a proporção."
+      },
+      {
+        "question": "O redimensionamento mantém a proporção?",
+        "answer": "Sim. A etapa de redimensionamento apenas escala a imagem; não corta nem estica."
+      },
+      {
+        "question": "Minhas imagens são enviadas?",
+        "answer": "Não. O redimensionamento roda no seu navegador e a imagem nunca é enviada a um servidor."
+      },
+      {
+        "question": "Quais formatos são suportados?",
+        "answer": "JPEG, PNG, WebP, AVIF, GIF e BMP. A saída AVIF depende do codificador AVIF do navegador."
+      },
+      {
+        "question": "O arquivo redimensionado sempre será menor?",
+        "answer": "Não necessariamente. Menos pixels costumam reduzir o tamanho, mas a recodificação pode alterar o tamanho do arquivo. Compare o original e o redimensionado antes de baixar."
+      }
+    ]
+  },
+  "quickLinks": {
+    "title": "Ferramentas relacionadas",
+    "description": "Explore mais ferramentas de compressão e conversão de imagens",
+    "items": [
+      {
+        "title": "Compressor PNG",
+        "description": "Comprima imagens PNG",
+        "url": "/compressor/compress-png",
+        "icon": "🖼️"
+      },
+      {
+        "title": "Compressor JPEG",
+        "description": "Comprima imagens JPEG",
+        "url": "/compressor/compress-jpeg",
+        "icon": "📷"
+      },
+      {
+        "title": "Compressor WebP",
+        "description": "Comprima imagens WebP",
+        "url": "/compressor/compress-webp",
+        "icon": "🌐"
+      },
+      {
+        "title": "Compressor AVIF",
+        "description": "Comprima imagens AVIF",
+        "url": "/compressor/compress-avif",
+        "icon": "⚡"
+      },
+      {
+        "title": "Compressor GIF",
+        "description": "Processe imagens GIF",
+        "url": "/compressor/compress-gif",
+        "icon": "🎬"
+      },
+      {
+        "title": "Conversor de imagens",
+        "description": "Converta entre formatos de imagem",
+        "url": "/converter",
+        "icon": "🔄"
+      }
+    ]
   }
 }

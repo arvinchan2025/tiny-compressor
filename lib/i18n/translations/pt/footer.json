@@ -4,17 +4,22 @@
   "links": {
     "home": "Início",
     "compressor": "Compressor",
-    "converter": "Conversor"
+    "converter": "Conversor",
+    "allTools": "Todas as ferramentas",
+    "imageResizer": "Redimensionador de imagens"
   },
   "formats": {
     "jpeg": "JPEG",
     "webp": "WebP",
     "avif": "AVIF",
-    "png": "PNG"
+    "png": "PNG",
+    "compressorName": "Compressor {{format}}"
   },
   "legal": {
     "privacy": "Política de Privacidade",
-    "terms": "Termos de Serviço"
+    "terms": "Termos de Serviço",
+    "cookieSettings": "Configurações de cookies",
+    "contact": "Contato"
   },
   "sections": {
     "quickLinks": "Links Rápidos",
@@ -23,7 +28,8 @@
   },
   "brand": {
     "name": "TinyCompressor",
-    "description": "Ferramentas profissionais de compressão e conversão de imagens"
+    "description": "Ferramentas profissionais de compressão e conversão de imagens",
+    "tagline": "Processamento local no navegador. Sem uploads. Sem cadastro."
   },
   "social": {
     "twitter": "Siga-nos no Twitter",

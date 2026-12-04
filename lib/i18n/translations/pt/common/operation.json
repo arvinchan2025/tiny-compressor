@@ -19,7 +19,8 @@
       "reset": "Reiniciar",
       "cancel": "Cancelar",
       "convert": "Converter",
-      "downloadAll": "Baixar Tudo"
+      "downloadAll": "Baixar Tudo",
+      "compress": "Comprimir agora"
     },
     "status": {
       "processing": "Processando... {progress}%"
@@ -59,7 +60,14 @@
       "advancedTitle": "Configurações Avançadas",
       "quality": "Qualidade",
       "metadata": "Preservar Metadados",
-      "optimize": "Otimizar para Web"
+      "optimize": "Otimizar para Web",
+      "qualityLow": "Baixa (arquivo menor)",
+      "qualityMedium": "Média",
+      "qualityHigh": "Alta (melhor qualidade)",
+      "keepMetadata": "Manter metadados",
+      "metadataDesc": "Preservar EXIF, GPS e informações da câmera",
+      "progressive": "JPEG progressivo",
+      "progressiveDesc": "Carregar imagens progressivamente para melhor desempenho na web"
     },
     "download": {
       "downloadAll": "Baixar Todos os Arquivos"
@@ -82,7 +90,18 @@
       "successDescription": "Sua imagem foi convertida e otimizada. Pronta para download!",
       "download": "Baixar",
       "reset": "Converter Mais",
-      "sizeInfo": "Original: {original} MB → Convertido: {converted} MB ({change}% {changeType})"
+      "sizeInfo": "Original: {original} MB → Convertido: {converted} MB ({change}% {changeType})",
+      "title": "Compressão concluída! 🎉",
+      "compressed": "Comprimido",
+      "saved": "Economizado",
+      "compressionRatio": "Taxa de compressão",
+      "sizeReduction": "Redução de tamanho",
+      "sizeIncrease": "Aumento de tamanho",
+      "greatJob": "Muito bem!",
+      "considerAdjusting": "Considere ajustar as configurações",
+      "savedSpace": "{amount} KB economizados",
+      "sizeComparison": "Comparação de tamanho",
+      "compressMore": "Comprimir mais"
     },
     "errors": {
       "unknownError": "Erro desconhecido ocorreu",
@@ -90,7 +109,12 @@
       "fileTooLarge": "Arquivo {fileName} é muito grande. Por favor selecione um arquivo menor que 50MB",
       "unsupportedFormat": "Formato de arquivo não suportado: {fileName}",
       "conversionFailed": "Falha na conversão",
-      "processingFailed": "Falha ao processar {fileName}"
+      "processingFailed": "Falha ao processar {fileName}",
+      "metadataFailed": "Não foi possível ler os metadados do vídeo. O arquivo pode estar corrompido",
+      "compressionFailed": "Falha na compressão do vídeo. Tente outra configuração de qualidade ou arquivo",
+      "loadFailed": "Não foi possível carregar o FFmpeg. Atualize a página e tente novamente",
+      "browserNotSupported": "Este navegador não oferece suporte à compressão de vídeo. Use uma versão atual do Chrome, Edge ou Firefox",
+      "engineNotReady": "O mecanismo de processamento de vídeo ainda está carregando. Aguarde..."
     },
     "error": {
       "title": "Algo deu errado",
@@ -129,7 +153,8 @@
         "size": "Tamanho",
         "dimensions": "Dimensões",
         "remove": "Remover",
-        "status": "Status"
+        "status": "Status",
+        "countOne": "1 arquivo"
       },
       "results": {
         "title": "Resultados",
@@ -206,6 +231,102 @@
           "output": "Resultado"
         },
         "count": "{count} recursos"
+      },
+      "startOne": "Iniciar processamento (1 arquivo)",
+      "ui": {
+        "dropHint": "Solte os arquivos aqui ou navegue",
+        "browse": "Navegar por arquivos",
+        "run": "Executar",
+        "startAnother": "Iniciar outro lote",
+        "output": "Saída",
+        "custom": "Personalizado",
+        "defaults": "Padrões",
+        "advanced": "Configurações avançadas",
+        "hideAdvanced": "Ocultar configurações avançadas",
+        "metadata": "Metadados",
+        "kept": "Mantidos",
+        "removed": "Removidos",
+        "original": "Original",
+        "unsupported": "Não suportado",
+        "goodToKnow": "Bom saber"
+      },
+      "intake": {
+        "formatNotAccepted": "Formato não aceito",
+        "singleRejected": "“{{name}}” não é um arquivo {{format}}.",
+        "multiRejected": "{{count}} arquivos {{label}} foram ignorados porque esta página aceita apenas {{format}}.",
+        "dismiss": "Fechar aviso de formato"
+      },
+      "pdf": {
+        "title": "Área de trabalho PDF",
+        "add": "Adicionar seu PDF",
+        "replace": "Substituir seu PDF",
+        "subtitle": "PDF de até 100 MB · processado no seu navegador",
+        "choose": "Escolher PDF",
+        "statusProcessing": "Processando",
+        "statusCompleted": "Concluído",
+        "statusReady": "Pronto",
+        "statusNoFile": "Nenhum arquivo",
+        "removeMetadata": "Remover metadados do documento",
+        "removeMetadataDesc": "Autor, título, assinaturas de software e outras propriedades opcionais. Imagens incorporadas não são recodificadas.",
+        "resetDefaults": "Restaurar padrões",
+        "goodMetadataRemoved": "Os metadados do documento são removidos antes de reconstruir o PDF.",
+        "goodMetadataKept": "Os metadados do documento são mantidos; o PDF é reconstruído com fluxos de objetos compactos.",
+        "goodImages": "Imagens incorporadas e texto não são recodificados.",
+        "goodNoOcr": "Nenhum OCR ou extração de texto é realizado.",
+        "goodOriginalKept": "O original é mantido quando o arquivo reconstruído não é menor.",
+        "rebuilding": "Reconstruindo PDF",
+        "rebuildingDesc": "Removendo metadados e reconstruindo fluxos de objetos.",
+        "smaller": "{{percent}}% menor",
+        "originalKept": "Original mantido",
+        "from": "de {{size}} · {{ms}} ms",
+        "compressAnother": "Comprimir outro PDF",
+        "singleFile": "1 PDF · {{size}}",
+        "beforeRun": "A reconstrução remove metadados. Imagens incorporadas permanecem como estão, então alguns PDFs não ficarão menores.",
+        "noFileHint": "Adicione um PDF para ver o tamanho da saída.",
+        "pageSingular": "{{count}} página",
+        "pagePlural": "{{count}} páginas"
+      },
+      "video": {
+        "title": "Área de trabalho de vídeo",
+        "add": "Adicionar seu vídeo",
+        "replace": "Substituir seu vídeo",
+        "subtitle": "MP4, WebM ou vídeo decodificável pelo navegador · até 500 MB",
+        "choose": "Escolher vídeo",
+        "statusLoading": "Carregando FFmpeg",
+        "statusProcessing": "Processando",
+        "statusCompleted": "Concluído",
+        "statusReady": "Pronto",
+        "statusNoFile": "Nenhum arquivo",
+        "removeAria": "Remover vídeo",
+        "good1": "O modo padrão recodifica com seu navegador e gera um arquivo WebM.",
+        "good2": "O modo avançado FFmpeg baixa cerca de 31 MB no primeiro uso.",
+        "good3": "MP4 e WebM funcionam quando o navegador consegue decodificar seus codecs.",
+        "good4": "Vídeos já comprimidos podem ficar maiores; mantenha o original se o tamanho for importante.",
+        "unsupportedTitle": "Navegador não suportado",
+        "unsupportedDesc": "Este navegador não expõe as APIs de vídeo usadas pelo compressor. Use uma versão atual do Chrome, Edge ou Firefox.",
+        "reportedFormats": "Formatos detectados: {{formats}}",
+        "ffmpegCached": "O runtime do FFmpeg é baixado uma vez e armazenado em cache pelo navegador.",
+        "keepTabOpen": "Mantenha esta aba aberta até a recodificação terminar.",
+        "larger": "{{percent}}% maior",
+        "noSizeChange": "Sem alteração de tamanho",
+        "smaller": "{{percent}}% menor",
+        "from": "de {{size}} · {{s}} s",
+        "singleFile": "1 vídeo · {{size}}",
+        "beforeRunSimple": "O codificador do navegador grava um arquivo WebM. A saída pode ficar maior para entradas já comprimidas.",
+        "beforeRunFfmpeg": "O FFmpeg recodifica o vídeo. A primeira execução baixa cerca de 31 MB.",
+        "outputLarger": "A saída é maior que o original. Mantenha o original se o tamanho for importante.",
+        "noFileHint": "Adicione um vídeo para ver o tamanho da saída."
+      },
+      "videoSettings": {
+        "qualityLow": "Baixa",
+        "qualityMedium": "Média",
+        "qualityHigh": "Alta",
+        "engine": "Mecanismo",
+        "simple": "Simples",
+        "ffmpeg": "FFmpeg",
+        "audio": "Áudio",
+        "removed": "Removido",
+        "resetDefaults": "Restaurar padrões"
       }
     }
   }

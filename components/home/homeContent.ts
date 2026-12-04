@@ -14,6 +14,7 @@ import { HOME_DE } from './homeContent.de';
 import { HOME_ES } from './homeContent.es';
 import { HOME_JA } from './homeContent.ja';
 import { HOME_KO } from './homeContent.ko';
+import { HOME_PT } from './homeContent.pt';
 import { HOME_RU } from './homeContent.ru';
 import { HOME_ZH } from './homeContent.zh';
 
@@ -335,6 +336,9 @@ export function getHomeContent(locale: Locale): HomeContent {
   }
   if (locale === 'ja') {
     return HOME_JA;
+  }
+  if (locale === 'pt') {
+    return HOME_PT;
   }
   return HOME_EN;
 }

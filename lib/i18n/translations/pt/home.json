@@ -24,7 +24,8 @@
     "dropzone": {
       "title": "Arraste e solte uma imagem aqui ou clique para navegar",
       "subtitle": "Suporta {formats} — processado localmente no seu navegador",
-      "browse": "Navegar arquivos"
+      "browse": "Navegar arquivos",
+      "adding": "Adicionando arquivos…"
     },
     "emptyState": {
       "title": "Nenhuma imagem selecionada ainda",
@@ -33,6 +34,11 @@
     "freeLocal": {
       "title": "100% grátis",
       "description": "Todo o processamento acontece localmente no seu navegador — nada é enviado aos nossos servidores"
+    },
+    "errors": {
+      "mixedFormats": "Selecione imagens do mesmo formato. Comprima formatos diferentes em lotes separados.",
+      "unsupported": "Formato não suportado. Escolha JPG, PNG, WebP, AVIF, GIF ou BMP.",
+      "failed": "Não foi possível adicionar os arquivos selecionados. Tente novamente."
     }
   },
   "features": {
@@ -205,7 +211,8 @@
       "features": [
         "PNG↔JPG",
         "WebP↔PNG",
-        "JPG↔WebP"
+        "JPG↔WebP",
+        "AVIF↔PNG"
       ],
       "stats": "6 pares de conversão",
       "buttonText": "Converter Imagens"
@@ -331,6 +338,14 @@
       {
         "question": "Posso controlar a qualidade?",
         "answer": "Sim, você tem controle completo sobre os níveis de compressão, configurações de qualidade e formatos de saída com visualização em tempo real."
+      },
+      {
+        "question": "Como equilibrar qualidade da imagem e tamanho do arquivo?",
+        "answer": "Use o controle de qualidade e, quando disponível, as configurações de tamanho alvo ou dimensão máxima. Qualidade mais baixa ou dimensões menores costumam gerar arquivos menores, enquanto qualidade mais alta preserva mais detalhes. JPEG é adequado para fotos, PNG para transparência e gráficos sem perdas, e WebP ou AVIF para entrega moderna na web."
+      },
+      {
+        "question": "Converter HEIC, WebP ou AVIF perde qualidade ou metadados?",
+        "answer": "Atualmente, a entrada HEIC não é suportada. A conversão para WebP recodifica a imagem, então pode haver alguma perda de qualidade dependendo das configurações escolhidas. A saída AVIF depende do suporte do navegador. O tratamento de metadados depende da ferramenta e de a opção Manter metadados estar ativada."
       }
     ]
   },
