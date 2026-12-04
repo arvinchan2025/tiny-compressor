@@ -1,62 +1,62 @@
 {
   "seo": {
     "title": "JPG 转 AVIF - 在线转换 JPG 图片",
-    "description": "在线将 JPG 图片转换为 AVIF 格式。免费、快速且易于使用的 JPG 转 AVIF 转换器。注意：AVIF 编码依赖浏览器是否支持，浏览器不支持时无法完成转换（实验性）。",
-    "keywords": "JPG 转 AVIF, 转换 JPG, 图片转换器, 在线工具"
+    "description": "将 JPG 图片转换为 AVIF。注意：AVIF 编码取决于浏览器支持，并非所有浏览器都可用。",
+    "keywords": "JPG 转 AVIF, JPG 转换, 图片转换器, 在线工具"
   },
   "hero": {
     "title": "JPG 转 AVIF 转换器",
     "subtitle": "在线将 JPG 图片转换为 AVIF 格式",
-    "description": "将 JPG 图片转换为下一代 AVIF 格式，具有出色的压缩效果和卓越的质量，并支持现代浏览器。注意：AVIF 编码依赖浏览器是否支持，浏览器不支持时无法完成转换（实验性）。"
+    "description": "将 JPG 图片转换为下一代 AVIF 格式，获得出色的压缩和高质量。AVIF 编码为实验性，取决于浏览器支持；如果浏览器不支持 AVIF，可能无法完成。"
   },
   "faq": {
     "title": "常见问题",
     "description": "关于 JPG 转 AVIF 转换的常见问题",
     "items": [
       {
-        "question": "将 JPG 转换为 AVIF 会提高图像质量吗？",
-        "answer": "将 JPG 转换为 AVIF 不会恢复原始 JPG 压缩中丢失的质量，但 AVIF 的高级算法可以保持或改善感知质量。在相同的文件大小下，AVIF 通常看起来比 JPG 好得多。在小 50-60% 的大小下，AVIF 可以匹配 JPG 质量。为获得最佳结果，从可用的最高质量 JPG 进行转换。AVIF 的卓越压缩技术可减少伪影和色带。"
+        "question": "将 JPG 转换为 AVIF 会提升图片质量吗？",
+        "answer": "JPG 转 AVIF 不会恢复原始 JPG 压缩中丢失的质量，但 AVIF 的高级算法可以保持或改善感知质量。相同文件大小下，AVIF 通常明显优于 JPG。在更小尺寸下，AVIF 可以达到 JPG 的质量。为获得最佳结果，请从可用的最高质量 JPG 转换。AVIF 更先进的压缩技术可减少伪影和色带。"
       },
       {
-        "question": "与 JPG 相比，AVIF 文件有多小？",
-        "answer": "AVIF 在同等质量下提供比 JPG 高 50-60% 的压缩。例如，1MB 的 JPG 照片可以在相同或更好的视觉质量下成为 400-500KB 的 AVIF。实际节省取决于图像内容 - 具有渐变和纹理的照片可实现出色的压缩。您可以选择在相同大小下获得更好的质量，或者在显著更小的大小下获得相同的质量。AVIF 是可用的最佳压缩图像格式。"
+        "question": "AVIF 文件比 JPG 小多少？",
+        "answer": "AVIF 在同等质量下提供比 JPG 更高效的压缩。实际节省取决于图片内容：带渐变和纹理的照片压缩效果很好。你可以在相同大小下获得更好质量，或在更小尺寸下保持相同质量。AVIF 是可用压缩效率最高的格式之一。"
       },
       {
         "question": "哪些浏览器支持 AVIF 格式？",
-        "answer": "截至 2024 年，AVIF 拥有 92% 以上的浏览器支持。Chrome 85+（2020）、Firefox 93+（2021）、Safari 16+（2022）、Edge 121+（2024）、Opera 71+（2020）均支持。移动端支持包括 Chrome Android、Safari iOS 16+、Samsung Internet 14+。对于旧版浏览器，使用 <picture> 元素实现 AVIF 优先、WebP/JPG 后备以实现通用兼容性。"
+        "answer": "截至 2024 年，AVIF 已获得广泛支持。Chrome 85+（2020）、Firefox 93+（2021）、Safari 16+（2022）、Edge 121+（2024）和 Opera 71+（2020）均支持。移动端支持 Chrome Android、Safari iOS 16+ 和 Samsung Internet 14+。对于旧浏览器，请使用 <picture> 元素，以 AVIF 为主，WebP/JPG 作为备用。"
       },
       {
-        "question": "我可以在不损失质量的情况下将 JPG 转换为 AVIF 吗？",
-        "answer": "JPG 已经是有损的，因此转换为 AVIF 会保持当前质量但无法恢复丢失的数据。为获得最佳结果：1）从最高质量的 JPG 转换，2）使用 AVIF 质量 50-60 来匹配或超过 JPG 质量，3）在发布前进行视觉比较。AVIF 无损模式可用，但文件更大。对于照片，质量 50-60 的 AVIF 有损在小 50-60% 的大小下提供出色的结果。"
+        "question": "可以在不损失质量的情况下将 JPG 转换为 AVIF 吗？",
+        "answer": "由于 JPG 本身已有损，转换为 AVIF 会保留当前质量，但无法恢复丢失的数据。为获得最佳结果：1）从最高质量 JPG 转换，2）使用 AVIF 质量 50–60 以匹配或超过 JPG 质量，3）发布前进行视觉比较。AVIF 的无损模式可用，但会产生更大文件。对于照片，质量 50–60 的有损 AVIF 可在更小尺寸下提供出色结果。"
       },
       {
-        "question": "我应该将所有 JPG 图像转换为 AVIF 吗？",
-        "answer": "对于现代网站，是的 - AVIF 提供了显着的性能优势，拥有 92% 以上的浏览器支持。但是：1）实施渐进式增强（AVIF 后备 → WebP → JPG），2）对于电子邮件和通用兼容性保留 JPG，3）监控受众的浏览器支持，4）对常规内容使用质量 50-55，对高级内容使用 55-60。AVIF 非常适合优先考虑性能的网站，具有现代浏览器支持。"
+        "question": "应该将所有 JPG 图片转换为 AVIF 吗？",
+        "answer": "对于现代网站，是的：AVIF 在广泛支持下提供出色的性能优势。但请：1）实现渐进增强（AVIF → WebP → JPG 备用），2）为电子邮件和通用兼容性保留 JPG，3）监控目标受众的浏览器支持，4）一般内容使用质量 50–55，高级内容使用 55–60。AVIF 适合优先考虑性能和现代浏览器的网站。"
       },
       {
-        "question": "JPG 转 AVIF 转换是否免费且安全？",
-        "answer": "是的，我们的 JPG 转 AVIF 转换器完全免费，无需注册、无水印、无付款。所有转换都使用 WebAssembly 在您的浏览器中本地进行 - 图像不会离开您的设备。这可确保 100% 的隐私和安全，没有服务器上传、数据收集或第三方访问。AVIF 编码使用高级压缩算法完全在客户端运行。"
+        "question": "JPG 转 AVIF 免费且安全吗？",
+        "answer": "是的。我们的 JPG 转 AVIF 转换器完全免费，无需注册、水印或付款。所有转换都在浏览器中通过浏览器的图片 API 本地完成；图片不会离开你的设备。文件保留在浏览器中，不上传到服务器、不收集数据、不允许第三方访问。AVIF 编码完全在客户端完成。"
       }
     ]
   },
   "quickLinks": {
     "title": "相关工具",
-    "description": "探索更多图像转换和压缩工具",
+    "description": "探索更多图片转换和压缩工具",
     "items": [
       {
-        "title": "AVIF 转 JPG",
-        "description": "将 AVIF 图片转换回 JPG 格式",
-        "url": "/converter/convert-avif-to-jpg"
+        "title": "压缩 AVIF",
+        "description": "进一步优化 AVIF 文件",
+        "url": "/compressor/compress-avif"
       },
       {
-        "title": "JPG 压缩",
-        "description": "进一步优化 JPG 文件",
+        "title": "压缩 JPG",
+        "description": "优化 JPG 文件以获得更小体积",
         "url": "/compressor/compress-jpeg"
       },
       {
-        "title": "AVIF 压缩",
-        "description": "进一步优化 AVIF 文件",
-        "url": "/compressor/compress-avif"
+        "title": "图片转换器",
+        "description": "在图片格式之间转换",
+        "url": "/converter"
       }
     ]
   },

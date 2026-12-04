@@ -1,57 +1,57 @@
 {
   "seo": {
     "title": "PNG 转 AVIF - 在线转换 PNG 图片",
-    "description": "在线将 PNG 图片转换为 AVIF 格式。免费、快速且易于使用的 PNG 转 AVIF 转换器。注意：AVIF 编码依赖浏览器是否支持，浏览器不支持时无法完成转换（实验性）。",
-    "keywords": "PNG 转 AVIF, 转换 PNG, 图片转换器, 在线工具"
+    "description": "将 PNG 图片转换为 AVIF。注意：AVIF 编码取决于浏览器支持，并非所有浏览器都可用。",
+    "keywords": "PNG 转 AVIF, PNG 转换, 图片转换器, 在线工具"
   },
   "hero": {
     "title": "PNG 转 AVIF 转换器",
     "subtitle": "在线将 PNG 图片转换为 AVIF 格式",
-    "description": "将 PNG 图片转换为 AVIF 格式，以获得下一代压缩和卓越质量，同时保持透明度支持。注意：AVIF 编码依赖浏览器是否支持，浏览器不支持时无法完成转换（实验性）。"
+    "description": "将 PNG 图片转换为 AVIF 格式，获得下一代压缩和高质量，同时保留透明度支持。AVIF 编码为实验性，取决于浏览器支持；如果浏览器不支持 AVIF，可能无法完成。"
   },
   "faq": {
     "title": "常见问题",
     "description": "关于 PNG 转 AVIF 转换的常见问题",
     "items": [
       {
-        "question": "什么是 AVIF，为什么它比 PNG 更好？",
-        "answer": "AVIF（AV1 Image File Format）是基于 AV1 视频编解码器的下一代图像格式。它在保持或改善质量的同时提供比 PNG 高 50-70% 的压缩。AVIF 支持 HDR、广色域（10 位/12 位）和更高效的 Alpha 通道压缩。它是免版税的，专为现代 Web 性能而设计。"
+        "question": "AVIF 是什么，为什么比 PNG 更好？",
+        "answer": "AVIF（AV1 Image File Format）是基于 AV1 视频编解码器的下一代图片格式。它在保持或提升质量的同时提供比 PNG 更高效的压缩。AVIF 支持 HDR、广色域（10/12 位）以及更高效的 Alpha 通道压缩。它免版税，专为现代网页性能设计。"
       },
       {
         "question": "哪些浏览器支持 AVIF 格式？",
-        "answer": "截至 2024 年，AVIF 拥有 92% 以上的浏览器支持。Chrome 85+（2020）、Firefox 93+（2021）、Safari 16+（2022）、Edge 121+（2024）和 Opera 71+（2020）均支持。移动端支持包括 Chrome Android、Safari iOS 16+ 和 Samsung Internet 14+。对于旧版浏览器，使用 <picture> 元素实现渐进式增强：AVIF → WebP → PNG 后备。"
+        "answer": "截至 2024 年，AVIF 已获得广泛支持。Chrome 85+（2020）、Firefox 93+（2021）、Safari 16+（2022）、Edge 121+（2024）和 Opera 71+（2020）均支持。移动端支持 Chrome Android、Safari iOS 16+ 和 Samsung Internet 14+。对于旧浏览器，请使用 <picture> 元素实现渐进增强：AVIF → WebP → PNG 备用。"
       },
       {
-        "question": "与 PNG 相比，AVIF 文件有多小？",
-        "answer": "AVIF 平均提供比 PNG 高 50-70% 的压缩。无损 AVIF 在相同质量下比 PNG 小 30-50%。有损 AVIF（质量 50-60）可以小 70-80%，同时保持出色的视觉质量。例如，1MB 的 PNG 可能在无损 AVIF 中变成 300-500KB，或在有损 AVIF 中变成 200-300KB。实际节省取决于图像内容和复杂性。"
+        "question": "AVIF 文件比 PNG 小多少？",
+        "answer": "AVIF 平均提供比 PNG 更高效的压缩。无损 AVIF 在相同质量下通常比 PNG 更小，有损 AVIF（质量 50–60）可以在保持出色视觉质量的同时更小。实际节省取决于图片内容和复杂度。"
       },
       {
         "question": "AVIF 像 PNG 一样支持透明度吗？",
-        "answer": "是的，AVIF 完全支持具有无损和有损模式的 Alpha 通道透明度。AVIF 的 Alpha 压缩实际上比 PNG 更高效，实现了 50-60% 更小的 Alpha 数据。它像 PNG 一样支持 8 位 Alpha（256 级），加上用于更好压缩的高级预测模式。与 PNG 相比，透明度质量得到保持或改善。"
+        "answer": "支持。AVIF 在无损和有损模式下都完全支持 Alpha 通道透明度。AVIF 的 Alpha 压缩比 PNG 更高效，可产生更小的 Alpha 数据。它像 PNG 一样支持 8 位 Alpha（256 级），并支持高级预测模式以提升压缩。透明度质量与 PNG 相当或更好。"
       },
       {
-        "question": "我应该将所有 PNG 图像转换为 AVIF 吗？",
-        "answer": "对于现代 Web 应用程序，是的 - AVIF 提供了显着的性能优势。但是，请考虑：1）为旧版浏览器实施渐进式增强（AVIF → WebP → PNG），2）对于电子邮件和通用兼容性需求保留 PNG，3）对图形/徽标使用无损 AVIF，对照片使用有损，4）监控受众的浏览器支持。AVIF 非常适合优先考虑性能的网站，拥有 92% 以上的浏览器支持。"
+        "question": "应该将所有 PNG 图片转换为 AVIF 吗？",
+        "answer": "对于现代 Web 应用，是的：AVIF 提供显著的性能优势。但请考虑：1）为旧浏览器实现渐进增强（AVIF → WebP → PNG），2）为电子邮件和通用兼容性保留 PNG，3）图形/标志使用无损 AVIF，照片使用有损 AVIF，4）监控目标受众的浏览器支持。AVIF 适合优先考虑性能和广泛支持的网站。"
       },
       {
-        "question": "PNG 转 AVIF 转换是否免费且安全？",
-        "answer": "是的，我们的 PNG 转 AVIF 转换器完全免费，无需注册、无水印、无付款。所有转换都使用 WebAssembly 在您的浏览器中本地进行 - 图像不会离开您的设备。这可确保 100% 的隐私和安全，没有服务器上传、数据收集或第三方访问。AVIF 编码完全在客户端执行。"
+        "question": "PNG 转 AVIF 免费且安全吗？",
+        "answer": "是的。我们的 PNG 转 AVIF 转换器完全免费，无需注册、水印或付款。所有转换都在浏览器中通过浏览器的图片 API 本地完成；图片不会离开你的设备。文件保留在浏览器中，不上传到服务器、不收集数据、不允许第三方访问。AVIF 编码完全在客户端完成。"
       }
     ]
   },
   "quickLinks": {
     "title": "相关工具",
-    "description": "探索更多图像转换和压缩工具",
+    "description": "探索更多图片转换和压缩工具",
     "items": [
       {
-        "title": "AVIF 转 PNG",
-        "description": "将 AVIF 图片转换回 PNG 格式",
-        "url": "/converter/convert-avif-to-png"
-      },
-      {
-        "title": "AVIF 压缩",
+        "title": "压缩 AVIF",
         "description": "进一步优化 AVIF 文件",
         "url": "/compressor/compress-avif"
+      },
+      {
+        "title": "压缩 PNG",
+        "description": "优化 PNG 文件以获得更小体积",
+        "url": "/compressor/compress-png"
       },
       {
         "title": "PNG 转 WebP",

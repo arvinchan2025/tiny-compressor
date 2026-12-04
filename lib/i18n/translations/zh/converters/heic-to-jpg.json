@@ -1,62 +1,62 @@
 {
   "seo": {
-    "title": "HEIC 转 JPG - 在线转换 HEIC 图片",
-    "description": "了解如何将 HEIC 转换为 JPG 以获得通用兼容性。注意：HEIC 转换功能为实验性，需要浏览器支持 HEIC 解码。",
-    "keywords": "HEIC 转 JPG, 转换 HEIC, 图片转换器, 在线工具"
+    "title": "HEIC 转 JPG - 实验性路径",
+    "description": "HEIC 转换为实验性，没有 HEIC 解码器时不可用。此路径不包含解码器，也不会上传文件。",
+    "keywords": "HEIC 转 JPG, HEIC 转换, 图片转换器, 在线工具"
   },
   "hero": {
     "title": "HEIC 转 JPG 转换器",
-    "subtitle": "在线将 HEIC 图片转换为 JPG 格式",
-    "description": "将 Apple HEIC/HEIF 图片转换为 JPG 格式，实现跨所有设备和平台的通用兼容性。此功能为实验性，HEIC 解码取决于浏览器是否支持，不保证可用。"
+    "subtitle": "HEIC 转换为实验性；当前处理流程不包含 HEIC 解码器。",
+    "description": "此路径介绍 HEIC 转 JPG 转换，但为实验性：当前浏览器处理流程不包含 HEIC 解码器，因此转换可能不可用。不会上传任何文件。"
   },
   "faq": {
     "title": "常见问题",
     "description": "关于 HEIC 转 JPG 转换的常见问题",
     "items": [
       {
-        "question": "为什么我的 iPhone 照片是 HEIC 而不是 JPG？",
-        "answer": "从 iOS 11（2017）开始，Apple 将 HEIC 作为默认照片格式，因为它提供了比 JPG 更好的压缩（40-50% 更小）和更高级的功能，如 HDR 和 16 位色彩。若需自动转换 iPhone 照片为 JPG，请注意 HEIC 转换在此站点为实验性且依赖浏览器 HEIC 解码支持，可能不可用，建议使用支持 HEIC 解码的桌面软件或云服务。"
+        "question": "HEIC 格式是什么，Apple 为什么使用它？",
+        "answer": "HEIC（High Efficiency Image Container）自 iOS 11（2017）起是 Apple 的默认照片格式。它使用 HEVC（H.265）压缩，在相同质量下比 JPG 更高效。Apple 采用 HEIC 以节省 iCloud 存储并提升照片质量。但 HEIC 在 Apple 生态之外兼容性有限，跨平台分享需要转换为 JPG。"
       },
       {
-        "question": "将 HEIC 转换为 JPG 会降低图像质量吗？",
-        "answer": "转换本身不会额外降低质量——JPG 将保留原始 HEIC 的当前质量水平。但是，JPG 文件可能会更大（1.5-2 倍），因为 JPG 的压缩效率不如 HEIC 的 HEVC。转换为 JPG 后，进一步编辑将引入 JPG 的有损压缩。"
+        "question": "将 HEIC 转换为 JPG 会降低图片质量吗？",
+        "answer": "当前处理流程不包含 HEIC 解码器，因此默认无法进行此转换。如果浏览器未来提供 HEIC 解码，JPG 输出会重新编码并可能更大；质量设置将应用于该 JPG 输出。请不要依赖此路径。"
       },
       {
-        "question": "HEIC 与 HEIF 相同吗？",
-        "answer": "HEIF（高效率图像格式）是容器格式，而 HEIC（高效率图像容器）是 Apple 使用 HEIF 容器和 HEVC 压缩的实现。这些术语在实践中通常可互换使用。两者都使用相同的 .heic 文件扩展名。"
+        "question": "为什么无法在 Windows 或 Android 上打开 HEIC 文件？",
+        "answer": "HEIC 需要 HEVC（H.265）解码，并非所有 Windows 或 Android 设备都原生支持。此工具目前不包含 HEIC 解码器。请使用操作系统编解码器、桌面转换器或支持 HEIC 的云服务。"
       },
       {
-        "question": "哪些设备和浏览器支持 HEIC？",
-        "answer": "HEIC 在 Apple 设备上得到原生支持（iOS 11+，macOS 10.13+）。浏览器支持有限：Chrome 109+（2023），Edge 121+（2024），Safari（Mac）。大多数 Android 设备、Windows 10/11 和 Linux 需要额外的编解码器或软件。对于通用兼容性，JPG 仍然是最安全的选择（100% 支持）。"
+        "question": "如何自动将 iPhone 照片转换为 JPG？",
+        "answer": "在 iPhone 上前往设置 → 相机 → 格式 → “兼容性最佳”，让新照片以 JPG 拍摄。对于现有 HEIC 照片，此路径为实验性，在没有浏览器 HEIC 解码时不可用；请使用支持解码器的桌面或云端工具。"
       },
       {
-        "question": "我应该将所有 HEIC 照片转换为 JPG 吗？",
-        "answer": "这取决于您的使用情况。如果您仅在 Apple 生态系统中使用，请保留 HEIC 以获得更小的文件大小和高级功能。如果您与非 Apple 用户分享、上传到网站、使用非 Apple 软件或需要打印服务，请转换为 JPG。对于跨平台兼容性，JPG 是最安全的选择。"
+        "question": "可以将 HEIC 恢复到原始质量吗？",
+        "answer": "任何转换都无法恢复因有损压缩而丢失的数据。请保留原始 HEIC 文件作为备份，如需 JPG 副本，请使用支持解码器的工具。"
       },
       {
-        "question": "HEIC 转 JPG 转换是否免费且安全？",
-        "answer": "是的，我们的 HEIC 转 JPG 转换器完全免费，无需注册、无水印、无付款。所有转换都使用 WebAssembly 在您的浏览器中本地进行——图像不会离开您的设备。这可确保 100% 的隐私和安全，没有服务器上传、数据收集或第三方访问。"
+        "question": "HEIC 转 JPG 免费且安全吗？",
+        "answer": "此路径不会上传文件。但当前处理流程不包含 HEIC 解码器，因此无法进行转换。对于 HEIC 文件，请使用本地或桌面解码工具。"
       }
     ]
   },
   "quickLinks": {
     "title": "相关工具",
-    "description": "探索更多图像转换和压缩工具",
+    "description": "探索更多图片转换和压缩工具",
     "items": [
       {
-        "title": "JPG 转 HEIC",
-        "description": "将 JPG 图片转换回 HEIC 格式",
-        "url": "/converter/convert-jpg-to-heic"
+        "title": "JPG 转 PNG",
+        "description": "将 JPG 转换为 PNG 格式",
+        "url": "/converter/convert-jpg-to-png"
       },
       {
-        "title": "JPG 压缩器",
-        "description": "进一步优化 JPG 文件",
+        "title": "压缩 JPG",
+        "description": "优化 JPG 文件以获得更小体积",
         "url": "/compressor/compress-jpeg"
       },
       {
-        "title": "批量图片转换器",
-        "description": "一次转换多个图片",
-        "url": "/converter"
+        "title": "JPG 转 WebP",
+        "description": "将 JPG 转换为现代 WebP 格式",
+        "url": "/converter/convert-jpg-to-webp"
       }
     ]
   },

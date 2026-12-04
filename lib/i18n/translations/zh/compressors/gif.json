@@ -1,19 +1,13 @@
 {
   "seo": {
-    "title": "GIF 压缩 - 在线压缩动画 GIF 和图片",
-    "description": "使用高级优化在线压缩 GIF 图片。在保留动画质量和视觉保真度的同时减少文件大小。",
-    "keywords": [
-      "GIF 压缩器",
-      "动画 GIF",
-      "GIF 优化",
-      "图像压缩",
-      "在线工具"
-    ]
+    "title": "GIF 压缩器 - 面向静态 GIF 的实验性工具",
+    "description": "在浏览器中实验性重新编码 GIF。当前工具仅处理单帧，不保留动画。",
+    "keywords": "GIF 压缩器, 静态 GIF, GIF 优化, 图像压缩, 在线工具"
   },
   "hero": {
     "title": "GIF 压缩器",
-    "subtitle": "使用高级优化压缩动画 GIF 和静态图像",
-    "description": "使用智能优化在线压缩 GIF 图片，在保留动画质量和视觉保真度的同时减少文件大小。",
+    "subtitle": "在浏览器中实验性重新编码单个 GIF 帧。动画不会保留。",
+    "description": "GIF 压缩器为实验性：它仅处理单帧，不保留动画。发布前请检查输出。",
     "badge": "压缩器"
   },
   "operation": {
@@ -26,7 +20,9 @@
       "title": "已选择的文件",
       "count": "{count} 个文件",
       "remove": "移除",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "名称",
+      "dimensions": "尺寸"
     },
     "compress": {
       "start": "压缩 {format}",
@@ -55,7 +51,8 @@
       "download": "下载",
       "compressMore": "压缩更多",
       "reset": "重置",
-      "sizeInfo": "原始：{original} MB → 已压缩：{compressed} MB（{ratio}% 减少）"
+      "sizeInfo": "原始：{original} MB → 已压缩：{compressed} MB（{ratio}% 减少）",
+      "sizeComparison": "大小对比"
     },
     "settings": {
       "simple": "简单",
@@ -66,11 +63,16 @@
       "qualityMedium": "中",
       "qualityHigh": "高",
       "metadata": "保留元数据",
-      "metadataDesc": "EXIF、GPS、相机信息"
+      "metadataDesc": "EXIF、GPS、相机信息",
+      "keepMetadata": "保留元数据",
+      "progressive": "渐进式 JPEG",
+      "progressiveDesc": "渐进加载图片以提升网页性能"
     },
     "actions": {
       "downloadAll": "全部下载",
-      "reset": "重置"
+      "reset": "重置",
+      "compress": "立即压缩",
+      "cancel": "取消"
     },
     "error": {
       "title": "错误",
@@ -83,6 +85,10 @@
       "starting": "开始压缩...",
       "processing": "压缩中... {progress}%",
       "completed": "压缩完成！"
+    },
+    "stats": {
+      "qualityUsed": "使用质量",
+      "processingTime": "处理时间"
     }
   },
   "faq": {
@@ -91,19 +97,19 @@
     "items": [
       {
         "question": "GIF 与其他格式有什么区别？",
-        "answer": "GIF 支持动画和透明度，使其非常适合具有有限颜色和动画内容的简单图形。与 JPEG 不同，它对实色使用无损压缩，与 PNG 不同，它支持基于帧的动画。"
+        "answer": "GIF 作为格式支持动画和透明度。此工具为实验性，仅处理单帧，因此动画重要时请使用专用 GIF 编辑器。与 JPEG 不同，GIF 对纯色使用无损压缩。"
       },
       {
         "question": "GIF 文件可以压缩多少？",
-        "answer": "GIF 压缩取决于图像复杂性。具有有限颜色的简单图形可以实现 50-80% 的大小减少，而由于 256 色限制，复杂图像或照片可能只会看到 20-40% 的减少。"
+        "answer": "当前 GIF 工具为实验性，会重新编码单帧。它不保证生成更小的文件或符合标准的 GIF 输出；使用前请检查结果。"
       },
       {
         "question": "我应该将 GIF 用于照片吗？",
-        "answer": "GIF 由于其 256 色限制不适合照片，这可能导致显著的质量损失和色带。对照片使用 JPEG，或对具有全色支持的更好压缩使用 WebP/AVIF 等现代格式。"
+        "answer": "由于 256 色限制，GIF 不适合照片，可能导致明显的质量损失和色带。照片请使用 JPEG，或使用 WebP/AVIF 等现代格式以获得更好的全彩压缩。"
       },
       {
-        "question": "如何优化 GIF 动画？",
-        "answer": "通过减少色彩调色板、调整帧率、删除不必要的帧、有效使用帧处理方法以及考虑动画的目的和持续时间来优化 GIF 动画。保持动画简短和简单以获得最佳结果。"
+        "question": "此工具会保留 GIF 动画吗？",
+        "answer": "不会。当前压缩器只解码单帧，不保留动画帧。动画请使用专用 GIF 编辑器。"
       }
     ]
   },

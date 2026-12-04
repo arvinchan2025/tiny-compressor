@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "BMP 压缩 - 在线压缩 BMP 位图图片",
-    "description": "使用高级优化在线压缩 BMP 图片。在保留质量和支持各种色深的同时减少文件大小。",
+    "title": "BMP 压缩器 - 在线压缩 BMP 位图图片",
+    "description": "在线压缩 BMP 图片。高级优化可减小文件大小，同时保留质量并支持各种色深。",
     "keywords": [
       "BMP 压缩器",
       "位图压缩",
@@ -13,7 +13,7 @@
   "hero": {
     "title": "BMP 压缩器",
     "subtitle": "使用高级优化压缩 BMP 位图图片",
-    "description": "使用智能优化在线压缩 BMP 图片，在保留图像质量和支持各种色深的同时减少文件大小。",
+    "description": "在线智能优化 BMP 图片，在减小文件大小的同时保留图片质量并支持各种色深。",
     "badge": "压缩器"
   },
   "operation": {
@@ -26,7 +26,9 @@
       "title": "已选择的文件",
       "count": "{count} 个文件",
       "remove": "移除",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "名称",
+      "dimensions": "尺寸"
     },
     "compress": {
       "start": "压缩 {format}",
@@ -38,18 +40,24 @@
     "results": {
       "title": "压缩结果",
       "sizeInfo": "原始：{original} MB → 已压缩：{compressed} MB（{ratio}% 减少）",
-      "download": "下载"
+      "download": "下载",
+      "sizeComparison": "大小对比"
     },
     "settings": {
       "simple": "简单",
       "advanced": "高级",
       "advancedTitle": "高级设置",
       "quality": "质量",
-      "metadata": "保留元数据"
+      "metadata": "保留元数据",
+      "keepMetadata": "保留元数据",
+      "progressive": "渐进式 JPEG",
+      "progressiveDesc": "渐进加载图片以提升网页性能"
     },
     "actions": {
       "downloadAll": "全部下载",
-      "reset": "重置"
+      "reset": "重置",
+      "compress": "立即压缩",
+      "cancel": "取消"
     },
     "error": {
       "title": "错误"
@@ -58,6 +66,10 @@
       "starting": "开始压缩...",
       "processing": "压缩中... {progress}%",
       "completed": "压缩完成！"
+    },
+    "stats": {
+      "qualityUsed": "使用质量",
+      "processingTime": "处理时间"
     }
   },
   "faq": {
@@ -66,19 +78,23 @@
     "items": [
       {
         "question": "BMP 格式用于什么？",
-        "answer": "BMP（位图）主要用于旧系统兼容性、简单图形存储和需要未压缩位图数据的应用。它在所有 Windows 应用中得到广泛支持，但与现代格式相比会产生大文件。"
+        "answer": "BMP（位图）主要用于旧系统兼容性、简单图形存储以及需要未压缩位图数据的应用。它在 Windows 应用中广泛支持，但与现代格式相比会生成大文件。"
       },
       {
         "question": "BMP 文件可以压缩多少？",
-        "answer": "原生 BMP 压缩（RLE）通常对简单图形实现 20-50% 的大小减少。但是，将 BMP 转换为 PNG 等现代格式可以实现 50-70% 的减少，而转换为 WebP 可以实现 70-90% 的减少。"
+        "answer": "原生 BMP 压缩（RLE）可以为简单图形生成更小的文件。转换为 PNG 或 WebP 等现代格式通常会产生更小的文件。"
       },
       {
-        "question": "我应该将 BMP 用于照片或 Web 图像吗？",
-        "answer": "不应该。BMP 产生非常大的文件大小，不适合 Web 使用或照片存储。对照片使用 JPEG，对具有透明度的图形使用 PNG，或对出色质量的最佳压缩使用 WebP。"
+        "question": "我应该将 BMP 用于照片或网页图片吗？",
+        "answer": "不应该。BMP 会生成非常大的文件，不适合网页使用或照片存储。照片请使用 JPEG，带透明度的图形请使用 PNG，最佳压缩和出色质量请使用 WebP。"
       },
       {
         "question": "BMP 和 PNG 有什么区别？",
-        "answer": "PNG 提供了远远更好的压缩（通常小 50-70%），同时像 BMP 一样完全无损。PNG 还支持透明度，具有更好的色彩管理，并针对 Web 使用进行了优化。BMP 的主要优势是通用的旧系统兼容性。"
+        "answer": "PNG 像 BMP 一样完全无损，同时提供更好的压缩，通常生成更小的文件。PNG 还支持透明度、更好的色彩管理并针对网页优化。BMP 的主要优势是旧系统的通用兼容性。"
+      },
+      {
+        "question": "为什么 BMP 压缩器被标记为实验性？",
+        "answer": "BMP 解码和编码因浏览器而异。当工具无法生成更小的有效 BMP 时，可能会保留原始文件，因此发布前请检查输出。"
       }
     ]
   },
