@@ -8,7 +8,10 @@
     "converter": "変換器",
     "language": "言語",
     "menu": "メニュー",
-    "close": "閉じる"
+    "close": "閉じる",
+    "tools": "ツール",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
   },
   "breadcrumbs": {
     "home": "ホーム",
@@ -1053,5 +1056,9 @@
       "title": "変換ツールを選択",
       "subtitle": "画像とドキュメント用のプロフェッショナルなフォーマット変換ツール。特定の変換ニーズに最適なツールを選択してください。"
     }
+  },
+  "toolsPage": {
+    "description": "TinyCompressorのすべてのツールをカテゴリ別に閲覧できます。JPEG、PNG、WebP、AVIF、GIF、BMP画像の圧縮、画像リサイズ、PDFと動画の圧縮、JPG/PNG/WebP間の変換に対応しています。すべてのツールはブラウザ内で動作します。",
+    "openTool": "ツールを開く"
   }
 }

@@ -4,17 +4,22 @@
   "links": {
     "home": "ホーム",
     "compressor": "圧縮器",
-    "converter": "コンバーター"
+    "converter": "コンバーター",
+    "allTools": "すべてのツール",
+    "imageResizer": "画像リサイザー"
   },
   "formats": {
     "jpeg": "JPEG",
     "webp": "WebP",
     "avif": "AVIF",
-    "png": "PNG"
+    "png": "PNG",
+    "compressorName": "{{format}} 圧縮ツール"
   },
   "legal": {
     "privacy": "プライバシーポリシー",
-    "terms": "利用規約"
+    "terms": "利用規約",
+    "cookieSettings": "Cookie 設定",
+    "contact": "お問い合わせ"
   },
   "sections": {
     "quickLinks": "クイックリンク",
@@ -23,7 +28,8 @@
   },
   "brand": {
     "name": "TinyCompressor",
-    "description": "プロフェッショナル画像圧縮・変換ツール"
+    "description": "プロフェッショナル画像圧縮・変換ツール",
+    "tagline": "ブラウザ内でローカル処理。アップロードなし。登録不要。"
   },
   "social": {
     "twitter": "Twitterでフォロー",

@@ -1,169 +1,186 @@
 {
   "operation": {
     "upload": {
-    "title": "ファイルをここにドラッグ&ドロップするか、クリックして選択",
-    "subtitle": "{format}形式をサポート、最大50MB",
-    "selectFiles": "ファイルを選択"
-  },
-  "preview": {
-    "formatConversion": "フォーマット変換",
-    "currentFormat": "現在のフォーマット",
-    "targetFormat": "ターゲットフォーマット"
-  },
-  "settings": {
-    "advancedTitle": "高度設定",
-    "quality": "品質",
-    "qualityLow": "10% - 小さなファイル",
-    "qualityHigh": "100% - 最高品質",
-    "maintainQuality": "品質を維持",
-    "maintainQualityDesc": "変換中に元の画像品質を保持",
-    "keepMetadata": "メタデータを保持",
-    "metadataDesc": "EXIFデータやその他のメタデータを保持",
-    "progressive": "プログレッシブJPEG",
-    "progressiveDesc": "ウェブ読み込みに最適",
-    "title": "変換設定",
-    "simple": "シンプル",
-    "advanced": "高度",
-    "simpleTitle": "クイック設定",
-    "metadata": "メタデータを保持",
-    "optimize": "Web用に最適化"
-  },
-  "actions": {
-    "convert": "変換",
-    "compress": "圧縮",
-    "download": "ダウンロード",
-    "reset": "リセット",
-    "cancel": "キャンセル",
-    "convertMore": "もう一度変換",
-    "compressMore": "もう一度圧縮"
-  },
-  "status": {
-    "processing": "処理中... {progress}%"
-  },
-  "progress": {
-    "compressing": "{format}を圧縮中...",
-    "converting": "{format}を変換中..."
-  },
-  "results": {
-    "title": "圧縮完了！🎉",
-    "subtitle": "画像が正常に最適化されました",
-    "count": "{count} ファイルが変換されました",
-    "original": "元のファイル",
-    "originalFormat": "元のフォーマット",
-    "newFormat": "新しいフォーマット",
-    "fileSize": "ファイルサイズ",
-    "converted": "変換後",
-    "convertedFormat": "{format} フォーマット",
-    "sizeChange": "サイズ変更",
-    "time": "時間",
-    "format": "フォーマット",
-    "smaller": "小さく",
-    "larger": "大きく",
-    "successMessage": "変換成功！",
-    "successDescription": "画像が変換・最適化されました。ダウンロードの準備ができています！",
-    "download": "ダウンロード",
-    "reset": "もっと変換",
-    "sizeInfo": "元: {original} MB → 変換後: {converted} MB ({change}% {changeType})",
-    "sizeComparison": "ファイルサイズ比較",
-    "compressed": "圧縮後",
-    "saved": "節約された容量",
-    "compressMore": "もう一度圧縮",
-    "convertMore": "もう一度変換"
-  },
-  "files": {
-    "title": "ファイル情報",
-    "name": "ファイル名",
-    "dimensions": "サイズ",
-    "sizeInfo": "ファイルサイズ",
-    "reset": "すべてリセット"
-  },
-  "stats": {
-    "qualityUsed": "使用品質",
-    "processingTime": "処理時間"
-  },
-  "errors": {
-    "unknownError": "不明なエラーが発生しました",
-    "compressionFailed": "圧縮に失敗しました",
-    "conversionFailed": "変換に失敗しました"
-  },
-  "convert": {
-    "start": "変換",
-    "simpleStart": "クイック変換",
-    "advancedStart": "変換（高度）",
-    "processing": "変換中... {progress}%"
-  },
-  "download": {
-    "downloadAll": "すべてのファイルをダウンロード"
-  },
-  "error": {
-    "title": "問題が発生しました",
-    "tip": "もう一度お試しください",
-    "unknownError": "不明なエラーが発生しました",
-    "processingFailed": "{fileName} の処理に失敗しました",
-    "compressionFailed": "圧縮に失敗しました"
-  },
-  "workspace": {
-    "title": "画像ワークスペース",
-    "addFiles": "ファイルを追加",
-    "start": "処理を開始（{{count}} ファイル）",
-    "cancel": "キャンセル",
-    "running": "処理中…",
-    "newBatch": "新しいバッチ",
-    "clearBatch": "バッチをクリア",
-    "clearWorkspace": "ワークスペースをクリア",
-    "download": "ダウンロード",
-    "downloadAll": "すべてダウンロード",
-    "downloadZip": "ZIPでダウンロード",
-    "downloadRequested": "ダウンロードをリクエストしました",
+      "title": "ファイルをここにドラッグ&ドロップするか、クリックして選択",
+      "subtitle": "{format}形式をサポート、最大50MB",
+      "selectFiles": "ファイルを選択"
+    },
+    "preview": {
+      "formatConversion": "フォーマット変換",
+      "currentFormat": "現在のフォーマット",
+      "targetFormat": "ターゲットフォーマット"
+    },
+    "settings": {
+      "advancedTitle": "高度設定",
+      "quality": "品質",
+      "qualityLow": "低（小さいファイル）",
+      "qualityHigh": "高（最高品質）",
+      "maintainQuality": "品質を維持",
+      "maintainQualityDesc": "変換中に元の画像品質を保持",
+      "keepMetadata": "メタデータを保持",
+      "metadataDesc": "EXIF、GPS、カメラ情報を保持",
+      "progressive": "プログレッシブ JPEG",
+      "progressiveDesc": "Webパフォーマンス向上のため画像を段階的に読み込む",
+      "title": "変換設定",
+      "simple": "シンプル",
+      "advanced": "高度",
+      "simpleTitle": "クイック設定",
+      "metadata": "メタデータを保持",
+      "optimize": "Web用に最適化",
+      "qualityMedium": "中"
+    },
+    "actions": {
+      "convert": "変換",
+      "compress": "今すぐ圧縮",
+      "download": "ダウンロード",
+      "reset": "リセット",
+      "cancel": "キャンセル",
+      "convertMore": "もう一度変換",
+      "compressMore": "もう一度圧縮",
+      "downloadAll": "すべてダウンロード"
+    },
     "status": {
-      "queued": "待機中",
-      "running": "処理中",
-      "completed": "完了",
-      "partiallyFailed": "エラーありで完了",
+      "processing": "処理中... {progress}%"
+    },
+    "progress": {
+      "compressing": "{format}を圧縮中...",
+      "converting": "{format}を変換中...",
+      "label": "変換の進行状況",
+      "status": "処理中... {{progress}}% 完了"
+    },
+    "results": {
+      "title": "圧縮完了！🎉",
+      "subtitle": "画像が正常に最適化されました",
+      "count": "{count} ファイルが変換されました",
+      "original": "元のファイル",
+      "originalFormat": "元のフォーマット",
+      "newFormat": "新しいフォーマット",
+      "fileSize": "ファイルサイズ",
+      "converted": "変換後",
+      "convertedFormat": "{format} フォーマット",
+      "sizeChange": "サイズ変更",
+      "time": "時間",
+      "format": "フォーマット",
+      "smaller": "小さく",
+      "larger": "大きく",
+      "successMessage": "変換成功！",
+      "successDescription": "画像が変換・最適化されました。ダウンロードの準備ができています！",
+      "download": "ダウンロード",
+      "reset": "もっと変換",
+      "sizeInfo": "元: {original} MB → 変換後: {converted} MB ({change}% {changeType})",
+      "sizeComparison": "サイズ比較",
+      "compressed": "圧縮済み",
+      "saved": "節約",
+      "compressMore": "さらに圧縮",
+      "convertMore": "もう一度変換",
+      "compressionRatio": "圧縮率",
+      "sizeReduction": "サイズ削減",
+      "sizeIncrease": "サイズ増加",
+      "greatJob": "よくできました！",
+      "considerAdjusting": "設定の調整を検討してください",
+      "savedSpace": "{amount} KB 節約"
+    },
+    "files": {
+      "title": "ファイル情報",
+      "name": "ファイル名",
+      "dimensions": "サイズ",
+      "sizeInfo": "ファイルサイズ",
+      "reset": "すべてリセット",
+      "count": "{{count}} 個のファイルを選択",
+      "remove": "削除"
+    },
+    "stats": {
+      "qualityUsed": "使用品質",
+      "processingTime": "処理時間"
+    },
+    "errors": {
+      "unknownError": "不明なエラーが発生しました",
+      "compressionFailed": "動画の圧縮に失敗しました。別の品質設定またはファイルをお試しください",
+      "conversionFailed": "変換に失敗しました",
+      "metadataFailed": "動画のメタデータを読み取れませんでした。ファイルが破損している可能性があります",
+      "loadFailed": "FFmpegを読み込めませんでした。ページを更新して再試行してください",
+      "browserNotSupported": "このブラウザは動画圧縮に対応していません。最新のChrome、Edge、Firefoxをご利用ください",
+      "engineNotReady": "動画処理エンジンを読み込み中です。しばらくお待ちください..."
+    },
+    "convert": {
+      "start": "変換",
+      "simpleStart": "クイック変換",
+      "advancedStart": "変換（高度）",
+      "processing": "変換中... {progress}%"
+    },
+    "download": {
+      "downloadAll": "すべてのファイルをダウンロード"
+    },
+    "error": {
+      "title": "問題が発生しました",
+      "tip": "もう一度お試しください",
+      "unknownError": "不明なエラーが発生しました",
+      "processingFailed": "{fileName} の処理に失敗しました",
+      "compressionFailed": "圧縮に失敗しました"
+    },
+    "workspace": {
+      "title": "画像ワークスペース",
+      "addFiles": "ファイルを追加",
+      "start": "処理を開始（{{count}} ファイル）",
+      "cancel": "キャンセル",
+      "running": "処理中…",
+      "newBatch": "新しいバッチ",
+      "clearBatch": "バッチをクリア",
+      "clearWorkspace": "ワークスペースをクリア",
+      "download": "ダウンロード",
+      "downloadAll": "すべてダウンロード",
+      "downloadZip": "ZIPでダウンロード",
+      "downloadRequested": "ダウンロードをリクエストしました",
+      "status": {
+        "queued": "待機中",
+        "running": "処理中",
+        "completed": "完了",
+        "partiallyFailed": "エラーありで完了",
         "fullyFailed": "失敗",
         "cancelled": "キャンセル済み",
         "pending": "保留中"
       },
-    "files": {
-      "title": "元のファイル",
-      "empty": "ファイルが追加されていません",
-      "count": "{{count}} ファイル",
-      "invalid": "無効",
-      "size": "サイズ",
-      "dimensions": "寸法",
-      "remove": "削除",
-      "status": "ステータス"
-    },
-    "results": {
-      "title": "結果",
-      "empty": "まだ結果がありません",
-      "original": "元のファイル",
-      "output": "結果",
-      "saved": "{{bytes}} 削減",
-      "increased": "{{bytes}} 増加",
-      "compressionRatio": "{{percent}}% 小さく",
-      "increasedRatio": "{{percent}}% 大きく",
-      "time": "{{ms}}ms",
-      "download": "ダウンロード"
-    },
-    "settings": {
-      "title": "設定",
-      "globalDefaults": "グローバル既定値",
-      "perFileOverride": "ファイルごと",
+      "files": {
+        "title": "元のファイル",
+        "empty": "ファイルが追加されていません",
+        "count": "{{count}} ファイル",
+        "invalid": "無効",
+        "size": "サイズ",
+        "dimensions": "寸法",
+        "remove": "削除",
+        "status": "ステータス",
+        "countOne": "1 ファイル"
+      },
+      "results": {
+        "title": "結果",
+        "empty": "まだ結果がありません",
+        "original": "元のファイル",
+        "output": "結果",
+        "saved": "{{bytes}} 削減",
+        "increased": "{{bytes}} 増加",
+        "compressionRatio": "{{percent}}% 小さく",
+        "increasedRatio": "{{percent}}% 大きく",
+        "time": "{{ms}}ms",
+        "download": "ダウンロード"
+      },
+      "settings": {
+        "title": "設定",
+        "globalDefaults": "グローバル既定値",
+        "perFileOverride": "ファイルごと",
         "useGlobal": "グローバルを使用",
         "overridden": "上書き済み",
         "maxDimension": "最大寸法"
       },
-    "slider": {
-      "before": "処理前",
-      "after": "処理後",
+      "slider": {
+        "before": "処理前",
+        "after": "処理後",
         "drag": "ドラッグして比較",
         "differentDimensions": "異なる寸法"
       },
-    "queue": {
-      "title": "キュー",
-      "active": "処理中",
-      "waiting": "{{count}} 件待機中",
+      "queue": {
+        "title": "キュー",
+        "active": "処理中",
+        "waiting": "{{count}} 件待機中",
         "none": "キューに入っているバッチはありません",
         "autoContinue": "次のバッチは自動的に開始されます"
       },
@@ -171,45 +188,149 @@
         "compress": "圧縮",
         "convert": "変換"
       },
-    "progress": {
-      "starting": "開始中…",
-      "indeterminate": "処理中…",
-      "completed": "{{done}} / {{total}} 完了"
-    },
-    "reprocess": {
-      "retryFailed": "失敗を再試行",
-      "reprocessSelected": "選択項目を再処理",
-      "missingOriginal": "元のファイルが利用できなくなりました。もう一度追加してください。"
-    },
-    "warnings": {
-      "clearBatchTitle": "このバッチをクリアしますか？",
-      "clearWorkspaceTitle": "すべてのバッチをクリアしますか？",
-      "undownloaded": "一部の結果がまだダウンロードされていません。",
-      "activeCancelled": "実行中の処理はキャンセルされます。",
-      "leaveTitle": "ページを離れますか？",
-      "leaveMessage": "未ダウンロードの結果があります。それでも離れますか？",
-      "confirm": "確認",
-      "cancel": "作業を続ける"
-    },
-    "errors": {
-      "intakeFailed": "このファイルを読み取れませんでした",
-      "noValidFiles": "開始するには有効なファイルを1つ以上追加してください",
-      "downloadFailed": "ダウンロードに失敗しました"
-    },
-    "reuse": {
-      "open": "ワークスペースから再利用",
-      "title": "ワークスペースから再利用",
-      "empty": "他のバッチに再利用可能なアセットはありません",
-      "confirm": "選択項目を追加",
-      "sourceMarker": "{batch} から再利用",
-      "batchLabel": "バッチ {n}",
-      "groupHeading": "{batch} から",
-      "type": {
-        "original": "元のファイル",
-        "output": "結果"
+      "progress": {
+        "starting": "開始中…",
+        "indeterminate": "処理中…",
+        "completed": "{{done}} / {{total}} 完了"
       },
-      "count": "{count} 個のアセット"
+      "reprocess": {
+        "retryFailed": "失敗を再試行",
+        "reprocessSelected": "選択項目を再処理",
+        "missingOriginal": "元のファイルが利用できなくなりました。もう一度追加してください。"
+      },
+      "warnings": {
+        "clearBatchTitle": "このバッチをクリアしますか？",
+        "clearWorkspaceTitle": "すべてのバッチをクリアしますか？",
+        "undownloaded": "一部の結果がまだダウンロードされていません。",
+        "activeCancelled": "実行中の処理はキャンセルされます。",
+        "leaveTitle": "ページを離れますか？",
+        "leaveMessage": "未ダウンロードの結果があります。それでも離れますか？",
+        "confirm": "確認",
+        "cancel": "作業を続ける"
+      },
+      "errors": {
+        "intakeFailed": "このファイルを読み取れませんでした",
+        "noValidFiles": "開始するには有効なファイルを1つ以上追加してください",
+        "downloadFailed": "ダウンロードに失敗しました"
+      },
+      "reuse": {
+        "open": "ワークスペースから再利用",
+        "title": "ワークスペースから再利用",
+        "empty": "他のバッチに再利用可能なアセットはありません",
+        "confirm": "選択項目を追加",
+        "sourceMarker": "{batch} から再利用",
+        "batchLabel": "バッチ {n}",
+        "groupHeading": "{batch} から",
+        "type": {
+          "original": "元のファイル",
+          "output": "結果"
+        },
+        "count": "{count} 個のアセット"
+      },
+      "startOne": "処理を開始（1 ファイル）",
+      "ui": {
+        "dropHint": "ファイルをここにドロップするか参照",
+        "browse": "ファイルを参照",
+        "run": "実行",
+        "startAnother": "新しいバッチを開始",
+        "output": "出力",
+        "custom": "カスタム",
+        "defaults": "デフォルト",
+        "advanced": "詳細設定",
+        "hideAdvanced": "詳細設定を隠す",
+        "metadata": "メタデータ",
+        "kept": "保持",
+        "removed": "削除済み",
+        "original": "元の画像",
+        "unsupported": "非対応",
+        "goodToKnow": "知っておきたいこと"
+      },
+      "intake": {
+        "formatNotAccepted": "形式が受け付けられません",
+        "singleRejected": "「{{name}}」は{{format}}ファイルではありません。",
+        "multiRejected": "このページは{{format}}のみ受け付けるため、{{label}}ファイル{{count}}個をスキップしました。",
+        "dismiss": "形式の通知を閉じる"
+      },
+      "pdf": {
+        "title": "PDFワークスペース",
+        "add": "PDFを追加",
+        "replace": "PDFを置き換え",
+        "subtitle": "最大100MBのPDF · ブラウザ内で処理",
+        "choose": "PDFを選択",
+        "statusProcessing": "処理中",
+        "statusCompleted": "完了",
+        "statusReady": "準備完了",
+        "statusNoFile": "ファイルなし",
+        "removeMetadata": "文書メタデータを削除",
+        "removeMetadataDesc": "作成者、タイトル、ソフトウェア署名などの任意プロパティ。埋め込み画像は再エンコードされません。",
+        "resetDefaults": "デフォルトに戻す",
+        "goodMetadataRemoved": "PDFを再構築する前に文書メタデータが削除されます。",
+        "goodMetadataKept": "文書メタデータは保持され、PDFはコンパクトなオブジェクトストリームで再構築されます。",
+        "goodImages": "埋め込み画像とテキストは再エンコードされません。",
+        "goodNoOcr": "OCRやテキスト抽出は行われません。",
+        "goodOriginalKept": "再構築後のファイルが小さくならない場合は元のファイルが保持されます。",
+        "rebuilding": "PDFを再構築中",
+        "rebuildingDesc": "メタデータを削除し、オブジェクトストリームを再構築します。",
+        "smaller": "{{percent}}% 小さい",
+        "originalKept": "元のファイルを保持",
+        "from": "{{size}} · {{ms}} ミリ秒",
+        "compressAnother": "別のPDFを圧縮",
+        "singleFile": "PDF 1個 · {{size}}",
+        "beforeRun": "再構築でメタデータが削除されます。埋め込み画像はそのまま残るため、PDFによっては小さくなりません。",
+        "noFileHint": "PDFを追加すると出力サイズを確認できます。",
+        "pageSingular": "{{count}} ページ",
+        "pagePlural": "{{count}} ページ"
+      },
+      "video": {
+        "title": "動画ワークスペース",
+        "add": "動画を追加",
+        "replace": "動画を置き換え",
+        "subtitle": "MP4、WebM、またはブラウザでデコード可能な動画 · 最大500MB",
+        "choose": "動画を選択",
+        "statusLoading": "FFmpegを読み込み中",
+        "statusProcessing": "処理中",
+        "statusCompleted": "完了",
+        "statusReady": "準備完了",
+        "statusNoFile": "ファイルなし",
+        "removeAria": "動画を削除",
+        "good1": "デフォルトモードはブラウザで再エンコードし、WebMを出力します。",
+        "good2": "詳細FFmpegモードは初回使用時に約31MBをダウンロードします。",
+        "good3": "ブラウザがコーデックをデコードできる場合、MP4とWebMが動作します。",
+        "good4": "既に圧縮された動画は大きくなることがあります。サイズが重要な場合は元のファイルを保持してください。",
+        "unsupportedTitle": "ブラウザ非対応",
+        "unsupportedDesc": "このブラウザは圧縮ツールが使用する動画APIを提供していません。最新のChrome、Edge、Firefoxをご利用ください。",
+        "reportedFormats": "検出された形式: {{formats}}",
+        "ffmpegCached": "FFmpegランタイムは一度だけダウンロードされ、ブラウザにキャッシュされます。",
+        "keepTabOpen": "再エンコードが完了するまでこのタブを開いたままにしてください。",
+        "larger": "{{percent}}% 大きい",
+        "noSizeChange": "サイズ変更なし",
+        "smaller": "{{percent}}% 小さい",
+        "from": "{{size}} · {{s}} 秒",
+        "singleFile": "動画 1個 · {{size}}",
+        "beforeRunSimple": "ブラウザのエンコーダーがWebMファイルを書き出します。既に圧縮された入力では出力が大きくなることがあります。",
+        "beforeRunFfmpeg": "FFmpegが動画を再エンコードします。初回実行時に約31MBをダウンロードします。",
+        "outputLarger": "出力が元のファイルより大きくなっています。サイズが重要な場合は元のファイルを保持してください。",
+        "noFileHint": "動画を追加すると出力サイズを確認できます。"
+      },
+      "videoSettings": {
+        "qualityLow": "低",
+        "qualityMedium": "中",
+        "qualityHigh": "高",
+        "engine": "エンジン",
+        "simple": "シンプル",
+        "ffmpeg": "FFmpeg",
+        "audio": "オーディオ",
+        "removed": "削除済み",
+        "resetDefaults": "デフォルトに戻す"
+      }
+    },
+    "modes": {
+      "simple": "シンプル",
+      "advanced": "詳細"
+    },
+    "converting": {
+      "message": "画像を変換しています...",
+      "progress": "変換中... {{progress}}%"
     }
-  }
   }
 }

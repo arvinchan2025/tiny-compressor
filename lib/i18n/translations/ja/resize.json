@@ -59,5 +59,73 @@
       "processing": "リサイズ中... {progress}%",
       "completed": "リサイズが完了しました！"
     }
+  },
+  "faq": {
+    "title": "よくある質問",
+    "description": "画像リサイザーに関するよくある質問",
+    "items": [
+      {
+        "question": "最大寸法とは何ですか？",
+        "answer": "画像の長辺に許容される最大の長さです。短辺は同じ比率で拡大縮小され、アスペクト比が維持されます。"
+      },
+      {
+        "question": "リサイズでアスペクト比は維持されますか？",
+        "answer": "はい。リサイズ処理は画像を拡大縮小するだけで、切り抜きや引き伸ばしは行いません。"
+      },
+      {
+        "question": "画像はアップロードされますか？",
+        "answer": "いいえ。リサイズはブラウザ内で実行され、画像がサーバーに送信されることはありません。"
+      },
+      {
+        "question": "対応している形式は？",
+        "answer": "JPEG、PNG、WebP、AVIF、GIF、BMPです。AVIF出力はブラウザのAVIFエンコーダーに依存します。"
+      },
+      {
+        "question": "リサイズ後のファイルは必ず小さくなりますか？",
+        "answer": "必ずしもそうではありません。ピクセル数が減れば通常小さくなりますが、再エンコードでファイルサイズが変わることがあります。ダウンロード前に元のサイズと比較してください。"
+      }
+    ]
+  },
+  "quickLinks": {
+    "title": "関連ツール",
+    "description": "その他の画像圧縮・変換ツールを見る",
+    "items": [
+      {
+        "title": "PNG圧縮",
+        "description": "PNG画像を圧縮",
+        "url": "/compressor/compress-png",
+        "icon": "🖼️"
+      },
+      {
+        "title": "JPEG圧縮",
+        "description": "JPEG画像を圧縮",
+        "url": "/compressor/compress-jpeg",
+        "icon": "📷"
+      },
+      {
+        "title": "WebP圧縮",
+        "description": "WebP画像を圧縮",
+        "url": "/compressor/compress-webp",
+        "icon": "🌐"
+      },
+      {
+        "title": "AVIF圧縮",
+        "description": "AVIF画像を圧縮",
+        "url": "/compressor/compress-avif",
+        "icon": "⚡"
+      },
+      {
+        "title": "GIF圧縮",
+        "description": "GIF画像を処理",
+        "url": "/compressor/compress-gif",
+        "icon": "🎬"
+      },
+      {
+        "title": "画像変換",
+        "description": "画像形式間で変換",
+        "url": "/converter",
+        "icon": "🔄"
+      }
+    ]
   }
 }
