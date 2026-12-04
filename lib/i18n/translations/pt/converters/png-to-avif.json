@@ -1,61 +1,61 @@
 {
   "seo": {
-    "title": "Conversor PNG para AVIF - Converter Imagens PNG Online",
-    "description": "Converta imagens PNG para o formato AVIF online. Nota: a codificação AVIF depende do suporte do navegador e pode falhar - recurso experimental.",
+    "title": "Conversor PNG para AVIF - Converter imagens PNG online",
+    "description": "Converta imagens PNG para AVIF. Nota: a codificação AVIF depende do suporte do navegador e pode não estar disponível em todos os navegadores.",
     "keywords": "PNG para AVIF, converter PNG, conversor de imagens, ferramenta online"
   },
   "hero": {
     "title": "Conversor PNG para AVIF",
-    "subtitle": "Converta imagens PNG para formato AVIF online",
-    "description": "Converta imagens PNG para o formato AVIF para compressão de próxima geração e qualidade superior mantendo suporte de transparência. A codificação AVIF é experimental e depende do suporte do seu navegador - pode não estar disponível."
+    "subtitle": "Converta imagens PNG online para o formato AVIF",
+    "description": "Converta imagens PNG para o formato AVIF para compressão de nova geração e alta qualidade mantendo o suporte a transparência. A codificação AVIF é experimental e depende do suporte do navegador; pode não ser concluída se o AVIF não for suportado."
   },
   "faq": {
-    "title": "Perguntas Frequentes",
+    "title": "Perguntas frequentes",
     "description": "Perguntas comuns sobre conversão PNG para AVIF",
     "items": [
       {
         "question": "O que é AVIF e por que é melhor que PNG?",
-        "answer": "AVIF (AV1 Image File Format) é um formato de imagem de próxima geração baseado no codec de vídeo AV1. Fornece compressão 50-70% melhor que PNG mantendo ou melhorando qualidade. AVIF suporta HDR, gama de cores ampla (10/12 bits) e compressão de canal alfa mais eficiente. É livre de royalties e projetado para performance web moderna."
+        "answer": "AVIF (AV1 Image File Format) é um formato de imagem de nova geração baseado no codec de vídeo AV1. Oferece compressão mais eficiente que PNG mantendo ou melhorando a qualidade. AVIF suporta HDR, ampla gama de cores (10/12 bits) e compressão de canal alfa mais eficiente. É livre de royalties e projetado para desempenho moderno na web."
       },
       {
-        "question": "Quais navegadores suportam formato AVIF?",
-        "answer": "AVIF tem suporte de navegador 92%+ a partir de 2024. Suportado por Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024) e Opera 71+ (2020). Suporte mobile inclui Chrome Android, Safari iOS 16+ e Samsung Internet 14+. Para navegadores antigos, implemente aprimoramento progressivo com elemento <picture>: fallback AVIF → WebP → PNG."
+        "question": "Quais navegadores suportam o formato AVIF?",
+        "answer": "O AVIF é amplamente suportado em 2024. Compatível com Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024) e Opera 71+ (2020). No mobile, inclui Chrome Android, Safari iOS 16+ e Samsung Internet 14+. Para navegadores antigos, use aprimoramento progressivo com o elemento <picture>: AVIF → WebP → PNG como alternativa."
       },
       {
-        "question": "Quão menores são arquivos AVIF comparados ao PNG?",
-        "answer": "AVIF fornece compressão 50-70% melhor que PNG em média. AVIF sem perdas é 30-50% menor que PNG com qualidade idêntica. AVIF com perdas (qualidade 50-60) pode ser 70-80% menor mantendo excelente qualidade visual. Por exemplo, um PNG de 1MB pode se tornar 300-500KB em AVIF sem perdas, ou 200-300KB em AVIF com perdas. Economia real depende do conteúdo e complexidade da imagem."
+        "question": "Quanto menores são os arquivos AVIF em comparação com PNG?",
+        "answer": "O AVIF oferece compressão mais eficiente que PNG em média. AVIF sem perdas costuma ser menor que PNG com qualidade idêntica, e AVIF com perdas (qualidade 50–60) pode ser menor mantendo excelente qualidade visual. A economia real depende do conteúdo e da complexidade da imagem."
       },
       {
-        "question": "AVIF suporta transparência como PNG?",
-        "answer": "Sim, AVIF suporta totalmente transparência de canal alfa com modos sem perdas e com perdas. A compressão alfa do AVIF é na verdade mais eficiente que PNG, alcançando dados alfa 50-60% menores. Suporta alfa de 8 bits (256 níveis) como PNG, mais modos de predição avançados para melhor compressão. Qualidade de transparência é mantida ou melhorada comparado ao PNG."
+        "question": "O AVIF suporta transparência como PNG?",
+        "answer": "Sim. O AVIF suporta totalmente transparência com canal alfa nos modos sem perdas e com perdas. A compressão alfa do AVIF é mais eficiente que a do PNG, produzindo dados alfa menores. Suporta alfa de 8 bits (256 níveis) como PNG, além de modos de predição avançados para melhor compressão. A qualidade da transparência é mantida ou melhorada em relação ao PNG."
       },
       {
         "question": "Devo converter todas as imagens PNG para AVIF?",
-        "answer": "Para aplicativos web modernos, sim - AVIF fornece benefícios significativos de performance. No entanto, considere: 1) Implemente aprimoramento progressivo (AVIF → WebP → PNG) para navegadores antigos, 2) Mantenha PNG para emails e necessidades de compatibilidade universal, 3) Use AVIF sem perdas para gráficos/logos, com perdas para fotos, 4) Monitore suporte de navegador da sua audiência. AVIF é ideal para sites priorizando performance com suporte de navegador 92%+."
+        "answer": "Para aplicações web modernas, sim: o AVIF oferece benefícios significativos de desempenho. Porém, considere: 1) implementar aprimoramento progressivo (AVIF → WebP → PNG) para navegadores antigos, 2) manter PNG para e-mail e compatibilidade universal, 3) usar AVIF sem perdas para gráficos/logotipos e com perdas para fotos, 4) monitorar o suporte de navegadores do seu público. O AVIF é ideal para sites que priorizam desempenho com amplo suporte."
       },
       {
         "question": "A conversão PNG para AVIF é gratuita e segura?",
-        "answer": "Sim, nosso conversor PNG para AVIF é completamente gratuito sem registro, marcas d'água ou pagamento. Toda conversão acontece localmente no seu navegador usando WebAssembly - suas imagens nunca deixam seu dispositivo. Isso garante 100% privacidade e segurança, sem uploads para servidor, coleta de dados ou acesso de terceiros. Codificação AVIF é realizada inteiramente no lado do cliente."
+        "answer": "Sim. Nosso conversor PNG para AVIF é totalmente gratuito, sem cadastro, marca d’água ou pagamento. Toda a conversão ocorre localmente no seu navegador usando as APIs de imagem do navegador; suas imagens nunca saem do seu dispositivo. Os arquivos permanecem no navegador, sem envio a servidores, coleta de dados ou acesso de terceiros. A codificação AVIF é realizada inteiramente no lado do cliente."
       }
     ]
   },
   "quickLinks": {
-    "title": "Ferramentas Relacionadas",
+    "title": "Ferramentas relacionadas",
     "description": "Explore mais ferramentas de conversão e compressão de imagens",
     "items": [
       {
-        "title": "Conversor AVIF para PNG",
-        "description": "Converter imagens AVIF de volta para formato PNG",
-        "url": "/converter/convert-avif-to-png"
-      },
-      {
-        "title": "Compressão AVIF",
-        "description": "Otimizar ainda mais arquivos AVIF",
+        "title": "Comprimir AVIF",
+        "description": "Otimize ainda mais arquivos AVIF",
         "url": "/compressor/compress-avif"
       },
       {
+        "title": "Comprimir PNG",
+        "description": "Otimize arquivos PNG para tamanhos menores",
+        "url": "/compressor/compress-png"
+      },
+      {
         "title": "Conversor PNG para WebP",
-        "description": "Converter PNG para formato WebP",
+        "description": "Converta PNG para o formato WebP",
         "url": "/converter/convert-png-to-webp"
       }
     ]

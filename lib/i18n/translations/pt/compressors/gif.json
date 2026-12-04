@@ -1,19 +1,13 @@
 {
   "seo": {
-    "title": "Compressor GIF - Comprimir GIFs Animados e Imagens Online",
-    "description": "Comprima imagens GIF online com otimização avançada. Reduza tamanho de arquivo preservando qualidade de animação e fidelidade visual.",
-    "keywords": [
-      "compressor GIF",
-      "GIF animado",
-      "otimização GIF",
-      "compressão de imagem",
-      "ferramenta online"
-    ]
+    "title": "Compressor GIF - Ferramenta experimental para GIFs estáticos",
+    "description": "Recodificação experimental de GIF no navegador. A ferramenta atual processa um único quadro e não preserva a animação.",
+    "keywords": "compressor GIF, GIF estático, otimização GIF, compressão de imagem, ferramenta online"
   },
   "hero": {
     "title": "Compressor GIF",
-    "subtitle": "Comprima GIFs animados e imagens estáticas com otimização avançada",
-    "description": "Comprima imagens GIF online com otimização inteligente que reduz tamanho de arquivo preservando qualidade de animação e fidelidade visual.",
+    "subtitle": "Recodifique experimentalmente um único quadro GIF no navegador. A animação não é preservada.",
+    "description": "O compressor GIF é experimental: processa um único quadro e não preserva a animação. Verifique a saída antes de publicar.",
     "badge": "Compressor"
   },
   "operation": {
@@ -26,7 +20,9 @@
       "title": "Arquivos Selecionados",
       "count": "{count} arquivos",
       "remove": "Remover",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Nome",
+      "dimensions": "Dimensões"
     },
     "compress": {
       "start": "Comprimir {format}",
@@ -55,7 +51,8 @@
       "download": "Baixar",
       "compressMore": "Comprimir Mais",
       "reset": "Redefinir",
-      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB (redução de {ratio}%)"
+      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB (redução de {ratio}%)",
+      "sizeComparison": "Comparação de tamanho"
     },
     "settings": {
       "simple": "Simples",
@@ -66,11 +63,16 @@
       "qualityMedium": "Média",
       "qualityHigh": "Alta",
       "metadata": "Manter Metadados",
-      "metadataDesc": "EXIF, GPS, info câmera"
+      "metadataDesc": "EXIF, GPS, info câmera",
+      "keepMetadata": "Manter metadados",
+      "progressive": "JPEG progressivo",
+      "progressiveDesc": "Carregar imagens progressivamente para melhor desempenho na web"
     },
     "actions": {
       "downloadAll": "Baixar Todos",
-      "reset": "Redefinir"
+      "reset": "Redefinir",
+      "compress": "Comprimir agora",
+      "cancel": "Cancelar"
     },
     "error": {
       "title": "Erro",
@@ -83,27 +85,31 @@
       "starting": "Iniciando compressão...",
       "processing": "Comprimindo... {progress}%",
       "completed": "Compressão concluída!"
+    },
+    "stats": {
+      "qualityUsed": "Qualidade usada",
+      "processingTime": "Tempo de processamento"
     }
   },
   "faq": {
-    "title": "Perguntas Frequentes",
+    "title": "Perguntas frequentes",
     "description": "Perguntas comuns sobre compressão GIF",
     "items": [
       {
         "question": "Qual é a diferença entre GIF e outros formatos?",
-        "answer": "GIF suporta animação e transparência, tornando-o ideal para gráficos simples com cores limitadas e conteúdo animado. Diferente do JPEG, usa compressão sem perdas para cores sólidas, e diferente do PNG, suporta animação baseada em frames."
+        "answer": "GIF suporta animação e transparência como formato. Esta ferramenta é experimental e processa um único quadro, então use um editor de GIF dedicado quando a animação for importante. Diferente do JPEG, o GIF usa compressão sem perdas para cores sólidas."
       },
       {
         "question": "Quanto podem ser comprimidos arquivos GIF?",
-        "answer": "Compressão GIF depende da complexidade da imagem. Gráficos simples com cores limitadas podem alcançar redução de tamanho de 50-80%, enquanto imagens complexas ou fotografias podem ver apenas redução de 20-40% devido à limitação de 256 cores."
+        "answer": "A ferramenta GIF atual é experimental e recodifica um único quadro. Não garante um arquivo menor nem uma saída GIF válida conforme o padrão; verifique o resultado antes de usar."
       },
       {
         "question": "Devo usar GIF para fotos?",
-        "answer": "GIF não é ideal para fotos devido ao seu limite de 256 cores, que pode resultar em perda significativa de qualidade e bandas de cor. Use JPEG para fotografias ou formatos modernos como WebP/AVIF para melhor compressão com suporte de cor completo."
+        "answer": "GIF não é ideal para fotos devido ao limite de 256 cores, o que pode causar perda significativa de qualidade e banding de cor. Use JPEG para fotografias ou formatos modernos como WebP/AVIF para melhor compressão com cor completa."
       },
       {
-        "question": "Como otimizo animações GIF?",
-        "answer": "Otimize animações GIF reduzindo a paleta de cores, ajustando taxa de frame, removendo frames desnecessários, usando métodos de descarte de frame eficientemente, e considerando propósito e duração da animação. Mantenha animações curtas e simples para melhores resultados."
+        "question": "Esta ferramenta preserva animações GIF?",
+        "answer": "Não. O compressor atual decodifica um único quadro e não preserva os quadros da animação. Use um editor de GIF dedicado para animações."
       }
     ]
   },

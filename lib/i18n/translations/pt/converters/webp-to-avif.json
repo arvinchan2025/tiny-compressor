@@ -1,62 +1,62 @@
 {
   "seo": {
-    "title": "Conversor WebP para AVIF - Converter Imagens WebP Online",
-    "description": "Converta imagens WebP para o formato AVIF online. Nota: a codificação AVIF depende do suporte do navegador e pode falhar - recurso experimental.",
+    "title": "Conversor WebP para AVIF - Converter imagens WebP online",
+    "description": "Converta imagens WebP para AVIF. Nota: a codificação AVIF depende do suporte do navegador e pode não estar disponível em todos os navegadores.",
     "keywords": "WebP para AVIF, converter WebP, conversor de imagens, ferramenta online"
   },
   "hero": {
     "title": "Conversor WebP para AVIF",
-    "subtitle": "Converta imagens WebP para formato AVIF online",
-    "description": "Converta imagens WebP para o formato AVIF de próxima geração para compressão ainda melhor e qualidade superior. A codificação AVIF é experimental e depende do suporte do seu navegador - pode não estar disponível."
+    "subtitle": "Converta imagens WebP online para o formato AVIF",
+    "description": "Converta imagens WebP para o formato AVIF de nova geração para compressão ainda melhor e alta qualidade. A codificação AVIF é experimental e depende do suporte do navegador; pode não ser concluída se o AVIF não for suportado."
   },
   "faq": {
-    "title": "Perguntas Frequentes",
+    "title": "Perguntas frequentes",
     "description": "Perguntas comuns sobre conversão WebP para AVIF",
     "items": [
       {
         "question": "Por que converter WebP para AVIF se WebP já é bom?",
-        "answer": "AVIF fornece compressão 20-30% melhor que WebP com mesma ou melhor qualidade. Enquanto WebP é excelente, AVIF é a próxima evolução com tecnologia de codec AV1, suporte HDR e profundidade de cor de 10/12 bits. Para sites críticos em performance e conteúdo premium, os benefícios adicionais de compressão e qualidade do AVIF são significativos. AVIF é o futuro das imagens web com suporte de navegador 92%+."
+        "answer": "O AVIF pode produzir um arquivo menor para algumas imagens, com suporte a HDR e cor de 10 bits. Os resultados dependem da origem e do codificador AVIF do navegador, então compare a saída antes de substituir o WebP."
       },
       {
-        "question": "Quão menores são arquivos AVIF comparados ao WebP?",
-        "answer": "AVIF fornece compressão 20-30% melhor que WebP em qualidade equivalente. Por exemplo, um WebP de 500KB pode se tornar 350-400KB como AVIF com mesma ou melhor qualidade visual. Isso é além da melhoria de 25-35% do WebP sobre JPG, tornando AVIF 50-70% menor que JPG original. Economia real depende do conteúdo da imagem - fotos com texturas complexas veem excelente compressão."
+        "question": "Quanto menores são os arquivos AVIF em comparação com WebP?",
+        "answer": "A economia varia conforme o conteúdo da imagem e o codificador do navegador. A ferramenta mostra o tamanho real antes e depois; não presuma que o AVIF será sempre menor."
       },
       {
-        "question": "Quais navegadores suportam formato AVIF?",
-        "answer": "AVIF tem suporte de navegador 92%+ a partir de 2024. Suportado por Chrome 85+ (2020), Firefox 93+ (2021), Safari 16+ (2022), Edge 121+ (2024) e Opera 71+ (2020). Suporte mobile inclui Chrome Android, Safari iOS 16+ e Samsung Internet 14+. Implemente fallback triplo: AVIF → WebP → JPG para compatibilidade universal. WebP já tem suporte 95%+, então adicionar AVIF visa os navegadores mais modernos."
+        "question": "Quais navegadores suportam o formato AVIF?",
+        "answer": "A codificação e decodificação AVIF dependem da versão e plataforma do navegador. Mantenha um fallback WebP ou JPG e verifique o tipo MIME real da saída antes de publicar."
       },
       {
-        "question": "Converter WebP para AVIF afeta qualidade da imagem?",
-        "answer": "A qualidade depende do WebP original: 1) WebP sem perdas → AVIF: Qualidade preservada, 20-30% menor. 2) WebP com perdas → AVIF: Qualidade atual preservada mas não pode restaurar dados perdidos. AVIF pode igualar qualidade WebP em tamanho 20-30% menor ou fornecer melhor qualidade no mesmo tamanho. Use qualidade AVIF 50-55 para igualar qualidade WebP 80-85. Compare visualmente antes de implantar."
+        "question": "Converter WebP para AVIF afeta a qualidade da imagem?",
+        "answer": "A qualidade depende do WebP de origem e da qualidade de saída escolhida. Dados WebP com perdas não podem ser recuperados; compare o resultado antes de publicar e mantenha o original."
       },
       {
         "question": "Devo atualizar todas as imagens WebP para AVIF?",
-        "answer": "Para sites modernos e críticos em performance, sim - a compressão adicional de 20-30% do AVIF é valiosa. No entanto: 1) Implemente fallback triplo (AVIF → WebP → JPG), 2) Monitore suporte de navegador (92%+ para AVIF vs 95%+ para WebP), 3) Considere tempo de codificação (AVIF é mais lento), 4) Use qualidade 50-55 para equilíbrio ótimo. AVIF é ideal para sites priorizando performance de ponta com suporte de navegador moderno."
+        "answer": "Não automaticamente. Teste imagens representativas, mantenha um fallback WebP e confirme o suporte do navegador e o tamanho real da saída antes de migrar uma biblioteca."
       },
       {
         "question": "A conversão WebP para AVIF é gratuita e segura?",
-        "answer": "Sim, nosso conversor WebP para AVIF é completamente gratuito sem registro, marcas d'água ou pagamento. Toda conversão acontece localmente no seu navegador usando WebAssembly - suas imagens nunca deixam seu dispositivo. Isso garante 100% privacidade e segurança, sem uploads para servidor, coleta de dados ou acesso de terceiros. Decodificação WebP e codificação AVIF são realizadas inteiramente no lado do cliente."
+        "answer": "Toda a conversão ocorre localmente no seu navegador usando as APIs de imagem do navegador; suas imagens nunca saem do seu dispositivo. A ferramenta não envia arquivos nem coleta dados de imagens."
       }
     ]
   },
   "quickLinks": {
-    "title": "Ferramentas Relacionadas",
+    "title": "Ferramentas relacionadas",
     "description": "Explore mais ferramentas de conversão e compressão de imagens",
     "items": [
       {
-        "title": "Conversor AVIF para WebP",
-        "description": "Converter imagens AVIF de volta para formato WebP",
-        "url": "/converter/convert-avif-to-webp"
-      },
-      {
-        "title": "Compressão AVIF",
-        "description": "Otimizar ainda mais arquivos AVIF",
+        "title": "Comprimir AVIF",
+        "description": "Otimize ainda mais arquivos AVIF",
         "url": "/compressor/compress-avif"
       },
       {
-        "title": "Compressão WebP",
-        "description": "Otimizar arquivos WebP",
+        "title": "Comprimir WebP",
+        "description": "Otimize arquivos WebP",
         "url": "/compressor/compress-webp"
+      },
+      {
+        "title": "Conversor de imagens",
+        "description": "Converta entre formatos de imagem",
+        "url": "/converter"
       }
     ]
   },

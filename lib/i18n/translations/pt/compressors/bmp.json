@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Compressor BMP - Comprimir Imagens Bitmap BMP Online",
-    "description": "Comprima imagens BMP online com otimização avançada. Reduza tamanho de arquivo preservando qualidade e suportando várias profundidades de cor.",
+    "title": "Compressor BMP - Comprimir imagens bitmap BMP online",
+    "description": "Comprima imagens BMP online com otimização avançada. Reduza o tamanho do arquivo mantendo a qualidade e suportando várias profundidades de cor.",
     "keywords": [
       "compressor BMP",
       "compressão bitmap",
@@ -13,7 +13,7 @@
   "hero": {
     "title": "Compressor BMP",
     "subtitle": "Comprima imagens bitmap BMP com otimização avançada",
-    "description": "Comprima imagens BMP online com otimização inteligente que reduz tamanho de arquivo preservando qualidade de imagem e suportando várias profundidades de cor.",
+    "description": "Comprima imagens BMP online com otimização inteligente que reduz o tamanho do arquivo mantendo a qualidade e suportando várias profundidades de cor.",
     "badge": "Compressor"
   },
   "operation": {
@@ -26,7 +26,9 @@
       "title": "Arquivos Selecionados",
       "count": "{count} arquivos",
       "remove": "Remover",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Nome",
+      "dimensions": "Dimensões"
     },
     "compress": {
       "start": "Comprimir {format}",
@@ -38,18 +40,24 @@
     "results": {
       "title": "Resultados da Compressão",
       "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB (redução de {ratio}%)",
-      "download": "Baixar"
+      "download": "Baixar",
+      "sizeComparison": "Comparação de tamanho"
     },
     "settings": {
       "simple": "Simples",
       "advanced": "Avançado",
       "advancedTitle": "Configurações Avançadas",
       "quality": "Qualidade",
-      "metadata": "Manter Metadados"
+      "metadata": "Manter Metadados",
+      "keepMetadata": "Manter metadados",
+      "progressive": "JPEG progressivo",
+      "progressiveDesc": "Carregar imagens progressivamente para melhor desempenho na web"
     },
     "actions": {
       "downloadAll": "Baixar Todos",
-      "reset": "Redefinir"
+      "reset": "Redefinir",
+      "compress": "Comprimir agora",
+      "cancel": "Cancelar"
     },
     "error": {
       "title": "Erro"
@@ -58,27 +66,35 @@
       "starting": "Iniciando compressão...",
       "processing": "Comprimindo... {progress}%",
       "completed": "Compressão concluída!"
+    },
+    "stats": {
+      "qualityUsed": "Qualidade usada",
+      "processingTime": "Tempo de processamento"
     }
   },
   "faq": {
-    "title": "Perguntas Frequentes",
+    "title": "Perguntas frequentes",
     "description": "Perguntas comuns sobre compressão BMP",
     "items": [
       {
-        "question": "Para que é usado o formato BMP?",
-        "answer": "BMP (Bitmap) é usado principalmente para compatibilidade de sistema legado, armazenamento de gráficos simples e aplicações requerendo dados bitmap sem compressão. É amplamente suportado em todas as aplicações Windows mas produz tamanhos de arquivo grandes comparado a formatos modernos."
+        "question": "Para que serve o formato BMP?",
+        "answer": "BMP (Bitmap) é usado principalmente para compatibilidade com sistemas legados, armazenamento de gráficos simples e aplicações que exigem dados bitmap sem compressão. É amplamente suportado em aplicações Windows, mas gera arquivos grandes em comparação com formatos modernos."
       },
       {
         "question": "Quanto podem ser comprimidos arquivos BMP?",
-        "answer": "Compressão BMP nativa (RLE) tipicamente alcança redução de tamanho de 20-50% para gráficos simples. No entanto, converter BMP para formatos modernos como PNG pode alcançar redução de 50-70%, enquanto conversão para WebP pode alcançar redução de 70-90%."
+        "answer": "A compressão BMP nativa (RLE) pode gerar arquivos menores para gráficos simples. Converter para um formato moderno como PNG ou WebP geralmente produz um arquivo ainda menor."
       },
       {
         "question": "Devo usar BMP para fotos ou imagens web?",
-        "answer": "Não. BMP produz tamanhos de arquivo muito grandes e é inadequado para uso web ou armazenamento de fotos. Use JPEG para fotos, PNG para gráficos com transparência, ou WebP para melhor compressão com excelente qualidade."
+        "answer": "Não. BMP gera arquivos muito grandes e não é adequado para uso web ou armazenamento de fotos. Use JPEG para fotos, PNG para gráficos com transparência ou WebP para a melhor compressão com excelente qualidade."
       },
       {
         "question": "Qual é a diferença entre BMP e PNG?",
-        "answer": "PNG oferece compressão muito superior (tipicamente 50-70% menor) sendo completamente sem perdas como BMP. PNG também suporta transparência, tem melhor gerenciamento de cores e é otimizado para uso web. A principal vantagem do BMP é compatibilidade legada universal."
+        "answer": "PNG oferece compressão muito superior e geralmente produz arquivos menores, sendo totalmente sem perdas como BMP. PNG também suporta transparência, tem melhor gerenciamento de cores e é otimizado para uso web. A principal vantagem do BMP é a compatibilidade universal com sistemas legados."
+      },
+      {
+        "question": "Por que o compressor BMP está marcado como experimental?",
+        "answer": "A decodificação e codificação BMP variam conforme o navegador. A ferramenta pode manter o arquivo original quando não consegue produzir um BMP válido menor, então verifique a saída antes de publicar."
       }
     ]
   },
