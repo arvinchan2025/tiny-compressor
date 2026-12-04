@@ -19,7 +19,8 @@
       "reset": "重置",
       "cancel": "取消",
       "convert": "转换",
-      "downloadAll": "下载全部"
+      "downloadAll": "下载全部",
+      "compress": "立即压缩"
     },
     "status": {
       "processing": "处理中... {progress}%"
@@ -59,7 +60,14 @@
       "advancedTitle": "高级设置",
       "quality": "质量",
       "metadata": "保留元数据",
-      "optimize": "Web优化"
+      "optimize": "Web优化",
+      "qualityLow": "低（更小文件）",
+      "qualityMedium": "中",
+      "qualityHigh": "高（最佳质量）",
+      "keepMetadata": "保留元数据",
+      "metadataDesc": "保留 EXIF、GPS 和相机信息",
+      "progressive": "渐进式 JPEG",
+      "progressiveDesc": "渐进加载图片以提升网页性能"
     },
     "download": {
       "downloadAll": "下载所有文件"
@@ -82,7 +90,18 @@
       "successDescription": "您的图片已转换并优化。准备下载！",
       "download": "下载",
       "reset": "继续转换",
-      "sizeInfo": "原始: {original} MB → 转换后: {converted} MB ({change}% {changeType})"
+      "sizeInfo": "原始: {original} MB → 转换后: {converted} MB ({change}% {changeType})",
+      "title": "压缩完成！🎉",
+      "compressed": "已压缩",
+      "saved": "已节省",
+      "compressionRatio": "压缩率",
+      "sizeReduction": "大小减少",
+      "sizeIncrease": "大小增加",
+      "greatJob": "做得很好！",
+      "considerAdjusting": "考虑调整设置",
+      "savedSpace": "已节省 {amount} KB",
+      "sizeComparison": "大小对比",
+      "compressMore": "继续压缩"
     },
     "errors": {
       "unknownError": "发生未知错误",
@@ -90,7 +109,12 @@
       "fileTooLarge": "文件 {fileName} 太大。请选择小于 50MB 的文件",
       "unsupportedFormat": "不支持的文件格式: {fileName}",
       "conversionFailed": "转换失败",
-      "processingFailed": "处理 {fileName} 失败"
+      "processingFailed": "处理 {fileName} 失败",
+      "metadataFailed": "无法读取视频元数据，文件可能已损坏",
+      "compressionFailed": "视频压缩失败，请尝试其他质量设置或文件",
+      "loadFailed": "无法加载 FFmpeg，请刷新页面后重试",
+      "browserNotSupported": "此浏览器不支持视频压缩，请使用最新版 Chrome、Edge 或 Firefox",
+      "engineNotReady": "视频处理引擎仍在加载，请稍候..."
     },
     "error": {
       "title": "出错了",
@@ -129,7 +153,8 @@
         "size": "大小",
         "dimensions": "尺寸",
         "remove": "移除",
-        "status": "状态"
+        "status": "状态",
+        "countOne": "1 个文件"
       },
       "results": {
         "title": "结果",
@@ -206,6 +231,102 @@
           "output": "结果"
         },
         "count": "{count} 个资源"
+      },
+      "startOne": "开始处理（1 个文件）",
+      "ui": {
+        "dropHint": "将文件拖放到此处或浏览",
+        "browse": "浏览文件",
+        "run": "运行",
+        "startAnother": "开始新批次",
+        "output": "输出",
+        "custom": "自定义",
+        "defaults": "默认值",
+        "advanced": "高级设置",
+        "hideAdvanced": "隐藏高级设置",
+        "metadata": "元数据",
+        "kept": "已保留",
+        "removed": "已移除",
+        "original": "原始",
+        "unsupported": "不支持",
+        "goodToKnow": "须知"
+      },
+      "intake": {
+        "formatNotAccepted": "不接受此格式",
+        "singleRejected": "“{{name}}”不是 {{format}} 文件。",
+        "multiRejected": "已跳过 {{count}} 个 {{label}} 文件，因为此页面仅接受 {{format}}。",
+        "dismiss": "关闭格式提示"
+      },
+      "pdf": {
+        "title": "PDF 工作区",
+        "add": "添加 PDF",
+        "replace": "替换 PDF",
+        "subtitle": "最大 100 MB PDF · 在浏览器中处理",
+        "choose": "选择 PDF",
+        "statusProcessing": "处理中",
+        "statusCompleted": "已完成",
+        "statusReady": "就绪",
+        "statusNoFile": "无文件",
+        "removeMetadata": "移除文档元数据",
+        "removeMetadataDesc": "作者、标题、软件签名及其他可选属性。嵌入图片不会重新编码。",
+        "resetDefaults": "恢复默认值",
+        "goodMetadataRemoved": "重建 PDF 前会移除文档元数据。",
+        "goodMetadataKept": "保留文档元数据；PDF 会使用紧凑对象流重建。",
+        "goodImages": "嵌入图片和文本不会重新编码。",
+        "goodNoOcr": "不执行 OCR 或文本提取。",
+        "goodOriginalKept": "如果重建后的文件没有更小，则保留原始文件。",
+        "rebuilding": "正在重建 PDF",
+        "rebuildingDesc": "移除元数据并重建对象流。",
+        "smaller": "小 {{percent}}%",
+        "originalKept": "已保留原始文件",
+        "from": "{{size}} · {{ms}} 毫秒",
+        "compressAnother": "压缩另一个 PDF",
+        "singleFile": "1 个 PDF · {{size}}",
+        "beforeRun": "重建会移除元数据。嵌入图片保持原样，因此部分 PDF 不会变小。",
+        "noFileHint": "添加 PDF 后可查看输出大小。",
+        "pageSingular": "{{count}} 页",
+        "pagePlural": "{{count}} 页"
+      },
+      "video": {
+        "title": "视频工作区",
+        "add": "添加视频",
+        "replace": "替换视频",
+        "subtitle": "MP4、WebM 或浏览器可解码的视频 · 最大 500 MB",
+        "choose": "选择视频",
+        "statusLoading": "正在加载 FFmpeg",
+        "statusProcessing": "处理中",
+        "statusCompleted": "已完成",
+        "statusReady": "就绪",
+        "statusNoFile": "无文件",
+        "removeAria": "移除视频",
+        "good1": "默认模式使用浏览器重新编码并输出 WebM。",
+        "good2": "高级 FFmpeg 模式首次使用时下载约 31 MB。",
+        "good3": "当浏览器可以解码其编解码器时，MP4 和 WebM 均可使用。",
+        "good4": "已压缩的视频可能变大；如果大小重要，请保留原始文件。",
+        "unsupportedTitle": "浏览器不支持",
+        "unsupportedDesc": "此浏览器未提供压缩器使用的视频 API。请使用最新版 Chrome、Edge 或 Firefox。",
+        "reportedFormats": "检测到的格式：{{formats}}",
+        "ffmpegCached": "FFmpeg 运行时只下载一次，之后由浏览器缓存。",
+        "keepTabOpen": "请保持此标签页打开，直到重新编码完成。",
+        "larger": "大 {{percent}}%",
+        "noSizeChange": "大小不变",
+        "smaller": "小 {{percent}}%",
+        "from": "{{size}} · {{s}} 秒",
+        "singleFile": "1 个视频 · {{size}}",
+        "beforeRunSimple": "浏览器编码器会写出 WebM 文件。对于已压缩的输入，输出可能更大。",
+        "beforeRunFfmpeg": "FFmpeg 会重新编码视频。首次运行会下载约 31 MB。",
+        "outputLarger": "输出比原始文件更大。如果大小重要，请保留原始文件。",
+        "noFileHint": "添加视频后可查看输出大小。"
+      },
+      "videoSettings": {
+        "qualityLow": "低",
+        "qualityMedium": "中",
+        "qualityHigh": "高",
+        "engine": "引擎",
+        "simple": "简单",
+        "ffmpeg": "FFmpeg",
+        "audio": "音频",
+        "removed": "已移除",
+        "resetDefaults": "恢复默认值"
       }
     }
   }

@@ -24,7 +24,8 @@
     "dropzone": {
       "title": "将图片拖放到此处，或点击浏览",
       "subtitle": "支持{formats} — 在您的浏览器中本地处理",
-      "browse": "浏览文件"
+      "browse": "浏览文件",
+      "adding": "正在添加文件…"
     },
     "emptyState": {
       "title": "尚未选择图片",
@@ -33,6 +34,11 @@
     "freeLocal": {
       "title": "100%免费",
       "description": "所有处理都在您的浏览器中本地进行 — 不会上传到我们的服务器"
+    },
+    "errors": {
+      "mixedFormats": "请选择相同格式的图片。不同格式请分批压缩。",
+      "unsupported": "不支持的格式。请选择 JPG、PNG、WebP、AVIF、GIF 或 BMP。",
+      "failed": "无法添加所选文件，请重试。"
     }
   },
   "features": {
@@ -196,7 +202,14 @@
       "subtitle": "优化照片和图形",
       "description": "在保持质量的同时减小文件大小，适用于网页、邮件和存储",
       "icon": "🗜️",
-      "features": ["PNG", "JPEG", "WebP", "AVIF", "GIF", "BMP"],
+      "features": [
+        "PNG",
+        "JPEG",
+        "WebP",
+        "AVIF",
+        "GIF",
+        "BMP"
+      ],
       "stats": "最高减小95%",
       "buttonText": "压缩图像"
     },
@@ -205,7 +218,12 @@
       "subtitle": "转换文件类型",
       "description": "在不同图像格式之间转换，确保完美兼容性",
       "icon": "🔄",
-      "features": ["PNG↔JPG", "WebP↔PNG", "HEIC↔JPG", "AVIF↔PNG"],
+      "features": [
+        "PNG↔JPG",
+        "WebP↔PNG",
+        "HEIC↔JPG",
+        "AVIF↔PNG"
+      ],
       "stats": "6 种转换",
       "buttonText": "转换图像"
     },
@@ -214,7 +232,11 @@
       "subtitle": "压缩文档",
       "description": "使用高级压缩和元数据移除技术减小PDF文件大小",
       "icon": "📄",
-      "features": ["PDF", "图像压缩", "元数据移除"],
+      "features": [
+        "PDF",
+        "图像压缩",
+        "元数据移除"
+      ],
       "stats": "最高减小60%",
       "buttonText": "压缩PDF"
     },
@@ -223,7 +245,12 @@
       "subtitle": "优化视频",
       "description": "使用FFmpeg技术和质量预设压缩视频文件",
       "icon": "🎬",
-      "features": ["MP4", "AVI", "MOV", "WebM"],
+      "features": [
+        "MP4",
+        "AVI",
+        "MOV",
+        "WebM"
+      ],
       "stats": "最高减小85%",
       "buttonText": "压缩视频"
     },
@@ -232,7 +259,11 @@
       "subtitle": "调整到最大尺寸",
       "description": "在保持宽高比的同时将图片调整为最大尺寸。免费、快速，且在浏览器本地完成。",
       "icon": "📐",
-      "features": ["最长边调整", "保持宽高比", "浏览器本地处理"],
+      "features": [
+        "最长边调整",
+        "保持宽高比",
+        "浏览器本地处理"
+      ],
       "stats": "保持宽高比",
       "buttonText": "调整图片"
     },
@@ -313,6 +344,15 @@
       {
         "question": "TinyCompressor真的免费使用吗？",
         "answer": "是的！TinyCompressor永久100%免费，无隐藏费用、无订阅、无文件大小限制。无需注册，也不会在您的文件中添加水印。"
+      },
+      null,
+      {
+        "question": "如何平衡图片质量和文件大小？",
+        "answer": "使用质量控制，以及可用的目标大小或最大尺寸设置。较低质量或较小尺寸通常会产生更小的文件，较高质量则保留更多细节。JPEG 适合照片，PNG 适合透明度和无损图形，WebP 或 AVIF 面向现代网页交付。"
+      },
+      {
+        "question": "转换 HEIC、WebP 或 AVIF 会损失质量或元数据吗？",
+        "answer": "目前不支持 HEIC 输入。WebP 转换会重新编码图片，因此根据所选设置可能会有一定质量损失。AVIF 输出取决于浏览器支持。元数据处理取决于工具以及是否启用“保留元数据”选项。"
       }
     ]
   }

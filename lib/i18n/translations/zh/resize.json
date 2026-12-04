@@ -59,5 +59,73 @@
       "processing": "正在调整... {progress}%",
       "completed": "调整完成！"
     }
+  },
+  "faq": {
+    "title": "常见问题",
+    "description": "关于图片尺寸调整工具的常见问题",
+    "items": [
+      {
+        "question": "最大尺寸是什么意思？",
+        "answer": "指图片最长边允许的最大长度。较短边会按相同比例缩放，从而保持宽高比。"
+      },
+      {
+        "question": "调整尺寸会保留宽高比吗？",
+        "answer": "会。调整步骤只缩放图片，不会裁剪或拉伸。"
+      },
+      {
+        "question": "我的图片会上传吗？",
+        "answer": "不会。尺寸调整在浏览器中运行，图片不会发送到服务器。"
+      },
+      {
+        "question": "支持哪些格式？",
+        "answer": "JPEG、PNG、WebP、AVIF、GIF 和 BMP。AVIF 输出取决于浏览器的 AVIF 编码器。"
+      },
+      {
+        "question": "调整后的文件一定更小吗？",
+        "answer": "不一定。像素减少通常会使文件变小，但重新编码可能改变文件大小。下载前请比较原始和调整后的大小。"
+      }
+    ]
+  },
+  "quickLinks": {
+    "title": "相关工具",
+    "description": "探索更多图片压缩和转换工具",
+    "items": [
+      {
+        "title": "PNG 压缩器",
+        "description": "压缩 PNG 图片",
+        "url": "/compressor/compress-png",
+        "icon": "🖼️"
+      },
+      {
+        "title": "JPEG 压缩器",
+        "description": "压缩 JPEG 图片",
+        "url": "/compressor/compress-jpeg",
+        "icon": "📷"
+      },
+      {
+        "title": "WebP 压缩器",
+        "description": "压缩 WebP 图片",
+        "url": "/compressor/compress-webp",
+        "icon": "🌐"
+      },
+      {
+        "title": "AVIF 压缩器",
+        "description": "压缩 AVIF 图片",
+        "url": "/compressor/compress-avif",
+        "icon": "⚡"
+      },
+      {
+        "title": "GIF 压缩器",
+        "description": "处理 GIF 图片",
+        "url": "/compressor/compress-gif",
+        "icon": "🎬"
+      },
+      {
+        "title": "图片转换器",
+        "description": "在图片格式之间转换",
+        "url": "/converter",
+        "icon": "🔄"
+      }
+    ]
   }
 }

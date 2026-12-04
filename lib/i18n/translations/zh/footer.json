@@ -4,17 +4,22 @@
   "links": {
     "home": "首页",
     "compressor": "压缩器",
-    "converter": "转换器"
+    "converter": "转换器",
+    "allTools": "所有工具",
+    "imageResizer": "图片尺寸调整"
   },
   "formats": {
     "jpeg": "JPEG",
     "webp": "WebP",
     "avif": "AVIF",
-    "png": "PNG"
+    "png": "PNG",
+    "compressorName": "{{format}} 压缩器"
   },
   "legal": {
     "privacy": "隐私政策",
-    "terms": "服务条款"
+    "terms": "服务条款",
+    "cookieSettings": "Cookie 设置",
+    "contact": "联系我们"
   },
   "sections": {
     "quickLinks": "快速链接",
@@ -23,7 +28,8 @@
   },
   "brand": {
     "name": "TinyCompressor",
-    "description": "专业图像压缩和转换工具"
+    "description": "专业图像压缩和转换工具",
+    "tagline": "浏览器本地处理。不上传。无需注册。"
   },
   "social": {
     "twitter": "在Twitter上关注我们",
@@ -34,8 +40,3 @@
   "by": "制作，作者：",
   "author": "TinyCompressor团队"
 }
-
-
-
-
-
