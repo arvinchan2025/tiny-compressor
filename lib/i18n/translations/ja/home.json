@@ -221,7 +221,8 @@
       "features": [
         "PNG↔JPG",
         "JPG↔WebP",
-        "WebP↔PNG"
+        "WebP↔PNG",
+        "AVIF↔PNG"
       ],
       "stats": "6変換",
       "buttonText": "画像を変換"

@@ -850,5 +850,126 @@ export function getJpgToPngPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'zh') {
     return ZH;
   }
+  if (locale === 'ja') {
+    return JA;
+  }
   return EN;
 }
+
+const JA: ToolDepthContent = {
+  proof: {
+    eyebrow: 'ビフォー / アフター',
+    title: '同じピクセル、より大きいファイル。',
+    subtitle:
+      '実際の800 × 477 JPGをブラウザでPNGに変換しました。見た目は同じですが、PNGはロスレスで通常は大きくなります。',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 800,
+    height: 477,
+    beforeAlt: 'PNG変換前の元のJPG風景写真',
+    afterAlt: 'ロスレスPNGへの変換結果',
+    beforeLabel: 'JPG · 79.8KB',
+    afterLabel: 'PNG · 124.0KB',
+    dragLabel: 'JPGと変換後のPNGを比較するにはドラッグしてください',
+    dimensions: '800 × 477 · ロスレス出力',
+    result: '79.8KB → 124.0KB · 55% 大きい',
+    note: '変換はJPGですでに失われたディテールを復元しません。PNGは編集、透明度、互換性のために使用し、小さいWebファイルには使用しないでください。',
+    ctaLabel: '自分のJPGを変換',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: '対応形式',
+    title: 'JPG入力、PNG出力。',
+    subtitle:
+      'JPGをロスレスPNGに変換します。より小さいWebファイルが必要な場合は逆方向の変換ツールを使用してください。',
+    cards: [
+      {
+        title: 'JPG / JPEG → PNG',
+        body: 'デコードされたピクセルがロスレスで書き込まれます。幅と高さは同じままで、出力は通常大きくなります。',
+        badge: 'ロスレス',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'より小さいWeb写真が必要ですか？PNGをJPGに変換します。透明度は保持されません。',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'PNG → JPGを開く',
+      },
+      {
+        title: 'WebP → PNG',
+        body: 'ロスレスPNGコピーが必要な場合はWebPをPNGに変換します。',
+        href: '/converter/convert-webp-to-png',
+        linkLabel: 'WebP → PNGを開く',
+      },
+      {
+        title: '透明度',
+        body: 'JPGにはアルファチャネルがありません。PNGは完全に不透明な状態で始まります。必要に応じて後からエディターで透明度を追加してください。',
+        badge: 'JPGにアルファなし',
+      },
+    ],
+    note: 'ファイルはデバイス上に残ります。変換にアップロードは不要です。',
+  },
+  examples: {
+    eyebrow: 'サイズ例',
+    title: '推定ではなく実測。',
+    subtitle:
+      'このページで実際に5回変換した結果です。PNGはロスレスなので、出力サイズは品質設定ではなくピクセルに依存します。',
+    columns: {
+      sample: 'サンプル',
+      dimensions: '寸法',
+      quality: 'JPG品質',
+      before: 'JPG',
+      after: 'PNG',
+      change: 'サイズ変化',
+    },
+    rows: [
+      {
+        sample: '風景写真',
+        dimensions: '800 × 477',
+        quality: '90',
+        before: '79.8KB',
+        after: '124.0KB',
+        change: '55% 大きい',
+        changeTone: 'warning',
+      },
+      {
+        sample: '風景写真',
+        dimensions: '800 × 477',
+        quality: '60',
+        before: '29.2KB',
+        after: '110.5KB',
+        change: '278% 大きい',
+        changeTone: 'warning',
+      },
+      {
+        sample: '風景写真',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '251.8KB',
+        after: '497.3KB',
+        change: '97% 大きい',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'ブランドグラフィック',
+        dimensions: '1200 × 630',
+        quality: '90',
+        before: '47.7KB',
+        after: '84.6KB',
+        change: '77% 大きい',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'ワークスペースのスクリーンショット',
+        dimensions: '716 × 1503',
+        quality: '90',
+        before: '78.6KB',
+        after: '111.1KB',
+        change: '41% 大きい',
+        changeTone: 'warning',
+      },
+    ],
+    note: '現在のブラウザのPNGエンコーダーで計測しました。結果は画像とブラウザによって異なります。ワークスペースには実際のビフォーアフターサイズが表示されます。',
+    sourceNote:
+      'サンプル写真はUnsplashから提供されています。スクリーンショットとブランドグラフィックはTinyCompressorのアセットです。',
+  },
+};

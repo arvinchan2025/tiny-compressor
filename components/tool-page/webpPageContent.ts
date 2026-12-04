@@ -818,5 +818,121 @@ export function getWebpPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'zh') {
     return ZH;
   }
+  if (locale === 'ja') {
+    return JA;
+  }
   return EN;
 }
+
+const JA: ToolDepthContent = {
+  proof: {
+    eyebrow: 'ビフォー / アフター',
+    title: '同じWebP、53%軽量化。',
+    subtitle:
+      '実際の1600 × 953の風景画像をブラウザで品質80に再エンコードしました。仕切りをドラッグしてディテールを比較してください。モックアップではありません。',
+    beforeSrc: PROOF_BEFORE,
+    width: 1600,
+    height: 953,
+    afterSrc: PROOF_AFTER,
+    beforeAlt: '圧縮前の元のWebP風景写真',
+    afterAlt: '圧縮後のWebP風景写真',
+    beforeLabel: '元の画像 · 400.4KB',
+    afterLabel: '圧縮後 · 186.5KB',
+    dragLabel: '元のWebPと圧縮後を比較するにはドラッグしてください',
+    dimensions: '1600 × 953 · 品質80',
+    result: '400.4KB → 186.5KB · 53% 小さい',
+    note: '現在のChromiumビルドで計測しました。結果は画像とブラウザによって異なります。',
+    ctaLabel: '自分のWebPを圧縮',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: '対応形式',
+    title: 'WebP入力、WebP出力。',
+    subtitle:
+      'このページは既存のWebPファイルを圧縮します。元ファイルがJPGまたはPNGの場合は、先に変換ツールを使用してください。',
+    cards: [
+      {
+        title: 'WebP → WebP',
+        body: 'WebP画像はWebPのままです。最大寸法を設定しない限り、幅と高さは維持されます。',
+        badge: 'ネイティブ',
+      },
+      {
+        title: 'JPG → WebP',
+        body: 'JPGを変換してからWebPを圧縮します。古いWeb画像を置き換えるときに便利です。',
+        href: '/converter/convert-jpg-to-webp',
+        linkLabel: 'JPG → WebPを開く',
+      },
+      {
+        title: 'PNG → WebP',
+        body: 'より小さいWeb素材が必要な場合は、スクリーンショットやグラフィックをWebPに変換します。透明度はエンコーダーに依存します。',
+        href: '/converter/convert-png-to-webp',
+        linkLabel: 'PNG → WebPを開く',
+      },
+      {
+        title: 'ブラウザ対応',
+        body: 'WebPエンコードはブラウザが実行します。ChromiumベースのブラウザとFirefoxはWebPをエンコードできますが、Safari/WebKitは対応していない場合があります。エンコーダーが利用できない場合は、公開前に結果を確認してください。',
+        badge: 'エンコーダー依存',
+      },
+    ],
+    note: 'ファイルはデバイス上に残ります。圧縮や変換にアップロードは不要です。',
+  },
+  examples: {
+    eyebrow: 'サイズ例',
+    title: '推定ではなく実測。',
+    subtitle:
+      'このページで指定の品質で実際に5回実行した結果です。すべての結果はダウンロード前に表示されます。',
+    columns: {
+      sample: 'サンプル',
+      dimensions: '寸法',
+      quality: '品質',
+      before: '元のサイズ',
+      after: '圧縮後',
+      change: '削減',
+    },
+    rows: [
+      {
+        sample: '風景写真',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '400.4KB',
+        after: '296.2KB',
+        change: '26%',
+      },
+      {
+        sample: '風景写真',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '400.4KB',
+        after: '186.5KB',
+        change: '53%',
+      },
+      {
+        sample: '風景写真',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '400.4KB',
+        after: '122.2KB',
+        change: '69%',
+      },
+      {
+        sample: 'ブランドグラフィック',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '43.2KB',
+        after: '22.6KB',
+        change: '48%',
+      },
+      {
+        sample: '透過ロゴ',
+        dimensions: '1200 × 1200',
+        quality: '80',
+        before: '37.7KB',
+        after: '25.7KB',
+        change: '32%',
+      },
+    ],
+    note: 'ChromiumのWebPエンコーダーで計測しました。結果は画像、ブラウザ、設定によって異なります。ワークスペースには実際のビフォーアフターサイズが表示されます。',
+    sourceNote:
+      'サンプル写真はUnsplashから提供されています。ロゴとブランドグラフィックはTinyCompressorのアセットです。',
+  },
+};

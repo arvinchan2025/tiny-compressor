@@ -58,7 +58,8 @@
         "description": "異なる画像形式間で変換",
         "path": "/converter"
       }
-    ]
+    ],
+    "description": "その他の画像圧縮・変換ツールを見る"
   },
   "operation": {
     "upload": {
@@ -70,7 +71,9 @@
       "title": "選択されたファイル",
       "count": "{count}ファイル",
       "remove": "削除",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "名前",
+      "dimensions": "寸法"
     },
     "compress": {
       "start": "{format}を圧縮",
@@ -99,7 +102,8 @@
       "download": "ダウンロード",
       "compressMore": "もっと圧縮",
       "reset": "リセット",
-      "sizeInfo": "元: {original} MB → 圧縮済み: {compressed} MB ({ratio}%削減)"
+      "sizeInfo": "元: {original} MB → 圧縮済み: {compressed} MB ({ratio}%削減)",
+      "sizeComparison": "サイズ比較"
     },
     "settings": {
       "simple": "シンプル",
@@ -110,11 +114,16 @@
       "qualityMedium": "中",
       "qualityHigh": "高",
       "metadata": "メタデータを保持",
-      "metadataDesc": "EXIF、GPS、カメラ情報"
+      "metadataDesc": "EXIF、GPS、カメラ情報",
+      "keepMetadata": "メタデータを保持",
+      "progressive": "プログレッシブ JPEG",
+      "progressiveDesc": "Webパフォーマンス向上のため画像を段階的に読み込む"
     },
     "actions": {
       "downloadAll": "すべてダウンロード",
-      "reset": "リセット"
+      "reset": "リセット",
+      "compress": "今すぐ圧縮",
+      "cancel": "キャンセル"
     },
     "error": {
       "title": "エラー",
@@ -127,6 +136,10 @@
       "starting": "圧縮を開始中...",
       "processing": "圧縮中... {progress}%",
       "completed": "圧縮完了！"
+    },
+    "stats": {
+      "qualityUsed": "使用品質",
+      "processingTime": "処理時間"
     }
   }
 }

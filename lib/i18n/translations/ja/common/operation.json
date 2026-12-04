@@ -100,7 +100,11 @@
       "metadataFailed": "動画のメタデータを読み取れませんでした。ファイルが破損している可能性があります",
       "loadFailed": "FFmpegを読み込めませんでした。ページを更新して再試行してください",
       "browserNotSupported": "このブラウザは動画圧縮に対応していません。最新のChrome、Edge、Firefoxをご利用ください",
-      "engineNotReady": "動画処理エンジンを読み込み中です。しばらくお待ちください..."
+      "engineNotReady": "動画処理エンジンを読み込み中です。しばらくお待ちください...",
+      "uploadFailed": "ファイルのアップロードに失敗しました",
+      "fileTooLarge": "ファイル {{fileName}} は大きすぎます。50MB未満のファイルを選択してください",
+      "unsupportedFormat": "非対応のファイル形式です: {{fileName}}",
+      "processingFailed": "{{fileName}} の処理に失敗しました"
     },
     "convert": {
       "start": "変換",

@@ -796,6 +796,119 @@ const ZH: ToolDepthContent = {
   },
 };
 
+const JA: ToolDepthContent = {
+  proof: {
+    eyebrow: 'ビフォー / アフター',
+    title: '同じJPEG、33%軽量化。',
+    subtitle:
+      '実際の1600 × 953の写真をブラウザで品質80に圧縮しました。仕切りをドラッグしてディテールを比較してください。モックアップではありません。',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 1600,
+    height: 953,
+    beforeAlt: '圧縮前の元のJPEG風景写真',
+    afterAlt: '圧縮後のJPEG風景写真',
+    beforeLabel: '元の画像 · 378.3KB',
+    afterLabel: '圧縮後 · 251.8KB',
+    dragLabel: '元のJPEGと圧縮後を比較するにはドラッグしてください',
+    dimensions: '1600 × 953 · 品質80',
+    result: '378.3KB → 251.8KB · 33% 小さい',
+    note: '現在のChromiumビルドで計測しました。結果は画像とブラウザによって異なります。',
+    ctaLabel: '自分のJPEGを圧縮',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: '対応形式',
+    title: 'JPG入力、JPG出力。',
+    subtitle:
+      'このページはJPEGとJPGファイルを圧縮します。どちらも同じ形式です。元ファイルがPNGまたはWebPの場合は変換ツールを使用してください。',
+    cards: [
+      {
+        title: 'JPG / JPEG → JPG',
+        body: '画像はJPEGのままです。最大寸法を設定しない限り、寸法は維持されます。',
+        badge: 'ネイティブ',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'PNGグラフィックやスクリーンショットをJPEGに変換します。透明度は保持されません。',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'PNG → JPGを開く',
+      },
+      {
+        title: 'WebP → JPG',
+        body: '幅広い互換性のためにWebPをJPEGに変換します。透明度と品質を確認してください。',
+        href: '/converter/convert-webp-to-jpg',
+        linkLabel: 'WebP → JPGを開く',
+      },
+      {
+        title: 'ブラウザ対応',
+        body: 'JPEGエンコードはブラウザが実行し、広く対応されています。結果はブラウザのビルドによって異なる場合があるため、公開前に出力を確認してください。',
+        badge: 'エンコーダー依存',
+      },
+    ],
+    note: 'ファイルはデバイス上に残ります。圧縮や変換にアップロードは不要です。',
+  },
+  examples: {
+    eyebrow: 'サイズ例',
+    title: '推定ではなく実測。',
+    subtitle:
+      'このページで指定の品質で実際に5回実行した結果です。すべての結果はダウンロード前に表示されます。',
+    columns: {
+      sample: 'サンプル',
+      dimensions: '寸法',
+      quality: '品質',
+      before: '元のサイズ',
+      after: '圧縮後',
+      change: '削減',
+    },
+    rows: [
+      {
+        sample: '風景写真',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '378.3KB',
+        after: '335.3KB',
+        change: '11%',
+      },
+      {
+        sample: '風景写真',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '378.3KB',
+        after: '251.8KB',
+        change: '33%',
+      },
+      {
+        sample: '風景写真',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '378.3KB',
+        after: '148.9KB',
+        change: '61%',
+      },
+      {
+        sample: 'ワークスペースのスクリーンショット',
+        dimensions: '716 × 1503',
+        quality: '80',
+        before: '78.6KB',
+        after: '67.4KB',
+        change: '14%',
+      },
+      {
+        sample: 'ブランドグラフィック',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '47.7KB',
+        after: '42.6KB',
+        change: '11%',
+      },
+    ],
+    note: 'ChromiumのJPEGエンコーダーで計測しました。結果は画像、ブラウザ、設定によって異なります。ワークスペースには実際のビフォーアフターサイズが表示されます。',
+    sourceNote:
+      'サンプル写真はUnsplashから提供されています。スクリーンショットとブランドグラフィックはTinyCompressorのアセットです。',
+  },
+};
+
 export function getJpegPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
@@ -814,6 +927,9 @@ export function getJpegPageContent(locale: Locale): ToolDepthContent {
   }
   if (locale === 'zh') {
     return ZH;
+  }
+  if (locale === 'ja') {
+    return JA;
   }
   return EN;
 }

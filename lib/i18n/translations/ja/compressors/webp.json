@@ -29,6 +29,38 @@
       {
         "question": "WebPの使用は安全ですか？",
         "answer": "はい、WebP圧縮はブラウザ内で完全に行われます。画像はローカルに処理され、サーバーにアップロードされることはなく、完全なプライバシーとセキュリティが保証されます。"
+      },
+      {
+        "question": "WebPは非可逆ですか、可逆ですか？",
+        "answer": "この圧縮ツールは選択した品質で非可逆WebPエンコードを使用します。値が低いほどファイルは小さくなりますが、ディテールが失われることがあります。WebPは可逆エンコードもサポートしますが、ここではそのモードを使用しません。"
+      },
+      {
+        "question": "WebP圧縮で透明度は保持されますか？",
+        "answer": "WebPはアルファ透明度をサポートしますが、柔らかいまたは部分的な透明度はブラウザのエンコーダーに依存します。透明なエッジを持つ画像は公開前に結果を確認してください。"
+      },
+      {
+        "question": "WebPはどのくらい小さくなりますか？",
+        "answer": "画像、品質、ブラウザのエンコーダーによって異なります。計測例では400.4KBの風景画像が品質80で186.5KBになりました（53%小さい）。ワークスペースではダウンロード前に実際の結果を表示します。"
+      },
+      {
+        "question": "圧縮したWebPが大きくなった場合は？",
+        "answer": "再エンコードしたWebPが小さくならない場合、このページは元のファイルを保持します。より低い品質を試すか、元ファイルがすでに高度に圧縮されている場合は別の形式に変換してください。"
+      },
+      {
+        "question": "ここでJPGやPNGをWebPに変換できますか？",
+        "answer": "JPG to WebPまたはPNG to WebP変換ツールを使用してください。どちらもブラウザ内でローカルに動作します。変換後に小さいファイルが必要な場合は、WebP圧縮ツールを再度開いてください。"
+      },
+      {
+        "question": "圧縮ツールはメタデータを保持しますか？",
+        "answer": "メタデータはデフォルトで削除されます。EXIFデータを保持する必要がある場合は、詳細設定で「メタデータを保持」を有効にしてください。ブラウザのエンコーダーがすべてのフィールドに対応しているとは限りません。"
+      },
+      {
+        "question": "どのブラウザでWebPを圧縮できますか？",
+        "answer": "WebPエンコードはブラウザが実行します。ChromiumベースのブラウザとFirefoxはWebPをエンコードできますが、Safari/WebKitはWebPエンコードに対応しておらず、別の形式を返す場合があります。結果を確認するか、WebPエンコード対応のブラウザを使用してください。"
+      },
+      {
+        "question": "圧縮しながらサイズも変更できますか？",
+        "answer": "はい。詳細設定を開き、最大寸法を設定してください。長辺が比例して縮小され、結果はWebPのままです。"
       }
     ]
   },
@@ -50,7 +82,8 @@
         "description": "異なる画像形式間で変換",
         "path": "/converter"
       }
-    ]
+    ],
+    "description": "その他の画像圧縮・変換ツールを見る"
   },
   "operation": {
     "upload": {
@@ -62,7 +95,9 @@
       "title": "選択されたファイル",
       "count": "{count}ファイル",
       "remove": "削除",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "名前",
+      "dimensions": "寸法"
     },
     "compress": {
       "start": "{format}を圧縮",
@@ -91,7 +126,8 @@
       "download": "ダウンロード",
       "compressMore": "もっと圧縮",
       "reset": "リセット",
-      "sizeInfo": "元: {original} MB → 圧縮済み: {compressed} MB ({ratio}%削減)"
+      "sizeInfo": "元: {original} MB → 圧縮済み: {compressed} MB ({ratio}%削減)",
+      "sizeComparison": "サイズ比較"
     },
     "settings": {
       "simple": "シンプル",
@@ -102,11 +138,16 @@
       "qualityMedium": "中",
       "qualityHigh": "高",
       "metadata": "メタデータを保持",
-      "metadataDesc": "EXIF、GPS、カメラ情報"
+      "metadataDesc": "EXIF、GPS、カメラ情報",
+      "keepMetadata": "メタデータを保持",
+      "progressive": "プログレッシブ JPEG",
+      "progressiveDesc": "Webパフォーマンス向上のため画像を段階的に読み込む"
     },
     "actions": {
       "downloadAll": "すべてダウンロード",
-      "reset": "リセット"
+      "reset": "リセット",
+      "compress": "今すぐ圧縮",
+      "cancel": "キャンセル"
     },
     "error": {
       "title": "エラー",
@@ -119,6 +160,10 @@
       "starting": "圧縮を開始中...",
       "processing": "圧縮中... {progress}%",
       "completed": "圧縮完了！"
+    },
+    "stats": {
+      "qualityUsed": "使用品質",
+      "processingTime": "処理時間"
     }
   }
 }

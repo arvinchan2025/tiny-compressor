@@ -117,7 +117,8 @@
       "presetBalanced": "バランス",
       "presetBalancedDesc": "品質85、40-60%小さい",
       "presetSmall": "最大圧縮",
-      "presetSmallDesc": "品質75、60-70%小さい"
+      "presetSmallDesc": "品質75、60-70%小さい",
+      "alphaQuality": "アルファ品質"
     },
     "downloadAll": "すべてのWebPファイルをダウンロード",
     "results": {

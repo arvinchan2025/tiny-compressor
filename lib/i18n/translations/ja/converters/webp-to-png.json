@@ -108,7 +108,10 @@
       "presetBalanced": "バランス",
       "presetBalancedDesc": "良好な圧縮、妥当な速度",
       "presetOptimal": "最大圧縮",
-      "presetOptimalDesc": "最小PNGファイル、遅い変換"
+      "presetOptimalDesc": "最小PNGファイル、遅い変換",
+      "colorDepth": "色深度",
+      "colorDepth24": "24ビットRGB",
+      "colorDepth32": "32ビットRGBA（アルファ付き）"
     },
     "downloadAll": "すべてのPNGファイルをダウンロード",
     "results": {

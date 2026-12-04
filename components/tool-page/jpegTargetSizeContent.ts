@@ -269,6 +269,42 @@ const ZH: JpegTargetSizeContent = {
   ctaHref: '#tool',
 };
 
+const JA: JpegTargetSizeContent = {
+  eyebrow: '目標サイズ',
+  title: 'JPEGを50KB、100KB、200KB、500KBに圧縮',
+  subtitle:
+    '目標サイズはエンコーダーの単一設定ではありません。計測した品質範囲は開始点を示します。その後調整し、実際の結果を確認してください。',
+  items: [
+    {
+      title: 'JPEGを50KBに圧縮',
+      body: 'この1600 × 953の写真では、q20で60.1KB、q10で31.4KBになりました。q10〜q20付近から開始してください。品質を極端に下げるより、寸法を小さくする方が通常は適しています。',
+      quality: 'q10〜q20',
+      measured: 'q20で60.1KB · q10で31.4KB',
+    },
+    {
+      title: 'JPEGを100KBに圧縮',
+      body: '同じ写真では、q40で106.6KB、q30で85.1KBになりました。q30〜q40付近から開始し、結果がまだ100KBを超える場合は最大寸法を小さくしてください。',
+      quality: 'q30〜q40',
+      measured: 'q40で106.6KB · q30で85.1KB',
+    },
+    {
+      title: 'JPEGを200KBに圧縮',
+      body: 'q70で写真は179.4KB、q60で148.9KB、q80で251.8KBになりました。q70付近から開始し、出力を確認してください。',
+      quality: 'q70付近',
+      measured: 'q70で179.4KB · q60で148.9KB',
+    },
+    {
+      title: 'JPEGを500KBに圧縮',
+      body: 'この写真はq90ですでに500KB未満（335.3KB）です。同様の画像はq90から開始してください。より大きい、または詳細なファイルはより低い品質が必要な場合があります。',
+      quality: 'q90以上',
+      measured: 'q90で335.3KB',
+    },
+  ],
+  note: 'Chromiumで378.3KB、1600 × 953のサンプルを計測しました。目標サイズはディテールと寸法に依存し、ワークスペースにはダウンロード前の実際の結果が表示されます。',
+  ctaLabel: '自分のJPEGで試す',
+  ctaHref: '#tool',
+};
+
 export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent {
   if (locale === 'fr') {
     return FR;
@@ -287,6 +323,9 @@ export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent 
   }
   if (locale === 'zh') {
     return ZH;
+  }
+  if (locale === 'ja') {
+    return JA;
   }
   return EN;
 }

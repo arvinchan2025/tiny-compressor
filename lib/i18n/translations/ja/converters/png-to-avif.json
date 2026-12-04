@@ -115,7 +115,12 @@
       "presetBalanced": "バランス",
       "presetBalancedDesc": "品質55、60-70%小さい",
       "presetSmall": "最大圧縮",
-      "presetSmallDesc": "品質45、70-80%小さい"
+      "presetSmallDesc": "品質45、70-80%小さい",
+      "qualityLossless": "可逆（100%）",
+      "colorDepth": "色深度",
+      "colorDepth8": "8ビット（標準）",
+      "colorDepth10": "10ビット（HDR）",
+      "colorDepth12": "12ビット（プロ）"
     },
     "downloadAll": "すべてのAVIFファイルをダウンロード",
     "results": {

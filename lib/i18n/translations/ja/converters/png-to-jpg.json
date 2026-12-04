@@ -122,7 +122,9 @@
       "presetBalanced": "バランス",
       "presetBalancedDesc": "良好な品質、小さいファイル",
       "presetSmall": "小ファイル",
-      "presetSmallDesc": "最小ファイル、低品質"
+      "presetSmallDesc": "最小ファイル、低品質",
+      "maintainQuality": "品質を維持",
+      "maintainQualityDesc": "変換中に元の画像品質を維持"
     },
     "downloadAll": "すべてダウンロード",
     "results": {
@@ -145,6 +147,10 @@
       "download": "ダウンロード",
       "reset": "もっと変換",
       "sizeInfo": "元: {original} MB → 変換済み: {converted} MB ({change}% {changeType})"
+    },
+    "converting": {
+      "message": "PNGをJPGに変換しています...",
+      "progress": "変換中... {progress}%"
     }
   }
 }
