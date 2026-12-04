@@ -53,6 +53,42 @@
       {
         "question": "Meus dados estão seguros ao usar este compressor online?",
         "answer": "Absolutamente! Toda compressão acontece localmente no seu navegador usando JavaScript. Suas imagens nunca deixam seu dispositivo ou são enviadas para nossos servidores, garantindo completa privacidade e segurança."
+      },
+      {
+        "question": "Quanto este compressor JPEG pode reduzir o tamanho do arquivo?",
+        "answer": "Depende da imagem, da qualidade e do codificador do navegador. Na nossa foto medida de 1600 × 953, a qualidade 80 produziu 251,8 KB a partir de 378,3 KB (33% menor); a qualidade 60 produziu 148,9 KB (61% menor)."
+      },
+      {
+        "question": "Por que meu JPEG comprimido ficou maior?",
+        "answer": "Esta página mantém o original quando o JPEG recodificado não é menor. Tente uma qualidade mais baixa ou outra imagem de origem; arquivos já otimizados podem não diminuir."
+      },
+      {
+        "question": "A compressão JPEG remove metadados?",
+        "answer": "Os metadados são removidos por padrão. Ative “Manter metadados” nas configurações avançadas se precisar preservar EXIF; os codificadores do navegador podem não suportar todos os campos."
+      },
+      {
+        "question": "Posso redimensionar durante a compressão?",
+        "answer": "Sim. Nas configurações avançadas, defina uma dimensão máxima. O lado mais longo é reduzido proporcionalmente e o resultado continua JPEG."
+      },
+      {
+        "question": "Posso converter PNG ou WebP para JPEG aqui?",
+        "answer": "Use o conversor PNG para JPG ou WebP para JPG. Ambos rodam localmente; a saída JPEG não preserva transparência."
+      },
+      {
+        "question": "Como comprimir um JPEG para 100 KB?",
+        "answer": "Na nossa foto medida de 1600 × 953, q40 produziu 106,6 KB e q30 produziu 85,1 KB. Comece em torno de q30–q40 e reduza a dimensão máxima se o resultado ainda passar de 100 KB."
+      },
+      {
+        "question": "Como comprimir um JPEG para 200 KB?",
+        "answer": "A mesma foto produziu 179,4 KB em q70, 148,9 KB em q60 e 251,8 KB em q80. Comece em torno de q70 e verifique a saída real antes de baixar."
+      },
+      {
+        "question": "Como comprimir um JPEG para 500 KB?",
+        "answer": "A amostra de 1600 × 953 já estava abaixo de 500 KB em q90 (335,3 KB). Comece em q90 para imagens semelhantes; arquivos maiores ou com mais detalhes podem precisar de qualidade mais baixa."
+      },
+      {
+        "question": "Posso definir um tamanho alvo exato para JPEG?",
+        "answer": "Não há um campo de tamanho alvo exato. O tamanho do JPEG depende de detalhes e dimensões, então use as faixas de qualidade medidas, verifique a saída real e ajuste a qualidade ou a dimensão máxima conforme necessário."
       }
     ]
   },
@@ -87,7 +123,9 @@
       "title": "Arquivos Selecionados",
       "count": "{count} arquivos",
       "remove": "Remover",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Nome",
+      "dimensions": "Dimensões"
     },
     "compress": {
       "start": "Comprimir {format}",
@@ -116,7 +154,8 @@
       "download": "Baixar",
       "compressMore": "Comprimir Mais",
       "reset": "Redefinir",
-      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB (redução de {ratio}%)"
+      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB (redução de {ratio}%)",
+      "sizeComparison": "Comparação de tamanho"
     },
     "settings": {
       "simple": "Simples",
@@ -127,11 +166,16 @@
       "qualityMedium": "Média",
       "qualityHigh": "Alta",
       "metadata": "Manter Metadados",
-      "metadataDesc": "EXIF, GPS, info câmera"
+      "metadataDesc": "EXIF, GPS, info câmera",
+      "keepMetadata": "Manter metadados",
+      "progressive": "JPEG progressivo",
+      "progressiveDesc": "Carregar imagens progressivamente para melhor desempenho na web"
     },
     "actions": {
       "downloadAll": "Baixar Todos",
-      "reset": "Redefinir"
+      "reset": "Redefinir",
+      "compress": "Comprimir agora",
+      "cancel": "Cancelar"
     },
     "error": {
       "title": "Erro",
@@ -144,6 +188,10 @@
       "starting": "Iniciando compressão...",
       "processing": "Comprimindo... {progress}%",
       "completed": "Compressão concluída!"
+    },
+    "stats": {
+      "qualityUsed": "Qualidade usada",
+      "processingTime": "Tempo de processamento"
     }
   }
 }

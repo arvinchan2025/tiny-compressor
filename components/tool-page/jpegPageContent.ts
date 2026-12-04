@@ -931,5 +931,121 @@ export function getJpegPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'ja') {
     return JA;
   }
+  if (locale === 'pt') {
+    return PT;
+  }
   return EN;
 }
+
+const PT: ToolDepthContent = {
+  proof: {
+    eyebrow: 'Antes / depois',
+    title: 'O mesmo JPEG, 33% mais leve.',
+    subtitle:
+      'Uma foto real de 1600 × 953, comprimida no navegador com qualidade 80. Arraste o divisor para comparar detalhes, não uma maquete.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 1600,
+    height: 953,
+    beforeAlt: 'Foto de paisagem JPEG original antes da compressão',
+    afterAlt: 'Foto de paisagem JPEG comprimida após a compressão',
+    beforeLabel: 'Original · 378,3 KB',
+    afterLabel: 'Comprimido · 251,8 KB',
+    dragLabel: 'Arraste para comparar o JPEG original e o comprimido',
+    dimensions: '1600 × 953 · qualidade 80',
+    result: '378,3 KB → 251,8 KB · 33% menor',
+    note: 'Medido na compilação atual do Chromium. O resultado depende da imagem e do navegador.',
+    ctaLabel: 'Comprimir seu próprio JPEG',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'Formatos suportados',
+    title: 'JPG entra, JPG sai.',
+    subtitle:
+      'Esta página comprime arquivos JPEG e JPG, que são o mesmo formato. Use os conversores quando a origem for PNG ou WebP.',
+    cards: [
+      {
+        title: 'JPG / JPEG → JPG',
+        body: 'A imagem continua JPEG. As dimensões são preservadas, a menos que você defina uma dimensão máxima.',
+        badge: 'Nativo',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'Converta gráficos ou capturas PNG para JPEG; a transparência não é preservada.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'Abrir PNG → JPG',
+      },
+      {
+        title: 'WebP → JPG',
+        body: 'Converta WebP para JPEG para ampla compatibilidade; verifique transparência e qualidade.',
+        href: '/converter/convert-webp-to-jpg',
+        linkLabel: 'Abrir WebP → JPG',
+      },
+      {
+        title: 'Suporte do navegador',
+        body: 'A codificação JPEG é feita pelo navegador e é amplamente suportada. Os resultados podem variar conforme a compilação do navegador; verifique a saída antes de publicar.',
+        badge: 'Depende do codificador',
+      },
+    ],
+    note: 'Os arquivos ficam no seu dispositivo. Nenhum upload é necessário para comprimir ou converter.',
+  },
+  examples: {
+    eyebrow: 'Exemplos de tamanho',
+    title: 'Medições reais, não estimativas.',
+    subtitle:
+      'Cinco execuções reais nesta página, com a qualidade indicada. Cada resultado é exibido antes do download.',
+    columns: {
+      sample: 'Amostra',
+      dimensions: 'Dimensões',
+      quality: 'Qualidade',
+      before: 'Original',
+      after: 'Comprimido',
+      change: 'Economia',
+    },
+    rows: [
+      {
+        sample: 'Foto de paisagem',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '378,3 KB',
+        after: '335,3 KB',
+        change: '11%',
+      },
+      {
+        sample: 'Foto de paisagem',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '378,3 KB',
+        after: '251,8 KB',
+        change: '33%',
+      },
+      {
+        sample: 'Foto de paisagem',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '378,3 KB',
+        after: '148,9 KB',
+        change: '61%',
+      },
+      {
+        sample: 'Captura da área de trabalho',
+        dimensions: '716 × 1503',
+        quality: '80',
+        before: '78,6 KB',
+        after: '67,4 KB',
+        change: '14%',
+      },
+      {
+        sample: 'Gráfico de marca',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '47,7 KB',
+        after: '42,6 KB',
+        change: '11%',
+      },
+    ],
+    note: 'Medido com o codificador JPEG do Chromium. Os resultados variam conforme imagem, navegador e configurações; a área de trabalho mostra o tamanho real antes e depois.',
+    sourceNote:
+      'Foto de exemplo do Unsplash. A captura e o gráfico de marca são recursos do TinyCompressor.',
+  },
+};

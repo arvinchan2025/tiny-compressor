@@ -58,7 +58,8 @@
         "description": "Converter entre diferentes formatos de imagem",
         "path": "/converter"
       }
-    ]
+    ],
+    "description": "Explore mais ferramentas de compressão e conversão de imagens"
   },
   "operation": {
     "upload": {
@@ -70,7 +71,9 @@
       "title": "Arquivos Selecionados",
       "count": "{count} arquivos",
       "remove": "Remover",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "Nome",
+      "dimensions": "Dimensões"
     },
     "compress": {
       "start": "Comprimir {format}",
@@ -99,7 +102,8 @@
       "download": "Baixar",
       "compressMore": "Comprimir Mais",
       "reset": "Redefinir",
-      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB (redução de {ratio}%)"
+      "sizeInfo": "Original: {original} MB → Comprimido: {compressed} MB (redução de {ratio}%)",
+      "sizeComparison": "Comparação de tamanho"
     },
     "settings": {
       "simple": "Simples",
@@ -110,11 +114,16 @@
       "qualityMedium": "Média",
       "qualityHigh": "Alta",
       "metadata": "Manter Metadados",
-      "metadataDesc": "EXIF, GPS, info câmera"
+      "metadataDesc": "EXIF, GPS, info câmera",
+      "keepMetadata": "Manter metadados",
+      "progressive": "JPEG progressivo",
+      "progressiveDesc": "Carregar imagens progressivamente para melhor desempenho na web"
     },
     "actions": {
       "downloadAll": "Baixar Todos",
-      "reset": "Redefinir"
+      "reset": "Redefinir",
+      "compress": "Comprimir agora",
+      "cancel": "Cancelar"
     },
     "error": {
       "title": "Erro",
@@ -127,6 +136,10 @@
       "starting": "Iniciando compressão...",
       "processing": "Comprimindo... {progress}%",
       "completed": "Compressão concluída!"
+    },
+    "stats": {
+      "qualityUsed": "Qualidade usada",
+      "processingTime": "Tempo de processamento"
     }
   }
 }

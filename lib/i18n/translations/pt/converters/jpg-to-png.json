@@ -36,6 +36,22 @@
       {
         "question": "A conversão JPEG para PNG é gratuita e segura?",
         "answer": "Sim, nosso conversor JPEG para PNG é completamente gratuito sem registro, marcas d'água ou pagamento. Toda conversão acontece localmente no seu navegador usando WebAssembly - suas imagens nunca deixam seu dispositivo. Isso garante 100% privacidade e segurança, sem uploads para servidor, coleta de dados ou acesso de terceiros aos seus arquivos."
+      },
+      {
+        "question": "A conversão altera as dimensões?",
+        "answer": "Não. A largura e a altura permanecem iguais. Apenas a codificação e o tamanho do arquivo mudam; o PNG não reamostra a imagem."
+      },
+      {
+        "question": "O conversor preserva metadados?",
+        "answer": "Não. A conversão passa pelo canvas do navegador e não leva metadados da imagem para o PNG."
+      },
+      {
+        "question": "Posso converter o PNG de volta para JPG?",
+        "answer": "Sim. Use o conversor PNG para JPG quando precisar de um arquivo web menor. JPEG não preserva transparência."
+      },
+      {
+        "question": "Existe configuração de qualidade para PNG?",
+        "answer": "Não. PNG é sem perdas, então o tamanho da saída depende dos pixels, não de um controle de qualidade. Use o compressor JPG ou WebP quando precisar de um arquivo web menor."
       }
     ]
   },

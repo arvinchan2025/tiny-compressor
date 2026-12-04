@@ -12,6 +12,7 @@ import { getToolHowToEs } from './howToContent.es';
 import { getToolHowToFr } from './howToContent.fr';
 import { getToolHowToJa } from './howToContent.ja';
 import { getToolHowToKo } from './howToContent.ko';
+import { getToolHowToPt } from './howToContent.pt';
 import { getToolHowToRu } from './howToContent.ru';
 import { getToolHowToZh } from './howToContent.zh';
 
@@ -257,6 +258,9 @@ export function getToolHowTo(params: GetToolHowToParams): ToolHowTo {
   }
   if (params.locale === 'ja') {
     return getToolHowToJa(params);
+  }
+  if (params.locale === 'pt') {
+    return getToolHowToPt(params);
   }
 
   return getToolHowToEn(params);

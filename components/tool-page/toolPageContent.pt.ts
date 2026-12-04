@@ -1,0 +1,264 @@
+import type { ToolSpecs } from './toolPageContent';
+
+const FORMAT_LABEL: Record<string, string> = {
+  jpeg: 'JPEG',
+  jpg: 'JPG',
+  png: 'PNG',
+  webp: 'WebP',
+  avif: 'AVIF',
+  gif: 'GIF',
+  bmp: 'BMP',
+  pdf: 'PDF',
+  video: 'vídeo',
+  resize: 'imagem',
+  heic: 'HEIC',
+};
+
+function label(format: string | undefined): string {
+  return format ? FORMAT_LABEL[format] ?? format.toUpperCase() : 'arquivo';
+}
+
+/**
+ * Brazilian Portuguese version of the factual "At a glance" rows. Keep values
+ * aligned with the English implementation: these statements describe real
+ * tool behavior.
+ */
+export function getToolSpecsPt(
+  category: string,
+  format: string,
+  targetFormat: string | undefined
+): ToolSpecs {
+  const subtitle =
+    'Comportamento atual da implementação da ferramenta. Os resultados dependem do arquivo de entrada e das configurações escolhidas.';
+
+  if (category === 'converters') {
+    const source = label(format);
+    const target = label(targetFormat);
+    const isLossyTarget =
+      targetFormat === 'jpg' ||
+      targetFormat === 'jpeg' ||
+      targetFormat === 'webp';
+    const isExperimental = format === 'heic' || targetFormat === 'avif';
+    const transparency =
+      target === 'JPG'
+        ? 'Não preservada — JPG não tem canal alfa'
+        : `${target} pode preservar transparência; o alfa de origem é mantido quando presente`;
+
+    return {
+      title: `Especificações da conversão de ${source} para ${target}`,
+      subtitle,
+      rows: [
+        { label: 'Origem', value: source, strong: true },
+        { label: 'Destino', value: target, strong: true },
+        {
+          label: 'Qualidade',
+          value: isLossyTarget
+            ? '1–100; padrão 80, usado para saída com perdas'
+            : 'Saída sem perdas; a qualidade não controla o codificador',
+        },
+        { label: 'Transparência', value: transparency },
+        { label: 'Metadados', value: 'Manter ou remover' },
+        {
+          label: 'Processamento',
+          value: 'Local no navegador; sem upload de arquivos',
+        },
+        {
+          label: 'Lote',
+          value: isLossyTarget
+            ? 'Vários arquivos com configurações globais e por arquivo'
+            : 'Vários arquivos com configurações globais',
+        },
+        ...(isExperimental
+          ? [
+              {
+                label: 'Status',
+                value:
+                  format === 'heic'
+                    ? 'Experimental / não verificado — decodificação HEIC indisponível'
+                    : 'Experimental / não verificado — saída depende do codificador AVIF do navegador',
+              },
+            ]
+          : []),
+      ],
+    };
+  }
+
+  if (format === 'resize') {
+    return {
+      title: 'Especificações do redimensionador de imagens',
+      subtitle,
+      rows: [
+        { label: 'Entrada', value: 'JPG, PNG, WebP, AVIF, GIF, BMP' },
+        { label: 'Saída', value: 'Mesmo formato da entrada' },
+        {
+          label: 'Dimensão máxima',
+          value: 'Lado mais longo, em pixels',
+          strong: true,
+        },
+        { label: 'Proporção', value: 'Mantida' },
+        {
+          label: 'Processamento',
+          value: 'Local no navegador; sem upload de arquivos',
+        },
+        {
+          label: 'Lote',
+          value: 'Vários arquivos com configurações globais e por arquivo',
+        },
+        { label: 'Qualidade', value: 'Depende do formato; verifique a saída' },
+      ],
+    };
+  }
+
+  if (format === 'pdf') {
+    return {
+      title: 'Especificações do compressor PDF',
+      subtitle,
+      rows: [
+        { label: 'Entrada', value: 'PDF', strong: true },
+        { label: 'Saída', value: 'PDF', strong: true },
+        { label: 'Limite de arquivo', value: '100 MB' },
+        {
+          label: 'Processamento',
+          value: 'Local no navegador; sem upload de arquivos',
+        },
+        { label: 'OCR', value: 'Não suportado' },
+        { label: 'Metadados', value: 'Removidos durante a compressão' },
+        {
+          label: 'Recompressão de imagens',
+          value:
+            'Não realizada — imagens incorporadas mantêm sua codificação original',
+        },
+        {
+          label: 'Tamanho da saída',
+          value:
+            'Pode permanecer igual ou aumentar; o original é mantido quando o arquivo reconstruído não é menor',
+        },
+        {
+          label: 'Não indicado para',
+          value: 'Extração de texto, OCR ou edição do conteúdo do documento',
+        },
+      ],
+    };
+  }
+
+  if (format === 'video') {
+    return {
+      title: 'Especificações do compressor de vídeo',
+      subtitle,
+      rows: [
+        {
+          label: 'Entrada',
+          value: 'MP4 / WebM quando o navegador consegue decodificar o codec',
+        },
+        {
+          label: 'Saída',
+          value:
+            'WebM pelo codificador padrão do navegador; o modo FFmpeg depende das configurações escolhidas',
+        },
+        { label: 'Limite de arquivo', value: '500 MB' },
+        {
+          label: 'Mecanismo',
+          value:
+            'Padrão: MediaRecorder do navegador. Avançado: FFmpeg.wasm (cerca de 31 MB no primeiro uso)',
+        },
+        {
+          label: 'Processamento',
+          value:
+            'Local no navegador; o modo avançado FFmpeg carrega o runtime de um CDN',
+        },
+        {
+          label: 'Tamanho da saída',
+          value:
+            'Pode aumentar em entradas já comprimidas; mantenha o original se necessário',
+        },
+      ],
+    };
+  }
+
+  const formatLabel = label(format);
+  const qualityUsed =
+    format === 'jpeg' || format === 'webp' || format === 'avif';
+  const experimental = format === 'gif' || format === 'bmp';
+  const qualityValue =
+    format === 'png'
+      ? 'Não usada — PNG é otimizado sem perdas'
+      : format === 'gif'
+        ? 'Não usada — o codificador GIF atual processa uma única imagem'
+        : format === 'bmp'
+          ? 'Não usada — a saída BMP é sem perdas'
+          : '1–100; padrão 80';
+  const transparencyValue =
+    format === 'jpeg'
+      ? 'Não suportada pelo JPEG'
+      : format === 'gif'
+        ? 'Transparência GIF monocromática; verifique a saída codificada'
+        : format === 'bmp'
+          ? 'Não preservada pelo codificador BMP'
+          : 'Suportada pelo formato; verifique a saída';
+
+  return {
+    title: `Especificações do compressor ${formatLabel}`,
+    subtitle,
+    rows: [
+      { label: 'Entrada', value: formatLabel, strong: true },
+      {
+        label: 'Saída',
+        value:
+          format === 'gif'
+            ? 'GIF apenas quando o navegador retorna image/gif; verifique a saída'
+            : formatLabel,
+        strong: format !== 'gif',
+      },
+      { label: 'Qualidade', value: qualityValue },
+      ...(format === 'gif'
+        ? [
+            {
+              label: 'Animação',
+              value: 'Não preservada — apenas uma imagem é processada',
+            },
+          ]
+        : []),
+      {
+        label: 'Dimensão máxima',
+        value: 'Opcional; o lado mais longo é reduzido proporcionalmente',
+      },
+      {
+        label: 'Metadados',
+        value: experimental
+          ? 'Não preservados por este codificador'
+          : 'Manter ou remover',
+      },
+      {
+        label: 'Processamento',
+        value: 'Local no navegador; sem upload de arquivos',
+      },
+      {
+        label: 'Lote',
+        value: qualityUsed
+          ? 'Vários arquivos com configurações globais e por arquivo'
+          : 'Vários arquivos com configurações globais',
+      },
+      { label: 'Transparência', value: transparencyValue },
+      {
+        label: 'Entrada HEIC',
+        value: 'Não suportada pelo pipeline atual do navegador',
+      },
+      ...(format === 'avif'
+        ? [
+            {
+              label: 'Suporte do navegador',
+              value: 'A codificação AVIF depende do navegador',
+            },
+          ]
+        : []),
+      ...(experimental
+        ? [
+            {
+              label: 'Status',
+              value: 'Experimental; verifique a saída antes de publicar',
+            },
+          ]
+        : []),
+    ],
+  };
+}

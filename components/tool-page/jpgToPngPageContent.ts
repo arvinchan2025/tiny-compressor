@@ -853,8 +853,129 @@ export function getJpgToPngPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'ja') {
     return JA;
   }
+  if (locale === 'pt') {
+    return PT;
+  }
   return EN;
 }
+
+const PT: ToolDepthContent = {
+  proof: {
+    eyebrow: 'Antes / depois',
+    title: 'Os mesmos pixels. Um arquivo maior.',
+    subtitle:
+      'Um JPG real de 800 × 477 convertido para PNG no navegador. A imagem parece igual; PNG é sem perdas e normalmente maior.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 800,
+    height: 477,
+    beforeAlt: 'Foto de paisagem JPG original antes da conversão para PNG',
+    afterAlt: 'Resultado da conversão como PNG sem perdas',
+    beforeLabel: 'JPG · 79,8 KB',
+    afterLabel: 'PNG · 124,0 KB',
+    dragLabel: 'Arraste para comparar o JPG e o PNG convertido',
+    dimensions: '800 × 477 · saída sem perdas',
+    result: '79,8 KB → 124,0 KB · 55% maior',
+    note: 'A conversão não recupera detalhes já perdidos no JPG. Use PNG para edição, transparência ou compatibilidade, não para arquivos web menores.',
+    ctaLabel: 'Converter seu próprio JPG',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'Formatos suportados',
+    title: 'JPG entra, PNG sai.',
+    subtitle:
+      'Converta um JPG para PNG sem perdas. Use o conversor inverso quando precisar de um arquivo web menor.',
+    cards: [
+      {
+        title: 'JPG / JPEG → PNG',
+        body: 'Os pixels decodificados são gravados sem perdas. A largura e a altura permanecem iguais; a saída costuma ser maior.',
+        badge: 'Sem perdas',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'Precisa de uma foto web menor? Converta PNG para JPG; a transparência não é preservada.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'Abrir PNG → JPG',
+      },
+      {
+        title: 'WebP → PNG',
+        body: 'Converta WebP para PNG quando precisar de uma cópia PNG sem perdas.',
+        href: '/converter/convert-webp-to-png',
+        linkLabel: 'Abrir WebP → PNG',
+      },
+      {
+        title: 'Transparência',
+        body: 'JPG não tem canal alfa. O PNG começa totalmente opaco; adicione transparência depois em um editor, se necessário.',
+        badge: 'Sem alfa no JPG',
+      },
+    ],
+    note: 'Os arquivos ficam no seu dispositivo. Nenhum upload é necessário para converter.',
+  },
+  examples: {
+    eyebrow: 'Exemplos de tamanho',
+    title: 'Medições reais, não estimativas.',
+    subtitle:
+      'Cinco conversões reais nesta página. PNG é sem perdas, então o tamanho da saída depende dos pixels, não de uma configuração de qualidade.',
+    columns: {
+      sample: 'Amostra',
+      dimensions: 'Dimensões',
+      quality: 'Qualidade JPG',
+      before: 'JPG',
+      after: 'PNG',
+      change: 'Mudança de tamanho',
+    },
+    rows: [
+      {
+        sample: 'Foto de paisagem',
+        dimensions: '800 × 477',
+        quality: '90',
+        before: '79,8 KB',
+        after: '124,0 KB',
+        change: '55% maior',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Foto de paisagem',
+        dimensions: '800 × 477',
+        quality: '60',
+        before: '29,2 KB',
+        after: '110,5 KB',
+        change: '278% maior',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Foto de paisagem',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '251,8 KB',
+        after: '497,3 KB',
+        change: '97% maior',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Gráfico de marca',
+        dimensions: '1200 × 630',
+        quality: '90',
+        before: '47,7 KB',
+        after: '84,6 KB',
+        change: '77% maior',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'Captura da área de trabalho',
+        dimensions: '716 × 1503',
+        quality: '90',
+        before: '78,6 KB',
+        after: '111,1 KB',
+        change: '41% maior',
+        changeTone: 'warning',
+      },
+    ],
+    note: 'Medido com o codificador PNG atual do navegador. Os resultados variam conforme imagem e navegador; a área de trabalho mostra o tamanho real antes e depois.',
+    sourceNote:
+      'Foto de exemplo do Unsplash. A captura e o gráfico de marca são recursos do TinyCompressor.',
+  },
+};
 
 const JA: ToolDepthContent = {
   proof: {

@@ -327,5 +327,44 @@ export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent 
   if (locale === 'ja') {
     return JA;
   }
+  if (locale === 'pt') {
+    return PT;
+  }
   return EN;
 }
+
+const PT: JpegTargetSizeContent = {
+  eyebrow: 'Tamanho alvo',
+  title: 'Comprimir JPEG para 50 KB, 100 KB, 200 KB ou 500 KB',
+  subtitle:
+    'O tamanho alvo não é uma única configuração do codificador. Estas faixas de qualidade medidas mostram por onde começar; depois ajuste e verifique o resultado real.',
+  items: [
+    {
+      title: 'Comprimir JPEG para 50 KB',
+      body: 'Para esta foto de 1600 × 953, q20 produziu 60,1 KB e q10 produziu 31,4 KB. Comece em torno de q10–q20; reduzir as dimensões costuma ser melhor do que baixar tanto a qualidade.',
+      quality: 'q10–q20',
+      measured: '60,1 KB em q20 · 31,4 KB em q10',
+    },
+    {
+      title: 'Comprimir JPEG para 100 KB',
+      body: 'A mesma foto produziu 106,6 KB em q40 e 85,1 KB em q30. Comece em torno de q30–q40 e reduza a dimensão máxima se o resultado ainda passar de 100 KB.',
+      quality: 'q30–q40',
+      measured: '106,6 KB em q40 · 85,1 KB em q30',
+    },
+    {
+      title: 'Comprimir JPEG para 200 KB',
+      body: 'Em q70 a foto produziu 179,4 KB; q60 produziu 148,9 KB e q80 produziu 251,8 KB. Comece em torno de q70 e verifique a saída.',
+      quality: 'em torno de q70',
+      measured: '179,4 KB em q70 · 148,9 KB em q60',
+    },
+    {
+      title: 'Comprimir JPEG para 500 KB',
+      body: 'Esta foto já está abaixo de 500 KB em q90 (335,3 KB). Comece em q90 para imagens semelhantes; arquivos maiores ou com mais detalhes podem precisar de qualidade mais baixa.',
+      quality: 'q90 ou superior',
+      measured: '335,3 KB em q90',
+    },
+  ],
+  note: 'Medido na amostra de 378,3 KB e 1600 × 953 no Chromium. O tamanho alvo depende de detalhes e dimensões; a área de trabalho mostra o resultado real antes do download.',
+  ctaLabel: 'Testar com seu JPEG',
+  ctaHref: '#tool',
+};
