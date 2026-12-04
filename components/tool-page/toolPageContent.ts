@@ -10,6 +10,7 @@ import { getToolSpecsEs } from './toolPageContent.es';
 import { getToolSpecsFr } from './toolPageContent.fr';
 import { getToolSpecsKo } from './toolPageContent.ko';
 import { getToolSpecsRu } from './toolPageContent.ru';
+import { getToolSpecsZh } from './toolPageContent.zh';
 
 export interface ToolPageTab {
   label: string;
@@ -54,7 +55,8 @@ function localized(
   ru: string,
   es: string,
   de: string,
-  ko: string
+  ko: string,
+  zh: string
 ): string {
   if (locale === 'fr') {
     return fr;
@@ -71,6 +73,9 @@ function localized(
   if (locale === 'ko') {
     return ko;
   }
+  if (locale === 'zh') {
+    return zh;
+  }
   return en;
 }
 
@@ -82,8 +87,8 @@ export function getToolBreadcrumb(
 ): { label: string; href: string }[] {
   const categoryLabel =
     category === 'converters'
-      ? localized(locale, 'Converter', 'Convertisseur', 'Конвертер', 'Convertidor', 'Konverter', '변환기')
-      : localized(locale, 'Compressor', 'Compresseur', 'Компрессор', 'Compresor', 'Kompressor', '압축기');
+      ? localized(locale, 'Converter', 'Convertisseur', 'Конвертер', 'Convertidor', 'Konverter', '변환기', '转换器')
+      : localized(locale, 'Compressor', 'Compresseur', 'Компрессор', 'Compresor', 'Kompressor', '압축기', '压缩器');
   const categoryPath = category === 'converters' ? '/converter' : '/compressor';
   const pageLabel =
     category === 'converters'
@@ -94,7 +99,8 @@ export function getToolBreadcrumb(
           `${label(format)} в ${label(targetFormat)}`,
           `${label(format)} a ${label(targetFormat)}`,
           `${label(format)} zu ${label(targetFormat)}`,
-          `${label(format)}에서 ${label(targetFormat)}로`
+          `${label(format)}에서 ${label(targetFormat)}로`,
+          `${label(format)} 转 ${label(targetFormat)}`
         )
       : format === 'resize'
         ? localized(
@@ -104,7 +110,8 @@ export function getToolBreadcrumb(
             'Изменение размера изображения',
             'Redimensionador de imágenes',
             'Bild-Resizer',
-            '이미지 리사이저'
+            '이미지 리사이저',
+            '图片尺寸调整'
           )
         : format === 'pdf' || format === 'video'
           ? localized(
@@ -114,7 +121,8 @@ export function getToolBreadcrumb(
               `Компрессор ${format === 'pdf' ? 'PDF' : 'видео'}`,
               `Compresor ${format === 'pdf' ? 'PDF' : 'de video'}`,
               `${format === 'pdf' ? 'PDF' : 'Video'}-Kompressor`,
-              `${format === 'pdf' ? 'PDF' : '비디오'} 압축기`
+              `${format === 'pdf' ? 'PDF' : '비디오'} 압축기`,
+              `${format === 'pdf' ? 'PDF' : '视频'}压缩器`
             )
           : localized(
               locale,
@@ -123,12 +131,13 @@ export function getToolBreadcrumb(
               `Компрессор изображений ${label(format)}`,
               `Compresor de imágenes ${label(format)}`,
               `${label(format)}-Bildkompressor`,
-              `${label(format)} 이미지 압축기`
+              `${label(format)} 이미지 압축기`,
+              `${label(format)} 图片压缩器`
             );
 
   return [
     {
-      label: localized(locale, 'Home', 'Accueil', 'Главная', 'Inicio', 'Startseite', '홈'),
+      label: localized(locale, 'Home', 'Accueil', 'Главная', 'Inicio', 'Startseite', '홈', '首页'),
       href: '/',
     },
     { label: categoryLabel, href: categoryPath },
@@ -178,7 +187,7 @@ export function getToolTabs(
         active: format === 'pdf',
       },
       {
-        label: localized(locale, 'Video', 'Vidéo', 'Видео', 'Video', 'Video', '비디오'),
+        label: localized(locale, 'Video', 'Vidéo', 'Видео', 'Video', 'Video', '비디오', '视频'),
         href: getLocalizedPath('/compressor/compress-video', locale),
         active: format === 'video',
       },
@@ -213,7 +222,8 @@ export function getToolTabs(
       'Изменить размер',
       'Redimensionar',
       'Skalieren',
-      '크기 조절'
+      '크기 조절',
+      '调整尺寸'
     ),
     href: getLocalizedPath('/compressor/resize', locale),
     active: format === 'resize',
@@ -248,6 +258,9 @@ export function getToolSpecs(
   }
   if (locale === 'ko') {
     return getToolSpecsKo(category, format, targetFormat);
+  }
+  if (locale === 'zh') {
+    return getToolSpecsZh(category, format, targetFormat);
   }
 
   const subtitle =

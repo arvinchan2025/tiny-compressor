@@ -148,7 +148,8 @@
       "compressing": "正在压缩视频...",
       "finalizing": "正在完成压缩视频...",
       "engineInfo": "FFmpeg.wasm 正在使用默认配置加载。首次初始化可能需要 2-10 分钟。这只会发生一次。如果您使用代理，可能需要更长时间。",
-      "processingInfo": "正在处理您的视频。根据视频大小和质量设置，这可能需要几分钟。"
+      "processingInfo": "正在处理您的视频。根据视频大小和质量设置，这可能需要几分钟。",
+      "compatible": "输出格式取决于所选引擎和编解码器。"
     },
     "status": {
       "processing": "处理中... {progress}%",

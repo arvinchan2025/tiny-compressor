@@ -233,6 +233,42 @@ const KO: JpegTargetSizeContent = {
   ctaHref: '#tool',
 };
 
+const ZH: JpegTargetSizeContent = {
+  eyebrow: '目标大小',
+  title: '将 JPEG 压缩到 50KB、100KB、200KB 或 500KB',
+  subtitle:
+    '目标大小不是单个编码器设置。这些测得的质量范围可以告诉你从哪里开始，然后调整并检查真实结果。',
+  items: [
+    {
+      title: '将 JPEG 压缩到 50KB',
+      body: '对于这张 1600 × 953 照片，q20 输出 60.1KB，q10 输出 31.4KB。从 q10–q20 附近开始；降低尺寸通常比把质量压得这么低更好。',
+      quality: 'q10–q20',
+      measured: 'q20 时 60.1KB · q10 时 31.4KB',
+    },
+    {
+      title: '将 JPEG 压缩到 100KB',
+      body: '同一照片在 q40 时输出 106.6KB，q30 时输出 85.1KB。从 q30–q40 附近开始，如果结果仍超过 100KB，再降低最大尺寸。',
+      quality: 'q30–q40',
+      measured: 'q40 时 106.6KB · q30 时 85.1KB',
+    },
+    {
+      title: '将 JPEG 压缩到 200KB',
+      body: 'q70 时照片输出 179.4KB；q60 输出 148.9KB，q80 输出 251.8KB。从 q70 附近开始并检查输出。',
+      quality: 'q70 附近',
+      measured: 'q70 时 179.4KB · q60 时 148.9KB',
+    },
+    {
+      title: '将 JPEG 压缩到 500KB',
+      body: '这张照片在 q90 时已经低于 500KB（335.3KB）。类似图片可从 q90 开始；更大或更精细的文件可能需要更低质量。',
+      quality: 'q90 或更高',
+      measured: 'q90 时 335.3KB',
+    },
+  ],
+  note: '在 Chromium 中使用 378.3KB、1600 × 953 样本测得。目标大小取决于细节和尺寸；工作区会在下载前显示真实结果。',
+  ctaLabel: '用你的 JPEG 试试',
+  ctaHref: '#tool',
+};
+
 export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent {
   if (locale === 'fr') {
     return FR;
@@ -248,6 +284,9 @@ export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent 
   }
   if (locale === 'ko') {
     return KO;
+  }
+  if (locale === 'zh') {
+    return ZH;
   }
   return EN;
 }

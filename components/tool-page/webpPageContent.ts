@@ -686,6 +686,119 @@ const KO: ToolDepthContent = {
   },
 };
 
+const ZH: ToolDepthContent = {
+  proof: {
+    eyebrow: '前后对比',
+    title: '同一张 WebP，体积小 53%。',
+    subtitle:
+      '一张真实的 1600 × 953 风景图，在浏览器中以质量 80 重新编码。拖动分隔线比较细节，而不是演示图。',
+    beforeSrc: PROOF_BEFORE,
+    width: 1600,
+    height: 953,
+    afterSrc: PROOF_AFTER,
+    beforeAlt: '压缩前的原始 WebP 风景照片',
+    afterAlt: '压缩后的 WebP 风景照片',
+    beforeLabel: '原图 · 400.4KB',
+    afterLabel: '已压缩 · 186.5KB',
+    dragLabel: '拖动比较原始和压缩后的 WebP',
+    dimensions: '1600 × 953 · 质量 80',
+    result: '400.4KB → 186.5KB · 小 53%',
+    note: '在当前 Chromium 构建中测得。结果取决于图片和浏览器。',
+    ctaLabel: '压缩你自己的 WebP',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: '支持的格式',
+    title: 'WebP 输入，WebP 输出。',
+    subtitle:
+      '此页面压缩现有 WebP 文件。如果源文件是 JPG 或 PNG，请先使用转换器。',
+    cards: [
+      {
+        title: 'WebP → WebP',
+        body: 'WebP 图片仍为 WebP。除非设置最大尺寸，否则宽度和高度保持不变。',
+        badge: '原生',
+      },
+      {
+        title: 'JPG → WebP',
+        body: '先转换 JPG，再压缩 WebP。适合替换旧的网页图片。',
+        href: '/converter/convert-jpg-to-webp',
+        linkLabel: '打开 JPG → WebP',
+      },
+      {
+        title: 'PNG → WebP',
+        body: '需要更小的网页资源时，将截图和图形转换为 WebP。透明度取决于编码器。',
+        href: '/converter/convert-png-to-webp',
+        linkLabel: '打开 PNG → WebP',
+      },
+      {
+        title: '浏览器支持',
+        body: 'WebP 编码由浏览器执行。基于 Chromium 的浏览器和 Firefox 可以编码 WebP；Safari/WebKit 可能不支持。如果编码器不可用，请在发布前检查结果。',
+        badge: '取决于编码器',
+      },
+    ],
+    note: '文件保留在你的设备上。压缩或转换不需要上传。',
+  },
+  examples: {
+    eyebrow: '体积示例',
+    title: '真实测量，而非估算。',
+    subtitle:
+      '此页面实际运行五次，使用所述质量。每个结果都会在下载前显示。',
+    columns: {
+      sample: '样本',
+      dimensions: '尺寸',
+      quality: '质量',
+      before: '原始',
+      after: '已压缩',
+      change: '节省',
+    },
+    rows: [
+      {
+        sample: '风景照片',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '400.4KB',
+        after: '296.2KB',
+        change: '26%',
+      },
+      {
+        sample: '风景照片',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '400.4KB',
+        after: '186.5KB',
+        change: '53%',
+      },
+      {
+        sample: '风景照片',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '400.4KB',
+        after: '122.2KB',
+        change: '69%',
+      },
+      {
+        sample: '品牌图形',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '43.2KB',
+        after: '22.6KB',
+        change: '48%',
+      },
+      {
+        sample: '透明标志',
+        dimensions: '1200 × 1200',
+        quality: '80',
+        before: '37.7KB',
+        after: '25.7KB',
+        change: '32%',
+      },
+    ],
+    note: '使用 Chromium 的 WebP 编码器测得。结果因图片、浏览器和设置而异；工作区会显示真实的前后大小。',
+    sourceNote:
+      '示例照片来自 Unsplash。标志和品牌图形为 TinyCompressor 资产。',
+  },
+};
+
 export function getWebpPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
@@ -701,6 +814,9 @@ export function getWebpPageContent(locale: Locale): ToolDepthContent {
   }
   if (locale === 'ko') {
     return KO;
+  }
+  if (locale === 'zh') {
+    return ZH;
   }
   return EN;
 }

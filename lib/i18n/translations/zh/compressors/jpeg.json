@@ -53,6 +53,42 @@
       {
         "question": "使用此在线压缩器时我的数据安全吗？",
         "answer": "绝对安全！所有压缩都使用 JavaScript 在您的浏览器中本地进行。您的图像永远不会离开您的设备或上传到我们的服务器，确保完全的隐私和安全。"
+      },
+      {
+        "question": "这个 JPEG 压缩器能减少多少文件大小？",
+        "answer": "取决于图片、质量和浏览器编码器。在我们测得的 1600 × 953 照片中，质量 80 将 378.3KB 压缩到 251.8KB（小 33%）；质量 60 输出 148.9KB（小 61%）。"
+      },
+      {
+        "question": "为什么压缩后的 JPEG 反而更大？",
+        "answer": "如果重新编码后的 JPEG 没有更小，此页面会保留原始文件。尝试更低质量或更换源图；已优化的文件可能不会变小。"
+      },
+      {
+        "question": "JPEG 压缩会移除元数据吗？",
+        "answer": "默认会移除元数据。如需保留 EXIF，请在高级设置中启用“保留元数据”；浏览器编码器可能不支持所有字段。"
+      },
+      {
+        "question": "压缩时可以调整尺寸吗？",
+        "answer": "可以。在高级设置中设置最大尺寸，最长边会按比例缩小，结果仍为 JPEG。"
+      },
+      {
+        "question": "可以在这里把 PNG 或 WebP 转为 JPEG 吗？",
+        "answer": "使用 PNG 转 JPG 或 WebP 转 JPG 转换器。两者均在本地运行；JPEG 输出不保留透明度。"
+      },
+      {
+        "question": "如何把 JPEG 压缩到 100KB？",
+        "answer": "在我们测得的 1600 × 953 照片中，q40 输出 106.6KB，q30 输出 85.1KB。从 q30–q40 附近开始，如果结果仍超过 100KB，再降低最大尺寸。"
+      },
+      {
+        "question": "如何把 JPEG 压缩到 200KB？",
+        "answer": "同一照片在 q70 输出 179.4KB，q60 输出 148.9KB，q80 输出 251.8KB。从 q70 附近开始，下载前检查真实输出。"
+      },
+      {
+        "question": "如何把 JPEG 压缩到 500KB？",
+        "answer": "1600 × 953 样本在 q90 时已经低于 500KB（335.3KB）。类似图片可从 q90 开始；更大或更精细的文件可能需要更低质量。"
+      },
+      {
+        "question": "可以设置精确的 JPEG 目标大小吗？",
+        "answer": "没有精确目标大小输入框。JPEG 大小取决于细节和尺寸，因此请使用测得的质量范围，检查真实输出，并按需调整质量或最大尺寸。"
       }
     ]
   },
@@ -87,7 +123,9 @@
       "title": "已选择的文件",
       "count": "{count} 个文件",
       "remove": "移除",
-      "sizeInfo": "{size} MB"
+      "sizeInfo": "{size} MB",
+      "name": "名称",
+      "dimensions": "尺寸"
     },
     "compress": {
       "start": "压缩 {format}",
@@ -116,7 +154,8 @@
       "download": "下载",
       "compressMore": "压缩更多",
       "reset": "重置",
-      "sizeInfo": "原始：{original} MB → 已压缩：{compressed} MB（{ratio}% 减少）"
+      "sizeInfo": "原始：{original} MB → 已压缩：{compressed} MB（{ratio}% 减少）",
+      "sizeComparison": "大小对比"
     },
     "settings": {
       "simple": "简单",
@@ -127,11 +166,16 @@
       "qualityMedium": "中",
       "qualityHigh": "高",
       "metadata": "保留元数据",
-      "metadataDesc": "EXIF、GPS、相机信息"
+      "metadataDesc": "EXIF、GPS、相机信息",
+      "keepMetadata": "保留元数据",
+      "progressive": "渐进式 JPEG",
+      "progressiveDesc": "渐进加载图片以提升网页性能"
     },
     "actions": {
       "downloadAll": "全部下载",
-      "reset": "重置"
+      "reset": "重置",
+      "compress": "立即压缩",
+      "cancel": "取消"
     },
     "error": {
       "title": "错误",
@@ -144,6 +188,10 @@
       "starting": "开始压缩...",
       "processing": "压缩中... {progress}%",
       "completed": "压缩完成！"
+    },
+    "stats": {
+      "qualityUsed": "使用质量",
+      "processingTime": "处理时间"
     }
   }
 }

@@ -122,7 +122,9 @@
       "presetBalanced": "平衡",
       "presetBalancedDesc": "良好质量，文件较小",
       "presetSmall": "小文件",
-      "presetSmallDesc": "文件较小，质量较低"
+      "presetSmallDesc": "文件较小，质量较低",
+      "maintainQuality": "保持质量",
+      "maintainQualityDesc": "转换时保持原始图片质量"
     },
     "downloadAll": "全部下载",
     "results": {
@@ -142,7 +144,13 @@
       "successDescription": "您的图像已转换并优化。准备下载！",
       "download": "下载",
       "reset": "转换更多",
-      "sizeInfo": "原始：{original} MB → 已转换：{converted} MB（{change}% {changeType}）"
+      "sizeInfo": "原始：{original} MB → 已转换：{converted} MB（{change}% {changeType}）",
+      "newFormat": "新格式",
+      "fileSize": "文件大小"
+    },
+    "converting": {
+      "message": "正在将 PNG 转换为 JPG...",
+      "progress": "转换中... {progress}%"
     }
   }
 }

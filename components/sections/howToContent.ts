@@ -12,6 +12,7 @@ import { getToolHowToEs } from './howToContent.es';
 import { getToolHowToFr } from './howToContent.fr';
 import { getToolHowToKo } from './howToContent.ko';
 import { getToolHowToRu } from './howToContent.ru';
+import { getToolHowToZh } from './howToContent.zh';
 
 export interface HowToStep {
   name: string;
@@ -249,6 +250,9 @@ export function getToolHowTo(params: GetToolHowToParams): ToolHowTo {
   }
   if (params.locale === 'ko') {
     return getToolHowToKo(params);
+  }
+  if (params.locale === 'zh') {
+    return getToolHowToZh(params);
   }
 
   return getToolHowToEn(params);

@@ -113,7 +113,10 @@
       "presetBalanced": "平衡",
       "presetBalancedDesc": "质量 90，出色质量",
       "presetPrint": "打印质量",
-      "presetPrintDesc": "质量 95，最高质量"
+      "presetPrintDesc": "质量 95，最高质量",
+      "progressive": "渐进式 JPEG",
+      "presetSharing": "分享",
+      "presetSharingDesc": "质量 85，针对分享优化"
     },
     "downloadAll": "下载所有 JPG 文件",
     "results": {

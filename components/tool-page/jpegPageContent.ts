@@ -683,6 +683,119 @@ const KO: ToolDepthContent = {
   },
 };
 
+const ZH: ToolDepthContent = {
+  proof: {
+    eyebrow: '前后对比',
+    title: '同一张 JPEG，体积小 33%。',
+    subtitle:
+      '一张真实的 1600 × 953 照片，在浏览器中以质量 80 压缩。拖动分隔线比较细节，而不是演示图。',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 1600,
+    height: 953,
+    beforeAlt: '压缩前的原始 JPEG 风景照片',
+    afterAlt: '压缩后的 JPEG 风景照片',
+    beforeLabel: '原图 · 378.3KB',
+    afterLabel: '已压缩 · 251.8KB',
+    dragLabel: '拖动比较原始和压缩后的 JPEG',
+    dimensions: '1600 × 953 · 质量 80',
+    result: '378.3KB → 251.8KB · 小 33%',
+    note: '在当前 Chromium 构建中测得。结果取决于图片和浏览器。',
+    ctaLabel: '压缩你自己的 JPEG',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: '支持的格式',
+    title: 'JPG 输入，JPG 输出。',
+    subtitle:
+      '此页面压缩 JPEG 和 JPG 文件，它们是同一种格式。如果源文件是 PNG 或 WebP，请使用转换器。',
+    cards: [
+      {
+        title: 'JPG / JPEG → JPG',
+        body: '图片仍为 JPEG。除非设置最大尺寸，否则尺寸保持不变。',
+        badge: '原生',
+      },
+      {
+        title: 'PNG → JPG',
+        body: '将 PNG 图形或截图转换为 JPEG；透明度不会保留。',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: '打开 PNG → JPG',
+      },
+      {
+        title: 'WebP → JPG',
+        body: '将 WebP 转换为 JPEG 以获得广泛兼容性；检查透明度和质量。',
+        href: '/converter/convert-webp-to-jpg',
+        linkLabel: '打开 WebP → JPG',
+      },
+      {
+        title: '浏览器支持',
+        body: 'JPEG 编码由浏览器执行并得到广泛支持。结果可能因浏览器版本而异；发布前请检查输出。',
+        badge: '取决于编码器',
+      },
+    ],
+    note: '文件保留在你的设备上。压缩或转换不需要上传。',
+  },
+  examples: {
+    eyebrow: '体积示例',
+    title: '真实测量，而非估算。',
+    subtitle:
+      '此页面实际运行五次，使用所述质量。每个结果都会在下载前显示。',
+    columns: {
+      sample: '样本',
+      dimensions: '尺寸',
+      quality: '质量',
+      before: '原始',
+      after: '已压缩',
+      change: '节省',
+    },
+    rows: [
+      {
+        sample: '风景照片',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '378.3KB',
+        after: '335.3KB',
+        change: '11%',
+      },
+      {
+        sample: '风景照片',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '378.3KB',
+        after: '251.8KB',
+        change: '33%',
+      },
+      {
+        sample: '风景照片',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '378.3KB',
+        after: '148.9KB',
+        change: '61%',
+      },
+      {
+        sample: '工作区截图',
+        dimensions: '716 × 1503',
+        quality: '80',
+        before: '78.6KB',
+        after: '67.4KB',
+        change: '14%',
+      },
+      {
+        sample: '品牌图形',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '47.7KB',
+        after: '42.6KB',
+        change: '11%',
+      },
+    ],
+    note: '使用 Chromium 的 JPEG 编码器测得。结果因图片、浏览器和设置而异；工作区会显示真实的前后大小。',
+    sourceNote:
+      '示例照片来自 Unsplash。截图和品牌图形为 TinyCompressor 资产。',
+  },
+};
+
 export function getJpegPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
@@ -698,6 +811,9 @@ export function getJpegPageContent(locale: Locale): ToolDepthContent {
   }
   if (locale === 'ko') {
     return KO;
+  }
+  if (locale === 'zh') {
+    return ZH;
   }
   return EN;
 }

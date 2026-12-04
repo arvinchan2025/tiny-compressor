@@ -713,6 +713,124 @@ const KO: ToolDepthContent = {
   },
 };
 
+const ZH: ToolDepthContent = {
+  proof: {
+    eyebrow: '前后对比',
+    title: '相同像素，更大文件。',
+    subtitle:
+      '一张真实的 800 × 477 JPG 在浏览器中转换为 PNG。图片看起来相同；PNG 是无损的，通常更大。',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 800,
+    height: 477,
+    beforeAlt: '转换为 PNG 前的原始 JPG 风景照片',
+    afterAlt: '转换为无损 PNG 后的结果',
+    beforeLabel: 'JPG · 79.8KB',
+    afterLabel: 'PNG · 124.0KB',
+    dragLabel: '拖动比较 JPG 和转换后的 PNG',
+    dimensions: '800 × 477 · 无损输出',
+    result: '79.8KB → 124.0KB · 大 55%',
+    note: '转换不会恢复 JPG 中已经丢失的细节。请将 PNG 用于编辑、透明度或兼容性，而不是用于更小的网页文件。',
+    ctaLabel: '转换你自己的 JPG',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: '支持的格式',
+    title: 'JPG 输入，PNG 输出。',
+    subtitle:
+      '将 JPG 转换为无损 PNG。需要更小的网页文件时，请使用反向转换器。',
+    cards: [
+      {
+        title: 'JPG / JPEG → PNG',
+        body: '解码后的像素以无损方式写入。宽度和高度保持不变；输出通常更大。',
+        badge: '无损',
+      },
+      {
+        title: 'PNG → JPG',
+        body: '需要更小的网页照片？将 PNG 转换为 JPG；透明度不会保留。',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: '打开 PNG → JPG',
+      },
+      {
+        title: 'WebP → PNG',
+        body: '需要无损 PNG 副本时，将 WebP 转换为 PNG。',
+        href: '/converter/convert-webp-to-png',
+        linkLabel: '打开 WebP → PNG',
+      },
+      {
+        title: '透明度',
+        body: 'JPG 没有 Alpha 通道。PNG 初始完全不透明；如有需要，稍后在编辑器中添加透明度。',
+        badge: 'JPG 无 Alpha',
+      },
+    ],
+    note: '文件保留在你的设备上。转换不需要上传。',
+  },
+  examples: {
+    eyebrow: '体积示例',
+    title: '真实测量，而非估算。',
+    subtitle:
+      '此页面实际执行五次转换。PNG 是无损的，因此输出大小取决于像素，而不是质量设置。',
+    columns: {
+      sample: '样本',
+      dimensions: '尺寸',
+      quality: 'JPG 质量',
+      before: 'JPG',
+      after: 'PNG',
+      change: '大小变化',
+    },
+    rows: [
+      {
+        sample: '风景照片',
+        dimensions: '800 × 477',
+        quality: '90',
+        before: '79.8KB',
+        after: '124.0KB',
+        change: '大 55%',
+        changeTone: 'warning',
+      },
+      {
+        sample: '风景照片',
+        dimensions: '800 × 477',
+        quality: '60',
+        before: '29.2KB',
+        after: '110.5KB',
+        change: '大 278%',
+        changeTone: 'warning',
+      },
+      {
+        sample: '风景照片',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '251.8KB',
+        after: '497.3KB',
+        change: '大 97%',
+        changeTone: 'warning',
+      },
+      {
+        sample: '品牌图形',
+        dimensions: '1200 × 630',
+        quality: '90',
+        before: '47.7KB',
+        after: '84.6KB',
+        change: '大 77%',
+        changeTone: 'warning',
+      },
+      {
+        sample: '工作区截图',
+        dimensions: '716 × 1503',
+        quality: '90',
+        before: '78.6KB',
+        after: '111.1KB',
+        change: '大 41%',
+        changeTone: 'warning',
+      },
+    ],
+    note: '使用当前浏览器的 PNG 编码器测得。结果因图片和浏览器而异；工作区会显示真实的前后大小。',
+    sourceNote:
+      '示例照片来自 Unsplash。截图和品牌图形为 TinyCompressor 资产。',
+  },
+};
+
 export function getJpgToPngPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'fr') {
     return FR;
@@ -728,6 +846,9 @@ export function getJpgToPngPageContent(locale: Locale): ToolDepthContent {
   }
   if (locale === 'ko') {
     return KO;
+  }
+  if (locale === 'zh') {
+    return ZH;
   }
   return EN;
 }
