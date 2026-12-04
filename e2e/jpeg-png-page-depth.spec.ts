@@ -180,6 +180,28 @@ test.describe('JPEG and JPG to PNG page depth', () => {
   test('localized JPEG and conversion depth headings render', async ({
     page,
   }) => {
+    await page.goto('/ja/compressor/compress-jpeg');
+    await expect(
+      page.getByRole('heading', { name: '同じJPEG、33%軽量化。' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'JPG入力、JPG出力。' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', {
+        name: 'JPEGを50KB、100KB、200KB、500KBに圧縮',
+      })
+    ).toBeVisible();
+    await expect(page.locator('#faq details')).toHaveCount(19);
+
+    await page.goto('/ja/converter/convert-jpg-to-png');
+    await expect(
+      page.getByRole('heading', { name: '同じピクセル、より大きいファイル。' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'JPG入力、PNG出力。' })
+    ).toBeVisible();
+
     await page.goto('/zh/compressor/compress-jpeg');
     await expect(
       page.getByRole('heading', { name: '同一张 JPEG，体积小 33%。' })
