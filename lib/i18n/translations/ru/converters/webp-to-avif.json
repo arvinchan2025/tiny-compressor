@@ -44,9 +44,9 @@
     "description": "Изучите больше инструментов конвертации и сжатия изображений",
     "items": [
       {
-        "title": "Конвертер AVIF в WebP",
-        "description": "Конвертировать изображения AVIF в формат WebP",
-        "url": "/converter/convert-avif-to-webp"
+        "title": "Конвертер WebP в JPG",
+        "description": "Конвертируйте WebP в JPG для почты и печати",
+        "url": "/converter/convert-webp-to-jpg"
       },
       {
         "title": "Сжатие AVIF",

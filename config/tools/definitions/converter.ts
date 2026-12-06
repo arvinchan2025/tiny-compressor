@@ -68,6 +68,12 @@ export const converterTools: ToolDefinition[] = definitions.map(({ id, slug, sou
     translationModule: `converters/${pairKey}`,
     locales,
     ...(source === 'heic' ? { indexableLocales: ['en'] satisfies Locale[] } : {}),
+    ...(pairKey === 'webp-to-jpg'
+      ? {
+          notes:
+            'Primary WebP landing page for the "webp to jpg" query. Sibling WebP routes target their own source/target pair and must not reuse this intent.',
+        }
+      : {}),
     ...(needsReview ? {
       notes:
         'AVIF-target conversion depends on the browser AVIF encoder. Keep this route noindex until browser-level tests verify the encoded output MIME type for this exact source and target pair.',

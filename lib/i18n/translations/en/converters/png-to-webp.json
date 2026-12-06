@@ -1,13 +1,13 @@
 {
   "seo": {
-    "title": "PNG to WebP Converter - Convert PNG Images Online",
-    "description": "Convert PNG images to WebP format online. Free, fast, and easy to use PNG to WebP converter.",
-    "keywords": "PNG to WebP, convert PNG, image converter, online tool"
+    "title": "PNG to WebP Converter - Keep Transparency, Cut Size",
+    "description": "Convert PNG logos, screenshots, and graphics to WebP in your browser. Preserve transparency, choose lossless or lossy output, and compare the real size.",
+    "keywords": "PNG to WebP, convert PNG to WebP, transparent WebP, lossless WebP, PNG converter"
   },
   "hero": {
     "title": "PNG to WebP Converter",
     "subtitle": "Convert PNG images to WebP format online",
-    "description": "Convert PNG images to WebP format for better compression and faster loading times while maintaining quality and transparency support."
+    "description": "Convert PNG logos, screenshots, and graphics to WebP to cut file size while keeping transparency. The conversion runs in your browser, and you can choose lossless or lossy output depending on the image."
   },
   "faq": {
     "title": "Frequently Asked Questions",
@@ -57,6 +57,11 @@
         "title": "PNG to AVIF Converter",
         "description": "Convert PNG to next-gen AVIF format",
         "url": "/converter/convert-png-to-avif"
+      },
+      {
+        "title": "WebP to JPG Converter",
+        "description": "Convert WebP to JPG for older software",
+        "url": "/converter/convert-webp-to-jpg"
       }
     ]
   },

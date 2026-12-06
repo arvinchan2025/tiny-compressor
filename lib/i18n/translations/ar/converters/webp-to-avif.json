@@ -44,9 +44,9 @@
     "description": "استكشف المزيد من أدوات تحويل وضغط الصور",
     "items": [
       {
-        "title": "محول AVIF إلى WebP",
-        "description": "حول صور AVIF مرة أخرى إلى تنسيق WebP",
-        "url": "/converter/convert-avif-to-webp"
+        "title": "محول WebP إلى JPG",
+        "description": "حول صور WebP إلى JPG للبريد والطباعة",
+        "url": "/converter/convert-webp-to-jpg"
       },
       {
         "title": "ضغط WebP",

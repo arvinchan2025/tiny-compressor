@@ -1,13 +1,13 @@
 {
   "seo": {
-    "title": "WebP to PNG Converter - Convert WebP Images Online",
-    "description": "Convert WebP images to PNG format online. Free, fast, and easy to use WebP to PNG converter.",
-    "keywords": "WebP to PNG, convert WebP, image converter, online tool"
+    "title": "WebP to PNG Converter - Edit and Preserve Transparency",
+    "description": "Convert WebP to PNG in your browser for editing and lossless output. Keep transparency, avoid another lossy step, and compare the real output size.",
+    "keywords": "WebP to PNG, convert WebP to PNG, WebP transparency, lossless PNG, WebP converter"
   },
   "hero": {
     "title": "WebP to PNG Converter",
     "subtitle": "Convert WebP images to PNG format online",
-    "description": "Convert WebP images to PNG format for broader compatibility and lossless quality preservation."
+    "description": "Convert WebP images to PNG when you need a lossless file for editing, archival, or software that does not open WebP. Transparency is preserved, and the conversion runs locally without uploading the file."
   },
   "faq": {
     "title": "Frequently Asked Questions",
@@ -57,6 +57,11 @@
         "title": "Compress WebP",
         "description": "Further optimize WebP files",
         "url": "/compressor/compress-webp"
+      },
+      {
+        "title": "WebP to JPG Converter",
+        "description": "Convert WebP to JPG for email and print",
+        "url": "/converter/convert-webp-to-jpg"
       }
     ]
   },

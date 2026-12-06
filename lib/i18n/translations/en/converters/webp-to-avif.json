@@ -1,8 +1,8 @@
 {
   "seo": {
-    "title": "WebP to AVIF Converter - Convert WebP Images Online",
-    "description": "Convert WebP images to AVIF. Note: AVIF encoding depends on browser support and may not be available in all browsers.",
-    "keywords": "WebP to AVIF, convert WebP, image converter, online tool"
+    "title": "WebP to AVIF Converter - Browser-Dependent Encoding",
+    "description": "Try converting WebP to AVIF in your browser. AVIF encoding depends on browser support, and the output is not verified until you check the downloaded file.",
+    "keywords": "WebP to AVIF, convert WebP to AVIF, AVIF converter, browser AVIF encoding"
   },
   "hero": {
     "title": "WebP to AVIF Converter",
@@ -44,9 +44,9 @@
     "description": "Explore more image conversion and compression tools",
     "items": [
       {
-        "title": "AVIF to WebP Converter",
-        "description": "Convert AVIF images back to WebP format",
-        "url": "/converter/convert-avif-to-webp"
+        "title": "WebP to JPG Converter",
+        "description": "Convert WebP to JPG for email and print",
+        "url": "/converter/convert-webp-to-jpg"
       },
       {
         "title": "Compress AVIF",

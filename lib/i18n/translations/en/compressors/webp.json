@@ -69,6 +69,11 @@
     "description": "Explore more image compression and conversion tools",
     "items": [
       {
+        "title": "WebP to JPG Converter",
+        "description": "Convert WebP to JPG when compatibility matters",
+        "path": "/converter/convert-webp-to-jpg"
+      },
+      {
         "title": "JPEG Compressor",
         "description": "Compress JPEG images",
         "path": "/compressor/compress-jpeg"

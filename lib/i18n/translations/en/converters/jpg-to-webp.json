@@ -1,13 +1,13 @@
 {
   "seo": {
-    "title": "JPG to WebP Converter - Convert JPG Images Online",
-    "description": "Convert JPG images to WebP format online. Free, fast, and easy to use JPG to WebP converter.",
-    "keywords": "JPG to WebP, convert JPG, image converter, online tool"
+    "title": "JPG to WebP Converter - Smaller Images for the Web",
+    "description": "Convert JPG to WebP in your browser to shrink web images without an upload. Compare the real before and after size, and keep a JPG fallback where needed.",
+    "keywords": "JPG to WebP, JPEG to WebP, convert JPG to WebP, smaller web images, WebP converter"
   },
   "hero": {
     "title": "JPG to WebP Converter",
     "subtitle": "Convert JPG images to WebP format online",
-    "description": "Convert JPG images to WebP format for better compression and modern web performance while maintaining excellent quality."
+    "description": "Turn JPG photos into WebP when you want a smaller web asset. The converter runs locally, keeps the image dimensions, and shows the real output size so you can compare it with the original before publishing."
   },
   "faq": {
     "title": "Frequently Asked Questions",

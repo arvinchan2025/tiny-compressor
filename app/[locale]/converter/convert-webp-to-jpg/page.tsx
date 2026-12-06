@@ -2,6 +2,7 @@ import {Metadata} from 'next';
 import {SupportedLanguage} from '@/types/i18n';
 import {getConverterStaticProps} from "@/components/converter/ModernConverterLayout";
 import ModernPageLayout from "@/components/layout/ModernPageLayout";
+import WebpToJpgDepth from "@/components/tool-page/WebpToJpgDepth";
 import {WorkspaceOperation} from "@/components/workspace";
 
 interface ConvertWebpToJpgPageProps {
@@ -38,6 +39,7 @@ export default function ConvertPage({params}: any) {
       }}
       i18nPath={`converters/${format}-to-${targetFormat}`}
       pathname={`/converter/convert-${format}-to-${targetFormat}`}
+      sectionsAfterSpecs={<WebpToJpgDepth locale={params.locale} />}
     />
   );
 }

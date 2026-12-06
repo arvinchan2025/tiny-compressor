@@ -70,17 +70,17 @@
       {
         "title": "Compresor PNG",
         "description": "Comprime imágenes PNG",
-        "path": "/compresor/compress-jpeg"
+        "path": "/compressor/compress-jpeg"
       },
       {
         "title": "Compresor JPEG",
         "description": "Comprime imágenes JPEG",
-        "path": "/convertidor/convert-webp-to-png"
+        "path": "/converter/convert-webp-to-png"
       },
       {
         "title": "Convertidor de imágenes",
         "description": "Convierte entre diferentes formatos de imagen",
-        "path": "/convertidor"
+        "path": "/converter"
       }
     ],
     "description": "Explora más herramientas de compresión y conversión de imágenes"

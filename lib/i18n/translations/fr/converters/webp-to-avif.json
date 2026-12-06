@@ -44,9 +44,9 @@
     "description": "Explorez plus d'outils de conversion et compression d'images",
     "items": [
       {
-        "title": "Convertisseur AVIF vers WebP",
-        "description": "Convertir des images AVIF en format WebP",
-        "url": "/converter/convert-avif-to-webp"
+        "title": "Convertisseur WebP vers JPG",
+        "description": "Convertir WebP en JPG pour l’e-mail et l’impression",
+        "url": "/converter/convert-webp-to-jpg"
       },
       {
         "title": "Compression AVIF",
