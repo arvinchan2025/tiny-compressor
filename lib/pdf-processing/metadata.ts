@@ -7,7 +7,31 @@ const EMPTY_METADATA: PdfMetadata = {
   pageCount: 0,
   hasImages: false,
   estimatedImageCount: 0,
+  hasXmpMetadata: false,
 };
+
+/**
+ * XMP metadata is stored in a stream referenced by the catalog (document
+ * level) or, less commonly, by individual pages.
+ */
+function hasXmpMetadata(
+  pdfDoc: PDFDocument,
+  pages: PDFPage[]
+): boolean {
+  const key = PDFName.of('Metadata');
+  if (pdfDoc.catalog.has(key)) {
+    return true;
+  }
+
+  if (pages.some((page) => page.node.has(key))) {
+    return true;
+  }
+
+  // XMP can also sit on annotations, form fields, or embedded files.
+  return pdfDoc.context
+    .enumerateIndirectObjects()
+    .some(([, object]) => object instanceof PDFDict && object.has(key));
+}
 
 /**
  * Extract basic document metadata.
@@ -20,13 +44,18 @@ export async function getPdfMetadata(file: File): Promise<PdfMetadata> {
     }
 
     const { PDFDocument } = await loadPdfLib();
-    const pdfDoc = await PDFDocument.load(await file.arrayBuffer());
+    // updateMetadata:false keeps pdf-lib from adding its own Producer,
+    // Creator, and ModDate entries before we read the original values.
+    const pdfDoc = await PDFDocument.load(await file.arrayBuffer(), {
+      updateMetadata: false,
+    });
     const pages = pdfDoc.getPages();
     const imageInfo = estimatePdfImages(pdfDoc, pages);
 
     const title = pdfDoc.getTitle() || undefined;
     const author = pdfDoc.getAuthor() || undefined;
     const subject = pdfDoc.getSubject() || undefined;
+    const keywords = pdfDoc.getKeywords() || undefined;
     const creator = pdfDoc.getCreator() || undefined;
     const producer = pdfDoc.getProducer() || undefined;
     const creationDate = pdfDoc.getCreationDate() || undefined;
@@ -37,12 +66,14 @@ export async function getPdfMetadata(file: File): Promise<PdfMetadata> {
       ...(title !== undefined ? { title } : {}),
       ...(author !== undefined ? { author } : {}),
       ...(subject !== undefined ? { subject } : {}),
+      ...(keywords !== undefined ? { keywords } : {}),
       ...(creator !== undefined ? { creator } : {}),
       ...(producer !== undefined ? { producer } : {}),
       ...(creationDate !== undefined ? { creationDate } : {}),
       ...(modificationDate !== undefined ? { modificationDate } : {}),
       hasImages: imageInfo.hasImages,
       estimatedImageCount: imageInfo.count,
+      hasXmpMetadata: hasXmpMetadata(pdfDoc, pages),
     };
   } catch (error) {
     console.error('Failed to extract PDF metadata:', error);

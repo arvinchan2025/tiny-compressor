@@ -18,12 +18,15 @@ export interface PdfMetadata {
   author?: string;
   title?: string;
   subject?: string;
+  keywords?: string;
   creator?: string;
   producer?: string;
   creationDate?: Date;
   modificationDate?: Date;
   hasImages: boolean;
   estimatedImageCount?: number;
+  /** True when the PDF has an XMP metadata stream (catalog or page level). */
+  hasXmpMetadata?: boolean;
 }
 
 export interface PdfCompressionOptions {
@@ -58,4 +61,30 @@ export interface PdfCompressionResult {
   processingTime: number;
   settings: PdfCompressionOptions;
   metadata?: PdfMetadata;
+}
+
+/**
+ * Result of rewriting a PDF specifically to remove document metadata.
+ *
+ * Unlike compression, the rewritten file is always returned: keeping the
+ * original would also keep the metadata the user asked to remove.
+ */
+export interface PdfMetadataRemovalResult {
+  id: string;
+  originalFile: {
+    name: string;
+    size: number;
+    type: string;
+  };
+  outputFile: {
+    name: string;
+    size: number;
+    type: string;
+    data: Blob;
+  };
+  originalSize: number;
+  outputSize: number;
+  processingTime: number;
+  metadataBefore?: PdfMetadata;
+  removedXmpMetadata: boolean;
 }

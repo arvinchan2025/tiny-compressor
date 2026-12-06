@@ -51,6 +51,11 @@ const NAME_MAP = {
   video: 'Video',
 };
 
+// Routes whose label is not "<format> compressor".
+const TOOL_LABEL_OVERRIDES = {
+  '/compressor/remove-pdf-metadata': 'PDF metadata remover',
+};
+
 function displayName(toolPath) {
   const seg = toolPath.split('/').filter(Boolean).pop() || toolPath;
   const word = seg.replace(/^compress-/, '');
@@ -62,7 +67,12 @@ const docVideoTools = [...indexablePaths('document.ts'), ...indexablePaths('vide
 const converterTools = indexableConverterPaths();
 
 function toolList(items) {
-  return items.map((p) => `- [${displayName(p)} compressor](${site}${p})`).join('\n');
+  return items
+    .map((p) => {
+      const label = TOOL_LABEL_OVERRIDES[p] ?? `${displayName(p)} compressor`;
+      return `- [${label}](${site}${p})`;
+    })
+    .join('\n');
 }
 
 function converterList(items) {
@@ -97,6 +107,7 @@ TinyCompressor's public website is ${site}. English pages use the root URL witho
 - Reduce a PNG without losing transparency: ${site}/compressor/compress-png
 - Convert PNG to JPG: ${site}/converter/convert-png-to-jpg
 - Convert JPG to WebP: ${site}/converter/convert-jpg-to-webp
+- Remove author and software metadata from a PDF: ${site}/compressor/remove-pdf-metadata
 - Resize an image for a website: ${site}/compressor/resize
 - Compress several images at once: ${site}/compressor/compress-jpeg
 
@@ -160,8 +171,9 @@ Canonical site: ${site}. English pages use root URLs; other locales use language
 
 ## PDF
 
-- Recompresses embedded images and removes document metadata; outputs a PDF.
-- Does not perform OCR or text extraction.
+- PDF compression rebuilds the file with compact object streams and can remove document metadata. Embedded images are not recompressed.
+- PDF metadata removal rewrites a PDF without its document information dictionary or XMP metadata streams. Visible content is unchanged, and metadata inside embedded images is not modified.
+- Neither PDF tool performs OCR or text extraction.
 
 ## Video
 

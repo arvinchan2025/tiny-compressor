@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/i18n';
 
 export type ToolCategory = 'image' | 'pdf' | 'video' | 'converter';
-export type ToolOperation = 'compression' | 'conversion' | 'resize';
+export type ToolOperation = 'compression' | 'conversion' | 'resize' | 'metadata';
 export type ToolVerification = 'route-verified' | 'needs-review';
 
 /**

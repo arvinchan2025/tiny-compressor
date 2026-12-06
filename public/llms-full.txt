@@ -24,8 +24,9 @@ Canonical site: https://tinycompressor.com. English pages use root URLs; other l
 
 ## PDF
 
-- Recompresses embedded images and removes document metadata; outputs a PDF.
-- Does not perform OCR or text extraction.
+- PDF compression rebuilds the file with compact object streams and can remove document metadata. Embedded images are not recompressed.
+- PDF metadata removal rewrites a PDF without its document information dictionary or XMP metadata streams. Visible content is unchanged, and metadata inside embedded images is not modified.
+- Neither PDF tool performs OCR or text extraction.
 
 ## Video
 

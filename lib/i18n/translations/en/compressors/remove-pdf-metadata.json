@@ -1,0 +1,132 @@
+{
+  "seo": {
+    "title": "PDF Metadata Remover - Remove Metadata From PDF Online",
+    "description": "Remove author, title, creator, producer, and XMP metadata from a PDF in your browser. Files never leave your device; download a clean copy.",
+    "keywords": "pdf metadata remover, remove pdf metadata, remove metadata from pdf, pdf metadata cleaner, strip pdf metadata"
+  },
+  "hero": {
+    "title": "PDF Metadata Remover",
+    "description": "Remove hidden PDF metadata before you share a resume, journal manuscript, contract, or client deliverable. This PDF metadata remover runs entirely in your browser: the file is never uploaded, and you download a clean copy whose visible content is unchanged.",
+    "subtitle": "Clears Title, Author, Subject, Keywords, Creator, Producer, CreationDate, ModDate, and XMP streams. It does not redact visible text or metadata inside embedded images.",
+    "badge": "Metadata remover"
+  },
+  "faq": {
+    "title": "PDF metadata questions",
+    "description": "What the remover clears, what it keeps, and when metadata removal is not enough.",
+    "items": [
+      {
+        "question": "What is a PDF metadata remover?",
+        "answer": "A PDF metadata remover deletes hidden document properties such as author, title, subject, keywords, creator, producer, and XMP metadata. The visible pages stay as they are; only the file's embedded description is cleared."
+      },
+      {
+        "question": "Which metadata does this tool remove?",
+        "answer": "It clears the standard document information fields, including Title, Author, Subject, Keywords, Creator, Producer, CreationDate, and ModDate. It also removes XMP metadata streams from the catalog, pages, and other objects that reference them."
+      },
+      {
+        "question": "Does removing metadata change the PDF's appearance?",
+        "answer": "No. The tool rewrites the file structure but does not edit page content, fonts, images, annotations, or form fields. Always open the downloaded copy and check it before sending it to someone else."
+      },
+      {
+        "question": "Can I remove metadata from a resume or journal manuscript?",
+        "answer": "Yes. This is useful when a resume template or journal manuscript carries an author name, institution, or software signature you do not want to share. Metadata removal is not anonymization: visible text, tracked changes, comments, and image content can still identify you."
+      },
+      {
+        "question": "Does it remove metadata hidden inside embedded images?",
+        "answer": "No. The remover clears PDF-level document metadata and XMP streams. EXIF or other metadata stored inside embedded JPEG, PNG, or TIFF images is not changed, because those images are kept as they are."
+      },
+      {
+        "question": "Is the PDF uploaded to a server?",
+        "answer": "No. The PDF is opened and rewritten by pdf-lib inside your browser. No file data is sent to TinyCompressor, and no account or sign-up is required. Encrypted or password-protected PDFs must be unlocked before processing."
+      }
+    ]
+  },
+  "scenarios": {
+    "title": "When to remove PDF metadata",
+    "description": "Metadata is easy to forget because most PDF readers hide it. These are the common situations where a clean file matters.",
+    "items": [
+      {
+        "title": "Resumes and CVs",
+        "text": "A PDF exported from Word, Google Docs, or a template can carry your name, employer, or desktop software in its properties. If you are sending an anonymized CV, a portfolio sample, or a draft to a recruiter, removing those fields prevents an accidental identifier from traveling with the file. The visible resume stays readable."
+      },
+      {
+        "title": "Journal and conference submissions",
+        "text": "Many journals use double-blind review, but the PDF itself may still list the author in its properties even when the title page is anonymized. Clearing the document information and XMP blocks removes that common leak. It does not remove names from the body text, figures, tracked changes, or embedded image metadata, so check those separately."
+      },
+      {
+        "title": "Contracts and legal drafts",
+        "text": "Draft contracts circulate between legal teams, clients, and vendors. Document properties can reveal the original author, the software used to produce a draft, or an internal file title. A clean copy is easier to send outside your organization. Metadata removal is not redaction: clauses you can see are still there."
+      },
+      {
+        "title": "Client deliverables",
+        "text": "Agencies and freelancers often deliver PDF reports, proposals, or invoices produced from internal templates. The producer and creator fields may expose internal tools or workstation details. Removing them gives the client a neutral file without changing the layout or the content you approved."
+      }
+    ],
+    "links": {
+      "lead": "After cleaning the file, you can",
+      "compress": "compress a PDF",
+      "browse": "browse all compressors",
+      "directory": "open the full tool directory"
+    }
+  },
+  "quickLinks": {
+    "title": "Related tools",
+    "description": "Continue with another browser-based PDF or image tool",
+    "items": [
+      {
+        "title": "PDF Compressor",
+        "description": "Rebuild a PDF with compact object streams",
+        "url": "/compressor/compress-pdf"
+      },
+      {
+        "title": "JPEG Compressor",
+        "description": "Compress photos before adding them to a PDF",
+        "url": "/compressor/compress-jpeg"
+      },
+      {
+        "title": "All Tools",
+        "description": "Browse every browser-based tool",
+        "url": "/tools"
+      }
+    ]
+  },
+  "workspace": {
+    "title": "PDF metadata remover",
+    "subtitle": "PDF up to 100 MB, processed in your browser",
+    "add": "Add your PDF",
+    "replace": "Replace your PDF",
+    "choose": "Choose PDF",
+    "statusNoFile": "No file",
+    "statusReady": "Ready",
+    "statusProcessing": "Processing",
+    "statusCompleted": "Completed",
+    "metadataFound": "Metadata found",
+    "metadataXmp": "XMP metadata",
+    "metadataPresent": "Present",
+    "noMetadata": "No standard document properties were found. The rewrite still checks for and removes XMP metadata streams.",
+    "fieldTitle": "Title",
+    "fieldAuthor": "Author",
+    "fieldSubject": "Subject",
+    "fieldKeywords": "Keywords",
+    "fieldCreator": "Creator",
+    "fieldProducer": "Producer",
+    "fieldCreationDate": "Created",
+    "fieldModificationDate": "Modified",
+    "remove": "Remove metadata",
+    "removeHint": "The PDF is rewritten, so the output can be larger than the original. The real size is shown after processing.",
+    "processing": "Removing metadata",
+    "processingDesc": "Clearing document properties and XMP streams, then rewriting the PDF.",
+    "resultTitle": "Metadata removed",
+    "resultDesc": "Download the cleaned copy. Visible text, images, annotations, and form fields are unchanged.",
+    "output": "Output",
+    "from": "from {{size}} · {{ms}} ms",
+    "download": "Download clean PDF",
+    "removeAnother": "Remove metadata from another PDF",
+    "goodTitle": "Good to know",
+    "goodInfo": "Document properties and XMP metadata streams are removed.",
+    "goodContent": "Visible text, images, comments, and form fields are kept as they are.",
+    "goodSignatures": "Rewriting the file invalidates existing digital signatures.",
+    "goodPrivacy": "The PDF is processed on your device and never uploaded.",
+    "errorInvalid": "Please upload a PDF file.",
+    "errorGeneric": "The PDF could not be processed. It may be damaged or encrypted."
+  }
+}

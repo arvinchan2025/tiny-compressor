@@ -69,6 +69,11 @@
     "description": "Explore more compression and conversion tools",
     "items": [
       {
+        "title": "PDF Metadata Remover",
+        "description": "Remove author, title, and software properties",
+        "url": "/compressor/remove-pdf-metadata"
+      },
+      {
         "title": "PNG Compressor",
         "description": "Compress PNG images",
         "url": "/compressor/compress-png"

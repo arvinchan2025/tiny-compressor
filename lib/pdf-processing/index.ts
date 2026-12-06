@@ -1,4 +1,5 @@
 export {compressPdf} from './compress-pdf'
+export { removePdfMetadataFile } from './remove-metadata';
 export { createPdfFile, validatePdfFile } from './file';
 export { getPdfMetadata } from './metadata';
 export {
@@ -12,4 +13,5 @@ export type {
   PdfMetadata,
   PdfCompressionOptions,
   PdfCompressionResult,
+  PdfMetadataRemovalResult,
 } from './types';

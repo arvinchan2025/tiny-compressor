@@ -106,7 +106,9 @@ export function getToolBreadcrumb(
       : localized(locale, 'Compressor', 'Compresseur', 'Компрессор', 'Compresor', 'Kompressor', '압축기', '压缩器', '圧縮ツール', 'Compressor', 'ضاغط');
   const categoryPath = category === 'converters' ? '/converter' : '/compressor';
   const pageLabel =
-    category === 'converters'
+    format === 'remove-pdf-metadata'
+      ? 'PDF Metadata Remover'
+      : category === 'converters'
       ? localized(
           locale,
           `${label(format)} to ${label(targetFormat)}`,
@@ -204,6 +206,36 @@ export function getToolTabs(
       });
     }
     return tabs;
+  }
+
+  if (format === 'remove-pdf-metadata') {
+    return [
+      {
+        label: 'PDF',
+        href: getLocalizedPath('/compressor/compress-pdf', locale),
+        active: false,
+      },
+      {
+        label: 'Remove metadata',
+        href: getLocalizedPath('/compressor/remove-pdf-metadata', locale),
+        active: true,
+      },
+      {
+        label: localized(locale, 'Video', 'Vidéo', 'Видео', 'Video', 'Video', '비디오', '视频', '動画', 'Vídeo', 'فيديو'),
+        href: getLocalizedPath('/compressor/compress-video', locale),
+        active: false,
+      },
+      {
+        label: 'JPEG',
+        href: getLocalizedPath('/compressor/compress-jpeg', locale),
+        active: false,
+      },
+      {
+        label: 'PNG',
+        href: getLocalizedPath('/compressor/compress-png', locale),
+        active: false,
+      },
+    ];
   }
 
   if (format === 'pdf' || format === 'video') {
@@ -377,6 +409,56 @@ export function getToolSpecs(
         { label: 'Processing', value: 'Browser-local; no file upload' },
         { label: 'Batch', value: 'Multiple files with global and per-file settings' },
         { label: 'Quality', value: 'Format-dependent; verify the output' },
+      ],
+    };
+  }
+
+  if (format === 'remove-pdf-metadata') {
+    return {
+      title: 'PDF metadata remover specifications',
+      subtitle,
+      rows: [
+        { label: 'Input', value: 'PDF', strong: true },
+        { label: 'Output', value: 'Rewritten PDF', strong: true },
+        { label: 'File limit', value: '100 MB' },
+        {
+          label: 'Processing',
+          value: 'Browser-local; no file upload',
+        },
+        {
+          label: 'Cleared fields',
+          value:
+            'Title, Author, Subject, Keywords, Creator, Producer, CreationDate, ModDate',
+        },
+        {
+          label: 'XMP',
+          value:
+            'Removed from the catalog, pages, and other objects that reference it',
+        },
+        {
+          label: 'Visible content',
+          value:
+            'Unchanged: text, images, links, annotations, and form fields are kept',
+        },
+        {
+          label: 'Digital signatures',
+          value:
+            'Existing signatures no longer validate after the file is rewritten',
+        },
+        {
+          label: 'Encrypted PDFs',
+          value: 'Not supported; remove the password first',
+        },
+        {
+          label: 'Output size',
+          value:
+            'May be smaller or larger; the real size is shown after processing',
+        },
+        {
+          label: 'PDF/A',
+          value:
+            'XMP is required for PDF/A; a cleaned file may not validate',
+        },
       ],
     };
   }

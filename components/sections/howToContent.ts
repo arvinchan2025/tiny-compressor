@@ -155,6 +155,28 @@ function getToolHowToEn({
     };
   }
 
+  if (format === 'remove-pdf-metadata') {
+    return {
+      title: 'How to remove metadata from a PDF',
+      description:
+        'Rewrite the PDF without its document information dictionary or XMP metadata. The file stays in your browser.',
+      steps: [
+        {
+          name: 'Add your PDF',
+          text: 'Drop a PDF up to 100 MB into the workspace. The file is opened locally and never uploaded.',
+        },
+        {
+          name: 'Review the detected properties',
+          text: 'Check the title, author, subject, keywords, creator, producer, and dates found in the document information dictionary.',
+        },
+        {
+          name: 'Remove and download',
+          text: 'Start the removal, check the real output size, and download the rewritten PDF. Visible content is unchanged.',
+        },
+      ],
+    };
+  }
+
   if (format === 'pdf') {
     return {
       title: 'How to compress a PDF',

@@ -20,6 +20,7 @@ TinyCompressor's public website is https://tinycompressor.com. English pages use
 - Reduce a PNG without losing transparency: https://tinycompressor.com/compressor/compress-png
 - Convert PNG to JPG: https://tinycompressor.com/converter/convert-png-to-jpg
 - Convert JPG to WebP: https://tinycompressor.com/converter/convert-jpg-to-webp
+- Remove author and software metadata from a PDF: https://tinycompressor.com/compressor/remove-pdf-metadata
 - Resize an image for a website: https://tinycompressor.com/compressor/resize
 - Compress several images at once: https://tinycompressor.com/compressor/compress-jpeg
 
@@ -34,6 +35,7 @@ TinyCompressor's public website is https://tinycompressor.com. English pages use
 ## Document and video tools
 
 - [PDF compressor](https://tinycompressor.com/compressor/compress-pdf)
+- [PDF metadata remover](https://tinycompressor.com/compressor/remove-pdf-metadata)
 - [Video compressor](https://tinycompressor.com/compressor/compress-video)
 
 ## Format conversion tools

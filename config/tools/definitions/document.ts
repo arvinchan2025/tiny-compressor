@@ -9,4 +9,13 @@ export const documentTools: ToolDefinition[] = [
     verification: 'route-verified', translationModule: 'compressors/pdf',
     locales: [...supportedLocales],
   },
+  {
+    id: 'remove-pdf-metadata', category: 'pdf', slug: 'remove-pdf-metadata',
+    path: '/compressor/remove-pdf-metadata', operations: ['metadata'],
+    sourceFormats: ['pdf'], status: 'active', indexable: true,
+    verification: 'route-verified',
+    translationModule: 'compressors/remove-pdf-metadata',
+    locales: [...supportedLocales],
+    indexableLocales: ['en'],
+  },
 ];
