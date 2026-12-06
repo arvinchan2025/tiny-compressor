@@ -562,7 +562,7 @@
       },
       {
         "question": "Welche Dateiformate unterstützen Sie für die Konvertierung?",
-        "answer": "Wir unterstützen die zuverlässige Konvertierung zwischen JPG, PNG und WebP (sechs Paare). Die AVIF- und HEIC-Konvertierung ist experimentell und hängt von der Browser-Unterstützung ab."
+        "answer": "Die HEIC-zu-JPG-Konvertierung läuft lokal im Browser mit einem libheif/WebAssembly-Decoder. JPG, PNG und WebP bilden sechs zuverlässige Konvertierungspaare. AVIF bleibt experimentell und hängt von der Browser-Unterstützung ab."
       },
       {
         "question": "Wie schnell ist der Konvertierungsprozess?",

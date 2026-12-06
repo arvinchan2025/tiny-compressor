@@ -606,7 +606,7 @@
       },
       {
         "question": "Quais formatos de arquivo você suporta para conversão?",
-        "answer": "Para conversão de imagens suportamos o trio JPG, PNG e WebP, que formam 6 pares de conversão (JPG/PNG, JPG/WebP, PNG/JPG, PNG/WebP, WebP/JPG, WebP/PNG). AVIF e HEIC são experimentais e dependem do suporte do navegador, podendo não estar disponíveis."
+        "answer": "Para conversão de imagens, o HEIC para JPG funciona localmente no navegador com um decodificador libheif/WebAssembly. O trio JPG, PNG e WebP forma 6 pares de conversão (JPG/PNG, JPG/WebP, PNG/JPG, PNG/WebP, WebP/JPG, WebP/PNG). AVIF permanece experimental e depende do suporte do navegador."
       },
       {
         "question": "Quão rápido é o processo de conversão?",

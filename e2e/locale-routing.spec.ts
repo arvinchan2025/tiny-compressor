@@ -66,8 +66,13 @@ test.describe('locale routing consistency', () => {
 
     const deHeic = await request.get('/de/converter/convert-heic-to-jpg');
     const deHtml = await deHeic.text();
-    expect(deHtml).toContain('<meta name="robots" content="noindex, follow"');
-    expect(deHtml).not.toContain('rel="canonical"');
+    expect(deHtml).toContain('<meta name="robots" content="index, follow"');
+    expect(deHtml).toContain(
+      '<link rel="canonical" href="https://tinycompressor.com/de/converter/convert-heic-to-jpg"'
+    );
+    expect(deHtml).toContain(
+      '<link rel="alternate" hrefLang="pt" href="https://tinycompressor.com/pt/converter/convert-heic-to-jpg"'
+    );
 
     const enHeic = await request.get('/converter/convert-heic-to-jpg');
     const enHtml = await enHeic.text();
@@ -75,8 +80,8 @@ test.describe('locale routing consistency', () => {
       '<link rel="canonical" href="https://tinycompressor.com/converter/convert-heic-to-jpg"'
     );
     expect(enHtml).toContain('<meta name="robots" content="index, follow"');
-    expect(enHtml).not.toContain(
-      '<link rel="alternate" hrefLang="de"'
+    expect(enHtml).toContain(
+      '<link rel="alternate" hrefLang="de" href="https://tinycompressor.com/de/converter/convert-heic-to-jpg"'
     );
   });
 });

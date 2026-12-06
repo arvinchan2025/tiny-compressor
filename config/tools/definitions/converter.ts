@@ -1,5 +1,5 @@
 import type { ToolDefinition } from '../types';
-import { supportedLocales, type Locale } from '@/lib/i18n';
+import { supportedLocales } from '@/lib/i18n';
 
 const locales = [...supportedLocales];
 
@@ -15,8 +15,8 @@ const locales = [...supportedLocales];
  * until browser-level checks confirm each real output MIME type.
  *
  * HEIC-to-JPG is decoded locally in the browser (heic2any/libheif) and is
- * verified end-to-end. It is indexed for English in this batch; localized
- * HEIC routes stay noindex until their copy is localized and verified.
+ * verified end-to-end. The English, Portuguese, and German routes are now
+ * localized and indexed.
  *
  * This literal array is also parsed by scripts/generate-llms.js and
  * scripts/validate-seo.js to derive indexability — keep it as a plain
@@ -67,7 +67,6 @@ export const converterTools: ToolDefinition[] = definitions.map(({ id, slug, sou
     verification: needsReview ? 'needs-review' : 'route-verified',
     translationModule: `converters/${pairKey}`,
     locales,
-    ...(source === 'heic' ? { indexableLocales: ['en'] satisfies Locale[] } : {}),
     ...(pairKey === 'webp-to-jpg'
       ? {
           notes:

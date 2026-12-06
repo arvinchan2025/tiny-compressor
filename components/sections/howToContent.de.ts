@@ -36,7 +36,7 @@ const CONVERSION_NOTE: Record<string, string> = {
   'webp-to-avif':
     'Die AVIF-Ausgabe hängt von der Kodierungsunterstützung des Browsers ab; prüfen Sie das Ergebnis vor der Veröffentlichung.',
   'heic-to-jpg':
-    'HEIC-Dekodierung ist in der aktuellen Browser-Pipeline nicht verfügbar. Diese Route ist nicht verifiziert.',
+    'HEIC wird lokal in ein verlustfreies Zwischenformat dekodiert und dann als JPG kodiert. Die Metadaten des ursprünglichen HEIC werden nicht in das JPG übernommen.',
 };
 
 function label(value: string | undefined): string {
@@ -57,21 +57,21 @@ export function getToolHowToDe({
 }: Omit<GetToolHowToParams, 'locale'>): ToolHowTo {
   if (category === 'converters' && format === 'heic') {
     return {
-      title: 'Verfügbarkeit der HEIC-Konvertierung',
+      title: 'HEIC in JPG umwandeln',
       description:
-        'Diese Route ist experimentell: Die aktuelle Browser-Pipeline enthält keinen HEIC-Decoder, daher ist die Konvertierung standardmäßig nicht verfügbar.',
+        'iPhone-HEIC/HEIF-Fotos lokal im Browser dekodieren und als JPG speichern.',
       steps: [
         {
-          name: 'Decoder prüfen',
-          text: 'Die meisten Browser können HEIC/HEIF ohne System-Codec nicht dekodieren. Diese Route enthält keinen solchen Codec.',
+          name: 'HEIC/HEIF-Dateien hinzufügen',
+          text: 'Ziehen Sie eine oder mehrere HEIC/HEIF-Fotos vom iPhone oder iPad in den Arbeitsbereich. Die Dateien bleiben auf Ihrem Gerät.',
         },
         {
-          name: 'Kompatibles Tool verwenden',
-          text: 'Konvertieren Sie die Datei mit iOS/macOS, einem Desktop-Bildtool oder einem HEIC-fähigen Cloud-Konverter.',
+          name: 'JPG-Qualität wählen',
+          text: 'Die erste Konvertierung lädt den lokalen HEIC-Decoder. Wählen Sie die JPG-Qualität; höhere Qualität behält mehr Details, erzeugt aber eine größere Datei.',
         },
         {
-          name: 'JPG hier verwenden',
-          text: 'Sobald Sie ein JPG haben, verwenden Sie den JPEG-Kompressor oder die unterstützten Konvertierungsrouten.',
+          name: 'Konvertieren und herunterladen',
+          text: 'Starten Sie den Stapel, vergleichen Sie Original- und Ausgabegröße und laden Sie die JPG-Dateien herunter.',
         },
       ],
     };

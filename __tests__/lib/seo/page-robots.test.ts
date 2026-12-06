@@ -16,17 +16,13 @@ describe('getPageRobots (registry-driven noindex)', () => {
     });
   });
 
-  it('indexes HEIC to JPG only in English', () => {
+  it('indexes HEIC to JPG in English, Portuguese, and German', () => {
     expect(getPageRobots('/converter/convert-heic-to-jpg')).toBeUndefined();
     expect(getPageRobots('/converter/convert-heic-to-jpg', 'en')).toBeUndefined();
-    expect(getPageRobots('/converter/convert-heic-to-jpg', 'de')).toEqual({
-      index: false,
-      follow: true,
-    });
-    expect(getPageRobots('/de/converter/convert-heic-to-jpg', 'de')).toEqual({
-      index: false,
-      follow: true,
-    });
+    expect(getPageRobots('/converter/convert-heic-to-jpg', 'pt')).toBeUndefined();
+    expect(getPageRobots('/converter/convert-heic-to-jpg', 'de')).toBeUndefined();
+    expect(getPageRobots('/pt/converter/convert-heic-to-jpg', 'pt')).toBeUndefined();
+    expect(getPageRobots('/de/converter/convert-heic-to-jpg', 'de')).toBeUndefined();
   });
 
   it('handles localized paths, trailing slashes, and queries', () => {

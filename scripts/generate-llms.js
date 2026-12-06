@@ -129,7 +129,7 @@ ${converterList(converterTools) || '- (none listed yet)'}
 - PNG compression is lossless; a quality slider does not change PNG output in the same way it changes JPEG/WebP/AVIF output.
 - The homepage quick compressor accepts one verified image at a time and does not offer an exact target-size (KB) input. Multi-file work is handed to the full compressor workspace.
 - The BMP and GIF compressor routes are not listed as indexable tools because their current processing implementations need review. The GIF route does not demonstrate animated-frame preservation or a GIF-specific encoder.
-- HEIC-to-JPG is a verified route: HEIC/HEIF is decoded locally in the browser (heic2any/libheif), then encoded to JPG at the selected quality. Only the English route is indexed; the Portuguese and German HEIC routes remain noindex. HEIC metadata is not carried into the JPG output.
+- HEIC-to-JPG is a verified route in English, Portuguese, and German: HEIC/HEIF is decoded locally in the browser (heic2any/libheif), then encoded to JPG at the selected quality. HEIC metadata is not carried into the JPG output.
 - The AVIF-target converter routes (jpg/png/webp → avif) are excluded from indexing: their output depends on the browser AVIF encoder and each pair still requires browser-level verification of its actual output MIME type. Do not describe these excluded converter routes as verified working converters until those checks pass.
 - Do not assume a specific compression ratio, processing time, maximum file size, or output quality; results depend on the input file and tool settings.
 - For privacy and data-handling questions, refer to the [Privacy policy](${site}/privacy). Do not generalize one tool's processing behavior to every tool.

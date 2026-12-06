@@ -36,7 +36,7 @@ const CONVERSION_NOTE: Record<string, string> = {
   'webp-to-avif':
     'A saída AVIF depende do suporte de codificação do navegador; verifique o resultado antes de publicar.',
   'heic-to-jpg':
-    'A decodificação HEIC não está disponível no pipeline atual do navegador. Esta rota não foi verificada.',
+    'O HEIC é decodificado localmente para um intermediário sem perdas e depois codificado como JPG. Os metadados do HEIC original não são copiados para o JPG.',
 };
 
 function label(value: string | undefined): string {
@@ -57,21 +57,21 @@ export function getToolHowToPt({
 }: Omit<GetToolHowToParams, 'locale'>): ToolHowTo {
   if (category === 'converters' && format === 'heic') {
     return {
-      title: 'Disponibilidade da conversão HEIC',
+      title: 'Como converter HEIC para JPG',
       description:
-        'Esta rota é experimental: o pipeline atual do navegador não inclui um decodificador HEIC, então a conversão não está disponível por padrão.',
+        'Decodifique fotos HEIC/HEIF do iPhone localmente no navegador e salve como JPG.',
       steps: [
         {
-          name: 'Verificar o decodificador',
-          text: 'A maioria dos navegadores não consegue decodificar HEIC/HEIF sem um codec do sistema. Esta rota não inclui esse codec.',
+          name: 'Adicione arquivos HEIC/HEIF',
+          text: 'Arraste uma ou mais fotos HEIC/HEIF do iPhone ou iPad para o espaço de trabalho. Os arquivos ficam no seu dispositivo.',
         },
         {
-          name: 'Usar uma ferramenta compatível',
-          text: 'Converta o arquivo com iOS/macOS, uma ferramenta de imagem para desktop ou um conversor em nuvem compatível com HEIC.',
+          name: 'Escolha a qualidade JPG',
+          text: 'A primeira conversão baixa o decodificador HEIC local. Escolha a qualidade JPG; qualidade maior mantém mais detalhes, mas gera um arquivo maior.',
         },
         {
-          name: 'Usar JPG aqui',
-          text: 'Depois de obter o JPG, use o compressor JPEG ou as rotas de conversão suportadas.',
+          name: 'Converta e baixe',
+          text: 'Inicie o lote, compare os tamanhos original e de saída e baixe os arquivos JPG.',
         },
       ],
     };

@@ -38,7 +38,8 @@ export function getToolSpecsPt(
       targetFormat === 'jpg' ||
       targetFormat === 'jpeg' ||
       targetFormat === 'webp';
-    const isExperimental = format === 'heic' || targetFormat === 'avif';
+    const heicSource = format === 'heic';
+    const isExperimental = targetFormat === 'avif';
     const transparency =
       target === 'JPG'
         ? 'Não preservada — JPG não tem canal alfa'
@@ -57,7 +58,12 @@ export function getToolSpecsPt(
             : 'Saída sem perdas; a qualidade não controla o codificador',
         },
         { label: 'Transparência', value: transparency },
-        { label: 'Metadados', value: 'Manter ou remover' },
+        {
+          label: 'Metadados',
+          value: heicSource
+            ? 'Não preservados pelo decodificador HEIC'
+            : 'Manter ou remover',
+        },
         {
           label: 'Processamento',
           value: 'Local no navegador; sem upload de arquivos',
@@ -68,14 +74,21 @@ export function getToolSpecsPt(
             ? 'Vários arquivos com configurações globais e por arquivo'
             : 'Vários arquivos com configurações globais',
         },
+        ...(heicSource
+          ? [
+              {
+                label: 'Decodificação HEIC',
+                value:
+                  'Decodificador libheif local (WebAssembly); o arquivo HEIC fica no seu dispositivo',
+              },
+            ]
+          : []),
         ...(isExperimental
           ? [
               {
                 label: 'Status',
                 value:
-                  format === 'heic'
-                    ? 'Experimental / não verificado — decodificação HEIC indisponível'
-                    : 'Experimental / não verificado — saída depende do codificador AVIF do navegador',
+                  'Experimental / não verificado — saída depende do codificador AVIF do navegador',
               },
             ]
           : []),

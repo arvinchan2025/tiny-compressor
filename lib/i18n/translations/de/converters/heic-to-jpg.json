@@ -1,41 +1,41 @@
 {
   "seo": {
-    "title": "HEIC zu JPG Konverter - Experimentelle Route",
-    "description": "Die HEIC-Konvertierung ist experimentell und ohne HEIC-Decoder nicht verfügbar. Diese Route enthält keinen Decoder und lädt keine Dateien hoch.",
-    "keywords": "HEIC zu JPG, HEIC konvertieren, Bildkonverter, Online-Tool"
+    "title": "HEIC in JPG umwandeln - Kostenlos online | TinyCompressor",
+    "description": "HEIC/HEIF-Fotos vom iPhone im Browser in JPG umwandeln. Dekodierung lokal, Dateien bleiben auf Ihrem Gerät; Größen vorher und nachher im Blick.",
+    "keywords": "HEIC in JPG umwandeln, HEIC zu JPG, iPhone HEIC, Bildkonverter, Online-Tool"
   },
   "hero": {
-    "title": "HEIC zu JPG Konverter",
-    "subtitle": "Die HEIC-Konvertierung ist experimentell; die aktuelle Pipeline enthält keinen HEIC-Decoder.",
-    "description": "Diese Route dokumentiert die HEIC-zu-JPG-Konvertierung, ist aber experimentell: Die aktuelle Browser-Pipeline enthält keinen HEIC-Decoder, daher ist die Konvertierung möglicherweise nicht verfügbar. Es wird keine Datei hochgeladen."
+    "title": "HEIC in JPG umwandeln",
+    "subtitle": "Wandeln Sie HEIC/HEIF-Fotos vom iPhone lokal im Browser in JPG um. Kein Upload, keine Anmeldung.",
+    "description": "Legen Sie HEIC/HEIF-Dateien vom iPhone oder iPad ab, wählen Sie die JPG-Qualität und laden Sie das Ergebnis herunter. Der Decoder läuft auf Ihrem Gerät; Dateien werden nie hochgeladen. Die Konvertierung kodiert das Foto neu, daher kann das JPG größer als das ursprüngliche HEIC sein."
   },
   "faq": {
     "title": "Häufig gestellte Fragen",
     "description": "Häufige Fragen zur HEIC-zu-JPG-Konvertierung",
     "items": [
       {
-        "question": "Was ist das HEIC-Format und warum verwendet Apple es?",
-        "answer": "HEIC (High Efficiency Image Container) ist Apples Standard-Fotoformat seit iOS 11 (2017). Es verwendet HEVC (H.265)-Kompression, die bei gleicher Qualität effizienter als JPG ist. Apple führte HEIC ein, um iCloud-Speicher zu sparen und die Fotoqualität zu verbessern. HEIC hat jedoch außerhalb des Apple-Ökosystems begrenzte Kompatibilität, weshalb für plattformübergreifendes Teilen eine JPG-Konvertierung nötig ist."
+        "question": "Warum speichert mein iPhone Fotos als HEIC?",
+        "answer": "Seit iOS 11 speichert das iPhone Fotos standardmäßig als HEIC/HEIF. HEIC nutzt HEVC-Komprimierung, um Dateien bei ähnlicher Qualität kleiner zu halten. Viele Websites, Windows-Apps und Android-Geräte erwarten weiterhin JPG, daher ist für das Teilen oft eine Konvertierung nötig."
       },
       {
-        "question": "Wird die Konvertierung von HEIC zu JPG die Bildqualität reduzieren?",
-        "answer": "Die aktuelle Pipeline enthält keinen HEIC-Decoder, daher ist diese Konvertierung standardmäßig nicht verfügbar. Sollte ein Browser jemals HEIC-Dekodierung bereitstellen, würde die JPG-Ausgabe neu kodiert und könnte größer werden; die Qualitätseinstellungen würden für diese JPG-Ausgabe gelten. Verlassen Sie sich nicht auf diese Route."
+        "question": "Verringert die Konvertierung von HEIC zu JPG die Qualität?",
+        "answer": "JPG ist ein verlustbehaftetes Format, daher wird das Foto neu kodiert. Bei hoher JPG-Qualität ist der Unterschied meist schwer zu sehen, aber die Konvertierung ist nicht verlustfrei. Behalten Sie das Original-HEIC, wenn Sie das Foto später bearbeiten oder drucken möchten."
       },
       {
-        "question": "Warum kann ich HEIC-Dateien nicht auf Windows oder Android öffnen?",
-        "answer": "HEIC benötigt HEVC (H.265)-Dekodierung, die nicht auf jedem Windows- oder Android-Gerät nativ verfügbar ist. Dieses Tool enthält derzeit keinen HEIC-Decoder. Verwenden Sie einen Betriebssystem-Codec, einen Desktop-Konverter oder einen HEIC-fähigen Cloud-Dienst."
+        "question": "Lädt dieses Tool meine HEIC-Fotos hoch?",
+        "answer": "Nein. HEIC-Dekodierung und JPG-Kodierung laufen lokal im Browser. Ihre Dateien werden nicht an einen Server gesendet. Beim ersten Mal lädt die Seite den HEIC-Decoder herunter, was einen Moment dauern kann."
       },
       {
-        "question": "Wie konvertiere ich iPhone-Fotos automatisch zu JPG?",
-        "answer": "Stellen Sie auf dem iPhone unter Einstellungen → Kamera → Formate die Option „Maximale Kompatibilität“ ein, um neue Fotos als JPG aufzunehmen. Für vorhandene HEIC-Fotos ist diese Route experimentell und ohne HEIC-Dekodierung im Browser nicht verfügbar; verwenden Sie ein Desktop- oder Cloud-Tool mit Decoder."
+        "question": "Kann ich mehrere HEIC-Fotos gleichzeitig konvertieren?",
+        "answer": "Ja. Fügen Sie mehrere HEIC/HEIF-Dateien zum Arbeitsbereich hinzu, legen Sie die globale JPG-Qualität fest und starten Sie einen Stapel. Jede Datei wird auf Ihrem Gerät dekodiert und kodiert; sehr große Stapel hängen vom verfügbaren Speicher ab."
       },
       {
-        "question": "Kann ich HEIC in der ursprünglichen Qualität zurückkonvertieren?",
-        "answer": "Keine Konvertierung kann bereits durch verlustbehaftete Kompression verlorene Daten wiederherstellen. Bewahren Sie die Original-HEIC-Dateien als Backup auf und verwenden Sie ein Tool mit Decoder, wenn Sie eine JPG-Kopie benötigen."
+        "question": "Was passiert mit Metadaten wie GPS und Kameradetails?",
+        "answer": "Der HEIC-Decoder übernimmt keine Metadaten in das JPG. EXIF-, GPS- und Kamerainformationen aus dem ursprünglichen HEIC bleiben nicht erhalten. Wenn Sie Metadaten benötigen, behalten Sie das Original-HEIC."
       },
       {
-        "question": "Ist die HEIC-zu-JPG-Konvertierung kostenlos und sicher?",
-        "answer": "Diese Route lädt keine Dateien hoch. Die aktuelle Pipeline enthält jedoch keinen HEIC-Decoder, daher ist die Konvertierung nicht verfügbar. Verwenden Sie für HEIC-Dateien ein lokales oder Desktop-Tool mit Decoder."
+        "question": "Warum ist das JPG manchmal größer als das HEIC?",
+        "answer": "HEIC ist bei gleicher visueller Qualität meist effizienter als JPG. Die Neukodierung als JPG kann eine größere Datei erzeugen, besonders bei hoher Qualität. Prüfen Sie die Vorher/Nachher-Größen im Arbeitsbereich, bevor Sie herunterladen."
       }
     ]
   },

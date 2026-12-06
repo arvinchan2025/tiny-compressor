@@ -6,15 +6,15 @@ import type { HomeContent } from './homeContent';
  */
 export const HOME_DE: HomeContent = {
   seo: {
-    title: 'Kostenloser Online-Bildkompressor | TinyCompressor',
+    title: 'Bild komprimieren online kostenlos | TinyCompressor',
     description:
-      'Komprimieren Sie JPG-, PNG-, WebP- und AVIF-Bilder in Ihrem Browser. Qualität einstellen, Ergebnis vergleichen und herunterladen — ohne Upload und ohne Anmeldung.',
+      'Bild komprimieren im Browser: JPG, PNG, WebP oder AVIF ablegen, Qualität einstellen und ohne Upload und Anmeldung herunterladen.',
   },
   hero: {
     eyebrow: 'Kostenloser Online-Bildkompressor',
-    title: 'Kleinere Bilder, ohne Upload.',
+    title: 'Bild komprimieren',
     subtitle:
-      'Legen Sie ein JPG, PNG, WebP oder AVIF ab. Qualität einstellen, Ergebnis vergleichen und herunterladen — alles in Ihrem Browser.',
+      'Bild komprimieren im Browser: Legen Sie ein JPG, PNG, WebP oder AVIF ab, stellen Sie die Qualität ein und laden Sie das Ergebnis herunter – ohne Upload auf einen Server.',
     trust: [
       { label: 'Kein Upload' },
       { label: 'Keine Anmeldung' },

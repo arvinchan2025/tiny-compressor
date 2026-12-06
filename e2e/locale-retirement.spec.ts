@@ -66,7 +66,7 @@ test.describe('retired locales', () => {
       (match) => match[1] ?? ''
     );
 
-    expect(locations.length).toBe(53);
+    expect(locations.length).toBe(55);
     for (const prefix of RETIRED_PREFIXES) {
       expect(
         locations.filter((url) =>
