@@ -40,21 +40,13 @@ test.describe('转换器功能测试', () => {
         page.getByRole('heading', { name: /related tools|explore more tools|more tools/i })
       ).toBeVisible();
 
-      if (name === 'HEIC to JPG') {
-        await expect(
-          page
-            .getByText(/does not bundle a HEIC decoder|not available/i)
-            .first()
-        ).toBeVisible();
-      } else {
-        await expect(page.locator('input[type="file"]').first()).toBeAttached();
-        await expect(
-          page
-            .locator('#tool')
-            .getByText(/drop files here|browse|choose/i)
-            .first()
-        ).toBeVisible();
-      }
+      await expect(page.locator('input[type="file"]').first()).toBeAttached();
+      await expect(
+        page
+          .locator('#tool')
+          .getByText(/drop files here|browse|choose/i)
+          .first()
+      ).toBeVisible();
     });
   });
 });
@@ -105,23 +97,15 @@ test.describe('转换器内容质量测试', () => {
     const bodyText = (await page.locator('body').textContent()) ?? '';
     expect(bodyText).toMatch(/Apple|iPhone|iOS/i);
     expect(bodyText).toMatch(/HEVC|H\.265/i);
-    expect(bodyText).toMatch(/cross.*platform|compatibility/i);
+    expect(bodyText).toMatch(/browser|local/i);
+    expect(bodyText).not.toMatch(/does not bundle a HEIC decoder|conversion is not available/i);
   });
 });
 
 test.describe('转换器Operation区域测试', () => {
   test('所有转换器 - Upload区域正常显示', async ({ page }) => {
-    for (const { name, url, source } of converters) {
+    for (const { url, source } of converters) {
       await page.goto(url);
-
-      if (name === 'HEIC to JPG') {
-        await expect(
-          page
-            .getByText(/does not bundle a HEIC decoder|not available/i)
-            .first()
-        ).toBeVisible();
-        continue;
-      }
 
       await expect(page.locator('input[type="file"]').first()).toBeAttached();
       await expect(

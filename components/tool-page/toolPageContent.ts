@@ -310,9 +310,8 @@ export function getToolSpecs(
     const target = label(targetFormat);
     const isLossyTarget =
       targetFormat === 'jpg' || targetFormat === 'jpeg' || targetFormat === 'webp';
-    const isExperimental =
-      format === 'heic' ||
-      targetFormat === 'avif';
+    const heicSource = format === 'heic';
+    const isExperimental = targetFormat === 'avif';
     const transparency =
       target === 'JPG'
         ? 'Not preserved — JPG has no alpha channel'
@@ -331,7 +330,12 @@ export function getToolSpecs(
             : 'Lossless output; quality does not drive the encoder',
         },
         { label: 'Transparency', value: transparency },
-        { label: 'Metadata', value: 'Keep or remove' },
+        {
+          label: 'Metadata',
+          value: heicSource
+            ? 'Not preserved by the HEIC decoder'
+            : 'Keep or remove',
+        },
         { label: 'Processing', value: 'Browser-local; no file upload' },
         {
           label: 'Batch',
@@ -339,14 +343,21 @@ export function getToolSpecs(
             ? 'Multiple files with global and per-file settings'
             : 'Multiple files with global settings',
         },
+        ...(heicSource
+          ? [
+              {
+                label: 'HEIC decoding',
+                value:
+                  'Local libheif decoder (WebAssembly); the HEIC file stays on your device',
+              },
+            ]
+          : []),
         ...(isExperimental
           ? [
               {
                 label: 'Status',
                 value:
-                  format === 'heic'
-                    ? 'Experimental / not verified — HEIC decoding is not available'
-                    : 'Experimental / not verified — output depends on browser AVIF encoding',
+                  'Experimental / not verified — output depends on browser AVIF encoding',
               },
             ]
           : []),

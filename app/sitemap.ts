@@ -10,8 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const urls: MetadataRoute.Sitemap = [];
 
-  for (const locale of supportedLocales) {
-    for (const page of pages) {
+  for (const page of pages) {
+    const pageLocales = page.locales ?? supportedLocales;
+    const defaultForPage = pageLocales.includes(defaultLocale)
+      ? defaultLocale
+      : pageLocales[0]!;
+
+    for (const locale of pageLocales) {
       const path =
         locale === defaultLocale
           ? page.path
@@ -26,14 +31,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: {
           languages: {
             ...Object.fromEntries(
-              supportedLocales.map((lang) => [
+              pageLocales.map((lang) => [
                 lang,
                 `${baseUrl}${lang === defaultLocale
                   ? (page.path === '/' ? '/' : page.path)
                   : `/${lang}${page.path === '/' ? '' : page.path}`}`,
               ]),
             ),
-            'x-default': `${baseUrl}${page.path === '/' ? '/' : page.path}`,
+            'x-default': `${baseUrl}${defaultForPage === defaultLocale
+              ? (page.path === '/' ? '/' : page.path)
+              : `/${defaultForPage}${page.path === '/' ? '' : page.path}`}`,
           },
         },
       });

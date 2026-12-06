@@ -46,7 +46,8 @@ export async function getPageStaticProps(props: any) {
   const {locale} = params;
   const translations = await loadServerTranslations(i18nPath, locale)
   const {t} = createTranslator(translations)
-  const robots = getPageRobots(pathname);
+  const robots = getPageRobots(pathname, locale);
+  const tool = getToolByPath(pathname);
 
   return {
     title: t('seo.title'),
@@ -78,7 +79,7 @@ export async function getPageStaticProps(props: any) {
       ? {
           alternates: {
             canonical: buildCanonical(pathname, locale),
-            languages: buildHreflangs(pathname),
+            languages: buildHreflangs(pathname, tool?.indexableLocales),
           },
         }
       : {}),
@@ -113,7 +114,7 @@ export default async function ModernPageLayout(props: any) {
 
   const tool = getToolByPath(pathname ?? `/${category}/${format}`);
   let experimentBadge: string | undefined;
-  if (tool && !tool.indexable) {
+  if (tool && getPageRobots(pathname, locale) !== undefined) {
     const navTranslations = await loadServerTranslations('common/navigation', locale);
     experimentBadge = getTranslationString(
       navTranslations,

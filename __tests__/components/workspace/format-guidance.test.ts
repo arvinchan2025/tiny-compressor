@@ -114,6 +114,12 @@ describe('PDF/video rejected-file guidance', () => {
       label: 'Open the PNG compressor',
     });
     expect(
+      getFileToolGuide({ name: 'photo.heic', type: 'image/heic' }, 'en')
+    ).toEqual({
+      href: '/converter/convert-heic-to-jpg',
+      label: 'Open the HEIC to JPG converter',
+    });
+    expect(
       getFileToolGuide({ name: 'doc.pdf', type: 'application/pdf' }, 'en')
     ).toEqual({
       href: '/tools',

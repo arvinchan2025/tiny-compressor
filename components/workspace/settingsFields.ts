@@ -77,9 +77,12 @@ export function getWorkspaceSettingsFields(
   if (toolId === 'convert') {
     const losslessTarget =
       targetFormat === 'png' || targetFormat === 'bmp' || targetFormat === 'gif';
+    // The HEIC decoder does not carry EXIF/metadata into its PNG output, so a
+    // "keep metadata" toggle would be a no-op and is hidden for this source.
+    const metadataSupported = format !== 'heic' && format !== 'heif';
     return [
       ...(losslessTarget ? [] : (['quality'] as const)),
-      'keepMetadata',
+      ...(metadataSupported ? (['keepMetadata'] as const) : []),
     ];
   }
 

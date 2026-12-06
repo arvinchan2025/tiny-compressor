@@ -23,11 +23,17 @@ export function buildCanonical(cleanPath: string, locale: Locale): string {
   return absoluteUrl(cleanPath, locale);
 }
 
-export function buildHreflangs(cleanPath: string): Record<string, string> {
+export function buildHreflangs(
+  cleanPath: string,
+  locales: readonly Locale[] = supportedLocales
+): Record<string, string> {
   const languages: Record<string, string> = {};
-  for (const lang of supportedLocales) {
+  for (const lang of locales) {
     languages[lang] = absoluteUrl(cleanPath, lang);
   }
-  languages['x-default'] = absoluteUrl(cleanPath, defaultLocale);
+  languages['x-default'] =
+    locales.includes(defaultLocale) || locales.length === 0
+      ? absoluteUrl(cleanPath, defaultLocale)
+      : absoluteUrl(cleanPath, locales[0]!);
   return languages;
 }

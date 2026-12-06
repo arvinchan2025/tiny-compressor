@@ -11,7 +11,7 @@ Canonical site: https://tinycompressor.com. English pages use root URLs; other l
 - Adding files does not automatically process them; the user starts a batch manually.
 - Results are offered as downloads. The site does not store user files on a server.
 - Actual speed and success depend on device memory/CPU, input size and browser capabilities. No fixed processing time, compression ratio or maximum file size is guaranteed.
-- HEIC decoding is not supported. AVIF-target conversion and the GIF/BMP compressor routes are experimental and excluded from indexing until verified.
+- HEIC-to-JPG decoding is supported locally in the browser. AVIF-target conversion and the GIF/BMP compressor routes are experimental and excluded from indexing until verified.
 
 ## Image compression
 
@@ -34,8 +34,8 @@ Canonical site: https://tinycompressor.com. English pages use root URLs; other l
 
 ## Format conversion
 
-- Verified/indexed pairs: JPG↔PNG, JPG↔WebP, PNG↔WebP.
-- HEIC input is unsupported because no HEIC decoder is bundled.
+- Verified/indexed pairs: HEIC→JPG, JPG↔PNG, JPG↔WebP, PNG↔WebP.
+- HEIC/HEIF input is decoded locally in the browser for the HEIC→JPG route. HEIC metadata is not preserved in the JPG output.
 - AVIF-target pairs are not indexed; output depends on browser AVIF encoding and has not been verified for every source pair.
 - Conversion re-encodes the image; quality and metadata handling depend on the tool and selected settings.
 

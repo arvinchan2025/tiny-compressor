@@ -33,6 +33,10 @@ describe('getWorkspaceSettingsFields', () => {
     expect(getWorkspaceSettingsFields('convert', 'jpg', 'png')).toEqual([
       'keepMetadata',
     ]);
+    // The HEIC decoder does not carry metadata into the JPG, so the toggle is hidden.
+    expect(getWorkspaceSettingsFields('convert', 'heic', 'jpg')).toEqual([
+      'quality',
+    ]);
   });
 
   it('keeps max dimension and quality for the resize tool', () => {

@@ -1,41 +1,41 @@
 {
   "seo": {
-    "title": "HEIC to JPG Converter - Experimental Route",
-    "description": "HEIC conversion is experimental and not available without a HEIC decoder. This route does not bundle one and does not upload files.",
+    "title": "HEIC to JPG Converter - Convert iPhone Photos Online",
+    "description": "Convert HEIC/HEIF photos from iPhone to JPG right in your browser. Decoding runs locally, files are never uploaded, and you see before/after sizes.",
     "keywords": "HEIC to JPG, convert HEIC, image converter, online tool"
   },
   "hero": {
     "title": "HEIC to JPG Converter",
-    "subtitle": "HEIC conversion is experimental; the current pipeline does not bundle a HEIC decoder.",
-    "description": "This route documents HEIC to JPG conversion but is experimental: the current browser pipeline does not include a HEIC decoder, so conversion may be unavailable. No file is uploaded."
+    "subtitle": "Convert iPhone HEIC/HEIF photos to JPG locally in your browser. No upload, no sign-up.",
+    "description": "Drop HEIC/HEIF files from an iPhone or iPad, choose the JPG quality, and download the result. The decoder runs on your device; files are never uploaded. Conversion re-encodes the photo, so the JPG may be larger than the original HEIC."
   },
   "faq": {
     "title": "Frequently Asked Questions",
     "description": "Common questions about HEIC to JPG conversion",
     "items": [
       {
-        "question": "What is HEIC format and why does Apple use it?",
-        "answer": "HEIC (High Efficiency Image Container) is Apple's default photo format since iOS 11 (2017). It uses HEVC (H.265) compression, providing more efficient compression than JPG with same quality. Apple adopted HEIC to save iCloud storage and improve photo quality. However, HEIC has limited compatibility outside Apple ecosystem, making JPG conversion necessary for cross-platform sharing."
+        "question": "Why does my iPhone save photos as HEIC?",
+        "answer": "Since iOS 11, iPhone stores photos in HEIC/HEIF by default. HEIC uses HEVC compression to keep files smaller at similar quality. Many websites, Windows apps, and Android devices still expect JPG, so conversion is often needed for sharing."
       },
       {
-        "question": "Will converting HEIC to JPG reduce image quality?",
-        "answer": "The current pipeline does not bundle a HEIC decoder, so this conversion is not available by default. If a browser ever exposes HEIC decoding, the JPG output would be re-encoded and may be larger; quality settings would apply to that JPG output. Do not rely on this route."
+        "question": "Will converting HEIC to JPG reduce quality?",
+        "answer": "JPG is a lossy format, so the conversion re-encodes the photo. At high JPG quality the difference is usually hard to see, but it is not lossless. Keep the original HEIC if you may edit or print the photo later."
       },
       {
-        "question": "Why can't I open HEIC files on Windows or Android?",
-        "answer": "HEIC requires HEVC (H.265) decoding, which is not natively available on every Windows or Android device. This tool does not currently bundle a HEIC decoder. Use an OS codec, a desktop converter, or a cloud service that supports HEIC."
+        "question": "Does this tool upload my HEIC photos?",
+        "answer": "No. HEIC decoding and JPG encoding run locally in your browser. Your files are not sent to a server. The page needs to download the HEIC decoder the first time, which may take a moment."
       },
       {
-        "question": "How do I convert iPhone photos to JPG automatically?",
-        "answer": "On iPhone, set Settings -> Camera -> Formats -> 'Most Compatible' to capture new photos as JPG. For existing HEIC photos, this route is experimental and unavailable without browser HEIC decoding; use a decoder-capable desktop or cloud tool."
+        "question": "Can I convert several HEIC photos at once?",
+        "answer": "Yes. Add multiple HEIC/HEIF files to the workspace, set the global JPG quality, and start one batch. Each file is decoded and encoded on your device; very large batches depend on available memory."
       },
       {
-        "question": "Can I convert HEIC back to original quality?",
-        "answer": "No conversion can restore data already lost to lossy compression. Keep the original HEIC files as backups and use a decoder-capable tool if you need a JPG copy."
+        "question": "What happens to metadata such as GPS and camera details?",
+        "answer": "The HEIC decoder does not copy metadata into the JPG. EXIF, GPS, and camera information from the original HEIC are not preserved. If you need metadata, keep the original HEIC."
       },
       {
-        "question": "Is HEIC to JPG conversion free and secure?",
-        "answer": "No file is uploaded by this route. However, the current pipeline does not bundle a HEIC decoder, so the conversion is not available. Use a decoder-capable local or desktop tool for HEIC files."
+        "question": "Why is the JPG sometimes larger than the HEIC?",
+        "answer": "HEIC is usually more efficient than JPG at the same visual quality. Re-encoding to JPG can produce a larger file, especially at high quality. Check the before/after sizes shown in the workspace before downloading."
       }
     ]
   },

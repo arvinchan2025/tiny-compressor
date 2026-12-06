@@ -1,5 +1,5 @@
 import type { ToolDefinition } from '../types';
-import { supportedLocales } from '@/lib/i18n';
+import { supportedLocales, type Locale } from '@/lib/i18n';
 
 const locales = [...supportedLocales];
 
@@ -14,14 +14,16 @@ const locales = [...supportedLocales];
  * encoder (may be unsupported), so they remain `needs-review` + `noindex`
  * until browser-level checks confirm each real output MIME type.
  *
- * HEIC remains unsupported because this project does not currently bundle a
- * HEIC decoder.
+ * HEIC-to-JPG is decoded locally in the browser (heic2any/libheif) and is
+ * verified end-to-end. It is indexed for English in this batch; localized
+ * HEIC routes stay noindex until their copy is localized and verified.
  *
  * This literal array is also parsed by scripts/generate-llms.js and
  * scripts/validate-seo.js to derive indexability — keep it as a plain
  * string array literal so both consumers stay in sync.
  */
 const ROUTE_VERIFIED_PAIRS = [
+  'heic-to-jpg',
   'jpg-to-png',
   'jpg-to-webp',
   'png-to-jpg',
@@ -65,10 +67,10 @@ export const converterTools: ToolDefinition[] = definitions.map(({ id, slug, sou
     verification: needsReview ? 'needs-review' : 'route-verified',
     translationModule: `converters/${pairKey}`,
     locales,
+    ...(source === 'heic' ? { indexableLocales: ['en'] satisfies Locale[] } : {}),
     ...(needsReview ? {
-      notes: source === 'heic'
-        ? 'HEIC decoding is not supported by the current browser pipeline. Keep this route noindex until a HEIC decoder is added and tested.'
-        : 'AVIF-target conversion depends on the browser AVIF encoder. Keep this route noindex until browser-level tests verify the encoded output MIME type for this exact source and target pair.',
+      notes:
+        'AVIF-target conversion depends on the browser AVIF encoder. Keep this route noindex until browser-level tests verify the encoded output MIME type for this exact source and target pair.',
     } : {}),
   } satisfies ToolDefinition;
 });

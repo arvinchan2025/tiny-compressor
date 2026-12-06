@@ -61,7 +61,7 @@ const CONVERSION_NOTE: Record<string, string> = {
   'webp-to-avif':
     'AVIF output depends on browser encoding support; verify the result before publishing it.',
   'heic-to-jpg':
-    'HEIC decoding is not available in the current browser pipeline. This route is not verified.',
+    'HEIC is decoded locally to a lossless intermediate, then encoded as JPG. Original HEIC metadata is not copied into the JPG.',
 };
 
 function label(value: string | undefined): string {
@@ -85,21 +85,21 @@ function getToolHowToEn({
 }: Omit<GetToolHowToParams, 'locale'>): ToolHowTo {
   if (category === 'converters' && format === 'heic') {
     return {
-      title: 'HEIC conversion availability',
+      title: 'How to convert HEIC to JPG',
       description:
-        'This route is experimental: the current browser pipeline does not bundle a HEIC decoder, so conversion is not available by default.',
+        'Decode iPhone HEIC/HEIF photos locally in the browser and save them as JPG.',
       steps: [
         {
-          name: 'Check the decoder',
-          text: 'Most browsers cannot decode HEIC/HEIF without a system codec. This route does not bundle one.',
+          name: 'Add HEIC/HEIF files',
+          text: 'Drop one or more HEIC/HEIF photos from your iPhone or iPad into the workspace. Files stay on your device.',
         },
         {
-          name: 'Use a decoder-capable tool',
-          text: 'Convert the file with iOS/macOS, a desktop image tool, or a cloud converter that supports HEIC.',
+          name: 'Choose JPG quality',
+          text: 'The first conversion downloads the local HEIC decoder. Select a JPG quality; higher quality keeps more detail but produces a larger file.',
         },
         {
-          name: 'Use the JPG here',
-          text: 'Once you have a JPG, use the JPEG compressor or the supported converter routes.',
+          name: 'Convert and download',
+          text: 'Start the batch, compare the original and output sizes, and download the JPG files.',
         },
       ],
     };

@@ -23,5 +23,10 @@ export interface ToolDefinition {
   translationModule: string;
   /** Locales currently configured by the site's shared i18n system. */
   locales: Locale[];
+  /**
+   * When set together with `indexable: true`, only these locales may be
+   * indexed/sitemapped. Omit to index the route in every configured locale.
+   */
+  indexableLocales?: Locale[];
   notes?: string;
 }

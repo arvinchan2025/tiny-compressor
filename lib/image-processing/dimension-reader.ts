@@ -14,7 +14,9 @@
  *  - WebP  : VP8 (lossy) / VP8L (lossless) / VP8X (extended) chunk dimensions
  *  - GIF   : Logical Screen Descriptor (offset 6..9): width, height (LE)
  *  - BMP   : BITMAPINFOHEADER (or BITMAPCOREHEADER) width/height
- *  - AVIF  : `ispe` box inside the `meta`/`iprp`/`ipco` hierarchy (ISO-BMFF)
+ *  - AVIF/HEIC: `ispe` box inside the `meta`/`iprp`/`ipco` hierarchy
+ *    (ISO-BMFF; AVIF is identified by its `avif`/`avis` brand, HEIC/HEIF by
+ *    `heic`/`heix`/`hevc`/`mif1`/`msf1` brands)
  *
  * If the dimensions cannot be reliably determined from the header alone, the
  * reader returns `null`; callers MUST then reject (safe-reject) the input
@@ -314,56 +316,93 @@ function metaPayload(box: IsoBox): number {
   return box.body + 4;
 }
 
+const HEIF_BRANDS = new Set([
+  'heic',
+  'heix',
+  'hevc',
+  'hevx',
+  'heim',
+  'heis',
+  'hevm',
+  'hevs',
+  'mif1',
+  'msf1',
+]);
+
+/**
+ * Read the ISO-BMFF brand list from an `ftyp` box and classify it as AVIF or
+ * HEIC/HEIF. AVIF wins when both families are declared.
+ */
+function readIsoBmffFormat(
+  bytes: Uint8Array,
+  ftyp: IsoBox
+): 'avif' | 'heic' | null {
+  if (ftyp.body + 8 > ftyp.end) {
+    return null;
+  }
+
+  const brands: string[] = [ascii(bytes, ftyp.body, 4)];
+  const compatibleCount = Math.floor((ftyp.end - ftyp.body - 8) / 4);
+  for (let i = 0; i < compatibleCount; i += 1) {
+    brands.push(ascii(bytes, ftyp.body + 8 + i * 4, 4));
+  }
+
+  if (brands.some((brand) => brand === 'avif' || brand === 'avis')) {
+    return 'avif';
+  }
+  if (brands.some((brand) => HEIF_BRANDS.has(brand))) {
+    return 'heic';
+  }
+  return null;
+}
+
 function readAvif(bytes: Uint8Array): HeaderDimensions | null {
-  let foundAvif = false;
   const top = walkBoxes(bytes, 0, bytes.length);
   const metaBox = top.find((b) => b.type === 'meta');
   const ftyp = top.find((b) => b.type === 'ftyp');
 
-  if (ftyp && ftyp.body + 4 <= bytes.length) {
-    const major = ascii(bytes, ftyp.body, 4);
-    if (major === 'avif' || major === 'avis') foundAvif = true;
-  }
-  if (!foundAvif || !metaBox) return null;
+  const isoFormat = ftyp ? readIsoBmffFormat(bytes, ftyp) : null;
+  if (!isoFormat || !metaBox) return null;
 
-  // Recursively find the first `ispe` box (carries width/height).
-  let firstIspe: IsoBox | null = null;
+  // Collect every `ispe` (HEIC files commonly carry a small thumbnail ispe
+  // before the primary image). The largest one is the conservative choice for
+  // the pre-decode pixel guard and matches the full-size image in practice.
+  const ispeBoxes: IsoBox[] = [];
   function childStart(box: IsoBox): number {
     // Only `meta` boxes carry a 4-byte full-box header before their children.
     return box.type === 'meta' ? metaPayload(box) : box.body;
   }
-  function findIspe(box: IsoBox): boolean {
+  function collectIspe(box: IsoBox): void {
     const children = walkBoxes(bytes, childStart(box), box.end);
     for (const c of children) {
       if (c.type === 'ispe') {
-        firstIspe = c;
-        return true;
+        ispeBoxes.push(c);
+      } else if (
+        ['iprp', 'ipco', 'meta', 'iinf', 'iloc', 'pitm', 'iref'].includes(c.type)
+      ) {
+        collectIspe(c);
       }
-      if (['iprp', 'ipco', 'meta', 'iinf', 'iloc', 'pitm', 'iref'].includes(c.type)) {
-        if (findIspe(c)) return true;
-      }
-    }
-    return false;
-  }
-
-  // meta children start after its full-box header.
-  const metaChildren = walkBoxes(bytes, metaPayload(metaBox), metaBox.end);
-  for (const c of metaChildren) {
-    if (c.type === 'ispe') {
-      firstIspe = c;
-      break;
-    }
-    if (['iprp', 'ipco', 'meta', 'iinf', 'iloc', 'pitm', 'iref'].includes(c.type)) {
-      if (findIspe(c)) break;
     }
   }
+  collectIspe(metaBox);
 
-  if (!firstIspe || firstIspe.body + 8 > firstIspe.end) return null;
+  let best: { width: number; height: number; area: number } | null = null;
+  for (const box of ispeBoxes) {
+    // ispe is a full box: version/flags(4) then width(4 BE) height(4 BE).
+    if (box.body + 12 > box.end || box.body + 12 > bytes.length) {
+      continue;
+    }
+    const width = u32be(bytes, box.body + 4);
+    const height = u32be(bytes, box.body + 8);
+    if (width <= 0 || height <= 0) {
+      continue;
+    }
+    const area = width * height;
+    if (!best || area > best.area) {
+      best = { width, height, area };
+    }
+  }
 
-  // ispe is a full box: version/flags(4) then width(4 BE) height(4 BE).
-  if (firstIspe.body + 4 + 8 > bytes.length) return null;
-  const payload = firstIspe.body;
-  const width = u32be(bytes, payload + 4);
-  const height = u32be(bytes, payload + 8);
-  return { width, height, format: 'avif' };
+  if (!best) return null;
+  return { width: best.width, height: best.height, format: isoFormat };
 }

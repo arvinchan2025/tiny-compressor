@@ -164,6 +164,28 @@ function avifHeader(width: number, height: number): Uint8Array {
   return concat(ftyp, meta);
 }
 
+function heicHeader(width: number, height: number): Uint8Array {
+  // ftyp (mif1 + compatible heic) + meta > iprp > ipco > two ispe boxes:
+  // a 512×512 thumbnail first and the full-size image second. The reader must
+  // choose the largest ispe, not the first one.
+  const brand = (value: string) => value.split('').map((c) => c.charCodeAt(0));
+  const ftyp = bytes(
+    box('ftyp', [...brand('mif1'), 0x00, 0x00, 0x00, 0x00, ...brand('mif1'), ...brand('heic')])
+  );
+  const ispePayload = (w: number, h: number) => [
+    0x00, 0x00, 0x00, 0x00,
+    (w >>> 24) & 0xff, (w >>> 16) & 0xff, (w >>> 8) & 0xff, w & 0xff,
+    (h >>> 24) & 0xff, (h >>> 16) & 0xff, (h >>> 8) & 0xff, h & 0xff,
+  ];
+  const thumbnail = bytes(box('ispe', ispePayload(512, 512)));
+  const full = bytes(box('ispe', ispePayload(width, height)));
+  const ipco = bytes(box('ipco', [...thumbnail, ...full]));
+  const iprp = bytes(box('iprp', [...ipco]));
+  const metaBody = [0x00, 0x00, 0x00, 0x00, ...iprp];
+  const meta = bytes(box('meta', metaBody));
+  return toUint8(concat(ftyp, meta));
+}
+
 function box(type: string, payload: number[]): number[] {
   const hdr = [(payload.length + 8) >>> 24 & 0xff, ((payload.length + 8) >>> 16) & 0xff, ((payload.length + 8) >>> 8) & 0xff, (payload.length + 8) & 0xff];
   const t = type.split('').map((c) => c.charCodeAt(0));
@@ -196,6 +218,7 @@ export const headerFixtures = {
   webp: (w: number, h: number) => toUint8(Array.from(webpLossyHeader(w, h))),
   webpL: (w: number, h: number) => toUint8(Array.from(webpLosslessHeader(w, h))),
   avif: (w: number, h: number) => toUint8(Array.from(avifHeader(w, h))),
+  heic: (w: number, h: number) => heicHeader(w, h),
 };
 
 /** Build a Blob from header bytes with the given MIME. */

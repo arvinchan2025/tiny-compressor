@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 // Mirrors config/tools/definitions/converter.ts ROUTE_VERIFIED_PAIRS.
 // Kept in sync by the SEO validation script; adjust both together.
 const ROUTE_VERIFIED = [
+  'convert-heic-to-jpg',
   'convert-jpg-to-png',
   'convert-jpg-to-webp',
   'convert-png-to-jpg',
@@ -12,7 +13,6 @@ const ROUTE_VERIFIED = [
 ];
 
 const EXCLUDED = [
-  'convert-heic-to-jpg',
   'convert-jpg-to-avif',
   'convert-png-to-avif',
   'convert-webp-to-avif',
@@ -33,7 +33,7 @@ test.describe('converter SEO/indexability', () => {
     });
   }
 
-  test('sitemap lists verified converters and excludes AVIF/HEIC pairs', async ({ request }) => {
+  test('sitemap lists verified converters and excludes AVIF pairs', async ({ request }) => {
     const res = await request.get('/sitemap.xml');
     expect(res.status()).toBe(200);
     const text = await res.text();

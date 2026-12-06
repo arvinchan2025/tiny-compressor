@@ -1,4 +1,5 @@
 import { getToolByPath } from '@/config/tools';
+import type { Locale } from '@/lib/i18n';
 
 export interface PageRobots {
   index: boolean;
@@ -17,7 +18,8 @@ export interface PageRobots {
  * `getToolByPath` (via `getCleanPath`), so this works for `/zh/...` too.
  */
 export function getPageRobots(
-  pathname: string | undefined
+  pathname: string | undefined,
+  locale: Locale = 'en'
 ): PageRobots | undefined {
   if (pathname === undefined || pathname === '') {
     return undefined;
@@ -25,7 +27,18 @@ export function getPageRobots(
 
   const tool = getToolByPath(pathname);
 
-  if (tool?.indexable === false) {
+  if (!tool) {
+    return undefined;
+  }
+
+  if (!tool.indexable) {
+    return { index: false, follow: true };
+  }
+
+  if (
+    tool.indexableLocales !== undefined &&
+    !tool.indexableLocales.includes(locale)
+  ) {
     return { index: false, follow: true };
   }
 

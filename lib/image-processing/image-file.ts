@@ -59,13 +59,15 @@ export function validateImageFile(file: File): { valid: boolean; error?: string 
     'image/jpg',
     'image/webp',
     'image/avif',
-    'image/gif'
+    'image/gif',
+    'image/heic',
+    'image/heif',
   ];
-  
+
   if (!allowedTypes.includes(file.type)) {
     return {
       valid: false,
-      error: `Unsupported file type: ${file.type}. Please upload a PNG, JPEG, WebP, AVIF, or GIF image.`
+      error: `Unsupported file type: ${file.type}. Please upload a PNG, JPEG, WebP, AVIF, GIF, HEIC, or HEIF image.`
     };
   }
   
@@ -115,6 +117,24 @@ export async function getImageMetadata(file: File): Promise<ImageMetadata> {
     );
   }
   checkDimensions(headerDims.width, headerDims.height, file.name);
+
+  // HEIC/HEIF is decoded on demand by the converter (heic2any / libheif).
+  // `Image.onload` cannot decode it in most browsers, so return the header
+  // dimensions directly instead of starting a decode that would fail intake.
+  // Alpha is not part of our HEIC output path: the decoder yields an opaque
+  // PNG and JPG has no alpha channel anyway.
+  if (headerDims.format === 'heic') {
+    return {
+      width: headerDims.width,
+      height: headerDims.height,
+      colorSpace: 'srgb',
+      hasTransparency: false,
+      colorDepth: 8,
+      format: 'heic',
+      fileSize: file.size,
+      colorMode: 'rgb',
+    };
+  }
 
   return new Promise((resolve, reject) => {
     const img = new Image();

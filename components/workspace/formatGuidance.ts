@@ -58,6 +58,13 @@ function compressorGuide(
 ): FormatGuide {
   const path = compressorPath(actual);
   if (path === undefined) {
+    if (actual === 'heic') {
+      return {
+        href: getLocalizedPath('/converter/convert-heic-to-jpg', locale),
+        label: 'Open the HEIC to JPG converter',
+        detail: `This page only accepts ${acceptedLabel} files.`,
+      };
+    }
     return {
       href: toTools(locale),
       label: 'Browse all tools',

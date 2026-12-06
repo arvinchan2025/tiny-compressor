@@ -18,10 +18,13 @@ export function getFileToolGuide(
   locale: Locale
 ): FileToolGuide {
   const format = detectImageFormat(file);
-  if (
-    format !== undefined &&
-    format !== 'heic'
-  ) {
+  if (format === 'heic') {
+    return {
+      href: getLocalizedPath('/converter/convert-heic-to-jpg', locale),
+      label: 'Open the HEIC to JPG converter',
+    };
+  }
+  if (format !== undefined) {
     return {
       href: getLocalizedPath(`/compressor/compress-${format}`, locale),
       label: `Open the ${formatLabel(format)} compressor`,

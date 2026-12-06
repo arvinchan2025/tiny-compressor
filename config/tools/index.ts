@@ -1,5 +1,5 @@
 import type { ToolCategory, ToolDefinition } from './types';
-import { getCleanPath } from '@/lib/i18n';
+import { getCleanPath, type Locale } from '@/lib/i18n';
 import { imageTools } from './definitions/image';
 import { documentTools } from './definitions/document';
 import { videoTools } from './definitions/video';
@@ -36,6 +36,20 @@ export function getIndexableTools(): ToolDefinition[] {
   );
 }
 
+/** Locale-aware indexability: a tool can be indexable only in some locales. */
+export function isToolIndexableForLocale(
+  tool: ToolDefinition,
+  locale: Locale,
+): boolean {
+  return (
+    tool.status === 'active' &&
+    tool.indexable &&
+    tool.verification === 'route-verified' &&
+    (tool.indexableLocales === undefined ||
+      tool.indexableLocales.includes(locale))
+  );
+}
+
 export function validateToolRegistry(): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
@@ -61,6 +75,8 @@ export interface SitemapPage {
   priority: number;
   changefreq: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
   isStatic: boolean;
+  /** When set, only these locales are eligible for the sitemap. */
+  locales?: Locale[];
 }
 
 const FUNCTIONAL_HOME_PAGES: { path: string; priority: number; changefreq: SitemapPage['changefreq'] }[] = [
@@ -92,6 +108,9 @@ export function getSitemapPages(): SitemapPage[] {
     priority: 0.9,
     changefreq: 'weekly',
     isStatic: false,
+    ...(tool.indexableLocales !== undefined
+      ? { locales: tool.indexableLocales }
+      : {}),
   }));
   return [...staticPages, ...functionalPages, ...toolPages];
 }

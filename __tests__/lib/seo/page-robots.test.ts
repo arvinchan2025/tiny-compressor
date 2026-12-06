@@ -10,11 +10,20 @@ describe('getPageRobots (registry-driven noindex)', () => {
       index: false,
       follow: true,
     });
-    expect(getPageRobots('/converter/convert-heic-to-jpg')).toEqual({
+    expect(getPageRobots('/converter/convert-jpg-to-avif')).toEqual({
       index: false,
       follow: true,
     });
-    expect(getPageRobots('/converter/convert-jpg-to-avif')).toEqual({
+  });
+
+  it('indexes HEIC to JPG only in English', () => {
+    expect(getPageRobots('/converter/convert-heic-to-jpg')).toBeUndefined();
+    expect(getPageRobots('/converter/convert-heic-to-jpg', 'en')).toBeUndefined();
+    expect(getPageRobots('/converter/convert-heic-to-jpg', 'de')).toEqual({
+      index: false,
+      follow: true,
+    });
+    expect(getPageRobots('/de/converter/convert-heic-to-jpg', 'de')).toEqual({
       index: false,
       follow: true,
     });

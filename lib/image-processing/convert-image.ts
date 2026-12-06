@@ -1,5 +1,6 @@
 import type { ImageFile, CompressionOptions, ConversionResult } from './types';
 import { compressImage } from './compress-image';
+import { decodeHeicToPng } from './heic-decoder';
 import {
   conversionError,
   errorReason,
@@ -44,28 +45,74 @@ export async function convertImage(
     const nameWithoutExt = imageFile.name.replace(/\.[^/.]+$/, '');
     const convertedFilename = `${nameWithoutExt}.${targetFormat}`;
 
-    const compressionResult = await compressImage(imageFile, {
+    const source = sourceFormat.toLowerCase();
+    const isHeicSource =
+      source === 'heic' ||
+      source === 'heif' ||
+      imageFile.type === 'image/heic' ||
+      imageFile.type === 'image/heif';
+
+    // HEIC/HEIF is decoded to a lossless PNG first; the target encoder then
+    // applies the requested quality in a single lossy step. The PNG is an
+    // internal intermediate and is never exposed as the conversion result.
+    let workingFile = imageFile;
+    if (isHeicSource) {
+      const decoded = await decodeHeicToPng(imageFile.data);
+      const intermediateName = `${nameWithoutExt}.png`;
+      workingFile = {
+        ...imageFile,
+        name: intermediateName,
+        size: decoded.blob.size,
+        type: 'image/png',
+        data: new File([decoded.blob], intermediateName, {
+          type: 'image/png',
+          lastModified: Date.now(),
+        }),
+        ...(imageFile.metadata
+          ? {
+              metadata: {
+                ...imageFile.metadata,
+                width: decoded.width,
+                height: decoded.height,
+                format: 'heic',
+              },
+            }
+          : {}),
+      };
+    }
+
+    const compressionResult = await compressImage(workingFile, {
       ...options,
       format: mappedTarget as CompressionOptions['format'],
     });
 
     const endTime = Date.now();
+    const originalSize = imageFile.size;
+    const convertedSize = compressionResult.compressedSize;
+    const conversionRatio =
+      originalSize > 0
+        ? Math.round(((originalSize - convertedSize) / originalSize) * 100)
+        : 0;
 
     return {
       id: compressionResult.id,
-      originalFile: compressionResult.originalFile,
+      originalFile: {
+        name: imageFile.name,
+        size: imageFile.size,
+        type: imageFile.type,
+      },
       convertedFile: {
         name: convertedFilename,
-        size: compressionResult.compressedSize,
+        size: convertedSize,
         type: compressionResult.compressedFile.type,
         data: compressionResult.compressedFile.data,
       },
-      originalSize: compressionResult.originalSize,
-      convertedSize: compressionResult.compressedSize,
-      conversionRatio: compressionResult.compressionRatio,
+      originalSize,
+      convertedSize,
+      conversionRatio,
       processingTime: endTime - startTime,
       settings: {
-        sourceFormat: sourceFormat.toLowerCase(),
+        sourceFormat: source,
         targetFormat: targetFormat.toLowerCase(),
         quality: options.quality ?? 80,
         keepMetadata: options.keepMetadata ?? false,
@@ -75,7 +122,9 @@ export async function convertImage(
           : {}),
       },
       ...(compressionResult.preview ? { preview: compressionResult.preview } : {}),
-      ...(compressionResult.metadata ? { metadata: compressionResult.metadata } : {}),
+      ...(imageFile.metadata ?? compressionResult.metadata
+        ? { metadata: imageFile.metadata ?? compressionResult.metadata }
+        : {}),
     };
   } catch (error) {
     throw new Error(

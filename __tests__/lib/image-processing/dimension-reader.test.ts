@@ -19,6 +19,7 @@ describe('readHeaderDimensions — supported formats (normal)', () => {
     ['webp (lossy)', headerFixtures.webp(1200, 900), 1200, 900],
     ['webp (lossless)', headerFixtures.webpL(640, 480), 640, 480],
     ['avif', headerFixtures.avif(1600, 900), 1600, 900],
+    ['heic', headerFixtures.heic(3024, 4032), 3024, 4032],
   ];
 
   it.each(cases)('%s parses dimensions from header only', (_name, bytes, w, h) => {
@@ -39,6 +40,7 @@ describe('readHeaderDimensions — over-limit (area / per-side)', () => {
     // but still exceeds the area cap (16000*10000 = 160M > 100M).
     ['webp', headerFixtures.webp(16000, 10000)],
     ['avif', headerFixtures.avif(MAX_DIMENSION, 10000)],
+    ['heic', headerFixtures.heic(MAX_DIMENSION, 10000)],
   ])('%s reports over-limit dimensions from the header', (_name, bytes) => {
     const dims = readHeaderDimensions(bytes);
     expect(dims).not.toBeNull();

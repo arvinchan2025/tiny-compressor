@@ -7,7 +7,7 @@
  * open them) but marked so the UI can warn before choosing them.
  */
 
-import { getToolById } from '@/config/tools';
+import { getToolById, isToolIndexableForLocale } from '@/config/tools';
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 import {
   createTranslator,
@@ -66,7 +66,7 @@ export async function getToolMenu(locale: Locale): Promise<ToolMenu> {
           navigation,
           `compressor.tools.${format}.description`
         ) ?? '',
-      ...(registryTool && !registryTool.indexable
+      ...(registryTool && !isToolIndexableForLocale(registryTool, locale)
         ? { experimental: true }
         : {}),
     };
@@ -96,7 +96,7 @@ export async function getToolMenu(locale: Locale): Promise<ToolMenu> {
         href: getLocalizedPath(`/converter/convert-${id}`, locale),
         description:
           typeof entry['subtitle'] === 'string' ? entry['subtitle'] : '',
-        ...(registryTool && !registryTool.indexable
+        ...(registryTool && !isToolIndexableForLocale(registryTool, locale)
           ? { experimental: true }
           : {}),
       });

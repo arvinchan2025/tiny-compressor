@@ -829,7 +829,7 @@
       },
       {
         "question": "What file formats do you support for conversion?",
-        "answer": "The converter supports the JPG, PNG, and WebP triangle (6 format pairs). AVIF-target conversion and HEIC are experimental and may not be available in all browsers."
+        "answer": "The converter supports HEIC to JPG plus the JPG, PNG, and WebP triangle (6 format pairs). HEIC/HEIF is decoded locally in the browser. AVIF-target conversion is experimental and may not be available in all browsers."
       },
       {
         "question": "How fast is the conversion process?",

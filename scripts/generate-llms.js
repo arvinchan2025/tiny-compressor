@@ -77,7 +77,7 @@ function converterDisplayName(path) {
 
 const content = `# TinyCompressor
 
-> TinyCompressor currently provides browser-based image, PDF, and video processing tools. Several image format conversion routes (jpg/png/webp pairs) are verified and listed below. AVIF-target converter routes are not listed as working tools until browser-level output verification confirms the encoded MIME type, because AVIF encoding depends on the browser. HEIC decoding is not currently supported.
+> TinyCompressor currently provides browser-based image, PDF, and video processing tools. Several image format conversion routes (HEIC→JPG and jpg/png/webp pairs) are verified and listed below. HEIC/HEIF decoding runs locally in the browser and files are never uploaded. AVIF-target converter routes are not listed as working tools until browser-level output verification confirms the encoded MIME type, because AVIF encoding depends on the browser.
 
 TinyCompressor's public website is ${site}. English pages use the root URL without an \`/en\` prefix. Other supported languages use locale prefixes.
 
@@ -118,7 +118,8 @@ ${converterList(converterTools) || '- (none listed yet)'}
 - PNG compression is lossless; a quality slider does not change PNG output in the same way it changes JPEG/WebP/AVIF output.
 - The homepage quick compressor accepts one verified image at a time and does not offer an exact target-size (KB) input. Multi-file work is handed to the full compressor workspace.
 - The BMP and GIF compressor routes are not listed as indexable tools because their current processing implementations need review. The GIF route does not demonstrate animated-frame preservation or a GIF-specific encoder.
-- The AVIF-target converter routes (jpg/png/webp → avif) are excluded from indexing: their output depends on the browser AVIF encoder and each pair still requires browser-level verification of its actual output MIME type. HEIC-to-JPG remains unsupported because no HEIC decoder is bundled. Do not describe these excluded converter routes as verified working converters until those checks pass.
+- HEIC-to-JPG is a verified route: HEIC/HEIF is decoded locally in the browser (heic2any/libheif), then encoded to JPG at the selected quality. The English route is indexed; localized HEIC routes remain noindex until their copy is localized and verified. HEIC metadata is not carried into the JPG output.
+- The AVIF-target converter routes (jpg/png/webp → avif) are excluded from indexing: their output depends on the browser AVIF encoder and each pair still requires browser-level verification of its actual output MIME type. Do not describe these excluded converter routes as verified working converters until those checks pass.
 - Do not assume a specific compression ratio, processing time, maximum file size, or output quality; results depend on the input file and tool settings.
 - For privacy and data-handling questions, refer to the [Privacy policy](${site}/privacy). Do not generalize one tool's processing behavior to every tool.
 - Prefer the English URLs above as canonical references. Localized versions are available through the site's language-prefixed routes and are listed in the XML sitemap.
@@ -146,7 +147,7 @@ Canonical site: ${site}. English pages use root URLs; other locales use language
 - Adding files does not automatically process them; the user starts a batch manually.
 - Results are offered as downloads. The site does not store user files on a server.
 - Actual speed and success depend on device memory/CPU, input size and browser capabilities. No fixed processing time, compression ratio or maximum file size is guaranteed.
-- HEIC decoding is not supported. AVIF-target conversion and the GIF/BMP compressor routes are experimental and excluded from indexing until verified.
+- HEIC-to-JPG decoding is supported locally in the browser. AVIF-target conversion and the GIF/BMP compressor routes are experimental and excluded from indexing until verified.
 
 ## Image compression
 
@@ -169,8 +170,8 @@ Canonical site: ${site}. English pages use root URLs; other locales use language
 
 ## Format conversion
 
-- Verified/indexed pairs: JPG↔PNG, JPG↔WebP, PNG↔WebP.
-- HEIC input is unsupported because no HEIC decoder is bundled.
+- Verified/indexed pairs: HEIC→JPG, JPG↔PNG, JPG↔WebP, PNG↔WebP.
+- HEIC/HEIF input is decoded locally in the browser for the HEIC→JPG route. HEIC metadata is not preserved in the JPG output.
 - AVIF-target pairs are not indexed; output depends on browser AVIF encoding and has not been verified for every source pair.
 - Conversion re-encodes the image; quality and metadata handling depend on the tool and selected settings.
 

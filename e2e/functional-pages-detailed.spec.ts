@@ -76,15 +76,7 @@ test.describe('转换器页面测试', () => {
       expect(h1Text).toMatch(sourcePattern(source));
       expect(h1Text).toMatch(new RegExp(target, 'i'));
 
-      if (name === 'HEIC to JPG') {
-        await expect(
-          page
-            .getByText(/does not bundle a HEIC decoder|not available/i)
-            .first()
-        ).toBeVisible();
-      } else {
-        await expectUploadArea(page);
-      }
+      await expectUploadArea(page);
 
       await expectToolSections(page);
     });
