@@ -29,21 +29,35 @@ test.describe('round 2 pt/de regressions', () => {
     await expect(page).toHaveTitle(/Free Online Image Compressor/i);
   });
 
-  test('homepages and tools pages show the sitemap tool count', async ({
+  test('homepages and tools pages show indexable plus experimental counts', async ({
     page,
   }) => {
     for (const [path, label] of [
-      ['/tools', '15 tools'],
-      ['/pt/tools', '15 ferramentas'],
-      ['/de/tools', '15 Tools'],
-      ['/', 'Browse all 15 tools'],
-      ['/pt', 'Ver todas as 15 ferramentas'],
-      ['/de', 'Alle 15 Tools entdecken'],
+      ['/tools', '15 tools + 5 experimental'],
+      ['/pt/tools', '15 ferramentas + 5 experimentais'],
+      ['/de/tools', '15 Tools + 5 experimentell'],
+      ['/', 'Browse all 15 tools + 5 experimental'],
+      ['/pt', 'Ver todas as 15 ferramentas + 5 experimentais'],
+      ['/de', 'Alle 15 Tools + 5 experimentell entdecken'],
     ] as const) {
       await page.context().clearCookies();
       await page.goto(path);
       const text = await page.locator('body').innerText();
       expect(text, path).toContain(label);
+    }
+  });
+
+  test('pt/de pages use the localized conjunction instead of English or', async ({
+    page,
+  }) => {
+    for (const path of [
+      '/pt/compressor/remove-pdf-metadata',
+      '/de/compressor/remove-pdf-metadata',
+      '/pt',
+    ]) {
+      await page.goto(path);
+      const text = await page.locator('body').innerText();
+      expect(text, path).not.toMatch(/\bor\b/i);
     }
   });
 
@@ -123,6 +137,22 @@ test.describe('round 2 pt/de regressions', () => {
     expect(xml).toContain(
       'https://tinycompressor.com/de/compressor/remove-pdf-metadata'
     );
+  });
+
+  test('sitemap lastmod comes from per-page dates, not one build timestamp', async ({
+    request,
+  }) => {
+    const xml = await (await request.get('/sitemap.xml')).text();
+    const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
+      (match) => match[1] ?? ''
+    );
+    const lastmods = entries.map(
+      (entry) => entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? ''
+    );
+
+    expect(lastmods.length).toBe(57);
+    expect(lastmods.every(Boolean)).toBe(true);
+    expect(new Set(lastmods).size).toBeGreaterThan(1);
   });
 
   test('HEIC H1 and first H2 are not identical', async ({ page }) => {

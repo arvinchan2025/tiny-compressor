@@ -66,7 +66,8 @@
       "lead": "Depois de limpar o arquivo, você pode",
       "compress": "comprimir um PDF",
       "browse": "ver todos os compressores",
-      "directory": "abrir o diretório completo de ferramentas"
+      "directory": "abrir o diretório completo de ferramentas",
+      "conjunction": "ou"
     }
   },
   "quickLinks": {

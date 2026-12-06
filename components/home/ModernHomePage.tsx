@@ -1,5 +1,5 @@
 import type { Locale } from '@/lib/i18n';
-import { getIndexableTools } from '@/config/tools';
+import { getToolCounts } from '@/config/tools';
 
 import HomeCta from './HomeCta';
 import HomeFaq from './HomeFaq';
@@ -13,13 +13,21 @@ interface ModernHomePageProps {
 }
 
 export default function ModernHomePage({ locale }: ModernHomePageProps) {
-  // Count only tools that are actually present in the sitemap.
-  const toolCount = getIndexableTools().length;
+  const { indexable: toolCount, experimental: experimentalCount } =
+    getToolCounts(locale);
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <HomeHero locale={locale} toolCount={toolCount} />
-      <ToolShelf locale={locale} toolCount={toolCount} />
+      <HomeHero
+        locale={locale}
+        toolCount={toolCount}
+        experimentalCount={experimentalCount}
+      />
+      <ToolShelf
+        locale={locale}
+        toolCount={toolCount}
+        experimentalCount={experimentalCount}
+      />
       <UseCasesSection locale={locale} />
       <ProofSection locale={locale} />
       <HomeFaq locale={locale} />

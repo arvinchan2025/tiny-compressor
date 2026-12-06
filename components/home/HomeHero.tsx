@@ -8,14 +8,18 @@ import { getHomeContent } from './homeContent';
 interface HomeHeroProps {
   locale: Locale;
   toolCount: number;
+  experimentalCount: number;
 }
 
-export default function HomeHero({ locale, toolCount }: HomeHeroProps) {
+export default function HomeHero({
+  locale,
+  toolCount,
+  experimentalCount,
+}: HomeHeroProps) {
   const { hero, quick } = getHomeContent(locale);
-  const browseLabel = hero.browseLabel.replace(
-    '{count}',
-    String(toolCount)
-  );
+  const browseLabel = hero.browseLabel
+    .replace('{count}', String(toolCount))
+    .replace('{experimental}', String(experimentalCount));
 
   return (
     <section className="bg-paper">

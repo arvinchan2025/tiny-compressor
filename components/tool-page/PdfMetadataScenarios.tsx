@@ -45,6 +45,9 @@ export default async function PdfMetadataScenarios({
   const directoryLabel =
     getTranslationString(translations, 'scenarios.links.directory') ??
     'open the full tool directory';
+  const conjunction =
+    getTranslationString(translations, 'scenarios.links.conjunction') ?? 'or';
+  const conjunctionSeparator = locale === 'en' ? ', ' : ' ';
 
   const linkClass =
     'font-semibold text-brand-deep underline decoration-brand/30 underline-offset-2 transition-colors hover:text-brand';
@@ -96,7 +99,8 @@ export default async function PdfMetadataScenarios({
           >
             {browseLabel}
           </Link>
-          , or{' '}
+          {conjunctionSeparator}
+          {conjunction}{' '}
           <Link
             href={getLocalizedPath('/tools', locale)}
             className={linkClass}

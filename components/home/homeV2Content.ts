@@ -63,7 +63,7 @@ export const HOME_HERO = {
     { label: 'No sign-up' },
     { label: 'No watermark' },
   ] satisfies HomeTrustItem[],
-  browseLabel: 'Browse all {count} tools',
+  browseLabel: 'Browse all {count} tools + {experimental} experimental',
   imageAlt: 'Test image used by the TinyCompressor quick compressor',
 } as const;
 
@@ -107,7 +107,7 @@ export const QUICK_COMPRESS_TEXT = {
 export const HOME_SHELF = {
   eyebrow: 'Tools',
   title: 'One shelf. Every format.',
-  allLabel: 'All {count} tools',
+  allLabel: 'All {count} tools + {experimental} experimental',
   compressLabel: 'Compress',
   convertLabel: 'Convert',
   experimentalLabel: 'Experimental',

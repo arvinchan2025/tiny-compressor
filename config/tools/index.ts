@@ -50,6 +50,28 @@ export function isToolIndexableForLocale(
   );
 }
 
+export interface ToolCounts {
+  indexable: number;
+  experimental: number;
+  total: number;
+}
+
+/**
+ * Counts shown on the homepage and /tools. `experimental` mirrors the badge
+ * rule in getToolMenu: any registry route that is not indexable for the
+ * current locale is presented as experimental.
+ */
+export function getToolCounts(locale: Locale): ToolCounts {
+  const indexable = toolRegistry.filter((tool) =>
+    isToolIndexableForLocale(tool, locale)
+  ).length;
+  return {
+    indexable,
+    experimental: toolRegistry.length - indexable,
+    total: toolRegistry.length,
+  };
+}
+
 export function validateToolRegistry(): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();

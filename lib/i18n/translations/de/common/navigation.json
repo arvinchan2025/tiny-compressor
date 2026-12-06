@@ -1188,6 +1188,6 @@
   "toolsPage": {
     "description": "Alle TinyCompressor-Tools nach Kategorie: JPEG, PNG, WebP, AVIF, GIF und BMP komprimieren, Bilder skalieren, PDF und Video komprimieren oder zwischen JPG, PNG und WebP konvertieren. Alle Tools laufen in Ihrem Browser.",
     "openTool": "Tool öffnen",
-    "toolCount": "{count} Tools"
+    "toolCount": "{count} Tools + {experimental} experimentell"
   }
 }

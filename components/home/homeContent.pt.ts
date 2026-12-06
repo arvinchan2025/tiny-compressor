@@ -20,7 +20,8 @@ export const HOME_PT: HomeContent = {
       { label: 'Sem cadastro' },
       { label: 'Sem marca d’água' },
     ],
-    browseLabel: 'Ver todas as {count} ferramentas',
+    browseLabel:
+      'Ver todas as {count} ferramentas + {experimental} experimentais',
     imageAlt: 'Imagem de teste usada pelo compressor rápido do TinyCompressor',
   },
   quick: {
@@ -62,7 +63,8 @@ export const HOME_PT: HomeContent = {
   shelf: {
     eyebrow: 'Ferramentas',
     title: 'Uma prateleira. Todos os formatos.',
-    allLabel: 'Todas as {count} ferramentas',
+    allLabel:
+      'Todas as {count} ferramentas + {experimental} experimentais',
     compressLabel: 'Comprimir',
     convertLabel: 'Converter',
     experimentalLabel: 'Experimental',

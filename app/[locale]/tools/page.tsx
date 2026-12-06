@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import StandardPageLayout from '@/components/layout/StandardPageLayout';
 import StandardContainer from '@/components/ui/StandardContainer';
 import StructuredData from '@/components/seo/StructuredData';
-import { getIndexableTools } from '@/config/tools';
+import { getToolCounts } from '@/config/tools';
 import { getToolMenu } from '@/lib/navigation/tool-menu';
 import {
   getTranslationString,
@@ -30,6 +30,7 @@ async function getPageCopy(locale: Locale): Promise<{
   toolCount: string;
 }> {
   const navigation = await loadServerTranslations('common/navigation', locale);
+  const counts = getToolCounts(locale);
   return {
     description:
       getTranslationString(navigation, 'toolsPage.description') ??
@@ -38,8 +39,10 @@ async function getPageCopy(locale: Locale): Promise<{
       getTranslationString(navigation, 'toolsPage.openTool') ?? 'Open tool',
     toolCount: (
       getTranslationString(navigation, 'toolsPage.toolCount') ??
-      '{count} tools'
-    ).replace('{count}', String(getIndexableTools().length)),
+      '{count} tools + {experimental} experimental'
+    )
+      .replace('{count}', String(counts.indexable))
+      .replace('{experimental}', String(counts.experimental)),
   };
 }
 

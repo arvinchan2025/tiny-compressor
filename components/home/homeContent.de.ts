@@ -20,7 +20,8 @@ export const HOME_DE: HomeContent = {
       { label: 'Keine Anmeldung' },
       { label: 'Kein Wasserzeichen' },
     ],
-    browseLabel: 'Alle {count} Tools entdecken',
+    browseLabel:
+      'Alle {count} Tools + {experimental} experimentell entdecken',
     imageAlt: 'Testbild für den TinyCompressor-Schnellkompressor',
   },
   quick: {
@@ -62,7 +63,7 @@ export const HOME_DE: HomeContent = {
   shelf: {
     eyebrow: 'Tools',
     title: 'Ein Regal. Alle Formate.',
-    allLabel: 'Alle {count} Tools',
+    allLabel: 'Alle {count} Tools + {experimental} experimentell',
     compressLabel: 'Komprimieren',
     convertLabel: 'Konvertieren',
     experimentalLabel: 'Experimentell',

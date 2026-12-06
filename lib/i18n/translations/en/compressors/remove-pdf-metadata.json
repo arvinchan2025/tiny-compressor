@@ -66,7 +66,8 @@
       "lead": "After cleaning the file, you can",
       "compress": "compress a PDF",
       "browse": "browse all compressors",
-      "directory": "open the full tool directory"
+      "directory": "open the full tool directory",
+      "conjunction": "or"
     }
   },
   "quickLinks": {

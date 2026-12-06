@@ -8,11 +8,18 @@ import { getHomeContent } from './homeContent';
 interface ToolShelfProps {
   locale: Locale;
   toolCount: number;
+  experimentalCount: number;
 }
 
-export default function ToolShelf({ locale, toolCount }: ToolShelfProps) {
+export default function ToolShelf({
+  locale,
+  toolCount,
+  experimentalCount,
+}: ToolShelfProps) {
   const shelf = getHomeContent(locale).shelf;
-  const allLabel = shelf.allLabel.replace('{count}', String(toolCount));
+  const allLabel = shelf.allLabel
+    .replace('{count}', String(toolCount))
+    .replace('{experimental}', String(experimentalCount));
 
   return (
     <section id="tools" className="bg-brand-dark py-14 text-white md:py-[76px] md:pb-[58px]">

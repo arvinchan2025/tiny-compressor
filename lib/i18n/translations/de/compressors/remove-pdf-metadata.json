@@ -66,7 +66,8 @@
       "lead": "Nach dem Bereinigen der Datei können Sie",
       "compress": "eine PDF komprimieren",
       "browse": "alle Kompressoren ansehen",
-      "directory": "das vollständige Tool-Verzeichnis öffnen"
+      "directory": "das vollständige Tool-Verzeichnis öffnen",
+      "conjunction": "oder"
     }
   },
   "quickLinks": {
