@@ -57,7 +57,7 @@ export function getToolHowToDe({
 }: Omit<GetToolHowToParams, 'locale'>): ToolHowTo {
   if (category === 'converters' && format === 'heic') {
     return {
-      title: 'HEIC in JPG umwandeln',
+      title: 'Lokale HEIC-Dekodierung ohne Upload',
       description:
         'iPhone-HEIC/HEIF-Fotos lokal im Browser dekodieren und als JPG speichern.',
       steps: [
@@ -100,6 +100,28 @@ export function getToolHowToDe({
         {
           name: 'Ergebnis herunterladen',
           text: 'Vergleichen Sie die Vorschau und laden Sie die konvertierte Datei herunter, wenn sie passt.',
+        },
+      ],
+    };
+  }
+
+  if (format === 'remove-pdf-metadata') {
+    return {
+      title: 'PDF-Metadaten entfernen',
+      description:
+        'Schreiben Sie die PDF ohne Dokumentinformationsverzeichnis und ohne XMP-Metadaten neu. Die Datei bleibt in Ihrem Browser.',
+      steps: [
+        {
+          name: 'PDF hinzufügen',
+          text: 'Legen Sie eine PDF bis 100 MB im Arbeitsbereich ab. Die Datei wird lokal geöffnet und nie hochgeladen.',
+        },
+        {
+          name: 'Gefundene Eigenschaften prüfen',
+          text: 'Prüfen Sie Titel, Autor, Thema, Schlüsselwörter, Ersteller, Hersteller und Datumsangaben aus dem Dokumentinformationsverzeichnis.',
+        },
+        {
+          name: 'Entfernen und herunterladen',
+          text: 'Starten Sie das Entfernen, prüfen Sie die tatsächliche Ausgabegröße und laden Sie die neu geschriebene PDF herunter. Der sichtbare Inhalt bleibt unverändert.',
         },
       ],
     };

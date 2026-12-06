@@ -57,7 +57,7 @@ export function getToolHowToPt({
 }: Omit<GetToolHowToParams, 'locale'>): ToolHowTo {
   if (category === 'converters' && format === 'heic') {
     return {
-      title: 'Como converter HEIC para JPG',
+      title: 'Decodificação local sem upload',
       description:
         'Decodifique fotos HEIC/HEIF do iPhone localmente no navegador e salve como JPG.',
       steps: [
@@ -100,6 +100,28 @@ export function getToolHowToPt({
         {
           name: 'Baixar o resultado',
           text: 'Compare a prévia e baixe o arquivo convertido quando estiver bom.',
+        },
+      ],
+    };
+  }
+
+  if (format === 'remove-pdf-metadata') {
+    return {
+      title: 'Como remover metadados de um PDF',
+      description:
+        'Reescreva o PDF sem o dicionário de informações do documento nem os metadados XMP. O arquivo fica no seu navegador.',
+      steps: [
+        {
+          name: 'Adicione seu PDF',
+          text: 'Arraste um PDF de até 100 MB para a área de trabalho. O arquivo é aberto localmente e nunca é enviado.',
+        },
+        {
+          name: 'Revise as propriedades encontradas',
+          text: 'Confira título, autor, assunto, palavras-chave, criador, produtor e datas encontrados no dicionário de informações do documento.',
+        },
+        {
+          name: 'Remova e baixe',
+          text: 'Inicie a remoção, confira o tamanho real do resultado e baixe o PDF reescrito. O conteúdo visível não muda.',
         },
       ],
     };

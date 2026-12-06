@@ -16,6 +16,5 @@ export const documentTools: ToolDefinition[] = [
     verification: 'route-verified',
     translationModule: 'compressors/remove-pdf-metadata',
     locales: [...supportedLocales],
-    indexableLocales: ['en'],
   },
 ];

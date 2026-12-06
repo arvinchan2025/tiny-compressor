@@ -55,7 +55,7 @@ export const HOME_SEO = {
 
 export const HOME_HERO = {
   eyebrow: 'Free online image compressor',
-  title: 'Smaller images, without the upload.',
+  title: 'Smaller images, without the upload — the browser image compressor.',
   subtitle:
     'Drop a JPG, PNG, WebP or AVIF. Set the quality, compare the result, and download — all in your browser.',
   trust: [

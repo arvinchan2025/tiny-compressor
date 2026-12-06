@@ -23,13 +23,21 @@ export function buildCanonical(cleanPath: string, locale: Locale): string {
   return absoluteUrl(cleanPath, locale);
 }
 
+/**
+ * URL locale `pt` serves Brazilian Portuguese content. Hreflang uses the
+ * language-region tag `pt-BR` while canonical URLs remain `/pt/...`.
+ */
+export function getHreflangCode(locale: Locale): string {
+  return locale === 'pt' ? 'pt-BR' : locale;
+}
+
 export function buildHreflangs(
   cleanPath: string,
   locales: readonly Locale[] = supportedLocales
 ): Record<string, string> {
   const languages: Record<string, string> = {};
   for (const lang of locales) {
-    languages[lang] = absoluteUrl(cleanPath, lang);
+    languages[getHreflangCode(lang)] = absoluteUrl(cleanPath, lang);
   }
   languages['x-default'] =
     locales.includes(defaultLocale) || locales.length === 0

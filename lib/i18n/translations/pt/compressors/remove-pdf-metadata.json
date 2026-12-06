@@ -1,0 +1,133 @@
+{
+  "seo": {
+    "title": "Remover Metadados de PDF Online Grátis | TinyCompressor",
+    "description": "Remova autor, título, criador, produtor e metadados XMP de um PDF no navegador. O arquivo não é enviado; baixe uma cópia limpa.",
+    "keywords": "removedor de metadados de pdf, remover metadados de pdf, limpar metadados pdf, remover autor pdf"
+  },
+  "hero": {
+    "title": "Remover metadados de PDF",
+    "description": "Remova metadados ocultos de PDF antes de compartilhar um currículo, manuscrito, contrato ou entrega para cliente. A ferramenta roda inteiramente no navegador: o arquivo não é enviado e você baixa uma cópia limpa com o conteúdo visível inalterado.",
+    "subtitle": "Limpa Título, Autor, Assunto, Palavras-chave, Criador, Produtor, CreationDate, ModDate e fluxos XMP. Não apaga texto visível nem metadados dentro de imagens incorporadas.",
+    "badge": "Removedor de metadados"
+  },
+  "faq": {
+    "title": "Perguntas sobre metadados de PDF",
+    "description": "O que o removedor limpa, o que ele mantém e quando remover metadados não é suficiente.",
+    "items": [
+      {
+        "question": "O que é um removedor de metadados de PDF?",
+        "answer": "Um removedor de metadados de PDF apaga propriedades ocultas como autor, título, assunto, palavras-chave, criador, produtor e metadados XMP. As páginas visíveis continuam iguais; apenas a descrição embutida no arquivo é limpa."
+      },
+      {
+        "question": "Quais metadados esta ferramenta remove?",
+        "answer": "Ela limpa os campos padrão do documento, incluindo Título, Autor, Assunto, Palavras-chave, Criador, Produtor, CreationDate e ModDate. Também remove fluxos de metadados XMP do catálogo, das páginas e de outros objetos que os referenciam."
+      },
+      {
+        "question": "Remover metadados muda a aparência do PDF?",
+        "answer": "Não. A ferramenta reescreve a estrutura do arquivo, mas não edita o conteúdo das páginas, fontes, imagens, anotações ou campos de formulário. Sempre abra a cópia baixada e confira antes de enviar a alguém."
+      },
+      {
+        "question": "Posso remover metadados de um currículo ou manuscrito?",
+        "answer": "Sim. Isso é útil quando um modelo de currículo ou manuscrito carrega nome do autor, instituição ou assinatura de software que você não quer compartilhar. Remover metadados não é anonimizar: texto visível, alterações controladas, comentários e conteúdo de imagens ainda podem identificar você."
+      },
+      {
+        "question": "A ferramenta remove metadados dentro de imagens incorporadas?",
+        "answer": "Não. O removedor limpa metadados do documento e fluxos XMP. EXIF ou outros metadados dentro de imagens JPEG, PNG ou TIFF incorporadas não são alterados, porque essas imagens são mantidas como estão."
+      },
+      {
+        "question": "O PDF é enviado para um servidor?",
+        "answer": "Não. O PDF é aberto e reescrito pelo pdf-lib dentro do seu navegador. Nenhum dado do arquivo é enviado ao TinyCompressor, e não é preciso criar conta. PDFs criptografados ou protegidos por senha precisam ser desbloqueados antes."
+      }
+    ]
+  },
+  "scenarios": {
+    "eyebrow": "Casos de uso",
+    "title": "Quando remover metadados de PDF",
+    "description": "É fácil esquecer os metadados porque a maioria dos leitores de PDF não os mostra. Estas são as situações em que um arquivo limpo faz diferença.",
+    "items": [
+      {
+        "title": "Currículos e CVs",
+        "text": "Um PDF exportado do Word, Google Docs ou de um modelo pode carregar seu nome, empregador ou software de desktop nas propriedades. Se você envia um CV anonimizado, uma amostra de portfólio ou um rascunho para um recrutador, remover esses campos evita que um identificador acidental viaje com o arquivo. O currículo visível continua legível."
+      },
+      {
+        "title": "Submissões a periódicos e conferências",
+        "text": "Muitas revistas usam revisão dupla-cega, mas o PDF ainda pode listar o autor nas propriedades mesmo quando a página de título está anonimizada. Limpar as informações do documento e os blocos XMP remove esse vazamento comum. Isso não remove nomes do corpo do texto, figuras, alterações controladas ou metadados de imagens incorporadas, então confira esses pontos separadamente."
+      },
+      {
+        "title": "Contratos e minutas jurídicas",
+        "text": "Minutas de contrato circulam entre equipes jurídicas, clientes e fornecedores. As propriedades do documento podem revelar o autor original, o software usado para produzir a minuta ou um título interno do arquivo. Uma cópia limpa é mais fácil de enviar fora da organização. Remover metadados não é tarjar: as cláusulas visíveis continuam lá."
+      },
+      {
+        "title": "Entregas para clientes",
+        "text": "Agências e freelancers costumam entregar relatórios, propostas ou faturas em PDF produzidos a partir de modelos internos. Os campos produtor e criador podem expor ferramentas internas ou detalhes da estação de trabalho. Removê-los entrega ao cliente um arquivo neutro sem mudar o layout ou o conteúdo que você aprovou."
+      }
+    ],
+    "links": {
+      "lead": "Depois de limpar o arquivo, você pode",
+      "compress": "comprimir um PDF",
+      "browse": "ver todos os compressores",
+      "directory": "abrir o diretório completo de ferramentas"
+    }
+  },
+  "quickLinks": {
+    "title": "Ferramentas relacionadas",
+    "description": "Continue com outra ferramenta de PDF ou imagem no navegador",
+    "items": [
+      {
+        "title": "Compressor PDF",
+        "description": "Reconstrua um PDF com fluxos de objetos compactos",
+        "url": "/compressor/compress-pdf"
+      },
+      {
+        "title": "Compressor JPEG",
+        "description": "Comprima fotos antes de adicioná-las a um PDF",
+        "url": "/compressor/compress-jpeg"
+      },
+      {
+        "title": "Todas as ferramentas",
+        "description": "Veja todas as ferramentas que rodam no navegador",
+        "url": "/tools"
+      }
+    ]
+  },
+  "workspace": {
+    "title": "Removedor de metadados de PDF",
+    "subtitle": "PDF de até 100 MB, processado no seu navegador",
+    "add": "Adicione seu PDF",
+    "replace": "Substituir seu PDF",
+    "choose": "Escolher PDF",
+    "statusNoFile": "Nenhum arquivo",
+    "statusReady": "Pronto",
+    "statusProcessing": "Processando",
+    "statusCompleted": "Concluído",
+    "metadataFound": "Metadados encontrados",
+    "metadataXmp": "Metadados XMP",
+    "metadataPresent": "Presente",
+    "noMetadata": "Nenhuma propriedade padrão foi encontrada. A reescrita ainda verifica e remove fluxos de metadados XMP.",
+    "fieldTitle": "Título",
+    "fieldAuthor": "Autor",
+    "fieldSubject": "Assunto",
+    "fieldKeywords": "Palavras-chave",
+    "fieldCreator": "Criador",
+    "fieldProducer": "Produtor",
+    "fieldCreationDate": "Criado em",
+    "fieldModificationDate": "Modificado em",
+    "remove": "Remover metadados",
+    "removeHint": "O PDF é reescrito, então o resultado pode ficar maior que o original. O tamanho real é mostrado após o processamento.",
+    "processing": "Removendo metadados",
+    "processingDesc": "Limpando propriedades do documento e fluxos XMP e reescrevendo o PDF.",
+    "resultTitle": "Metadados removidos",
+    "resultDesc": "Baixe a cópia limpa. Texto visível, imagens, anotações e campos de formulário não mudam.",
+    "output": "Resultado",
+    "from": "de {{size}} · {{ms}} ms",
+    "download": "Baixar PDF limpo",
+    "removeAnother": "Remover metadados de outro PDF",
+    "goodTitle": "Vale saber",
+    "goodInfo": "Propriedades do documento e fluxos de metadados XMP são removidos.",
+    "goodContent": "Texto visível, imagens, comentários e campos de formulário são mantidos.",
+    "goodSignatures": "Reescrever o arquivo invalida assinaturas digitais existentes.",
+    "goodPrivacy": "O PDF é processado no seu dispositivo e nunca é enviado.",
+    "errorInvalid": "Envie um arquivo PDF.",
+    "errorGeneric": "O PDF não pôde ser processado. Pode estar danificado ou criptografado."
+  }
+}

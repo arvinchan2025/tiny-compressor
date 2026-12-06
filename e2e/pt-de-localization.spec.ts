@@ -19,7 +19,7 @@ test.describe('pt/de landing localization', () => {
     expect(html).toContain(
       '<link rel="canonical" href="https://tinycompressor.com/pt"'
     );
-    expect(html).toContain('<link rel="alternate" hrefLang="pt"');
+    expect(html).toContain('<link rel="alternate" hrefLang="pt-BR"');
     expect(html).toContain('<link rel="alternate" hrefLang="de"');
   });
 
@@ -41,7 +41,7 @@ test.describe('pt/de landing localization', () => {
     expect(html).toContain(
       '<link rel="canonical" href="https://tinycompressor.com/de"'
     );
-    expect(html).toContain('<link rel="alternate" hrefLang="pt"');
+    expect(html).toContain('<link rel="alternate" hrefLang="pt-BR"');
     expect(html).toContain('<link rel="alternate" hrefLang="de"');
   });
 
@@ -107,7 +107,7 @@ test.describe('pt/de landing localization', () => {
       '<link rel="canonical" href="https://tinycompressor.com/de/converter/convert-heic-to-jpg"'
     );
     expect(html).toContain(
-      '<link rel="alternate" hrefLang="pt" href="https://tinycompressor.com/pt/converter/convert-heic-to-jpg"'
+      '<link rel="alternate" hrefLang="pt-BR" href="https://tinycompressor.com/pt/converter/convert-heic-to-jpg"'
     );
     const bodyText = await page.locator('body').innerText();
     expect(bodyText.toLowerCase()).not.toContain('experimentell');

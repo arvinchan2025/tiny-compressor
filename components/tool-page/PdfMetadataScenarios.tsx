@@ -25,6 +25,8 @@ export default async function PdfMetadataScenarios({
     'compressors/remove-pdf-metadata',
     locale
   );
+  const eyebrow =
+    getTranslationString(translations, 'scenarios.eyebrow') ?? 'Use cases';
   const title =
     getTranslationString(translations, 'scenarios.title') ??
     'When to remove PDF metadata';
@@ -55,7 +57,7 @@ export default async function PdfMetadataScenarios({
       <StandardContainer variant="content" size="xl" center>
         <div className="mb-8 flex flex-col items-start justify-between gap-4 md:mb-9 md:flex-row md:items-start">
           <div>
-            <p className="text-mono-label text-brand-deep">Use cases</p>
+            <p className="text-mono-label text-brand-deep">{eyebrow}</p>
             <h2 className="text-display-section mt-2.5 text-ink">{title}</h2>
           </div>
           <p className="max-w-[440px] text-[15px] leading-[1.55] text-ink-secondary">

@@ -121,6 +121,56 @@ export function getToolSpecsDe(
     };
   }
 
+  if (format === 'remove-pdf-metadata') {
+    return {
+      title: 'Spezifikationen des PDF-Metadaten-Entferners',
+      subtitle,
+      rows: [
+        { label: 'Eingabe', value: 'PDF', strong: true },
+        { label: 'Ausgabe', value: 'Neu geschriebene PDF', strong: true },
+        { label: 'Dateigröße', value: '100 MB' },
+        {
+          label: 'Verarbeitung',
+          value: 'Lokal im Browser; kein Datei-Upload',
+        },
+        {
+          label: 'Bereinigte Felder',
+          value:
+            'Titel, Autor, Thema, Schlüsselwörter, Ersteller, Hersteller, CreationDate, ModDate',
+        },
+        {
+          label: 'XMP',
+          value:
+            'Wird aus Katalog, Seiten und anderen Objekten entfernt, die darauf verweisen',
+        },
+        {
+          label: 'Sichtbarer Inhalt',
+          value:
+            'Unverändert: Text, Bilder, Links, Anmerkungen und Formularfelder bleiben erhalten',
+        },
+        {
+          label: 'Digitale Signaturen',
+          value:
+            'Vorhandene Signaturen werden nach dem Neuschreiben der Datei ungültig',
+        },
+        {
+          label: 'Verschlüsselte PDFs',
+          value: 'Nicht unterstützt; entfernen Sie zuerst das Passwort',
+        },
+        {
+          label: 'Ausgabegröße',
+          value:
+            'Kann kleiner oder größer sein; die tatsächliche Größe wird nach der Verarbeitung angezeigt',
+        },
+        {
+          label: 'PDF/A',
+          value:
+            'XMP ist für PDF/A erforderlich; eine bereinigte Datei kann die Validierung verlieren',
+        },
+      ],
+    };
+  }
+
   if (format === 'pdf') {
     return {
       title: 'Spezifikationen des PDF-Kompressors',

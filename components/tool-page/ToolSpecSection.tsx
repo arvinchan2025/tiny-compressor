@@ -33,7 +33,11 @@ export default function ToolSpecSection({
                   ? 'Кратко'
                   : locale === 'ar'
                     ? 'لمحة سريعة'
-                    : 'At a glance'}
+                    : locale === 'pt'
+                      ? 'Em resumo'
+                      : locale === 'de'
+                        ? 'Auf einen Blick'
+                        : 'At a glance'}
             </p>
             <h2 className="text-display-section mt-2.5 text-ink">
               {specs.title}

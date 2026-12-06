@@ -52,7 +52,7 @@ const languageInfo = {
   },
   pt: {
     direction: 'ltr',
-    openGraphLocale: 'pt_PT',
+    openGraphLocale: 'pt_BR',
   },
   ru: {
     direction: 'ltr',
@@ -168,10 +168,11 @@ export default function LocaleLayout({
   }
 
   const langInfo = languageInfo[locale];
+  const htmlLang = locale === 'pt' ? 'pt-BR' : locale;
 
   return (
     <html
-      lang={locale}
+      lang={htmlLang}
       dir={langInfo.direction}
       suppressHydrationWarning
     >

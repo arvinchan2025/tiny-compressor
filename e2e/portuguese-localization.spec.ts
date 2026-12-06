@@ -38,7 +38,7 @@ test.describe('Portuguese localization', () => {
     for (const path of PORTUGUESE_PAGES) {
       await page.goto(path, { waitUntil: 'domcontentloaded' });
 
-      await expect(page.locator('html')).toHaveAttribute('lang', 'pt');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
 
       const text = await page.locator('body').innerText();
       expect(text).not.toMatch(

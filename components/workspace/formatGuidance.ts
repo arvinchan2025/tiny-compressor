@@ -42,6 +42,75 @@ function toTools(locale: Locale): string {
   return getLocalizedPath('/tools', locale);
 }
 
+interface GuideCopy {
+  heicConverter: string;
+  browseAll: string;
+  openCompressor: (format: string) => string;
+  openConverter: (actual: string, target: string) => string;
+  onlyAccepts: (accepted: string) => string;
+  notSupported: (actual: string) => string;
+  converts: (accepted: string, target: string) => string;
+  alreadyFormat: (format: string) => string;
+  noConverter: (actual: string, target: string) => string;
+}
+
+function guideCopy(locale: Locale): GuideCopy {
+  if (locale === 'pt') {
+    return {
+      heicConverter: 'Abrir o conversor HEIC para JPG',
+      browseAll: 'Ver todas as ferramentas',
+      openCompressor: (format) => `Abrir o compressor ${format}`,
+      openConverter: (actual, target) =>
+        `Abrir o conversor ${actual} para ${target}`,
+      onlyAccepts: (accepted) =>
+        `Esta página aceita apenas arquivos ${accepted}.`,
+      notSupported: (actual) =>
+        `Arquivos ${actual} não são suportados pelo pipeline atual do navegador.`,
+      converts: (accepted, target) =>
+        `Esta página converte ${accepted} em ${target}.`,
+      alreadyFormat: (format) =>
+        `Este arquivo já está em ${format}. Comprima-o em vez disso.`,
+      noConverter: (actual, target) =>
+        `Ainda não há conversor de ${actual} para ${target}.`,
+    };
+  }
+  if (locale === 'de') {
+    return {
+      heicConverter: 'HEIC-zu-JPG-Konverter öffnen',
+      browseAll: 'Alle Tools anzeigen',
+      openCompressor: (format) => `${format}-Kompressor öffnen`,
+      openConverter: (actual, target) =>
+        `${actual}-zu-${target}-Konverter öffnen`,
+      onlyAccepts: (accepted) =>
+        `Diese Seite akzeptiert nur ${accepted}-Dateien.`,
+      notSupported: (actual) =>
+        `${actual}-Dateien werden von der aktuellen Browser-Pipeline nicht unterstützt.`,
+      converts: (accepted, target) =>
+        `Diese Seite konvertiert ${accepted} in ${target}.`,
+      alreadyFormat: (format) =>
+        `Diese Datei ist bereits ${format}. Komprimieren Sie sie stattdessen.`,
+      noConverter: (actual, target) =>
+        `Es gibt noch keinen ${actual}-zu-${target}-Konverter.`,
+    };
+  }
+  return {
+    heicConverter: 'Open the HEIC to JPG converter',
+    browseAll: 'Browse all tools',
+    openCompressor: (format) => `Open the ${format} compressor`,
+    openConverter: (actual, target) =>
+      `Open the ${actual} to ${target} converter`,
+    onlyAccepts: (accepted) => `This page only accepts ${accepted} files.`,
+    notSupported: (actual) =>
+      `${actual} files are not supported by the current browser pipeline.`,
+    converts: (accepted, target) =>
+      `This page converts ${accepted} to ${target}.`,
+    alreadyFormat: (format) =>
+      `This file is already ${format}. Compress it instead.`,
+    noConverter: (actual, target) =>
+      `No ${actual} to ${target} converter is available yet.`,
+  };
+}
+
 function compressorPath(
   format: PageImageFormat | undefined
 ): string | undefined {
@@ -56,25 +125,26 @@ function compressorGuide(
   acceptedLabel: string,
   locale: Locale
 ): FormatGuide {
+  const copy = guideCopy(locale);
   const path = compressorPath(actual);
   if (path === undefined) {
     if (actual === 'heic') {
       return {
         href: getLocalizedPath('/converter/convert-heic-to-jpg', locale),
-        label: 'Open the HEIC to JPG converter',
-        detail: `This page only accepts ${acceptedLabel} files.`,
+        label: copy.heicConverter,
+        detail: copy.onlyAccepts(acceptedLabel),
       };
     }
     return {
       href: toTools(locale),
-      label: 'Browse all tools',
-      detail: `${formatLabel(actual)} files are not supported by the current browser pipeline.`,
+      label: copy.browseAll,
+      detail: copy.notSupported(formatLabel(actual)),
     };
   }
   return {
     href: getLocalizedPath(path, locale),
-    label: `Open the ${formatLabel(actual)} compressor`,
-    detail: `This page only accepts ${acceptedLabel} files.`,
+    label: copy.openCompressor(formatLabel(actual)),
+    detail: copy.onlyAccepts(acceptedLabel),
   };
 }
 
@@ -85,9 +155,16 @@ function converterGuide(
   acceptedLabel: string,
   locale: Locale
 ): FormatGuide {
+  const copy = guideCopy(locale);
   const targetLabel =
     targetDisplay ??
-    (target === undefined ? 'the target format' : formatLabel(target));
+    (target === undefined
+      ? locale === 'pt'
+        ? 'formato de destino'
+        : locale === 'de'
+          ? 'Zielformat'
+          : 'the target format'
+      : formatLabel(target));
   const actualAliases = formatAliases(actual);
   const targetAliases = target === undefined ? [] : formatAliases(target);
 
@@ -102,8 +179,8 @@ function converterGuide(
   if (converter !== undefined) {
     return {
       href: getLocalizedPath(converter.path, locale),
-      label: `Open the ${formatLabel(actual)} to ${targetLabel} converter`,
-      detail: `This page converts ${acceptedLabel} to ${targetLabel}.`,
+      label: copy.openConverter(formatLabel(actual), targetLabel),
+      detail: copy.converts(acceptedLabel, targetLabel),
     };
   }
 
@@ -112,16 +189,16 @@ function converterGuide(
     if (path !== undefined) {
       return {
         href: getLocalizedPath(path, locale),
-        label: `Open the ${formatLabel(target)} compressor`,
-        detail: `This file is already ${formatLabel(target)}. Compress it instead.`,
+        label: copy.openCompressor(formatLabel(target)),
+        detail: copy.alreadyFormat(formatLabel(target)),
       };
     }
   }
 
   return {
     href: toTools(locale),
-    label: 'Browse all tools',
-    detail: `No ${formatLabel(actual)} to ${targetLabel} converter is available yet.`,
+    label: copy.browseAll,
+    detail: copy.noConverter(formatLabel(actual), targetLabel),
   };
 }
 
@@ -149,12 +226,13 @@ export function getWorkspaceFormatPolicy({
     accept: FORMAT_ACCEPT[acceptedFormat],
     matches: (file) => detectImageFormat(file) === acceptedFormat,
     guideFor: (file) => {
+      const copy = guideCopy(locale);
       const actual = detectImageFormat(file);
       if (actual === undefined) {
         return {
           href: toTools(locale),
-          label: 'Browse all tools',
-          detail: `This page only accepts ${acceptedLabel} files.`,
+          label: copy.browseAll,
+          detail: copy.onlyAccepts(acceptedLabel),
         };
       }
       return toolId === 'convert'

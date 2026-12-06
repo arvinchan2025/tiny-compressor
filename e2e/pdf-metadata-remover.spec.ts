@@ -115,10 +115,10 @@ test.describe('PDF metadata remover', () => {
     );
   });
 
-  test('non-English locales redirect to the English tool page', async ({
+  test('retired locales redirect to the English tool page', async ({
     page,
   }) => {
-    await page.goto('/de/compressor/remove-pdf-metadata');
+    await page.goto('/es/compressor/remove-pdf-metadata');
     await expect(page).toHaveURL(
       /\/compressor\/remove-pdf-metadata$/
     );

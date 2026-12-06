@@ -223,7 +223,7 @@ export const HOME_DE: HomeContent = {
     },
   },
   faq: {
-    eyebrow: 'FAQ',
+    eyebrow: 'Häufige Fragen',
     title: 'Fragen, beantwortet.',
     subtitle:
       'Komprimierung, Datenschutz und Formatdetails — ohne Kleingedrucktes.',

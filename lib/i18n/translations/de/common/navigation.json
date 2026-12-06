@@ -33,6 +33,10 @@
       "speed": "Geschwindigkeit"
     },
     "tools": {
+      "removePdfMetadata": {
+        "name": "PDF-Metadaten-Entferner",
+        "description": "Autor, Titel und Softwareeigenschaften aus einer PDF entfernen"
+      },
       "png": {
         "name": "PNG-Kompressor",
         "description": "Komprimieren Sie PNG-Bilder mit verlustfreier Optimierung",
@@ -1183,6 +1187,7 @@
   },
   "toolsPage": {
     "description": "Alle TinyCompressor-Tools nach Kategorie: JPEG, PNG, WebP, AVIF, GIF und BMP komprimieren, Bilder skalieren, PDF und Video komprimieren oder zwischen JPG, PNG und WebP konvertieren. Alle Tools laufen in Ihrem Browser.",
-    "openTool": "Tool öffnen"
+    "openTool": "Tool öffnen",
+    "toolCount": "{count} Tools"
   }
 }

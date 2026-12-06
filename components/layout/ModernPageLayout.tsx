@@ -211,7 +211,7 @@ export default async function ModernPageLayout(props: any) {
           ) : null}
 
           {/* FAQ Section - 延迟渲染直到翻译加载完成 */}
-          <FAQSection translator={translator}/>
+          <FAQSection translator={translator} locale={locale}/>
 
           {/* Related tools - white hairline cards */}
           <CTASection translator={translator} locale={locale}/>

@@ -59,6 +59,9 @@ test.describe('locale routing consistency', () => {
       '<link rel="alternate" hrefLang="en" href="https://tinycompressor.com/compressor/compress-video"'
     );
     expect(ptHtml).toContain(
+      '<link rel="alternate" hrefLang="pt-BR" href="https://tinycompressor.com/pt/compressor/compress-video"'
+    );
+    expect(ptHtml).toContain(
       '<link rel="alternate" hrefLang="de" href="https://tinycompressor.com/de/compressor/compress-video"'
     );
     expect(ptHtml).toContain('<link rel="alternate" hrefLang="x-default"');
@@ -71,7 +74,7 @@ test.describe('locale routing consistency', () => {
       '<link rel="canonical" href="https://tinycompressor.com/de/converter/convert-heic-to-jpg"'
     );
     expect(deHtml).toContain(
-      '<link rel="alternate" hrefLang="pt" href="https://tinycompressor.com/pt/converter/convert-heic-to-jpg"'
+      '<link rel="alternate" hrefLang="pt-BR" href="https://tinycompressor.com/pt/converter/convert-heic-to-jpg"'
     );
 
     const enHeic = await request.get('/converter/convert-heic-to-jpg');

@@ -28,7 +28,11 @@ export default function HowToSection({
         ? 'Как это сделать'
         : locale === 'ar'
           ? 'كيفية الاستخدام'
-          : 'How to';
+          : locale === 'pt'
+            ? 'Como fazer'
+            : locale === 'de'
+              ? "So funktioniert's"
+              : 'How to';
   const toolLinkLabel =
     locale === 'fr'
       ? 'Utiliser l’outil'
@@ -36,7 +40,11 @@ export default function HowToSection({
         ? 'Использовать инструмент'
         : locale === 'ar'
           ? 'استخدم الأداة'
-          : 'Use the tool';
+          : locale === 'pt'
+            ? 'Abrir ferramenta'
+            : locale === 'de'
+              ? 'Tool öffnen'
+              : 'Use the tool';
 
   return (
     <section

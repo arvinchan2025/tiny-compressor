@@ -1,0 +1,133 @@
+{
+  "seo": {
+    "title": "PDF-Metadaten entfernen - Kostenlos online | TinyCompressor",
+    "description": "Autor, Titel, Ersteller, Hersteller und XMP-Metadaten einer PDF im Browser entfernen. Die Datei bleibt auf Ihrem Gerät; laden Sie eine saubere Kopie.",
+    "keywords": "pdf metadaten entfernen, pdf-metadaten entferner, metadaten aus pdf löschen, autor aus pdf entfernen"
+  },
+  "hero": {
+    "title": "PDF-Metadaten entfernen",
+    "description": "Entfernen Sie versteckte PDF-Metadaten, bevor Sie einen Lebenslauf, ein Manuskript, einen Vertrag oder eine Kundenlieferung teilen. Das Tool läuft vollständig im Browser: Die Datei wird nicht hochgeladen, und Sie laden eine saubere Kopie mit unverändertem sichtbarem Inhalt herunter.",
+    "subtitle": "Entfernt Titel, Autor, Thema, Schlüsselwörter, Ersteller, Hersteller, CreationDate, ModDate und XMP-Streams. Sichtbarer Text und Metadaten in eingebetteten Bildern bleiben unberührt.",
+    "badge": "Metadaten-Entferner"
+  },
+  "faq": {
+    "title": "Fragen zu PDF-Metadaten",
+    "description": "Was der Entferner löscht, was erhalten bleibt und wann das Entfernen von Metadaten nicht ausreicht.",
+    "items": [
+      {
+        "question": "Was ist ein PDF-Metadaten-Entferner?",
+        "answer": "Ein PDF-Metadaten-Entferner löscht versteckte Dokumenteigenschaften wie Autor, Titel, Thema, Schlüsselwörter, Ersteller, Hersteller und XMP-Metadaten. Die sichtbaren Seiten bleiben unverändert; nur die eingebettete Beschreibung der Datei wird bereinigt."
+      },
+      {
+        "question": "Welche Metadaten entfernt dieses Tool?",
+        "answer": "Es leert die Standardfelder des Dokumentinformationsverzeichnisses, darunter Titel, Autor, Thema, Schlüsselwörter, Ersteller, Hersteller, CreationDate und ModDate. Außerdem entfernt es XMP-Metadatenströme aus dem Katalog, den Seiten und anderen Objekten, die darauf verweisen."
+      },
+      {
+        "question": "Ändert das Entfernen der Metadaten das Aussehen der PDF?",
+        "answer": "Nein. Das Tool schreibt die Dateistruktur neu, bearbeitet aber weder Seiteninhalt, Schriften, Bilder, Anmerkungen noch Formularfelder. Öffnen Sie die heruntergeladene Kopie immer und prüfen Sie sie, bevor Sie sie weitergeben."
+      },
+      {
+        "question": "Kann ich Metadaten aus einem Lebenslauf oder Manuskript entfernen?",
+        "answer": "Ja. Das hilft, wenn eine Lebenslaufvorlage oder ein Manuskript einen Autorennamen, eine Institution oder eine Software-Signatur enthält, die Sie nicht teilen möchten. Das Entfernen von Metadaten ist keine Anonymisierung: Sichtbarer Text, Änderungsverfolgung, Kommentare und Bildinhalte können Sie weiterhin identifizieren."
+      },
+      {
+        "question": "Werden Metadaten in eingebetteten Bildern entfernt?",
+        "answer": "Nein. Der Entferner bereinigt PDF-Dokumentmetadaten und XMP-Streams. EXIF- oder andere Metadaten in eingebetteten JPEG-, PNG- oder TIFF-Bildern bleiben unverändert, weil diese Bilder unverändert beibehalten werden."
+      },
+      {
+        "question": "Wird die PDF auf einen Server hochgeladen?",
+        "answer": "Nein. Die PDF wird von pdf-lib in Ihrem Browser geöffnet und neu geschrieben. Es werden keine Dateidaten an TinyCompressor gesendet, und es ist kein Konto erforderlich. Verschlüsselte oder passwortgeschützte PDFs müssen vorher entsperrt werden."
+      }
+    ]
+  },
+  "scenarios": {
+    "eyebrow": "Anwendungsfälle",
+    "title": "Wann PDF-Metadaten entfernt werden sollten",
+    "description": "Metadaten werden leicht übersehen, weil die meisten PDF-Reader sie nicht anzeigen. In diesen Situationen ist eine saubere Datei wichtig.",
+    "items": [
+      {
+        "title": "Lebensläufe und CVs",
+        "text": "Eine PDF aus Word, Google Docs oder einer Vorlage kann Ihren Namen, Arbeitgeber oder Ihre Desktop-Software in den Eigenschaften tragen. Wenn Sie einen anonymisierten Lebenslauf, eine Portfolio-Probe oder einen Entwurf an einen Recruiter senden, verhindert das Entfernen dieser Felder, dass eine versehentliche Kennung mit der Datei reist. Der sichtbare Lebenslauf bleibt lesbar."
+      },
+      {
+        "title": "Einreichungen bei Fachzeitschriften und Konferenzen",
+        "text": "Viele Zeitschriften nutzen Doppelblind-Begutachtung, aber die PDF kann den Autor trotzdem in ihren Eigenschaften nennen, selbst wenn die Titelseite anonymisiert ist. Das Leeren der Dokumentinformationen und XMP-Blöcke entfernt dieses häufige Leck. Namen im Fließtext, in Abbildungen, in der Änderungsverfolgung oder in Metadaten eingebetteter Bilder werden dadurch nicht entfernt; prüfen Sie diese Punkte separat."
+      },
+      {
+        "title": "Verträge und juristische Entwürfe",
+        "text": "Vertragsentwürfe zirkulieren zwischen Rechtsteams, Kunden und Lieferanten. Dokumenteigenschaften können den ursprünglichen Autor, die verwendete Software oder einen internen Dateititel verraten. Eine saubere Kopie lässt sich leichter außerhalb der Organisation versenden. Das Entfernen von Metadaten ist keine Schwärzung: sichtbare Klauseln bleiben vorhanden."
+      },
+      {
+        "title": "Kundenlieferungen",
+        "text": "Agenturen und Freelancer liefern oft PDF-Berichte, Angebote oder Rechnungen aus internen Vorlagen. Die Felder Hersteller und Ersteller können interne Tools oder Workstation-Details offenlegen. Wer sie entfernt, übergibt dem Kunden eine neutrale Datei, ohne Layout oder freigegebenen Inhalt zu verändern."
+      }
+    ],
+    "links": {
+      "lead": "Nach dem Bereinigen der Datei können Sie",
+      "compress": "eine PDF komprimieren",
+      "browse": "alle Kompressoren ansehen",
+      "directory": "das vollständige Tool-Verzeichnis öffnen"
+    }
+  },
+  "quickLinks": {
+    "title": "Verwandte Tools",
+    "description": "Weiter mit einem anderen PDF- oder Bildtool im Browser",
+    "items": [
+      {
+        "title": "PDF-Kompressor",
+        "description": "Eine PDF mit kompakten Objektstreams neu aufbauen",
+        "url": "/compressor/compress-pdf"
+      },
+      {
+        "title": "JPEG-Kompressor",
+        "description": "Fotos komprimieren, bevor Sie sie einer PDF hinzufügen",
+        "url": "/compressor/compress-jpeg"
+      },
+      {
+        "title": "Alle Tools",
+        "description": "Alle browserbasierten Tools ansehen",
+        "url": "/tools"
+      }
+    ]
+  },
+  "workspace": {
+    "title": "PDF-Metadaten-Entferner",
+    "subtitle": "PDF bis 100 MB, verarbeitet in Ihrem Browser",
+    "add": "PDF hinzufügen",
+    "replace": "PDF ersetzen",
+    "choose": "PDF auswählen",
+    "statusNoFile": "Keine Datei",
+    "statusReady": "Bereit",
+    "statusProcessing": "Wird verarbeitet",
+    "statusCompleted": "Abgeschlossen",
+    "metadataFound": "Gefundene Metadaten",
+    "metadataXmp": "XMP-Metadaten",
+    "metadataPresent": "Vorhanden",
+    "noMetadata": "Es wurden keine Standard-Dokumenteigenschaften gefunden. Der Neuaufbau prüft und entfernt trotzdem XMP-Metadatenströme.",
+    "fieldTitle": "Titel",
+    "fieldAuthor": "Autor",
+    "fieldSubject": "Thema",
+    "fieldKeywords": "Schlüsselwörter",
+    "fieldCreator": "Ersteller",
+    "fieldProducer": "Hersteller",
+    "fieldCreationDate": "Erstellt am",
+    "fieldModificationDate": "Geändert am",
+    "remove": "Metadaten entfernen",
+    "removeHint": "Die PDF wird neu geschrieben, daher kann das Ergebnis größer als das Original sein. Die tatsächliche Größe wird nach der Verarbeitung angezeigt.",
+    "processing": "Metadaten werden entfernt",
+    "processingDesc": "Dokumenteigenschaften und XMP-Streams werden geleert und die PDF neu geschrieben.",
+    "resultTitle": "Metadaten entfernt",
+    "resultDesc": "Laden Sie die bereinigte Kopie herunter. Sichtbarer Text, Bilder, Anmerkungen und Formularfelder bleiben unverändert.",
+    "output": "Ergebnis",
+    "from": "von {{size}} · {{ms}} ms",
+    "download": "Saubere PDF herunterladen",
+    "removeAnother": "Metadaten aus einer weiteren PDF entfernen",
+    "goodTitle": "Gut zu wissen",
+    "goodInfo": "Dokumenteigenschaften und XMP-Metadatenströme werden entfernt.",
+    "goodContent": "Sichtbarer Text, Bilder, Kommentare und Formularfelder bleiben erhalten.",
+    "goodSignatures": "Das Neuschreiben der Datei macht vorhandene digitale Signaturen ungültig.",
+    "goodPrivacy": "Die PDF wird auf Ihrem Gerät verarbeitet und nie hochgeladen.",
+    "errorInvalid": "Bitte laden Sie eine PDF-Datei hoch.",
+    "errorGeneric": "Die PDF konnte nicht verarbeitet werden. Sie ist möglicherweise beschädigt oder verschlüsselt."
+  }
+}

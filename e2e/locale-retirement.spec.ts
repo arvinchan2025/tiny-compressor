@@ -47,7 +47,7 @@ test.describe('retired locales', () => {
     const ptHtml = await (await request.get('/pt/compressor/compress-video')).text();
 
     expect(ptHtml).toContain('<link rel="alternate" hrefLang="en"');
-    expect(ptHtml).toContain('<link rel="alternate" hrefLang="pt"');
+    expect(ptHtml).toContain('<link rel="alternate" hrefLang="pt-BR"');
     expect(ptHtml).toContain('<link rel="alternate" hrefLang="de"');
     expect(ptHtml).toContain('<link rel="alternate" hrefLang="x-default"');
     for (const retired of ['zh', 'es', 'fr', 'ar', 'ja', 'ko', 'ru', 'it']) {
@@ -55,7 +55,7 @@ test.describe('retired locales', () => {
     }
 
     const enHtml = await (await request.get('/compressor/compress-webp')).text();
-    expect(enHtml).toContain('<link rel="alternate" hrefLang="pt"');
+    expect(enHtml).toContain('<link rel="alternate" hrefLang="pt-BR"');
     expect(enHtml).toContain('<link rel="alternate" hrefLang="de"');
     expect(enHtml).not.toContain('<link rel="alternate" hrefLang="es"');
   });
@@ -66,7 +66,7 @@ test.describe('retired locales', () => {
       (match) => match[1] ?? ''
     );
 
-    expect(locations.length).toBe(55);
+    expect(locations.length).toBe(57);
     for (const prefix of RETIRED_PREFIXES) {
       expect(
         locations.filter((url) =>
@@ -106,7 +106,7 @@ test.describe('retired locales', () => {
   test('kept locale pages still render in their language', async ({ request }) => {
     const pt = await request.get('/pt/compressor/compress-webp');
     expect(pt.status()).toBe(200);
-    expect(await pt.text()).toContain('lang="pt"');
+    expect(await pt.text()).toContain('lang="pt-BR"');
 
     const de = await request.get('/de/compressor/compress-webp');
     expect(de.status()).toBe(200);

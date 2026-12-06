@@ -43,7 +43,11 @@ export function CTASection({ translator, locale }: CTASectionProps) {
               ? 'Похожие'
               : locale === 'ar'
                 ? 'ذات صلة'
-                : 'Related'
+                : locale === 'pt'
+                  ? 'Relacionadas'
+                  : locale === 'de'
+                    ? 'Verwandt'
+                    : 'Related'
         }
         openToolLabel={
           locale === 'fr'
@@ -52,7 +56,11 @@ export function CTASection({ translator, locale }: CTASectionProps) {
               ? 'Открыть инструмент'
               : locale === 'ar'
                 ? 'فتح الأداة'
-                : 'Open tool'
+                : locale === 'pt'
+                  ? 'Abrir ferramenta'
+                  : locale === 'de'
+                    ? 'Tool öffnen'
+                    : 'Open tool'
         }
         items={items}
         maxItems={6}

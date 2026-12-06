@@ -1,20 +1,31 @@
 import StandardContainer from '@/components/ui/StandardContainer';
+import type { Locale } from '@/lib/i18n';
 import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
 interface FAQSectionProps {
   translator: ServerTranslator;
+  locale?: Locale;
 }
 
-export function FAQSection({ translator }: FAQSectionProps) {
+export function FAQSection({
+  translator,
+  locale = 'en',
+}: FAQSectionProps) {
   const { t, getRecords } = translator;
   const items = getRecords('faq.items');
+  const faqLabel =
+    locale === 'pt'
+      ? 'Perguntas frequentes'
+      : locale === 'de'
+        ? 'Häufige Fragen'
+        : 'FAQ';
 
   return (
     <section id="faq" className="border-b border-hairline bg-white py-14 md:py-[80px]">
       <StandardContainer variant="content" size="xl" center>
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-16">
           <div className="lg:sticky lg:top-24">
-            <p className="text-mono-label text-brand-deep">FAQ</p>
+            <p className="text-mono-label text-brand-deep">{faqLabel}</p>
             <h2 className="text-display-section mt-2.5 text-ink">
               {t('faq.title')}
             </h2>

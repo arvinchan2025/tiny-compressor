@@ -216,7 +216,12 @@ export function getToolTabs(
         active: false,
       },
       {
-        label: 'Remove metadata',
+        label:
+          locale === 'pt'
+            ? 'Remover metadados'
+            : locale === 'de'
+              ? 'Metadaten entfernen'
+              : 'Remove metadata',
         href: getLocalizedPath('/compressor/remove-pdf-metadata', locale),
         active: true,
       },

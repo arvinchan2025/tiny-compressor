@@ -41,6 +41,7 @@
     ]
   },
   "scenarios": {
+    "eyebrow": "Use cases",
     "title": "When to remove PDF metadata",
     "description": "Metadata is easy to forget because most PDF readers hide it. These are the common situations where a clean file matters.",
     "items": [

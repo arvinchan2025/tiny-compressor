@@ -17,6 +17,8 @@ const TRUST_ITEMS_EN = ['No upload', 'No sign-up', 'No watermark'];
 const TRUST_ITEMS_FR = ['Aucun envoi', 'Sans inscription', 'Sans filigrane'];
 const TRUST_ITEMS_RU = ['Без загрузки', 'Без регистрации', 'Без водяных знаков'];
 const TRUST_ITEMS_AR = ['بلا رفع', 'بلا تسجيل', 'بلا علامة مائية'];
+const TRUST_ITEMS_PT = ['Sem upload', 'Sem cadastro', "Sem marca d'água"];
+const TRUST_ITEMS_DE = ['Kein Upload', 'Keine Anmeldung', 'Kein Wasserzeichen'];
 
 export default function ToolPageHeader({
   locale,
@@ -34,7 +36,11 @@ export default function ToolPageHeader({
         ? TRUST_ITEMS_RU
         : locale === 'ar'
           ? TRUST_ITEMS_AR
-          : TRUST_ITEMS_EN;
+          : locale === 'pt'
+            ? TRUST_ITEMS_PT
+            : locale === 'de'
+              ? TRUST_ITEMS_DE
+              : TRUST_ITEMS_EN;
   const breadcrumbLabel =
     locale === 'fr'
       ? 'Fil d’Ariane'
@@ -42,7 +48,11 @@ export default function ToolPageHeader({
         ? 'Навигационная цепочка'
         : locale === 'ar'
           ? 'مسار التنقل'
-          : 'Breadcrumb';
+          : locale === 'pt'
+            ? 'Navegação estrutural'
+            : locale === 'de'
+              ? 'Navigationspfad'
+              : 'Breadcrumb';
   const relatedToolsLabel =
     locale === 'fr'
       ? 'Outils associés'
@@ -50,7 +60,11 @@ export default function ToolPageHeader({
         ? 'Похожие инструменты'
         : locale === 'ar'
           ? 'أدوات ذات صلة'
-          : 'Related tools';
+          : locale === 'pt'
+            ? 'Ferramentas relacionadas'
+            : locale === 'de'
+              ? 'Verwandte Tools'
+              : 'Related tools';
   const title = t('hero.title');
   const longDescription = t('hero.description');
   const subtitle = t('hero.subtitle');

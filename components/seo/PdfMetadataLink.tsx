@@ -9,7 +9,10 @@ interface PdfMetadataLinkCopy {
   tail: string;
 }
 
-const COPY: Record<'en' | 'fr' | 'ru' | 'ar', PdfMetadataLinkCopy> = {
+const COPY: Record<
+  'en' | 'fr' | 'ru' | 'ar' | 'pt' | 'de',
+  PdfMetadataLinkCopy
+> = {
   en: {
     lead: 'Sharing a PDF outside your team? Use the',
     anchor: 'PDF metadata remover',
@@ -30,6 +33,16 @@ const COPY: Record<'en' | 'fr' | 'ru' | 'ar', PdfMetadataLinkCopy> = {
     anchor: 'أداة إزالة بيانات PDF الوصفية',
     tail: 'لمسح المؤلف وبيانات البرنامج أولاً.',
   },
+  pt: {
+    lead: 'Vai compartilhar um PDF fora da equipe? Use o',
+    anchor: 'removedor de metadados de PDF',
+    tail: 'para limpar autor e software antes.',
+  },
+  de: {
+    lead: 'Teilen Sie ein PDF außerhalb Ihres Teams? Nutzen Sie den',
+    anchor: 'PDF-Metadaten-Entferner',
+    tail: 'um Autor und Softwareangaben vorher zu löschen.',
+  },
 };
 
 function copyFor(locale: Locale): PdfMetadataLinkCopy {
@@ -41,6 +54,12 @@ function copyFor(locale: Locale): PdfMetadataLinkCopy {
   }
   if (locale === 'ar') {
     return COPY.ar;
+  }
+  if (locale === 'pt') {
+    return COPY.pt;
+  }
+  if (locale === 'de') {
+    return COPY.de;
   }
   return COPY.en;
 }

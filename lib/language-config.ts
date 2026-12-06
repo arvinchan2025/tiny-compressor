@@ -72,12 +72,12 @@ export const LANGUAGE_INFO: Record<SupportedLanguage, LanguageInfo> = {
     direction: 'ltr', 
     locale: 'ko_KR' 
   },
-  pt: { 
-    name: 'Portuguese', 
-    nativeName: 'Português', 
-    flag: '🇵🇹', 
-    direction: 'ltr', 
-    locale: 'pt_PT' 
+  pt: {
+    name: 'Portuguese (Brazil)',
+    nativeName: 'Português (BR)',
+    flag: '🇧🇷',
+    direction: 'ltr',
+    locale: 'pt_BR'
   },
   ru: { 
     name: 'Russian', 

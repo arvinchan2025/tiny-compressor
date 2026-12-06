@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { permanentRedirect } from 'next/navigation';
 
 import ModernPageLayout, {
   getPageStaticProps,
@@ -25,12 +24,6 @@ interface RemovePdfMetadataPageProps {
 export async function generateMetadata(
   props: RemovePdfMetadataPageProps
 ): Promise<Metadata> {
-  // The tool is English-only for now. Other locales are permanently
-  // redirected below, so there is no localized copy to expose in metadata.
-  if (props.params.locale !== 'en') {
-    return {};
-  }
-
   return await getPageStaticProps({
     params: props.params,
     category: CATEGORY,
@@ -43,10 +36,6 @@ export async function generateMetadata(
 export default function RemovePdfMetadataPage({
   params,
 }: RemovePdfMetadataPageProps) {
-  if (params.locale !== 'en') {
-    permanentRedirect(PATHNAME);
-  }
-
   return (
     <ModernPageLayout
       locale={params.locale}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import StandardPageLayout from '@/components/layout/StandardPageLayout';
 import StandardContainer from '@/components/ui/StandardContainer';
 import StructuredData from '@/components/seo/StructuredData';
+import { getIndexableTools } from '@/config/tools';
 import { getToolMenu } from '@/lib/navigation/tool-menu';
 import {
   getTranslationString,
@@ -26,6 +27,7 @@ const FALLBACK_DESCRIPTION =
 async function getPageCopy(locale: Locale): Promise<{
   description: string;
   openTool: string;
+  toolCount: string;
 }> {
   const navigation = await loadServerTranslations('common/navigation', locale);
   return {
@@ -34,6 +36,10 @@ async function getPageCopy(locale: Locale): Promise<{
       FALLBACK_DESCRIPTION,
     openTool:
       getTranslationString(navigation, 'toolsPage.openTool') ?? 'Open tool',
+    toolCount: (
+      getTranslationString(navigation, 'toolsPage.toolCount') ??
+      '{count} tools'
+    ).replace('{count}', String(getIndexableTools().length)),
   };
 }
 
@@ -119,6 +125,9 @@ export default async function ToolsPage({ params }: ToolsPageProps) {
               </h1>
               <p className="text-body-lg mx-auto max-w-3xl text-ink-secondary dark:text-gray-300">
                 {description}
+              </p>
+              <p className="mt-4 inline-flex rounded-full border border-hairline bg-canvas px-3 py-1 text-sm font-semibold text-ink-secondary dark:border-gray-700 dark:bg-gray-850 dark:text-gray-300">
+                {copy.toolCount}
               </p>
             </div>
           </StandardContainer>

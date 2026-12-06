@@ -8,6 +8,7 @@ const TOOL_PATHS = [
   '/compressor/compress-pdf',
   '/compressor/compress-video',
   '/compressor/resize',
+  '/compressor/remove-pdf-metadata',
   '/converter/convert-heic-to-jpg',
   '/converter/convert-jpg-to-png',
   '/converter/convert-jpg-to-webp',
@@ -16,8 +17,6 @@ const TOOL_PATHS = [
   '/converter/convert-webp-to-jpg',
   '/converter/convert-webp-to-png',
 ] as const;
-
-const EN_ONLY_TOOL_PATHS = ['/compressor/remove-pdf-metadata'] as const;
 
 const LOCALES = ['en', 'pt', 'de'] as const;
 
@@ -98,12 +97,7 @@ test.describe('GEO endpoints and tool-page JSON-LD', () => {
     request,
   }) => {
     for (const locale of LOCALES) {
-      const paths =
-        locale === 'en'
-          ? [...TOOL_PATHS, ...EN_ONLY_TOOL_PATHS]
-          : TOOL_PATHS;
-
-      for (const path of paths) {
+      for (const path of TOOL_PATHS) {
         const response = await request.get(localizedPath(locale, path));
         expect(response.status(), `${locale}${path}`).toBe(200);
 

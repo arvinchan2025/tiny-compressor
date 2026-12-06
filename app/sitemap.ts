@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { getSitemapPages } from '@/config/tools';
 import { supportedLocales, defaultLocale } from '@/lib/i18n';
-import { cleanSiteUrl } from '@/lib/seo/seo-url';
+import { cleanSiteUrl, getHreflangCode } from '@/lib/seo/seo-url';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = cleanSiteUrl();
@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           languages: {
             ...Object.fromEntries(
               pageLocales.map((lang) => [
-                lang,
+                getHreflangCode(lang),
                 `${baseUrl}${lang === defaultLocale
                   ? (page.path === '/' ? '/' : page.path)
                   : `/${lang}${page.path === '/' ? '' : page.path}`}`,

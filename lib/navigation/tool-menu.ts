@@ -78,6 +78,26 @@ export async function getToolMenu(locale: Locale): Promise<ToolMenu> {
     description: getTranslationString(resize, 'seo.description') ?? '',
   });
 
+  const removePdfLabel = getTranslationString(
+    navigation,
+    'compressor.tools.removePdfMetadata.name'
+  );
+  if (removePdfLabel !== undefined) {
+    const registryTool = getToolById('remove-pdf-metadata');
+    compressItems.push({
+      label: removePdfLabel,
+      href: getLocalizedPath('/compressor/remove-pdf-metadata', locale),
+      description:
+        getTranslationString(
+          navigation,
+          'compressor.tools.removePdfMetadata.description'
+        ) ?? '',
+      ...(registryTool && !isToolIndexableForLocale(registryTool, locale)
+        ? { experimental: true }
+        : {}),
+    });
+  }
+
   const converterItems: ToolMenuItem[] = [];
   const rawConverters = translator.getTranslation('converterNavigation.tools');
   if (Array.isArray(rawConverters)) {

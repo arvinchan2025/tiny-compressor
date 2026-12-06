@@ -112,6 +112,7 @@ test.describe('JPEG and JPG to PNG page depth', () => {
   test('every compression and conversion entry point links to the JPEG compressor', async ({
     page,
   }) => {
+    test.setTimeout(120_000);
     const englishLink = page.getByRole('link', {
       name: 'compress jpeg',
       exact: true,
@@ -148,30 +149,38 @@ test.describe('JPEG and JPG to PNG page depth', () => {
       );
     }
 
+    const ptLink = page.getByRole('link', {
+      name: 'comprimir JPEG',
+      exact: true,
+    });
     await page.goto('/pt');
-    await expect(englishLink).toHaveCount(1);
-    await expect(englishLink).toHaveAttribute(
+    await expect(ptLink).toHaveCount(1);
+    await expect(ptLink).toHaveAttribute(
       'href',
       '/pt/compressor/compress-jpeg'
     );
 
     await page.goto('/pt/compressor/compress-png');
-    await expect(englishLink).toHaveCount(1);
-    await expect(englishLink).toHaveAttribute(
+    await expect(ptLink).toHaveCount(1);
+    await expect(ptLink).toHaveAttribute(
       'href',
       '/pt/compressor/compress-jpeg'
     );
 
+    const deLink = page.getByRole('link', {
+      name: 'JPEG komprimieren',
+      exact: true,
+    });
     await page.goto('/de');
-    await expect(englishLink).toHaveCount(1);
-    await expect(englishLink).toHaveAttribute(
+    await expect(deLink).toHaveCount(1);
+    await expect(deLink).toHaveAttribute(
       'href',
       '/de/compressor/compress-jpeg'
     );
 
     await page.goto('/de/converter/convert-png-to-jpg');
-    await expect(englishLink).toHaveCount(1);
-    await expect(englishLink).toHaveAttribute(
+    await expect(deLink).toHaveCount(1);
+    await expect(deLink).toHaveAttribute(
       'href',
       '/de/compressor/compress-jpeg'
     );

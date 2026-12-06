@@ -33,6 +33,10 @@
       "speed": "Velocidade"
     },
     "tools": {
+      "removePdfMetadata": {
+        "name": "Removedor de metadados de PDF",
+        "description": "Remova autor, título e propriedades de software de um PDF"
+      },
       "png": {
         "name": "Compressor PNG",
         "description": "Comprima imagens PNG com otimização sem perda",
@@ -1187,6 +1191,7 @@
   },
   "toolsPage": {
     "description": "Navegue por todas as ferramentas do TinyCompressor por categoria: comprima imagens JPEG, PNG, WebP, AVIF, GIF e BMP, redimensione imagens, comprima PDF e vídeo, ou converta entre JPG, PNG e WebP. Todas as ferramentas rodam no seu navegador.",
-    "openTool": "Abrir ferramenta"
+    "openTool": "Abrir ferramenta",
+    "toolCount": "{count} ferramentas"
   }
 }
