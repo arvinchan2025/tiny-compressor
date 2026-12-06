@@ -4,17 +4,22 @@
   "links": {
     "home": "الرئيسية",
     "compressor": "ضاغط",
-    "converter": "محول"
+    "converter": "محول",
+    "allTools": "كل الأدوات",
+    "imageResizer": "أداة تغيير حجم الصور"
   },
   "formats": {
     "jpeg": "JPEG",
     "webp": "WebP",
     "avif": "AVIF",
-    "png": "PNG"
+    "png": "PNG",
+    "compressorName": "ضاغط {{format}}"
   },
   "legal": {
     "privacy": "سياسة الخصوصية",
-    "terms": "شروط الخدمة"
+    "terms": "شروط الخدمة",
+    "cookieSettings": "إعدادات ملفات تعريف الارتباط",
+    "contact": "اتصل بنا"
   },
   "sections": {
     "quickLinks": "روابط سريعة",
@@ -23,7 +28,8 @@
   },
   "brand": {
     "name": "TinyCompressor",
-    "description": "أدوات ضغط وتحويل الصور الاحترافية"
+    "description": "أدوات ضغط وتحويل الصور الاحترافية",
+    "tagline": "معالجة محلية في المتصفح. بلا رفع. بلا تسجيل."
   },
   "social": {
     "twitter": "تابعنا على تويتر",

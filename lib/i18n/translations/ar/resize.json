@@ -59,5 +59,73 @@
       "processing": "جارٍ تغيير الحجم... {progress}%",
       "completed": "اكتمل تغيير الحجم!"
     }
+  },
+  "faq": {
+    "title": "الأسئلة الشائعة",
+    "description": "الأسئلة الشائعة حول أداة تغيير حجم الصور",
+    "items": [
+      {
+        "question": "ماذا يعني الحد الأقصى للأبعاد؟",
+        "answer": "هو أقصى طول مسموح للضلع الأطول في الصورة. يتم تغيير الضلع الأقصر بالنسبة نفسها للحفاظ على نسبة العرض إلى الارتفاع."
+      },
+      {
+        "question": "هل يحافظ تغيير الحجم على نسبة العرض إلى الارتفاع؟",
+        "answer": "نعم. خطوة تغيير الحجم تقوم بتحجيم الصورة فقط، ولا تقصها أو تمددها."
+      },
+      {
+        "question": "هل يتم رفع صوري؟",
+        "answer": "لا. يعمل تغيير الحجم في متصفحك ولا تُرسل الصورة إلى أي خادم."
+      },
+      {
+        "question": "ما التنسيقات المدعومة؟",
+        "answer": "JPEG وPNG وWebP وAVIF وGIF وBMP. يعتمد إخراج AVIF على مُرمّز AVIF في المتصفح."
+      },
+      {
+        "question": "هل سيكون الملف بعد تغيير الحجم أصغر دائمًا؟",
+        "answer": "ليس بالضرورة. تقليل البكسلات يقلل الحجم عادة، لكن إعادة الترميز قد تغير حجم الملف. قارن الحجم الأصلي بالحجم بعد التغيير قبل التنزيل."
+      }
+    ]
+  },
+  "quickLinks": {
+    "title": "أدوات ذات صلة",
+    "description": "استكشف المزيد من أدوات ضغط الصور وتحويلها",
+    "items": [
+      {
+        "title": "ضاغط PNG",
+        "description": "اضغط صور PNG",
+        "url": "/compressor/compress-png",
+        "icon": "🖼️"
+      },
+      {
+        "title": "ضاغط JPEG",
+        "description": "اضغط صور JPEG",
+        "url": "/compressor/compress-jpeg",
+        "icon": "📷"
+      },
+      {
+        "title": "ضاغط WebP",
+        "description": "اضغط صور WebP",
+        "url": "/compressor/compress-webp",
+        "icon": "🌐"
+      },
+      {
+        "title": "ضاغط AVIF",
+        "description": "اضغط صور AVIF",
+        "url": "/compressor/compress-avif",
+        "icon": "⚡"
+      },
+      {
+        "title": "ضاغط GIF",
+        "description": "عالج صور GIF",
+        "url": "/compressor/compress-gif",
+        "icon": "🎬"
+      },
+      {
+        "title": "محول الصور",
+        "description": "حوّل بين تنسيقات الصور",
+        "url": "/converter",
+        "icon": "🔄"
+      }
+    ]
   }
 }

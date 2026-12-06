@@ -19,7 +19,8 @@
       "reset": "إعادة تعيين",
       "cancel": "إلغاء",
       "convert": "تحويل",
-      "downloadAll": "تحميل الكل"
+      "downloadAll": "تحميل الكل",
+      "compress": "اضغط الآن"
     },
     "status": {
       "processing": "جاري المعالجة... {{progress}}%"
@@ -59,7 +60,14 @@
       "advancedTitle": "إعدادات متقدمة",
       "quality": "جودة",
       "metadata": "الحفاظ على البيانات الوصفية",
-      "optimize": "تحسين للويب"
+      "optimize": "تحسين للويب",
+      "qualityLow": "منخفضة (ملف أصغر)",
+      "qualityMedium": "متوسطة",
+      "qualityHigh": "عالية (أفضل جودة)",
+      "keepMetadata": "الاحتفاظ بالبيانات الوصفية",
+      "metadataDesc": "الحفاظ على EXIF وGPS ومعلومات الكاميرا",
+      "progressive": "JPEG تدريجي",
+      "progressiveDesc": "تحميل الصور تدريجيًا لتحسين أداء الويب"
     },
     "download": {
       "downloadAll": "تحميل جميع الملفات"
@@ -101,7 +109,12 @@
       "fileTooLarge": "الملف {fileName} كبير جداً. يرجى اختيار ملف أصغر من 50 ميجابايت",
       "unsupportedFormat": "تنسيق الملف غير مدعوم: {fileName}",
       "conversionFailed": "فشل في التحويل",
-      "processingFailed": "فشل في معالجة {fileName}"
+      "processingFailed": "فشل في معالجة {fileName}",
+      "metadataFailed": "تعذرت قراءة البيانات الوصفية للفيديو. قد يكون الملف تالفًا",
+      "compressionFailed": "فشل ضغط الفيديو. جرّب إعداد جودة أو ملفًا آخر",
+      "loadFailed": "تعذر تحميل FFmpeg. حدّث الصفحة وحاول مرة أخرى",
+      "browserNotSupported": "متصفحك لا يدعم ضغط الفيديو. استخدم إصدارًا حديثًا من Chrome أو Edge أو Firefox",
+      "engineNotReady": "محرك معالجة الفيديو لا يزال قيد التحميل. يرجى الانتظار..."
     },
     "error": {
       "title": "حدث خطأ ما",
@@ -140,7 +153,8 @@
         "size": "الحجم",
         "dimensions": "الأبعاد",
         "remove": "إزالة",
-        "status": "الحالة"
+        "status": "الحالة",
+        "countOne": "ملف واحد"
       },
       "results": {
         "title": "النتائج",
@@ -217,6 +231,102 @@
           "output": "النتيجة"
         },
         "count": "{count} أصول"
+      },
+      "startOne": "بدء المعالجة (ملف واحد)",
+      "ui": {
+        "dropHint": "أفلت الملفات هنا أو تصفح",
+        "browse": "تصفح الملفات",
+        "run": "تشغيل",
+        "startAnother": "بدء دفعة أخرى",
+        "output": "الإخراج",
+        "custom": "مخصص",
+        "defaults": "الافتراضيات",
+        "advanced": "إعدادات متقدمة",
+        "hideAdvanced": "إخفاء الإعدادات المتقدمة",
+        "metadata": "البيانات الوصفية",
+        "kept": "محفوظة",
+        "removed": "تمت الإزالة",
+        "original": "الأصل",
+        "unsupported": "غير مدعوم",
+        "goodToKnow": "جدير بالمعرفة"
+      },
+      "intake": {
+        "formatNotAccepted": "التنسيق غير مقبول",
+        "singleRejected": "«{{name}}» ليس ملف {{format}}.",
+        "multiRejected": "تم تخطي {{count}} ملفات {{label}} لأن هذه الصفحة تقبل {{format}} فقط.",
+        "dismiss": "إغلاق تنبيه التنسيق"
+      },
+      "pdf": {
+        "title": "مساحة عمل PDF",
+        "add": "أضف ملف PDF",
+        "replace": "استبدل ملف PDF",
+        "subtitle": "PDF حتى 100 ميجابايت · تتم المعالجة في متصفحك",
+        "choose": "اختيار PDF",
+        "statusProcessing": "جارٍ المعالجة",
+        "statusCompleted": "مكتمل",
+        "statusReady": "جاهز",
+        "statusNoFile": "لا ملف",
+        "removeMetadata": "إزالة بيانات المستند الوصفية",
+        "removeMetadataDesc": "المؤلف والعنوان وتوقيعات البرامج والخصائص الاختيارية الأخرى. لا تتم إعادة ترميز الصور المضمنة.",
+        "resetDefaults": "إعادة التعيين إلى الافتراضيات",
+        "goodMetadataRemoved": "تتم إزالة بيانات المستند الوصفية قبل إعادة بناء PDF.",
+        "goodMetadataKept": "يتم الاحتفاظ ببيانات المستند الوصفية؛ ويُعاد بناء PDF باستخدام تدفقات كائنات مضغوطة.",
+        "goodImages": "لا تتم إعادة ترميز الصور المضمنة والنص.",
+        "goodNoOcr": "لا يتم إجراء OCR أو استخراج نص.",
+        "goodOriginalKept": "يُحتفظ بالأصل عندما لا يكون الملف المعاد بناؤه أصغر.",
+        "rebuilding": "إعادة بناء PDF",
+        "rebuildingDesc": "إزالة البيانات الوصفية وإعادة بناء تدفقات الكائنات.",
+        "smaller": "أصغر بنسبة {{percent}}%",
+        "originalKept": "تم الاحتفاظ بالأصل",
+        "from": "من {{size}} · {{ms}} مللي ثانية",
+        "compressAnother": "ضغط ملف PDF آخر",
+        "singleFile": "ملف PDF واحد · {{size}}",
+        "beforeRun": "تزيل إعادة البناء البيانات الوصفية. تبقى الصور المضمنة كما هي، لذا قد لا تصبح بعض ملفات PDF أصغر.",
+        "noFileHint": "أضف ملف PDF لرؤية حجم الإخراج.",
+        "pageSingular": "{{count}} صفحة",
+        "pagePlural": "{{count}} صفحات"
+      },
+      "video": {
+        "title": "مساحة عمل الفيديو",
+        "add": "أضف الفيديو",
+        "replace": "استبدل الفيديو",
+        "subtitle": "MP4 أو WebM أو فيديو يمكن للمتصفح فك ترميزه · حتى 500 ميجابايت",
+        "choose": "اختيار فيديو",
+        "statusLoading": "جارٍ تحميل FFmpeg",
+        "statusProcessing": "جارٍ المعالجة",
+        "statusCompleted": "مكتمل",
+        "statusReady": "جاهز",
+        "statusNoFile": "لا ملف",
+        "removeAria": "إزالة الفيديو",
+        "good1": "يعيد الوضع الافتراضي الترميز باستخدام متصفحك ويخرج ملف WebM.",
+        "good2": "ينزّل وضع FFmpeg المتقدم نحو 31 ميجابايت عند أول استخدام.",
+        "good3": "يعمل MP4 وWebM عندما يستطيع المتصفح فك ترميز برامجهما.",
+        "good4": "قد تصبح الفيديوهات المضغوطة مسبقًا أكبر؛ احتفظ بالأصل إذا كان الحجم مهمًا.",
+        "unsupportedTitle": "المتصفح غير مدعوم",
+        "unsupportedDesc": "لا يوفر هذا المتصفح واجهات برمجة الفيديو التي يستخدمها الضاغط. استخدم إصدارًا حديثًا من Chrome أو Edge أو Firefox.",
+        "reportedFormats": "التنسيقات المكتشفة: {{formats}}",
+        "ffmpegCached": "يتم تنزيل وقت تشغيل FFmpeg مرة واحدة ويخزنه المتصفح مؤقتًا.",
+        "keepTabOpen": "أبقِ هذه العلامة مفتوحة حتى ينتهي إعادة الترميز.",
+        "larger": "أكبر بنسبة {{percent}}%",
+        "noSizeChange": "لا تغيير في الحجم",
+        "smaller": "أصغر بنسبة {{percent}}%",
+        "from": "من {{size}} · {{s}} ثانية",
+        "singleFile": "فيديو واحد · {{size}}",
+        "beforeRunSimple": "يكتب مُرمّز المتصفح ملف WebM. قد يكون الإخراج أكبر للمدخلات المضغوطة مسبقًا.",
+        "beforeRunFfmpeg": "يعيد FFmpeg ترميز الفيديو. تنزّل أول عملية نحو 31 ميجابايت.",
+        "outputLarger": "الإخراج أكبر من الأصل. احتفظ بالأصل إذا كان الحجم مهمًا.",
+        "noFileHint": "أضف فيديو لرؤية حجم الإخراج."
+      },
+      "videoSettings": {
+        "qualityLow": "منخفضة",
+        "qualityMedium": "متوسطة",
+        "qualityHigh": "عالية",
+        "engine": "المحرك",
+        "simple": "بسيط",
+        "ffmpeg": "FFmpeg",
+        "audio": "الصوت",
+        "removed": "تمت الإزالة",
+        "resetDefaults": "إعادة التعيين إلى الافتراضيات"
       }
     }
   }

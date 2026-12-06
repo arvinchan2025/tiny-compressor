@@ -57,11 +57,20 @@ export async function generateMetadata({
       type: 'website',
       locale,
       siteName: 'TinyCompressor',
+      images: [
+        {
+          url: '/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'TinyCompressor - Image Compression Tool',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: ['/og-image.jpg'],
     },
     alternates: {
       canonical: buildCanonical('/tools', locale),
