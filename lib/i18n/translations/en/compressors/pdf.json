@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "PDF Compressor - Compress PDF Files Online Free",
-    "description": "Remove PDF metadata and rebuild the file locally in your browser. Embedded images are not recompressed; the original is kept when the result is not smaller.",
+    "description": "Compress PDFs in your browser with no upload. Remove author, title, and software metadata, then compare the original and output sizes before downloading.",
     "keywords": "PDF compressor, compress PDF, PDF optimization, reduce PDF size, PDF compressor online, free PDF compressor"
   },
   "hero": {
     "title": "PDF Compressor",
-    "description": "Rebuild PDFs locally with compact object streams and removed metadata. Embedded images are not recompressed.",
+    "description": "Compress PDFs entirely in your browser — files are never uploaded. Clear author, title, and creation-software metadata, then compare the original and output size before downloading.",
     "subtitle": "Rebuild PDFs locally with compact object streams and removed metadata. Embedded images are not recompressed.",
     "badge": "Compressor"
   },
