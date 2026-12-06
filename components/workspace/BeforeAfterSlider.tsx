@@ -230,6 +230,8 @@ export default function BeforeAfterSlider({
       <img
         src={originalUrl}
         alt={originalName}
+        width={originalDims?.width}
+        height={originalDims?.height}
         draggable={false}
         loading="lazy"
         decoding="async"
@@ -241,6 +243,8 @@ export default function BeforeAfterSlider({
         <img
           src={effectiveResultUrl}
           alt={resultName}
+          width={effectiveResultDims?.width}
+          height={effectiveResultDims?.height}
           draggable={false}
           loading="lazy"
           decoding="async"
