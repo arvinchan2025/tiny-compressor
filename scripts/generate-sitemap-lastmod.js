@@ -76,7 +76,9 @@ function indexableToolPaths() {
 
 function translationModule(toolPath) {
   const slug = toolPath.split('/').filter(Boolean).pop() || '';
-  if (toolPath.startsWith('/converter/')) return `converters/${slug}`;
+  if (toolPath.startsWith('/converter/')) {
+    return `converters/${slug.replace(/^convert-/, '')}`;
+  }
   if (toolPath === '/compressor/resize') return 'resize';
   if (toolPath.startsWith('/compressor/compress-')) {
     return `compressors/${slug.replace(/^compress-/, '')}`;
@@ -92,53 +94,24 @@ function pageFile(pathname) {
 }
 
 function filesFor(pathname, locale) {
-  const navigation = `lib/i18n/translations/${locale}/common/navigation.json`;
-
   if (pathname === '/') {
-    return [
-      pageFile(pathname),
-      'components/home/HomeClient.tsx',
-      'components/home/ModernHomePage.tsx',
-      HOME_CONTENT[locale],
-    ];
+    return [HOME_CONTENT[locale]];
   }
 
   if (pathname === '/tools') {
-    return [
-      pageFile(pathname),
-      'lib/navigation/tool-menu.ts',
-      navigation,
-    ];
+    return [pageFile(pathname)];
   }
 
   if (pathname === '/compressor') {
-    return [
-      pageFile(pathname),
-      'components/compressor/ModernCompressorNavigation.tsx',
-    ];
+    return ['components/compressor/ModernCompressorNavigation.tsx'];
   }
 
   if (pathname === '/converter') {
-    return [
-      pageFile(pathname),
-      'components/converter/ModernConverterNavigation.tsx',
-    ];
+    return ['components/converter/ModernConverterNavigation.tsx'];
   }
 
-  const depthContent =
-    locale === 'en'
-      ? 'components/tool-page/toolPageContent.ts'
-      : `components/tool-page/toolPageContent.${locale}.ts`;
-  const howToContent =
-    locale === 'en'
-      ? 'components/sections/howToContent.ts'
-      : `components/sections/howToContent.${locale}.ts`;
-
   return [
-    pageFile(pathname),
     `lib/i18n/translations/${locale}/${translationModule(pathname)}.json`,
-    depthContent,
-    howToContent,
     ...(TOOL_SOURCE_OVERRIDES[pathname] || []),
   ];
 }
@@ -154,7 +127,7 @@ function previousManifest() {
 function readGitDates(allFiles) {
   const log = execFileSync(
     'git',
-    ['log', '--format=__COMMIT__%cI', '--name-only', '--', ...allFiles],
+    ['log', '--format=__COMMIT__%cs', '--name-only', '--', ...allFiles],
     { cwd: root, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 }
   );
 
@@ -163,8 +136,7 @@ function readGitDates(allFiles) {
 
   for (const line of log.split(/\r?\n/)) {
     if (line.startsWith('__COMMIT__')) {
-      const raw = line.slice('__COMMIT__'.length).trim();
-      currentDate = new Date(raw).toISOString();
+      currentDate = line.slice('__COMMIT__'.length).trim();
       continue;
     }
     const file = line.trim();
@@ -219,19 +191,18 @@ function main() {
     process.exit(1);
   }
 
-  const previous = previousManifest();
-  const now = new Date().toISOString();
+  const now = new Date().toISOString().slice(0, 10);
   const manifest = {};
 
   for (const { key, files } of entries) {
     const dates = files
-      .map((file) =>
-        git.dirty.has(file) ? now : git.dates.get(file)
-      )
+      .map((file) => (git.dirty.has(file) ? now : git.dates.get(file)))
       .filter(Boolean)
       .sort();
+    const latest = dates[dates.length - 1];
 
-    manifest[key] = dates[dates.length - 1] || previous[key] || now;
+    // No page-specific date means no lastmod. Never fall back to build time.
+    if (latest) manifest[key] = latest;
   }
 
   const sorted = {};
