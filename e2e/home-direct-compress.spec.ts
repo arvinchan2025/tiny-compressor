@@ -23,7 +23,7 @@ test.describe('首页直传压缩入口', () => {
     const download = quick.getByRole('button', { name: /Download PNG/i });
     await expect(download).toBeVisible({ timeout: 120_000 });
     await expect(quick.getByText(/% smaller/i).first()).toBeVisible();
-    await expect(page).toHaveURL(/\/$|\/en$|\/zh$/);
+    await expect(page).toHaveURL(/\/$|\/en$|\/pt$|\/de$/);
   });
 
   test('同格式多文件交给完整 workspace', async ({ page }) => {
@@ -56,6 +56,6 @@ test.describe('首页直传压缩入口', () => {
         .getByRole('alert')
         .filter({ hasText: 'same format' })
     ).toBeVisible();
-    await expect(page).toHaveURL(/\/$|\/en$|\/zh$/);
+    await expect(page).toHaveURL(/\/$|\/en$|\/pt$|\/de$/);
   });
 });

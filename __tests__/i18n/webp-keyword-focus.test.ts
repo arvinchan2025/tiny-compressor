@@ -2,20 +2,9 @@ import fs from 'fs';
 import path from 'path';
 
 import { getToolByPath } from '@/config/tools';
+import { supportedLocales } from '@/lib/i18n';
 
-const LOCALES = [
-  'en',
-  'zh',
-  'es',
-  'de',
-  'fr',
-  'ar',
-  'ja',
-  'ko',
-  'pt',
-  'ru',
-  'it',
-] as const;
+const LOCALES = supportedLocales;
 
 const WEBP_MODULES = [
   'converters/webp-to-jpg',

@@ -6,8 +6,9 @@
 import type { SupportedLanguage, LanguageInfo } from '@/types/i18n';
 
 // 支持的语言列表 - 统一配置
+// T7 起仅保留 en / pt / de；其余语言的旧 URL 由 middleware 301 到英文页。
 export const SUPPORTED_LANGUAGES = [
-  'en', 'zh', 'es', 'de', 'fr', 'ar', 'ja', 'ko', 'pt', 'ru', 'it'
+  'en', 'pt', 'de'
 ] as const satisfies readonly SupportedLanguage[];
 
 // 默认语言
@@ -139,7 +140,9 @@ export const isRTLLanguage = (locale: SupportedLanguage): boolean => {
 };
 
 export const isValidLanguage = (language: string): language is SupportedLanguage => {
-  return SUPPORTED_LANGUAGES.includes(language as SupportedLanguage);
+  return (SUPPORTED_LANGUAGES as readonly SupportedLanguage[]).includes(
+    language as SupportedLanguage
+  );
 };
 
 export const getLanguageInfo = (locale: SupportedLanguage): LanguageInfo => {

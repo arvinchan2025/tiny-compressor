@@ -1,28 +1,20 @@
 'use client';
 
 import React, {useState, useRef, useEffect} from 'react';
-import {Locale} from '@/lib/i18n';
+import {Locale, isValidLocale} from '@/lib/i18n';
 import {usePathname, useRouter} from "next/navigation";
-import {SUPPORTED_LOCALES} from "@/lib/language-config";
+import {SUPPORTED_LOCALES, LANGUAGE_INFO} from "@/lib/language-config";
 
 interface LanguageSwitcherProps {
   currentLocale: Locale;
   onLanguageChange?: (locale: string) => void;
 }
 
-const languages = [
-  {code: 'en', name: 'English', flag: '🇺🇸'},
-  {code: 'zh', name: '中文', flag: '🇨🇳'},
-  {code: 'es', name: 'Español', flag: '🇪🇸'},
-  {code: 'fr', name: 'Français', flag: '🇫🇷'},
-  {code: 'de', name: 'Deutsch', flag: '🇩🇪'},
-  {code: 'it', name: 'Italiano', flag: '🇮🇹'},
-  {code: 'ja', name: '日本語', flag: '🇯🇵'},
-  {code: 'ko', name: '한국어', flag: '🇰🇷'},
-  {code: 'pt', name: 'Português', flag: '🇵🇹'},
-  {code: 'ru', name: 'Русский', flag: '🇷🇺'},
-  {code: 'ar', name: 'العربية', flag: '🇸🇦'}
-];
+const languages = SUPPORTED_LOCALES.map((locale) => ({
+  code: locale,
+  name: LANGUAGE_INFO[locale].nativeName,
+  flag: LANGUAGE_INFO[locale].flag,
+}));
 
 export default function LanguageSwitcher({
                                            currentLocale,
@@ -33,11 +25,11 @@ export default function LanguageSwitcher({
   const router = useRouter();
   const pathname = usePathname();
   const onLanguageChange = (locale: string) => {
-    if (!SUPPORTED_LOCALES.includes(locale as Locale)) {
+    if (!isValidLocale(locale)) {
       return;
     }
 
-    const nextLocale = locale as Locale;
+    const nextLocale = locale;
 
     if (nextLocale === currentLocale) {
       return;
@@ -54,10 +46,7 @@ export default function LanguageSwitcher({
     // 移除原语言前缀
     const segments = pathname.split('/').filter(Boolean);
 
-    if (
-      segments.length > 0 &&
-      SUPPORTED_LOCALES.includes(segments[0] as Locale)
-    ) {
+    if (segments.length > 0 && isValidLocale(segments[0] ?? '')) {
       segments.shift();
     }
 

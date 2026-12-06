@@ -4,11 +4,34 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   defaultLocale,
   isValidLocale,
+  retiredLocales,
   Locale,
 } from '@/lib/i18n';
 
 const LOCALE_COOKIE = 'NEXT_LOCALE';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
+/**
+ * Retired locale prefixes are removed one-to-one:
+ * `/es/converter/convert-webp-to-jpg` → `/converter/convert-webp-to-jpg`.
+ * This runs before locale validation so the old URLs never fall through to
+ * the default-locale rewrite (which would 404 on `/en/es/...`).
+ */
+function getRetiredLocale(pathname: string): Locale | null {
+  const firstSegment = pathname.split('/').filter(Boolean)[0];
+
+  if (!firstSegment) {
+    return null;
+  }
+
+  return retiredLocales.includes(firstSegment as Locale)
+    ? (firstSegment as Locale)
+    : null;
+}
+
+function stripLocalePrefix(pathname: string, locale: Locale): string {
+  return pathname.replace(new RegExp(`^/${locale}(?=/|$)`), '') || '/';
+}
 
 /**
  * 获取 URL 中明确指定的语言。
@@ -77,6 +100,17 @@ function setLocaleCookie(
  */
 export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+
+  // 0. T7: retired locales 301 to the same English path.
+  const retiredLocale = getRetiredLocale(pathname);
+  if (retiredLocale !== null) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = stripLocalePrefix(pathname, retiredLocale);
+    // 301 is intentional: these URLs are permanently retired. The query
+    // string is preserved by clone().
+    return NextResponse.redirect(redirectUrl, 301);
+  }
+
   const pathLocale = getPathLocale(pathname);
 
   let response: NextResponse;

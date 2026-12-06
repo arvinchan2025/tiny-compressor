@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const switchCases = [
-  ['/fr/compressor/compress-video', 'Français', 'English', '/compressor/compress-video'],
+  ['/pt/compressor/compress-video', 'Português', 'English', '/compressor/compress-video'],
   ['/de/converter/convert-heic-to-jpg', 'Deutsch', 'English', '/converter/convert-heic-to-jpg'],
   ['/compressor/compress-video', 'English', 'Deutsch', '/de/compressor/compress-video'],
 ] as const;
@@ -35,7 +35,7 @@ test.describe('locale routing consistency', () => {
   test('localized pages keep internal links in their own locale', async ({
     page,
   }) => {
-    for (const locale of ['fr', 'de', 'pt']) {
+    for (const locale of ['de', 'pt']) {
       await page.goto(localizedPath(locale, '/compressor/compress-video'));
       const hrefs = await page.locator('a[href^="/"]').evaluateAll((els) =>
         els.map((el) => el.getAttribute('href') ?? '')
@@ -50,15 +50,19 @@ test.describe('locale routing consistency', () => {
   });
 
   test('canonical and hreflang are self-consistent', async ({ request }) => {
-    const fr = await request.get('/fr/compressor/compress-video');
-    const frHtml = await fr.text();
-    expect(frHtml).toContain(
-      '<link rel="canonical" href="https://tinycompressor.com/fr/compressor/compress-video"'
+    const pt = await request.get('/pt/compressor/compress-video');
+    const ptHtml = await pt.text();
+    expect(ptHtml).toContain(
+      '<link rel="canonical" href="https://tinycompressor.com/pt/compressor/compress-video"'
     );
-    expect(frHtml).toContain(
+    expect(ptHtml).toContain(
       '<link rel="alternate" hrefLang="en" href="https://tinycompressor.com/compressor/compress-video"'
     );
-    expect(frHtml).toContain('<link rel="alternate" hrefLang="x-default"');
+    expect(ptHtml).toContain(
+      '<link rel="alternate" hrefLang="de" href="https://tinycompressor.com/de/compressor/compress-video"'
+    );
+    expect(ptHtml).toContain('<link rel="alternate" hrefLang="x-default"');
+    expect(ptHtml).not.toContain('<link rel="alternate" hrefLang="es"');
 
     const deHeic = await request.get('/de/converter/convert-heic-to-jpg');
     const deHtml = await deHeic.text();

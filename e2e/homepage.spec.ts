@@ -30,11 +30,10 @@ test.describe('Homepage', () => {
     // language name, so a page-wide text lookup would hit strict mode.
     const languageMenu = page.getByRole('menu', { name: 'Language' });
     await expect(languageMenu.getByText('English')).toBeVisible();
-    await expect(languageMenu.getByText('中文')).toBeVisible();
-    await expect(languageMenu.getByText('Español')).toBeVisible();
+    await expect(languageMenu.getByText('Português')).toBeVisible();
     await expect(languageMenu.getByText('Deutsch')).toBeVisible();
-    await expect(languageMenu.getByText('Français')).toBeVisible();
-    await expect(languageMenu.getByText('العربية')).toBeVisible();
+    await expect(languageMenu.getByText('中文')).toHaveCount(0);
+    await expect(languageMenu.getByText('Español')).toHaveCount(0);
   });
 
   test('should display quick compress entry', async ({ page }) => {

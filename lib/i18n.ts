@@ -29,7 +29,25 @@ export type TranslationModule =
 export const defaultLocale: Locale = 'en'
 
 // Supported languages list
-export const supportedLocales: Locale[] = ['en', 'zh', 'es', 'de', 'fr', 'ar', 'ja', 'ko', 'pt', 'ru', 'it']
+export const supportedLocales: Locale[] = ['en', 'pt', 'de']
+
+/**
+ * Locales retired in T7. Their URLs must 301 to the same clean path in
+ * English (for example `/es/converter/convert-webp-to-jpg` →
+ * `/converter/convert-webp-to-jpg`). The `Locale` union keeps the old codes
+ * so existing translation modules and type maps still compile, but these
+ * locales are no longer routable, indexable, or listed in hreflang.
+ */
+export const retiredLocales: Locale[] = [
+  'zh',
+  'es',
+  'fr',
+  'ar',
+  'ja',
+  'ko',
+  'ru',
+  'it',
+]
 
 // Language display names
 export const localeNames: Record<Locale, string> = {

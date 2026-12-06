@@ -2,7 +2,7 @@
 
 > TinyCompressor provides browser-based image, PDF and video processing tools. Image and PDF files are processed locally in the browser and are not uploaded to a server. Video processing uses FFmpeg.wasm; its runtime may be downloaded from a CDN, while the file itself is decoded and encoded in the browser.
 
-Canonical site: https://tinycompressor.com. English pages use root URLs; other locales use language-prefixed routes. The public page inventory is listed in https://tinycompressor.com/sitemap.xml.
+Canonical site: https://tinycompressor.com. English pages use root URLs; Portuguese and German use /pt and /de. Retired locale prefixes 301 to the same English path. The public page inventory is listed in https://tinycompressor.com/sitemap.xml.
 
 ## Processing model
 

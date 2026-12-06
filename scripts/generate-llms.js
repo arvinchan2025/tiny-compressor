@@ -89,7 +89,7 @@ const content = `# TinyCompressor
 
 > TinyCompressor currently provides browser-based image, PDF, and video processing tools. Several image format conversion routes (HEIC→JPG and jpg/png/webp pairs) are verified and listed below. HEIC/HEIF decoding runs locally in the browser and files are never uploaded. AVIF-target converter routes are not listed as working tools until browser-level output verification confirms the encoded MIME type, because AVIF encoding depends on the browser.
 
-TinyCompressor's public website is ${site}. English pages use the root URL without an \`/en\` prefix. Other supported languages use locale prefixes.
+TinyCompressor's public website is ${site}. English pages use the root URL without an \`/en\` prefix. Portuguese and German use \`/pt\` and \`/de\` prefixes. Retired language prefixes (\`/zh\`, \`/es\`, \`/fr\`, \`/ar\`, \`/ja\`, \`/ko\`, \`/ru\`, \`/it\`) permanently redirect (301) to the same English path.
 
 ## Main pages
 
@@ -129,11 +129,11 @@ ${converterList(converterTools) || '- (none listed yet)'}
 - PNG compression is lossless; a quality slider does not change PNG output in the same way it changes JPEG/WebP/AVIF output.
 - The homepage quick compressor accepts one verified image at a time and does not offer an exact target-size (KB) input. Multi-file work is handed to the full compressor workspace.
 - The BMP and GIF compressor routes are not listed as indexable tools because their current processing implementations need review. The GIF route does not demonstrate animated-frame preservation or a GIF-specific encoder.
-- HEIC-to-JPG is a verified route: HEIC/HEIF is decoded locally in the browser (heic2any/libheif), then encoded to JPG at the selected quality. The English route is indexed; localized HEIC routes remain noindex until their copy is localized and verified. HEIC metadata is not carried into the JPG output.
+- HEIC-to-JPG is a verified route: HEIC/HEIF is decoded locally in the browser (heic2any/libheif), then encoded to JPG at the selected quality. Only the English route is indexed; the Portuguese and German HEIC routes remain noindex. HEIC metadata is not carried into the JPG output.
 - The AVIF-target converter routes (jpg/png/webp → avif) are excluded from indexing: their output depends on the browser AVIF encoder and each pair still requires browser-level verification of its actual output MIME type. Do not describe these excluded converter routes as verified working converters until those checks pass.
 - Do not assume a specific compression ratio, processing time, maximum file size, or output quality; results depend on the input file and tool settings.
 - For privacy and data-handling questions, refer to the [Privacy policy](${site}/privacy). Do not generalize one tool's processing behavior to every tool.
-- Prefer the English URLs above as canonical references. Localized versions are available through the site's language-prefixed routes and are listed in the XML sitemap.
+- Prefer the English URLs above as canonical references. Portuguese and German versions use the \`/pt\` and \`/de\` prefixes and are listed in the XML sitemap. Retired locale prefixes 301 to the same English path.
 
 ## Technical discovery
 
@@ -149,7 +149,7 @@ const fullContent = `# TinyCompressor — Full Specification
 
 > TinyCompressor provides browser-based image, PDF and video processing tools. Image and PDF files are processed locally in the browser and are not uploaded to a server. Video processing uses FFmpeg.wasm; its runtime may be downloaded from a CDN, while the file itself is decoded and encoded in the browser.
 
-Canonical site: ${site}. English pages use root URLs; other locales use language-prefixed routes. The public page inventory is listed in ${site}/sitemap.xml.
+Canonical site: ${site}. English pages use root URLs; Portuguese and German use /pt and /de. Retired locale prefixes 301 to the same English path. The public page inventory is listed in ${site}/sitemap.xml.
 
 ## Processing model
 

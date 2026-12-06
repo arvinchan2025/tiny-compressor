@@ -30,11 +30,11 @@ describe('getPageRobots (registry-driven noindex)', () => {
   });
 
   it('handles localized paths, trailing slashes, and queries', () => {
-    expect(getPageRobots('/zh/compressor/compress-gif')).toEqual({
+    expect(getPageRobots('/pt/compressor/compress-gif')).toEqual({
       index: false,
       follow: true,
     });
-    expect(getPageRobots('/zh/compressor/compress-gif/')).toEqual({
+    expect(getPageRobots('/pt/compressor/compress-gif/')).toEqual({
       index: false,
       follow: true,
     });

@@ -44,29 +44,6 @@ test.describe('WebP keyword focus', () => {
     expect(new Set(titles).size).toBe(PAGES.length);
   });
 
-  test('localized WebP pages do not link to translated URL segments', async ({
-    page,
-  }) => {
-    for (const path of [
-      '/es/compressor/compress-webp',
-      '/es/converter/convert-webp-to-avif',
-    ]) {
-      await page.goto(path);
-      const hrefs = await page
-        .locator('a[href^="/"]')
-        .evaluateAll((elements) =>
-          elements.map((element) => element.getAttribute('href') ?? '')
-        );
-
-      expect(
-        hrefs.filter(
-          (href) =>
-            href.startsWith('/compresor/') || href.startsWith('/convertidor/')
-        )
-      ).toEqual([]);
-    }
-  });
-
   test('the WebP to JPG page is the canonical WebP landing page', async ({
     page,
     request,

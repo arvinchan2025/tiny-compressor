@@ -97,75 +97,12 @@ test.describe('WebP page depth', () => {
     ).toBeVisible();
     await expect(page.locator('#faq details')).toHaveCount(12);
 
-    await page.goto('/ja/compressor/compress-webp');
-    await expect(
-      page.getByRole('heading', { name: '同じWebP、53%軽量化。' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { name: 'WebP入力、WebP出力。' })
-    ).toBeVisible();
-    await expect(page.locator('#faq details')).toHaveCount(12);
-
-    await page.goto('/zh/compressor/compress-webp');
-    await expect(
-      page.getByRole('heading', { name: '同一张 WebP，体积小 53%。' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { name: 'WebP 输入，WebP 输出。' })
-    ).toBeVisible();
-    await expect(page.locator('#faq details')).toHaveCount(12);
-
-    await page.goto('/ko/compressor/compress-webp');
-    await expect(
-      page.getByRole('heading', { name: '같은 WebP, 53% 더 가볍게.' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { name: 'WebP 입력, WebP 출력.' })
-    ).toBeVisible();
-    await expect(page.locator('#faq details')).toHaveCount(12);
-
     await page.goto('/de/compressor/compress-webp');
     await expect(
       page.getByRole('heading', { name: 'Dasselbe WebP, 53 % leichter.' })
     ).toBeVisible();
     await expect(
       page.getByRole('heading', { name: 'WebP rein, WebP raus.' })
-    ).toBeVisible();
-    await expect(page.locator('#faq details')).toHaveCount(12);
-
-    await page.goto('/es/compressor/compress-webp');
-    await expect(
-      page.getByRole('heading', { name: 'El mismo WebP, 53 % más ligero.' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { name: 'WebP entra, WebP sale.' })
-    ).toBeVisible();
-    await expect(page.locator('#faq details')).toHaveCount(12);
-
-    await page.goto('/fr/compressor/compress-webp');
-    await expect(
-      page.getByRole('heading', { name: 'Le même WebP, 53 % plus léger.' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { name: 'WebP en entrée, WebP en sortie.' })
-    ).toBeVisible();
-    await expect(page.locator('#faq details')).toHaveCount(10);
-
-    await page.goto('/ru/compressor/compress-webp');
-    await expect(
-      page.getByRole('heading', { name: 'Тот же WebP, на 53 % легче.' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { name: 'WebP на входе, WebP на выходе.' })
-    ).toBeVisible();
-    await expect(page.locator('#faq details')).toHaveCount(10);
-
-    await page.goto('/ar/compressor/compress-webp');
-    await expect(
-      page.getByRole('heading', { name: 'نفس WebP، أخف بنسبة 53%.' })
-    ).toBeVisible();
-    await expect(
-      page.getByRole('heading', { name: 'WebP يدخل، WebP يخرج.' })
     ).toBeVisible();
     await expect(page.locator('#faq details')).toHaveCount(12);
   });
