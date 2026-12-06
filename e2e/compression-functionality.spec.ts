@@ -145,9 +145,19 @@ test.describe('错误处理测试', () => {
   test('所有页面无控制台错误', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (msg) => {
-      if (msg.type() === 'error') {
-        errors.push(msg.text());
+      if (msg.type() !== 'error') {
+        return;
       }
+      // Third-party analytics/ad scripts are blocked in the test network.
+      // Their load failures are environmental, not page runtime errors.
+      const sourceUrl = msg.location().url;
+      if (
+        sourceUrl.includes('googletagmanager.com') ||
+        sourceUrl.includes('googlesyndication.com')
+      ) {
+        return;
+      }
+      errors.push(msg.text());
     });
 
     const pages = [
