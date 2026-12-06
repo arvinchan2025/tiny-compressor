@@ -1,0 +1,78 @@
+import { test, expect } from '@playwright/test';
+
+const switchCases = [
+  ['/fr/compressor/compress-video', 'Français', 'English', '/compressor/compress-video'],
+  ['/de/converter/convert-heic-to-jpg', 'Deutsch', 'English', '/converter/convert-heic-to-jpg'],
+  ['/compressor/compress-video', 'English', 'Deutsch', '/de/compressor/compress-video'],
+] as const;
+
+const ASSET_PREFIXES = [
+  '/_next',
+  '/fonts',
+  '/favicon',
+  '/apple-touch',
+  '/site.webmanifest',
+  '/og-image',
+  '/design',
+];
+
+function localizedPath(locale: string, path: string): string {
+  return locale === 'en' ? path || '/' : `/${locale}${path}`;
+}
+
+test.describe('locale routing consistency', () => {
+  for (const [path, current, target, expected] of switchCases) {
+    test(`language switcher ${path} -> ${target}`, async ({ page }) => {
+      await page.goto(path);
+      await page.getByRole('button', { name: `Language: ${current}` }).click();
+      await page.getByRole('menuitem', { name: new RegExp(target) }).click();
+      await expect(page).toHaveURL(
+        new RegExp(`${expected.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`)
+      );
+    });
+  }
+
+  test('localized pages keep internal links in their own locale', async ({
+    page,
+  }) => {
+    for (const locale of ['fr', 'de', 'pt']) {
+      await page.goto(localizedPath(locale, '/compressor/compress-video'));
+      const hrefs = await page.locator('a[href^="/"]').evaluateAll((els) =>
+        els.map((el) => el.getAttribute('href') ?? '')
+      );
+      const leaks = hrefs.filter(
+        (href) =>
+          !ASSET_PREFIXES.some((prefix) => href.startsWith(prefix)) &&
+          !href.startsWith(`/${locale}`)
+      );
+      expect(leaks, `${locale} page links outside its locale`).toEqual([]);
+    }
+  });
+
+  test('canonical and hreflang are self-consistent', async ({ request }) => {
+    const fr = await request.get('/fr/compressor/compress-video');
+    const frHtml = await fr.text();
+    expect(frHtml).toContain(
+      '<link rel="canonical" href="https://tinycompressor.com/fr/compressor/compress-video"'
+    );
+    expect(frHtml).toContain(
+      '<link rel="alternate" hrefLang="en" href="https://tinycompressor.com/compressor/compress-video"'
+    );
+    expect(frHtml).toContain('<link rel="alternate" hrefLang="x-default"');
+
+    const deHeic = await request.get('/de/converter/convert-heic-to-jpg');
+    const deHtml = await deHeic.text();
+    expect(deHtml).toContain('<meta name="robots" content="noindex, follow"');
+    expect(deHtml).not.toContain('rel="canonical"');
+
+    const enHeic = await request.get('/converter/convert-heic-to-jpg');
+    const enHtml = await enHeic.text();
+    expect(enHtml).toContain(
+      '<link rel="canonical" href="https://tinycompressor.com/converter/convert-heic-to-jpg"'
+    );
+    expect(enHtml).toContain('<meta name="robots" content="index, follow"');
+    expect(enHtml).not.toContain(
+      '<link rel="alternate" hrefLang="de"'
+    );
+  });
+});

@@ -1,6 +1,6 @@
 import CTAQuickLinks from "@/components/shared/CTAQuickLinks";
 import React from "react";
-import type { Locale } from '@/lib/i18n';
+import { getLocalizedPath, type Locale } from '@/lib/i18n';
 import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 
 interface CTASectionProps {
@@ -10,13 +10,26 @@ interface CTASectionProps {
 
 export function CTASection({ translator, locale }: CTASectionProps) {
   const { t, getRecords } = translator;
-  const items = getRecords('quickLinks.items').map((item) => ({
-    title: item['title'] ?? '',
-    description: item['description'] ?? '',
-    ...(item['url'] !== undefined ? { url: item['url'] } : {}),
-    ...(item['path'] !== undefined ? { path: item['path'] } : {}),
-    ...(item['icon'] !== undefined ? { icon: item['icon'] } : {}),
-  }));
+  const items = getRecords('quickLinks.items').map((item) => {
+    // quickLinks entries in the translation JSON are language-neutral paths.
+    // Always route them through the current locale so a German page never
+    // links to the English tool tree (and vice versa).
+    const rawUrl =
+      typeof item['url'] === 'string'
+        ? item['url']
+        : typeof item['path'] === 'string'
+          ? item['path']
+          : undefined;
+
+    return {
+      title: item['title'] ?? '',
+      description: item['description'] ?? '',
+      ...(rawUrl !== undefined
+        ? { url: getLocalizedPath(rawUrl, locale) }
+        : {}),
+      ...(item['icon'] !== undefined ? { icon: item['icon'] } : {}),
+    };
+  });
 
   return (
     <div className="relative z-10">
