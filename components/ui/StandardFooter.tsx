@@ -49,7 +49,7 @@ export default function StandardFooter({
 
   const formatLinks = [
     {
-      name: t('formats.compressorName', { format: t('formats.jpeg') }),
+      name: t('formats.jpegLink'),
       path: getLocalizedPath('/compressor/compress-jpeg', currentLocale),
     },
     {

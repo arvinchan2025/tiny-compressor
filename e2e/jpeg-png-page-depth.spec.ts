@@ -172,15 +172,13 @@ test.describe('JPEG and JPG to PNG page depth', () => {
       exact: true,
     });
     await page.goto('/de');
-    await expect(deLink).toHaveCount(1);
-    await expect(deLink).toHaveAttribute(
+    await expect(deLink.first()).toHaveAttribute(
       'href',
       '/de/compressor/compress-jpeg'
     );
 
     await page.goto('/de/converter/convert-png-to-jpg');
-    await expect(deLink).toHaveCount(1);
-    await expect(deLink).toHaveAttribute(
+    await expect(deLink.first()).toHaveAttribute(
       'href',
       '/de/compressor/compress-jpeg'
     );

@@ -13,7 +13,8 @@
     "webp": "WebP",
     "avif": "AVIF",
     "png": "PNG",
-    "compressorName": "{{format}} Compressor"
+    "compressorName": "{{format}} Compressor",
+    "jpegLink": "Compress JPEG"
   },
   "legal": {
     "privacy": "Privacy Policy",
