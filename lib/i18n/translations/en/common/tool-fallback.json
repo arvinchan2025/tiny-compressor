@@ -1,0 +1,7 @@
+{
+  "summary": "Accepts {formats} files up to {maxSize}. Processing runs in your browser; files are not uploaded.",
+  "formLabel": "Select a file for this tool",
+  "fileLabel": "Choose a file",
+  "submit": "Continue",
+  "note": "JavaScript is required to process the file. If the tool does not start, enable JavaScript and reload the page."
+}

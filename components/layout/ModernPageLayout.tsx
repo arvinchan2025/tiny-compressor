@@ -19,6 +19,8 @@ import {
 import { getToolHowTo } from "components/sections/howToContent";
 import ToolPageHeader from "@/components/tool-page/ToolPageHeader";
 import ToolSpecSection from "@/components/tool-page/ToolSpecSection";
+import ToolHydrationGate from "@/components/tool-page/ToolHydrationGate";
+import ToolServerFallback from "@/components/tool-page/ToolServerFallback";
 import JpegInternalLink from "@/components/seo/JpegInternalLink";
 import {
   createTranslator,
@@ -27,6 +29,9 @@ import {
   isFaqTranslationItem,
   loadServerTranslations,
 } from "@/lib/i18n/ssr-optimization";
+import { getLocalizedPath } from '@/lib/i18n';
+import { interpolate } from '@/lib/i18n/interpolate';
+import { getToolFallbackMeta } from '@/lib/tool-page/server-fallback';
 import {buildCanonical, buildHreflangs, cleanSiteUrl} from "@/lib/seo/seo-url";
 import StructuredData from '@/components/seo/StructuredData';
 import {
@@ -113,6 +118,37 @@ export default async function ModernPageLayout(props: any) {
   ];
 
   const tool = getToolByPath(pathname ?? `/${category}/${format}`);
+  const fallbackTranslations = await loadServerTranslations(
+    'common/tool-fallback',
+    locale
+  );
+  const fallbackMeta = getToolFallbackMeta(tool, format);
+  const fallbackSummaryTemplate =
+    getTranslationString(fallbackTranslations, 'summary') ?? '';
+  const fallbackSummary = fallbackSummaryTemplate
+    ? interpolate(fallbackSummaryTemplate, {
+        formats: fallbackMeta.formats,
+        maxSize: fallbackMeta.maxSize,
+      })
+    : '';
+  const fallbackDescription =
+    getTranslationString(translations, 'hero.description') ??
+    getTranslationString(translations, 'hero.subtitle') ??
+    seoDescription ??
+    '';
+  const fallbackAction = getLocalizedPath(
+    pathname ?? `/${category}/${format}`,
+    locale
+  );
+  const fallbackFormLabel =
+    getTranslationString(fallbackTranslations, 'formLabel') ?? '';
+  const fallbackFileLabel =
+    getTranslationString(fallbackTranslations, 'fileLabel') ?? '';
+  const fallbackSubmitLabel =
+    getTranslationString(fallbackTranslations, 'submit') ?? '';
+  const fallbackNote =
+    getTranslationString(fallbackTranslations, 'note') ?? '';
+
   let experimentBadge: string | undefined;
   if (tool && getPageRobots(pathname, locale) !== undefined) {
     const navTranslations = await loadServerTranslations('common/navigation', locale);
@@ -179,12 +215,29 @@ export default async function ModernPageLayout(props: any) {
               center
               className="relative z-10 py-8"
             >
-              <Operation
-                translations={translations}
-                operationTranslations={operationTranslations}
-                {...operationLayoutProps}
-                {...operationProps}
-              />
+              <ToolHydrationGate
+                fallback={
+                  <ToolServerFallback
+                    action={fallbackAction}
+                    description={fallbackDescription}
+                    summary={fallbackSummary}
+                    formLabel={fallbackFormLabel}
+                    fileLabel={fallbackFileLabel}
+                    submitLabel={fallbackSubmitLabel}
+                    note={fallbackNote}
+                    {...(fallbackMeta.accept !== undefined
+                      ? { accept: fallbackMeta.accept }
+                      : {})}
+                  />
+                }
+              >
+                <Operation
+                  translations={translations}
+                  operationTranslations={operationTranslations}
+                  {...operationLayoutProps}
+                  {...operationProps}
+                />
+              </ToolHydrationGate>
             </StandardContainer>
           ) : null}
 

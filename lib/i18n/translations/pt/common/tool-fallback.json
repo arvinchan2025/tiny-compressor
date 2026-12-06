@@ -1,0 +1,7 @@
+{
+  "summary": "Aceita arquivos {formats} de até {maxSize}. O processamento ocorre no seu navegador; os arquivos não são enviados.",
+  "formLabel": "Selecione um arquivo para esta ferramenta",
+  "fileLabel": "Escolher arquivo",
+  "submit": "Continuar",
+  "note": "É necessário JavaScript para processar o arquivo. Se a ferramenta não iniciar, ative o JavaScript e recarregue a página."
+}

@@ -1,0 +1,7 @@
+{
+  "summary": "Akzeptiert {formats}-Dateien bis {maxSize}. Die Verarbeitung läuft in Ihrem Browser; Dateien werden nicht hochgeladen.",
+  "formLabel": "Datei für dieses Tool auswählen",
+  "fileLabel": "Datei auswählen",
+  "submit": "Weiter",
+  "note": "Zum Verarbeiten der Datei ist JavaScript erforderlich. Wenn das Tool nicht startet, aktivieren Sie JavaScript und laden Sie die Seite neu."
+}
