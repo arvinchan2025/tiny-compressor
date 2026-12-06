@@ -75,7 +75,7 @@ export function softwareApplicationStructuredData(
   const url = absoluteUrl(meta.path, meta.locale);
   return {
     script: jsonLd({
-      '@type': 'SoftwareApplication',
+      '@type': ['SoftwareApplication', 'WebApplication'],
       '@id': `${url}#softwareapplication`,
       name: meta.name,
       description: meta.description,

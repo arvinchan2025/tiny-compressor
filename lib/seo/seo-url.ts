@@ -12,7 +12,11 @@ export function absoluteUrl(cleanPath: string, locale?: Locale): string {
   const clean = getCleanPath(cleanPath);
   const path =
     locale && locale !== defaultLocale ? `/${locale}${clean}` : clean;
-  return `${cleanSiteUrl()}${path === '/' ? '/' : path.replace(/\/{2,}/g, '/')}`;
+  const normalized =
+    path === '/'
+      ? '/'
+      : path.replace(/\/{2,}/g, '/').replace(/\/+$/, '');
+  return `${cleanSiteUrl()}${normalized}`;
 }
 
 export function buildCanonical(cleanPath: string, locale: Locale): string {

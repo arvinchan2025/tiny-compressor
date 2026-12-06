@@ -12,14 +12,36 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/admin/', '/api/'],
       },
       {
+        userAgent: 'GPTBot',
+        allow: '/',
+        disallow: ['/admin/', '/api/'],
+      },
+      {
+        userAgent: 'OAI-SearchBot',
+        allow: '/',
+        disallow: ['/admin/', '/api/'],
+      },
+      {
+        userAgent: 'PerplexityBot',
+        allow: '/',
+        disallow: ['/admin/', '/api/'],
+      },
+      {
+        userAgent: 'ClaudeBot',
+        allow: '/',
+        disallow: ['/admin/', '/api/'],
+      },
+      {
+        userAgent: 'Google-Extended',
+        allow: '/',
+        disallow: ['/admin/', '/api/'],
+      },
+      {
         userAgent: [
-          'OAI-SearchBot',
           'ChatGPT-User',
           'Claude-SearchBot',
           'Claude-User',
-          'PerplexityBot',
           'Applebot-Extended',
-          'Google-Extended',
           'Bytespider',
           'Cohere-AI',
           'YouBot',
@@ -29,14 +51,6 @@ export default function robots(): MetadataRoute.Robots {
         ],
         allow: '/',
         disallow: ['/admin/', '/api/'],
-      },
-      {
-        // Web/search crawlers that may train on site content without explicit
-        // GEO value are disallowed. GPTBot and ClaudeBot are OpenAI/Anthropic
-        // training crawlers; we opt them out while still allowing the search
-        // oriented agents (OAI-SearchBot, Claude-SearchBot, etc.) above.
-        userAgent: ['GPTBot', 'ClaudeBot'],
-        disallow: '/',
       },
     ],
     sitemap: sitemapUrl,

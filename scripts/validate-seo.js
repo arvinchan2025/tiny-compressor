@@ -38,11 +38,15 @@ try {
   const robots = read('app/robots.ts');
   check('robots has Sitemap declaration', /\/sitemap\.xml/.test(robots), 'missing Sitemap directive');
   check('robots is SSOT-driven (cleanSiteUrl)', /cleanSiteUrl/.test(robots), 'robots does not use cleanSiteUrl');
-  for (const bot of ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']) {
+  for (const bot of [
+    'GPTBot',
+    'OAI-SearchBot',
+    'PerplexityBot',
+    'ClaudeBot',
+    'Google-Extended',
+    'Claude-SearchBot',
+  ]) {
     check(`robots allows ${bot}`, new RegExp(bot).test(robots), `missing ${bot}`);
-  }
-  for (const bot of ['GPTBot', 'ClaudeBot']) {
-    check(`robots disallows ${bot}`, new RegExp(bot).test(robots) && /disallow:\s*['`"]\//.test(robots), `missing disallow for ${bot}`);
   }
   check(
     'robots does not block indexable tool routes',
@@ -171,7 +175,7 @@ try {
 try {
   const sd = read('lib/seo/structured-data.ts');
   for (const type of ['FAQPage', 'SoftwareApplication', 'Organization', 'WebSite', 'BreadcrumbList']) {
-    check(`structured-data defines ${type}`, new RegExp(`'@type':\\s*'${type}'`).test(sd), `missing ${type} in structured-data.ts`);
+    check(`structured-data defines ${type}`, new RegExp(`['"]${type}['"]`).test(sd), `missing ${type} in structured-data.ts`);
   }
   check('structured-data is SSOT (cleanSiteUrl)', /cleanSiteUrl/.test(sd), 'structured-data does not use cleanSiteUrl');
   check('StructuredData renders JSON-LD', /application\/ld\+json/.test(read('components/seo/StructuredData.tsx')), 'StructuredData missing ld+json type');

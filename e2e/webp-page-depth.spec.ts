@@ -119,5 +119,14 @@ test.describe('WebP page depth', () => {
       page.getByRole('heading', { name: 'WebP на входе, WebP на выходе.' })
     ).toBeVisible();
     await expect(page.locator('#faq details')).toHaveCount(10);
+
+    await page.goto('/ar/compressor/compress-webp');
+    await expect(
+      page.getByRole('heading', { name: 'نفس WebP، أخف بنسبة 53%.' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'WebP يدخل، WebP يخرج.' })
+    ).toBeVisible();
+    await expect(page.locator('#faq details')).toHaveCount(12);
   });
 });

@@ -346,5 +346,28 @@ test.describe('JPEG and JPG to PNG page depth', () => {
     await expect(
       page.getByRole('heading', { name: 'JPG на входе, PNG на выходе.' })
     ).toBeVisible();
+
+    await page.goto('/ar/compressor/compress-jpeg');
+    await expect(
+      page.getByRole('heading', { name: 'نفس JPEG، أخف بنسبة 33%.' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'JPG يدخل، JPG يخرج.' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', {
+        name: 'اضغط JPEG إلى 50 KB أو 100 KB أو 200 KB أو 500 KB',
+      })
+    ).toBeVisible();
+    await expect(page.locator('#faq details')).toHaveCount(19);
+
+    await page.goto('/ar/converter/convert-jpg-to-png');
+    await expect(
+      page.getByRole('heading', { name: 'نفس البكسلات. ملف أكبر.' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'JPG يدخل، PNG يخرج.' })
+    ).toBeVisible();
+    await expect(page.locator('#faq details')).toHaveCount(10);
   });
 });

@@ -20,7 +20,10 @@ function parse(script: string): Record<string, unknown> {
 describe('structured data', () => {
   it('marks tool pages as free browser applications', () => {
     const data = parse(softwareApplicationStructuredData(meta).script);
-    expect(data['@type']).toBe('SoftwareApplication');
+    expect(data['@type']).toEqual([
+      'SoftwareApplication',
+      'WebApplication',
+    ]);
     expect(data['operatingSystem']).toBe('Any');
     expect(data['isAccessibleForFree']).toBe(true);
     expect(data['applicationSubCategory']).toBe(
