@@ -1,4 +1,14 @@
+import path from 'path';
+
 import { test, expect } from '@playwright/test';
+
+const SAMPLE_WEBP = path.join(
+  __dirname,
+  '..',
+  'public',
+  'design',
+  'webp-sample-photo-before.webp'
+);
 
 test.describe('WebP page depth', () => {
   test('shows proof, formats, measured examples and FAQ', async ({ page }) => {
@@ -45,6 +55,36 @@ test.describe('WebP page depth', () => {
     await expect(
       page.getByText('400.4 KB → 186.5 KB · 53% smaller')
     ).toBeVisible();
+
+    const proof = page.locator('#before-after');
+    await expect(proof.getByText('Original · 400.4 KB')).toBeVisible();
+    await expect(proof.getByText('Compressed · 186.5 KB')).toBeVisible();
+    await expect(proof.getByText('189 ms')).toBeVisible();
+    await expect(
+      proof.getByRole('link', { name: 'JPG → WebP' })
+    ).toHaveAttribute('href', '/converter/convert-jpg-to-webp');
+    await expect(
+      proof.getByRole('link', { name: 'PNG → WebP' })
+    ).toHaveAttribute('href', '/converter/convert-png-to-webp');
+    await expect(
+      proof.getByRole('link', { name: 'WebP → JPG' })
+    ).toHaveAttribute('href', '/converter/convert-webp-to-jpg');
+  });
+
+  test('reports the real output size and elapsed time after a run', async ({
+    page,
+  }) => {
+    await page.goto('/compressor/compress-webp');
+    await page
+      .locator('input[type="file"]')
+      .setInputFiles(SAMPLE_WEBP);
+    await page.getByRole('button', { name: /Start Processing/i }).click();
+
+    const results = page.locator('section[aria-labelledby="workspace-results-title"]');
+    await expect(results.getByText(/400\.4 KB → \d+\.\d KB/)).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(results.getByText(/^\d+ms$/)).toBeVisible();
   });
 
   test('localized WebP depth headings render', async ({ page }) => {

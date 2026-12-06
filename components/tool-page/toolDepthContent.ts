@@ -13,6 +13,13 @@ export interface ToolDepthProofContent {
   height: number;
   dimensions: string;
   result: string;
+  /** Optional measured duration, shown next to the before/after sizes. */
+  time?: string;
+  /** Optional related converter links rendered with the proof block. */
+  links?: Array<{
+    label: string;
+    href: string;
+  }>;
   note: string;
   ctaLabel: string;
   ctaHref: string;

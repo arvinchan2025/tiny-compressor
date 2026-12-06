@@ -70,6 +70,12 @@ export default function ToolDepthSections({ content, locale }: ToolDepthSections
                 <p className="mt-0.5 text-[11px] text-ink-mute">
                   {proof.dimensions}
                 </p>
+                {proof.time !== undefined ? (
+                  <p className="mt-0.5 text-[11px] tabular-nums text-ink-mute">
+                    <span aria-hidden="true">⏱ </span>
+                    {proof.time}
+                  </p>
+                ) : null}
               </div>
               <a
                 href={proof.ctaHref}
@@ -83,6 +89,19 @@ export default function ToolDepthSections({ content, locale }: ToolDepthSections
           <p className="mt-3 max-w-[720px] text-[11px] leading-[1.5] text-ink-mute">
             {proof.note}
           </p>
+          {proof.links !== undefined && proof.links.length > 0 ? (
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px]">
+              {proof.links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={getLocalizedPath(link.href, locale)}
+                  className="font-semibold text-brand-deep underline decoration-brand/30 underline-offset-2 transition-colors hover:text-brand"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          ) : null}
         </StandardContainer>
       </section>
 
