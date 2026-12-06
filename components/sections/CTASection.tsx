@@ -24,14 +24,22 @@ export function CTASection({ translator, locale }: CTASectionProps) {
         title={t('quickLinks.title')}
         description={t('quickLinks.description')}
         eyebrow={
-          locale === 'fr' ? 'Associés' : locale === 'ru' ? 'Похожие' : 'Related'
+          locale === 'fr'
+            ? 'Associés'
+            : locale === 'ru'
+              ? 'Похожие'
+              : locale === 'ar'
+                ? 'ذات صلة'
+                : 'Related'
         }
         openToolLabel={
           locale === 'fr'
             ? 'Ouvrir l’outil'
             : locale === 'ru'
               ? 'Открыть инструмент'
-              : 'Open tool'
+              : locale === 'ar'
+                ? 'فتح الأداة'
+                : 'Open tool'
         }
         items={items}
         maxItems={6}

@@ -934,6 +934,9 @@ export function getJpegPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'pt') {
     return PT;
   }
+  if (locale === 'ar') {
+    return AR;
+  }
   return EN;
 }
 
@@ -1047,5 +1050,118 @@ const PT: ToolDepthContent = {
     note: 'Medido com o codificador JPEG do Chromium. Os resultados variam conforme imagem, navegador e configurações; a área de trabalho mostra o tamanho real antes e depois.',
     sourceNote:
       'Foto de exemplo do Unsplash. A captura e o gráfico de marca são recursos do TinyCompressor.',
+  },
+};
+
+const AR: ToolDepthContent = {
+  proof: {
+    eyebrow: 'قبل / بعد',
+    title: 'نفس JPEG، أخف بنسبة 33%.',
+    subtitle:
+      'صورة حقيقية بقياس 1600 × 953، ضُغطت في المتصفح عند الجودة 80. اسحب الفاصل لمقارنة التفاصيل، وليس نموذجًا تجريبيًا.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 1600,
+    height: 953,
+    beforeAlt: 'صورة JPEG أفقية أصلية قبل الضغط',
+    afterAlt: 'صورة JPEG أفقية مضغوطة بعد الضغط',
+    beforeLabel: 'الأصل · 378.3 KB',
+    afterLabel: 'مضغوط · 251.8 KB',
+    dragLabel: 'اسحب لمقارنة JPEG الأصلي والمضغوط',
+    dimensions: '1600 × 953 · الجودة 80',
+    result: '378.3 KB → 251.8 KB · أصغر بنسبة 33%',
+    note: 'قيست في إصدار Chromium الحالي. يعتمد ناتجك على الصورة والمتصفح.',
+    ctaLabel: 'اضغط ملف JPEG الخاص بك',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'التنسيقات المدعومة',
+    title: 'JPG يدخل، JPG يخرج.',
+    subtitle:
+      'تضغط هذه الصفحة ملفات JPEG وJPG، وهما التنسيق نفسه. استخدم المحولات عندما يكون المصدر PNG أو WebP.',
+    cards: [
+      {
+        title: 'JPG / JPEG → JPG',
+        body: 'تبقى الصورة بصيغة JPEG. يُحافظ على الأبعاد ما لم تحدد أبعادًا قصوى.',
+        badge: 'أصلي',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'حوّل الرسومات أو لقطات PNG إلى JPEG؛ لا تُحفظ الشفافية.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'فتح PNG → JPG',
+      },
+      {
+        title: 'WebP → JPG',
+        body: 'حوّل WebP إلى JPEG لتوافق واسع؛ تحقق من الشفافية والجودة.',
+        href: '/converter/convert-webp-to-jpg',
+        linkLabel: 'فتح WebP → JPG',
+      },
+      {
+        title: 'دعم المتصفح',
+        body: 'يتم ترميز JPEG بواسطة المتصفح وهو مدعوم على نطاق واسع. قد تختلف النتائج حسب إصدار المتصفح؛ تحقق من الإخراج قبل النشر.',
+        badge: 'يعتمد على المرمّز',
+      },
+    ],
+    note: 'تبقى الملفات على جهازك. لا حاجة إلى رفع للضغط أو التحويل.',
+  },
+  examples: {
+    eyebrow: 'أمثلة على الحجم',
+    title: 'قياسات حقيقية، لا تقديرات.',
+    subtitle:
+      'خمس عمليات فعلية على هذه الصفحة، بالجودة المذكورة. تُعرض كل نتيجة قبل التنزيل.',
+    columns: {
+      sample: 'العينة',
+      dimensions: 'الأبعاد',
+      quality: 'الجودة',
+      before: 'الأصل',
+      after: 'المضغوط',
+      change: 'التوفير',
+    },
+    rows: [
+      {
+        sample: 'صورة أفقية',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '378.3 KB',
+        after: '335.3 KB',
+        change: '11%',
+      },
+      {
+        sample: 'صورة أفقية',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '378.3 KB',
+        after: '251.8 KB',
+        change: '33%',
+      },
+      {
+        sample: 'صورة أفقية',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '378.3 KB',
+        after: '148.9 KB',
+        change: '61%',
+      },
+      {
+        sample: 'لقطة شاشة لسطح المكتب',
+        dimensions: '716 × 1503',
+        quality: '80',
+        before: '78.6 KB',
+        after: '67.4 KB',
+        change: '14%',
+      },
+      {
+        sample: 'رسم تجاري',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '47.7 KB',
+        after: '42.6 KB',
+        change: '11%',
+      },
+    ],
+    note: 'قيست باستخدام مُرمّز JPEG في Chromium. تختلف النتائج حسب الصورة والمتصفح والإعدادات؛ تعرض مساحة العمل الحجم الفعلي قبل وبعد.',
+    sourceNote:
+      'صورة العينة من Unsplash. لقطة الشاشة والرسم التجاري من أصول TinyCompressor.',
   },
 };

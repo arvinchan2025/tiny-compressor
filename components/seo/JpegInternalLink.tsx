@@ -9,7 +9,7 @@ interface JpegLinkCopy {
   tail: string;
 }
 
-const COPY: Record<'en' | 'fr' | 'ru', JpegLinkCopy> = {
+const COPY: Record<'en' | 'fr' | 'ru' | 'ar', JpegLinkCopy> = {
   en: {
     lead: 'Need a smaller photo? You can',
     anchor: 'compress jpeg',
@@ -25,6 +25,11 @@ const COPY: Record<'en' | 'fr' | 'ru', JpegLinkCopy> = {
     anchor: 'сжать jpeg',
     tail: 'в браузере — без загрузки и регистрации.',
   },
+  ar: {
+    lead: 'تحتاج إلى صورة أصغر؟ يمكنك',
+    anchor: 'ضغط JPEG',
+    tail: 'في متصفحك — بلا رفع وبلا تسجيل.',
+  },
 };
 
 function copyFor(locale: Locale): JpegLinkCopy {
@@ -33,6 +38,9 @@ function copyFor(locale: Locale): JpegLinkCopy {
   }
   if (locale === 'ru') {
     return COPY.ru;
+  }
+  if (locale === 'ar') {
+    return COPY.ar;
   }
   return COPY.en;
 }

@@ -116,7 +116,12 @@
       "presetBalanced": "متوازن",
       "presetBalancedDesc": "جودة 55، أصغر بنسبة 60-70%",
       "presetSmall": "أقصى ضغط",
-      "presetSmallDesc": "جودة 45، أصغر بنسبة 70-80%"
+      "presetSmallDesc": "جودة 45، أصغر بنسبة 70-80%",
+      "qualityLossless": "بلا فقدان (جودة مثالية)",
+      "colorDepth": "عمق اللون",
+      "colorDepth8": "8 بت (قياسي)",
+      "colorDepth10": "10 بت (HDR)",
+      "colorDepth12": "12 بت (احترافي)"
     },
     "downloadAll": "تنزيل جميع ملفات AVIF",
     "results": {

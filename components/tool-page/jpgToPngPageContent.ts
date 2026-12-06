@@ -856,6 +856,9 @@ export function getJpgToPngPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'pt') {
     return PT;
   }
+  if (locale === 'ar') {
+    return AR;
+  }
   return EN;
 }
 
@@ -1092,5 +1095,123 @@ const JA: ToolDepthContent = {
     note: '現在のブラウザのPNGエンコーダーで計測しました。結果は画像とブラウザによって異なります。ワークスペースには実際のビフォーアフターサイズが表示されます。',
     sourceNote:
       'サンプル写真はUnsplashから提供されています。スクリーンショットとブランドグラフィックはTinyCompressorのアセットです。',
+  },
+};
+
+const AR: ToolDepthContent = {
+  proof: {
+    eyebrow: 'قبل / بعد',
+    title: 'نفس البكسلات. ملف أكبر.',
+    subtitle:
+      'صورة JPG حقيقية بقياس 800 × 477 حُوّلت إلى PNG في المتصفح. تبدو الصورة متطابقة؛ PNG بلا فقدان وعادةً أكبر.',
+    beforeSrc: PROOF_BEFORE,
+    afterSrc: PROOF_AFTER,
+    width: 800,
+    height: 477,
+    beforeAlt: 'صورة JPG أفقية أصلية قبل التحويل إلى PNG',
+    afterAlt: 'ناتج التحويل إلى PNG بلا فقدان',
+    beforeLabel: 'JPG · 79.8 KB',
+    afterLabel: 'PNG · 124.0 KB',
+    dragLabel: 'اسحب لمقارنة JPG وPNG المحوّل',
+    dimensions: '800 × 477 · إخراج بلا فقدان',
+    result: '79.8 KB → 124.0 KB · أكبر بنسبة 55%',
+    note: 'لا يستعيد التحويل تفاصيل فُقدت بالفعل في JPG. استخدم PNG للتحرير أو الشفافية أو التوافق، وليس لملفات ويب أصغر.',
+    ctaLabel: 'حوّل ملف JPG الخاص بك',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'التنسيقات المدعومة',
+    title: 'JPG يدخل، PNG يخرج.',
+    subtitle:
+      'حوّل JPG إلى PNG بلا فقدان. استخدم المحوّل العكسي عندما تحتاج إلى ملف ويب أصغر.',
+    cards: [
+      {
+        title: 'JPG / JPEG → PNG',
+        body: 'تُكتب البكسلات المفكوكة بلا فقدان. يبقى العرض والارتفاع كما هما؛ ويكون الإخراج عادةً أكبر.',
+        badge: 'بلا فقدان',
+      },
+      {
+        title: 'PNG → JPG',
+        body: 'تحتاج إلى صورة ويب أصغر؟ حوّل PNG إلى JPG؛ لا تُحفظ الشفافية.',
+        href: '/converter/convert-png-to-jpg',
+        linkLabel: 'فتح PNG → JPG',
+      },
+      {
+        title: 'WebP → PNG',
+        body: 'حوّل WebP إلى PNG عندما تحتاج إلى نسخة PNG بلا فقدان.',
+        href: '/converter/convert-webp-to-png',
+        linkLabel: 'فتح WebP → PNG',
+      },
+      {
+        title: 'الشفافية',
+        body: 'لا تحتوي JPG على قناة ألفا. يبدأ PNG معتمًا بالكامل؛ أضف الشفافية لاحقًا في محرر إذا لزم.',
+        badge: 'بلا ألفا في JPG',
+      },
+    ],
+    note: 'تبقى الملفات على جهازك. لا حاجة إلى رفع للتحويل.',
+  },
+  examples: {
+    eyebrow: 'أمثلة على الحجم',
+    title: 'قياسات حقيقية، لا تقديرات.',
+    subtitle:
+      'خمس عمليات تحويل حقيقية على هذه الصفحة. PNG بلا فقدان، لذا يعتمد حجم الإخراج على البكسلات وليس على إعداد جودة.',
+    columns: {
+      sample: 'العينة',
+      dimensions: 'الأبعاد',
+      quality: 'جودة JPG',
+      before: 'JPG',
+      after: 'PNG',
+      change: 'تغير الحجم',
+    },
+    rows: [
+      {
+        sample: 'صورة أفقية',
+        dimensions: '800 × 477',
+        quality: '90',
+        before: '79.8 KB',
+        after: '124.0 KB',
+        change: 'أكبر بنسبة 55%',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'صورة أفقية',
+        dimensions: '800 × 477',
+        quality: '60',
+        before: '29.2 KB',
+        after: '110.5 KB',
+        change: 'أكبر بنسبة 278%',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'صورة أفقية',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '251.8 KB',
+        after: '497.3 KB',
+        change: 'أكبر بنسبة 97%',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'رسم تجاري',
+        dimensions: '1200 × 630',
+        quality: '90',
+        before: '47.7 KB',
+        after: '84.6 KB',
+        change: 'أكبر بنسبة 77%',
+        changeTone: 'warning',
+      },
+      {
+        sample: 'لقطة شاشة لسطح المكتب',
+        dimensions: '716 × 1503',
+        quality: '90',
+        before: '78.6 KB',
+        after: '111.1 KB',
+        change: 'أكبر بنسبة 41%',
+        changeTone: 'warning',
+      },
+    ],
+    note: 'قيست باستخدام مُرمّز PNG الحالي في المتصفح. تختلف النتائج حسب الصورة والمتصفح؛ تعرض مساحة العمل الحجم الفعلي قبل وبعد.',
+    sourceNote:
+      'صورة العينة من Unsplash. لقطة الشاشة والرسم التجاري من أصول TinyCompressor.',
   },
 };

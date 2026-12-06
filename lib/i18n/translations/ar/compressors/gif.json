@@ -26,7 +26,9 @@
       "title": "الملفات المحددة",
       "count": "{count} ملفات",
       "remove": "إزالة",
-      "sizeInfo": "{size} ميجابايت"
+      "sizeInfo": "{size} ميجابايت",
+      "name": "الاسم",
+      "dimensions": "الأبعاد"
     },
     "compress": {
       "start": "ضغط {format}",
@@ -55,7 +57,8 @@
       "download": "تنزيل",
       "compressMore": "ضغط المزيد",
       "reset": "إعادة تعيين",
-      "sizeInfo": "الأصلي: {original} ميجابايت ← المضغوط: {compressed} ميجابايت ({ratio}% تقليل)"
+      "sizeInfo": "الأصلي: {original} ميجابايت ← المضغوط: {compressed} ميجابايت ({ratio}% تقليل)",
+      "sizeComparison": "مقارنة الحجم"
     },
     "settings": {
       "simple": "بسيط",
@@ -66,11 +69,16 @@
       "qualityMedium": "متوسط",
       "qualityHigh": "عالي",
       "metadata": "الحفاظ على البيانات الوصفية",
-      "metadataDesc": "EXIF، GPS، معلومات الكاميرا"
+      "metadataDesc": "EXIF، GPS، معلومات الكاميرا",
+      "keepMetadata": "الاحتفاظ بالبيانات الوصفية",
+      "progressive": "JPEG تدريجي",
+      "progressiveDesc": "تحميل الصور تدريجيًا لتحسين أداء الويب"
     },
     "actions": {
       "downloadAll": "تنزيل الكل",
-      "reset": "إعادة تعيين"
+      "reset": "إعادة تعيين",
+      "compress": "اضغط الآن",
+      "cancel": "إلغاء"
     },
     "error": {
       "title": "خطأ",
@@ -83,6 +91,10 @@
       "starting": "جاري بدء الضغط...",
       "processing": "جاري الضغط... {progress}%",
       "completed": "اكتمل الضغط!"
+    },
+    "stats": {
+      "qualityUsed": "الجودة المستخدمة",
+      "processingTime": "وقت المعالجة"
     }
   },
   "faq": {

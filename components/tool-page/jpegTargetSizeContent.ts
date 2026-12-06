@@ -330,6 +330,9 @@ export function getJpegTargetSizeContent(locale: Locale): JpegTargetSizeContent 
   if (locale === 'pt') {
     return PT;
   }
+  if (locale === 'ar') {
+    return AR;
+  }
   return EN;
 }
 
@@ -366,5 +369,41 @@ const PT: JpegTargetSizeContent = {
   ],
   note: 'Medido na amostra de 378,3 KB e 1600 × 953 no Chromium. O tamanho alvo depende de detalhes e dimensões; a área de trabalho mostra o resultado real antes do download.',
   ctaLabel: 'Testar com seu JPEG',
+  ctaHref: '#tool',
+};
+
+const AR: JpegTargetSizeContent = {
+  eyebrow: 'الحجم المستهدف',
+  title: 'اضغط JPEG إلى 50 KB أو 100 KB أو 200 KB أو 500 KB',
+  subtitle:
+    'الحجم المستهدف ليس إعدادًا واحدًا في المرمّز. توضح نطاقات الجودة المقاسة هذه من أين تبدأ، ثم اضبط وتحقق من النتيجة الفعلية.',
+  items: [
+    {
+      title: 'ضغط JPEG إلى 50 KB',
+      body: 'لهذه الصورة بقياس 1600 × 953، أنتج q20 ملفًا بحجم 60.1 KB وأنتج q10 ملفًا بحجم 31.4 KB. ابدأ حول q10–q20؛ تقليل الأبعاد عادةً أفضل من خفض الجودة إلى هذا الحد.',
+      quality: 'q10–q20',
+      measured: '60.1 KB عند q20 · 31.4 KB عند q10',
+    },
+    {
+      title: 'ضغط JPEG إلى 100 KB',
+      body: 'أنتجت الصورة نفسها 106.6 KB عند q40 و85.1 KB عند q30. ابدأ حول q30–q40، ثم قلّل الأبعاد القصوى إذا تجاوز الناتج 100 KB.',
+      quality: 'q30–q40',
+      measured: '106.6 KB عند q40 · 85.1 KB عند q30',
+    },
+    {
+      title: 'ضغط JPEG إلى 200 KB',
+      body: 'عند q70 أنتجت الصورة 179.4 KB؛ وأنتج q60 ملفًا بحجم 148.9 KB وأنتج q80 ملفًا بحجم 251.8 KB. ابدأ حول q70 وتحقق من الإخراج.',
+      quality: 'حول q70',
+      measured: '179.4 KB عند q70 · 148.9 KB عند q60',
+    },
+    {
+      title: 'ضغط JPEG إلى 500 KB',
+      body: 'هذه الصورة أصغر من 500 KB بالفعل عند q90 (335.3 KB). ابدأ عند q90 للصور المشابهة؛ وقد تحتاج الملفات الأكبر أو الأكثر تفصيلًا إلى جودة أقل.',
+      quality: 'q90 أو أعلى',
+      measured: '335.3 KB عند q90',
+    },
+  ],
+  note: 'قيست على عينة بقياس 1600 × 953 وحجم 378.3 KB في Chromium. يعتمد الحجم المستهدف على التفاصيل والأبعاد؛ تعرض مساحة العمل النتيجة الفعلية قبل التنزيل.',
+  ctaLabel: 'جرّب صورتك JPEG',
   ctaHref: '#tool',
 };

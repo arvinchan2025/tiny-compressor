@@ -154,14 +154,18 @@ export default function WorkspaceHost({
         ? 'Redimensionner'
         : locale === 'ru'
           ? 'Изменить размер'
-          : 'Resize'
+          : locale === 'ar'
+            ? 'تغيير الحجم'
+            : 'Resize'
       : toolId === 'convert'
         ? `${format?.toUpperCase() ?? 'Image'} → ${targetFormat?.toUpperCase() ?? 'Image'}`
         : locale === 'fr'
           ? `Compression ${format?.toUpperCase() ?? 'Image'}`
           : locale === 'ru'
             ? `Сжатие ${format?.toUpperCase() ?? 'Image'}`
-            : `${format?.toUpperCase() ?? 'Image'} compression`;
+            : locale === 'ar'
+              ? `ضغط ${format?.toUpperCase() ?? 'Image'}`
+              : `${format?.toUpperCase() ?? 'Image'} compression`;
 
   return (
     <section className="rounded-surface border border-hairline bg-canvas shadow-card dark:border-gray-700 dark:bg-gray-850">

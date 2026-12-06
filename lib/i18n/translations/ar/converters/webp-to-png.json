@@ -108,7 +108,10 @@
       "presetBalanced": "متوازن",
       "presetBalancedDesc": "ضغط جيد، سرعة معقولة",
       "presetOptimal": "أقصى ضغط",
-      "presetOptimalDesc": "أصغر ملفات PNG، تحويل أبطأ"
+      "presetOptimalDesc": "أصغر ملفات PNG، تحويل أبطأ",
+      "colorDepth": "عمق اللون",
+      "colorDepth24": "24 بت RGB",
+      "colorDepth32": "32 بت RGBA (مع ألفا)"
     },
     "downloadAll": "تنزيل جميع ملفات PNG",
     "results": {

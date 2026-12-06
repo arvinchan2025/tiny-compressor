@@ -824,6 +824,9 @@ export function getWebpPageContent(locale: Locale): ToolDepthContent {
   if (locale === 'pt') {
     return PT;
   }
+  if (locale === 'ar') {
+    return AR;
+  }
   return EN;
 }
 
@@ -937,6 +940,119 @@ const PT: ToolDepthContent = {
     note: 'Medido com o codificador WebP do Chromium. Os resultados variam conforme imagem, navegador e configurações; a área de trabalho mostra o tamanho real antes e depois.',
     sourceNote:
       'Foto de exemplo do Unsplash. O logotipo e o gráfico de marca são recursos do TinyCompressor.',
+  },
+};
+
+const AR: ToolDepthContent = {
+  proof: {
+    eyebrow: 'قبل / بعد',
+    title: 'نفس WebP، أخف بنسبة 53%.',
+    subtitle:
+      'صورة أفقية حقيقية بقياس 1600 × 953، أعيد ترميزها في المتصفح عند الجودة 80. اسحب الفاصل لمقارنة التفاصيل، وليس نموذجًا تجريبيًا.',
+    beforeSrc: PROOF_BEFORE,
+    width: 1600,
+    height: 953,
+    afterSrc: PROOF_AFTER,
+    beforeAlt: 'صورة WebP أفقية أصلية قبل الضغط',
+    afterAlt: 'صورة WebP أفقية مضغوطة بعد الضغط',
+    beforeLabel: 'الأصل · 400.4 KB',
+    afterLabel: 'مضغوط · 186.5 KB',
+    dragLabel: 'اسحب لمقارنة WebP الأصلي والمضغوط',
+    dimensions: '1600 × 953 · الجودة 80',
+    result: '400.4 KB → 186.5 KB · أصغر بنسبة 53%',
+    note: 'قيست في إصدار Chromium الحالي. يعتمد ناتجك على الصورة والمتصفح.',
+    ctaLabel: 'اضغط ملف WebP الخاص بك',
+    ctaHref: '#tool',
+  },
+  formats: {
+    eyebrow: 'التنسيقات المدعومة',
+    title: 'WebP يدخل، WebP يخرج.',
+    subtitle:
+      'تضغط هذه الصفحة ملفات WebP الموجودة. عندما يكون المصدر JPG أو PNG، استخدم المحوّل أولًا.',
+    cards: [
+      {
+        title: 'WebP → WebP',
+        body: 'تبقى صور WebP الثابتة بصيغة WebP. يُحافظ على العرض والارتفاع ما لم تحدد أبعادًا قصوى.',
+        badge: 'أصلي',
+      },
+      {
+        title: 'JPG → WebP',
+        body: 'حوّل JPG ثم اضغط WebP. مفيد عند استبدال صور ويب قديمة.',
+        href: '/converter/convert-jpg-to-webp',
+        linkLabel: 'فتح JPG → WebP',
+      },
+      {
+        title: 'PNG → WebP',
+        body: 'حوّل لقطات الشاشة والرسومات إلى WebP عندما تريد أصل ويب أصغر. تعتمد الشفافية على المرمّز.',
+        href: '/converter/convert-png-to-webp',
+        linkLabel: 'فتح PNG → WebP',
+      },
+      {
+        title: 'دعم المتصفح',
+        body: 'يتم ترميز WebP بواسطة المتصفح. يمكن لمتصفحات Chromium وFirefox ترميز WebP؛ وقد لا يدعم Safari/WebKit ذلك. إذا كان المرمّز غير متاح، تحقق من النتيجة قبل النشر.',
+        badge: 'يعتمد على المرمّز',
+      },
+    ],
+    note: 'تبقى الملفات على جهازك. لا حاجة إلى رفع للضغط أو التحويل.',
+  },
+  examples: {
+    eyebrow: 'أمثلة على الحجم',
+    title: 'قياسات حقيقية، لا تقديرات.',
+    subtitle:
+      'خمس عمليات فعلية على هذه الصفحة، بالجودة المذكورة. تُعرض كل نتيجة قبل التنزيل.',
+    columns: {
+      sample: 'العينة',
+      dimensions: 'الأبعاد',
+      quality: 'الجودة',
+      before: 'الأصل',
+      after: 'المضغوط',
+      change: 'التوفير',
+    },
+    rows: [
+      {
+        sample: 'صورة أفقية',
+        dimensions: '1600 × 953',
+        quality: '90',
+        before: '400.4 KB',
+        after: '296.2 KB',
+        change: '26%',
+      },
+      {
+        sample: 'صورة أفقية',
+        dimensions: '1600 × 953',
+        quality: '80',
+        before: '400.4 KB',
+        after: '186.5 KB',
+        change: '53%',
+      },
+      {
+        sample: 'صورة أفقية',
+        dimensions: '1600 × 953',
+        quality: '60',
+        before: '400.4 KB',
+        after: '122.2 KB',
+        change: '69%',
+      },
+      {
+        sample: 'رسم تجاري',
+        dimensions: '1200 × 630',
+        quality: '80',
+        before: '43.2 KB',
+        after: '22.6 KB',
+        change: '48%',
+      },
+      {
+        sample: 'شعار شفاف',
+        dimensions: '1200 × 1200',
+        quality: '80',
+        before: '37.7 KB',
+        after: '25.7 KB',
+        change: '32%',
+      },
+    ],
+    note: 'قيست باستخدام مُرمّز WebP في Chromium. تختلف النتائج حسب الصورة والمتصفح والإعدادات؛ تعرض مساحة العمل الحجم الفعلي قبل وبعد.',
+    sourceNote:
+      'صورة العينة من Unsplash. الشعار والرسم التجاري من أصول TinyCompressor.',
   },
 };
 

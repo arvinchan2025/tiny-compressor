@@ -26,13 +26,17 @@ export default function HowToSection({
       ? 'Comment faire'
       : locale === 'ru'
         ? 'Как это сделать'
-        : 'How to';
+        : locale === 'ar'
+          ? 'كيفية الاستخدام'
+          : 'How to';
   const toolLinkLabel =
     locale === 'fr'
       ? 'Utiliser l’outil'
       : locale === 'ru'
         ? 'Использовать инструмент'
-        : 'Use the tool';
+        : locale === 'ar'
+          ? 'استخدم الأداة'
+          : 'Use the tool';
 
   return (
     <section

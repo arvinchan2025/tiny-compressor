@@ -5,6 +5,7 @@
  */
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 
+import { getToolSpecsAr } from './toolPageContent.ar';
 import { getToolSpecsDe } from './toolPageContent.de';
 import { getToolSpecsEs } from './toolPageContent.es';
 import { getToolSpecsFr } from './toolPageContent.fr';
@@ -60,10 +61,14 @@ function localized(
   ko: string,
   zh: string,
   ja: string,
-  pt: string
+  pt: string,
+  ar: string
 ): string {
   if (locale === 'fr') {
     return fr;
+  }
+  if (locale === 'ar') {
+    return ar;
   }
   if (locale === 'ru') {
     return ru;
@@ -97,8 +102,8 @@ export function getToolBreadcrumb(
 ): { label: string; href: string }[] {
   const categoryLabel =
     category === 'converters'
-      ? localized(locale, 'Converter', 'Convertisseur', 'Конвертер', 'Convertidor', 'Konverter', '변환기', '转换器', '変換ツール', 'Conversor')
-      : localized(locale, 'Compressor', 'Compresseur', 'Компрессор', 'Compresor', 'Kompressor', '압축기', '压缩器', '圧縮ツール', 'Compressor');
+      ? localized(locale, 'Converter', 'Convertisseur', 'Конвертер', 'Convertidor', 'Konverter', '변환기', '转换器', '変換ツール', 'Conversor', 'محوّل')
+      : localized(locale, 'Compressor', 'Compresseur', 'Компрессор', 'Compresor', 'Kompressor', '압축기', '压缩器', '圧縮ツール', 'Compressor', 'ضاغط');
   const categoryPath = category === 'converters' ? '/converter' : '/compressor';
   const pageLabel =
     category === 'converters'
@@ -112,7 +117,8 @@ export function getToolBreadcrumb(
           `${label(format)}에서 ${label(targetFormat)}로`,
           `${label(format)} 转 ${label(targetFormat)}`,
           `${label(format)}から${label(targetFormat)}へ`,
-          `${label(format)} para ${label(targetFormat)}`
+          `${label(format)} para ${label(targetFormat)}`,
+          `${label(format)} إلى ${label(targetFormat)}`
         )
       : format === 'resize'
         ? localized(
@@ -125,7 +131,8 @@ export function getToolBreadcrumb(
             '이미지 리사이저',
             '图片尺寸调整',
             '画像リサイザー',
-            'Redimensionador de imagens'
+            'Redimensionador de imagens',
+            'أداة تغيير حجم الصور'
           )
         : format === 'pdf' || format === 'video'
           ? localized(
@@ -138,7 +145,8 @@ export function getToolBreadcrumb(
               `${format === 'pdf' ? 'PDF' : '비디오'} 압축기`,
               `${format === 'pdf' ? 'PDF' : '视频'}压缩器`,
               `${format === 'pdf' ? 'PDF' : '動画'}圧縮ツール`,
-              `${format === 'pdf' ? 'PDF' : 'Vídeo'} Compressor`
+              `${format === 'pdf' ? 'PDF' : 'Vídeo'} Compressor`,
+              `ضاغط ${format === 'pdf' ? 'PDF' : 'فيديو'}`
             )
           : localized(
               locale,
@@ -150,12 +158,13 @@ export function getToolBreadcrumb(
               `${label(format)} 이미지 압축기`,
               `${label(format)} 图片压缩器`,
               `${label(format)}画像圧縮ツール`,
-              `Compressor de Imagem ${label(format)}`
+              `Compressor de Imagem ${label(format)}`,
+              `ضاغط صور ${label(format)}`
             );
 
   return [
     {
-      label: localized(locale, 'Home', 'Accueil', 'Главная', 'Inicio', 'Startseite', '홈', '首页', 'ホーム', 'Início'),
+      label: localized(locale, 'Home', 'Accueil', 'Главная', 'Inicio', 'Startseite', '홈', '首页', 'ホーム', 'Início', 'الرئيسية'),
       href: '/',
     },
     { label: categoryLabel, href: categoryPath },
@@ -205,7 +214,7 @@ export function getToolTabs(
         active: format === 'pdf',
       },
       {
-        label: localized(locale, 'Video', 'Vidéo', 'Видео', 'Video', 'Video', '비디오', '视频', '動画', 'Vídeo'),
+        label: localized(locale, 'Video', 'Vidéo', 'Видео', 'Video', 'Video', '비디오', '视频', '動画', 'Vídeo', 'فيديو'),
         href: getLocalizedPath('/compressor/compress-video', locale),
         active: format === 'video',
       },
@@ -243,7 +252,8 @@ export function getToolTabs(
       '크기 조절',
       '调整尺寸',
       'リサイズ',
-      'Redimensionar'
+      'Redimensionar',
+      'تغيير الحجم'
     ),
     href: getLocalizedPath('/compressor/resize', locale),
     active: format === 'resize',
@@ -266,6 +276,9 @@ export function getToolSpecs(
 ): ToolSpecs {
   if (locale === 'fr') {
     return getToolSpecsFr(category, format, targetFormat);
+  }
+  if (locale === 'ar') {
+    return getToolSpecsAr(category, format, targetFormat);
   }
   if (locale === 'ru') {
     return getToolSpecsRu(category, format, targetFormat);

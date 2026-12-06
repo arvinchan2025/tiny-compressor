@@ -73,10 +73,15 @@ export async function getPageStaticProps(props: any) {
       images: [`${cleanSiteUrl()}/og-image.jpg`],
     },
     ...(robots !== undefined ? { robots } : {}),
-    alternates: {
-      canonical: buildCanonical(pathname, locale),
-      languages: buildHreflangs(pathname),
-    }
+    // A noindex page must not also declare a self-canonical (SEO config error).
+    ...(robots === undefined
+      ? {
+          alternates: {
+            canonical: buildCanonical(pathname, locale),
+            languages: buildHreflangs(pathname),
+          },
+        }
+      : {}),
   };
 }
 

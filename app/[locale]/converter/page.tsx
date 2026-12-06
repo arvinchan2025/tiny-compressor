@@ -28,11 +28,20 @@ export async function generateMetadata({params}: ConverterPageProps): Promise<Me
       title: t("converter.seo.title"),
       description: t("converter.seo.description"),
       type: 'website',
+      images: [
+        {
+          url: '/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'TinyCompressor - Image Conversion Tool',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: t("converter.seo.title"),
       description: t("converter.seo.description"),
+      images: ['/og-image.jpg'],
     },
     alternates: {
       canonical: buildCanonical(pathname, locale),

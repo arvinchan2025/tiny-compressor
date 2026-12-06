@@ -16,6 +16,7 @@ interface ToolPageHeaderProps {
 const TRUST_ITEMS_EN = ['No upload', 'No sign-up', 'No watermark'];
 const TRUST_ITEMS_FR = ['Aucun envoi', 'Sans inscription', 'Sans filigrane'];
 const TRUST_ITEMS_RU = ['Без загрузки', 'Без регистрации', 'Без водяных знаков'];
+const TRUST_ITEMS_AR = ['بلا رفع', 'بلا تسجيل', 'بلا علامة مائية'];
 
 export default function ToolPageHeader({
   locale,
@@ -31,19 +32,25 @@ export default function ToolPageHeader({
       ? TRUST_ITEMS_FR
       : locale === 'ru'
         ? TRUST_ITEMS_RU
-        : TRUST_ITEMS_EN;
+        : locale === 'ar'
+          ? TRUST_ITEMS_AR
+          : TRUST_ITEMS_EN;
   const breadcrumbLabel =
     locale === 'fr'
       ? 'Fil d’Ariane'
       : locale === 'ru'
         ? 'Навигационная цепочка'
-        : 'Breadcrumb';
+        : locale === 'ar'
+          ? 'مسار التنقل'
+          : 'Breadcrumb';
   const relatedToolsLabel =
     locale === 'fr'
       ? 'Outils associés'
       : locale === 'ru'
         ? 'Похожие инструменты'
-        : 'Related tools';
+        : locale === 'ar'
+          ? 'أدوات ذات صلة'
+          : 'Related tools';
   const title = t('hero.title');
   const longDescription = t('hero.description');
   const subtitle = t('hero.subtitle');
