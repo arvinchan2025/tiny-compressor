@@ -109,7 +109,7 @@
           "Metadata removal",
           "Privacy protected"
         ],
-        "compression": "Up to 60%"
+        "compression": "Structure re-encoding + metadata removal; result kept only if smaller"
       },
       "video": {
         "name": "Video Compressor",
@@ -453,7 +453,7 @@
           "Metadata removal",
           "Advanced compression"
         ],
-        "stats": "Up to 60% reduction",
+        "stats": "Structure re-encoding + metadata removal; result kept only if smaller",
         "buttonText": "Compress PDF"
       },
       "video": {

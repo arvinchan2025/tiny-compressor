@@ -105,7 +105,7 @@
           "Remoção de metadados",
           "Privacidade protegida"
         ],
-        "compression": "Até 60%"
+        "compression": "Recodificação da estrutura + remoção de metadados; resultado mantido somente se menor"
       },
       "video": {
         "name": "Compressor de Vídeo",
@@ -1052,7 +1052,7 @@
           "Remoção de metadados",
           "Compressão avançada"
         ],
-        "stats": "Até 60% de redução",
+        "stats": "Recodificação da estrutura + remoção de metadados; resultado mantido somente se menor",
         "buttonText": "Comprimir PDF"
       },
       "video": {
@@ -1169,7 +1169,7 @@
           "Documentos",
           "Metadados"
         ],
-        "stats": "Até 60% menor",
+        "stats": "Recodificação da estrutura + remoção de metadados; resultado mantido somente se menor",
         "popular": false
       },
       {

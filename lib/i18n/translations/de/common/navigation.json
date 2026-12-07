@@ -105,7 +105,7 @@
           "Metadaten-Entfernung",
           "Datenschutz geschützt"
         ],
-        "compression": "Bis zu 60%"
+        "compression": "Struktur-Neukodierung + Metadatenentfernung; Ergebnis nur bei kleinerer Datei behalten"
       },
       "video": {
         "name": "Video-Kompressor",
@@ -1048,7 +1048,7 @@
           "Metadaten-Entfernung",
           "Erweiterte Komprimierung"
         ],
-        "stats": "Bis zu 60% Reduzierung",
+        "stats": "Struktur-Neukodierung + Metadatenentfernung; Ergebnis nur bei kleinerer Datei behalten",
         "buttonText": "PDF komprimieren"
       },
       "video": {
@@ -1165,7 +1165,7 @@
           "Dokumente",
           "Metadaten"
         ],
-        "stats": "Bis zu 60% kleiner",
+        "stats": "Struktur-Neukodierung + Metadatenentfernung; Ergebnis nur bei kleinerer Datei behalten",
         "popular": false
       },
       {
