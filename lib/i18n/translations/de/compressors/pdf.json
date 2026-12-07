@@ -49,7 +49,7 @@
       },
       {
         "question": "Welche PDF-Features bleiben bei der Komprimierung erhalten?",
-        "answer": "Alle sichtbaren und funktionalen Features bleiben erhalten: Text, Formatierung, Schriftarten, Hyperlinks, Lesezeichen, Formularfelder, Anmerkungen, digitale Signaturen und Dokumentstruktur. {imageHandling} Das optionale Entfernen von Metadaten wird über eine einzelne Einstellung gesteuert. Ihre komprimierte PDF behält volle Funktionalität und Kompatibilität."
+        "answer": "Alle sichtbaren und funktionalen Features bleiben erhalten: Text, Formatierung, Schriftarten, Hyperlinks, Lesezeichen, Formularfelder, Anmerkungen und Dokumentstruktur. {imageHandling} Das optionale Entfernen von Metadaten wird über eine einzelne Einstellung gesteuert. Für nicht signierte PDFs behält die komprimierte Datei volle Funktionalität und Kompatibilität. Komprimieren Sie eine digital signierte PDF nicht mit diesem Tool: Wird die Datei neu aufgebaut, ist die Signatur nicht mehr gültig."
       },
       {
         "question": "Kann ich passwortgeschützte oder verschlüsselte PDFs komprimieren?",

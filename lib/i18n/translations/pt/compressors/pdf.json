@@ -49,7 +49,7 @@
       },
       {
         "question": "Quais recursos PDF são preservados durante a compressão?",
-        "answer": "Todos os recursos visíveis e funcionais são preservados: texto, formatação, fontes, hiperlinks, marcadores, campos de formulário, anotações, assinaturas digitais e estrutura do documento. {imageHandling} A remoção opcional de metadados é controlada por um único botão. Seu PDF comprimido mantém funcionalidade e compatibilidade completas."
+        "answer": "Todos os recursos visíveis e funcionais são preservados: texto, formatação, fontes, hiperlinks, marcadores, campos de formulário, anotações e estrutura do documento. {imageHandling} A remoção opcional de metadados é controlada por um único botão. Para PDFs não assinados, o arquivo comprimido mantém funcionalidade e compatibilidade completas. Não comprima um PDF assinado digitalmente com esta ferramenta: se o arquivo for reconstruído, a assinatura deixa de validar."
       },
       {
         "question": "Posso comprimir PDFs protegidos por senha ou criptografados?",

@@ -49,7 +49,7 @@
       },
       {
         "question": "What PDF features are preserved during compression?",
-        "answer": "All visible and functional features are preserved: text, formatting, fonts, hyperlinks, bookmarks, form fields, annotations, digital signatures, and document structure. {imageHandling} Optional metadata removal is controlled by a single toggle. Your compressed PDF maintains full functionality and compatibility."
+        "answer": "All visible and functional features are preserved: text, formatting, fonts, hyperlinks, bookmarks, form fields, annotations, and document structure. {imageHandling} Optional metadata removal is controlled by a single toggle. For unsigned PDFs, the compressed file maintains full functionality and compatibility. Do not compress a digitally signed PDF with this tool: if the file is rebuilt, the signature no longer validates."
       },
       {
         "question": "Can I compress password-protected or encrypted PDFs?",
