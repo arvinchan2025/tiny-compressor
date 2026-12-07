@@ -23,6 +23,7 @@
     "generate:llms": "node scripts/generate-llms.js",
     "generate:sitemap-lastmod": "node scripts/generate-sitemap-lastmod.js",
     "validate:seo": "node scripts/validate-seo.js",
+    "check:pdf-facts": "jest __tests__/i18n/pdf-faq-consistency.test.ts --runInBand",
     "start": "next start",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
