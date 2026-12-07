@@ -61,7 +61,7 @@
       },
       {
         "question": "Was ist der Unterschied zwischen verlustfreier und verlustbehafteter PDF-Komprimierung?",
-        "answer": "Verlustfreie Komprimierung reduziert die Größe ohne Qualitätsverlust - die Originaldaten können exakt rekonstruiert werden. Unser Tool verwendet verlustfreie strukturelle Optimierung für die PDF selbst, sodass keine sichtbaren Inhalte beeinträchtigt werden. Manche Desktop-Tools bieten zusätzlich verlustbehaftete Bildkomprimierung an; {imageHandling}"
+        "answer": "Verlustfreie Komprimierung reduziert die Größe ohne Qualitätsverlust - die Originaldaten können exakt rekonstruiert werden. Unser Tool verwendet verlustfreie strukturelle Optimierung für die PDF selbst, sodass keine sichtbaren Inhalte beeinträchtigt werden. Manche Desktop-Tools bieten zusätzlich verlustbehaftete Bildkomprimierung an. {imageHandling}"
       },
       {
         "question": "Kann ich mehrere PDF-Dateien gleichzeitig komprimieren?",

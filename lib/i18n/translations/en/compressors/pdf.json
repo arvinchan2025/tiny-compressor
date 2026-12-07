@@ -61,7 +61,7 @@
       },
       {
         "question": "What's the difference between lossless and lossy PDF compression?",
-        "answer": "Lossless compression reduces size without any quality loss - the original data can be perfectly reconstructed. Our tool uses lossless structural optimization for the PDF itself, meaning no visible content is degraded. Some desktop PDF tools additionally offer lossy image compression that removes visually unimportant image data; {imageHandling}"
+        "answer": "Lossless compression reduces size without any quality loss - the original data can be perfectly reconstructed. Our tool uses lossless structural optimization for the PDF itself, meaning no visible content is degraded. Some desktop PDF tools additionally offer lossy image compression that removes visually unimportant image data. {imageHandling}"
       },
       {
         "question": "Can I batch compress multiple PDF files at once?",

@@ -61,7 +61,7 @@
       },
       {
         "question": "Qual é a diferença entre compressão PDF sem perdas e com perdas?",
-        "answer": "A compressão sem perdas reduz o tamanho sem perda de qualidade - os dados originais podem ser reconstruídos perfeitamente. Nossa ferramenta usa otimização estrutural sem perdas para o PDF em si, então nenhum conteúdo visível é degradado. Algumas ferramentas de desktop também oferecem compressão de imagem com perdas; {imageHandling}"
+        "answer": "A compressão sem perdas reduz o tamanho sem perda de qualidade - os dados originais podem ser reconstruídos perfeitamente. Nossa ferramenta usa otimização estrutural sem perdas para o PDF em si, então nenhum conteúdo visível é degradado. Algumas ferramentas de desktop também oferecem compressão de imagem com perdas. {imageHandling}"
       },
       {
         "question": "Posso comprimir vários arquivos PDF de uma vez?",
