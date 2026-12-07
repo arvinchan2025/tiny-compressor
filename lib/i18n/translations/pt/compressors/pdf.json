@@ -25,51 +25,51 @@
     "items": [
       {
         "question": "O que é compressão PDF e como funciona?",
-        "answer": "Ao comprimir PDF, nossa ferramenta recodifica a estrutura interna do documento (com fluxos de objetos compactos) e pode remover metadados opcionais como autor, título e assinaturas de software - tudo localmente no seu navegador. Texto, layout, fontes e recursos interativos são preservados. O resultado recodificado só é usado quando é estritamente menor que o original, então você nunca termina com um arquivo maior."
+        "answer": "Para comprimir PDF, nossa ferramenta recodifica a estrutura interna do documento (com fluxos de objetos compactos) e pode remover metadados opcionais como autor, título e assinaturas de software - tudo localmente no seu navegador. Texto, layout, fontes e recursos interativos são preservados. O resultado recodificado só é usado quando é estritamente menor que o original, então você nunca termina com um arquivo maior."
       },
       {
         "question": "Quanto posso comprimir meus arquivos PDF?",
-        "answer": "Resultados de compressão variam significativamente por tipo de conteúdo. PDFs ricos em imagens (apresentações, documentos escaneados) tipicamente alcançam 40-70% de redução de tamanho. Documentos ricos em texto comprimem 15-30%. Escaneamentos de alta resolução podem comprimir 70-85%. Documentos já otimizados podem comprimir apenas 5-15%. Nossa ferramenta aplica automaticamente configurações ótimas baseadas no conteúdo do seu PDF."
+        "answer": "A economia varia por documento. PDFs com muito overhead estrutural ou metadados incorporados podem diminuir bastante. PDFs já otimizados ou que usam fluxos já comprimidos podem não mudar ou mudar pouco; nesse caso, o original é mantido. A ferramenta sempre mostra o tamanho real antes e depois e a economia, para você ver o resultado do seu documento."
       },
       {
-        "question": "Compressão PDF afetará qualidade ou legibilidade do texto?",
+        "question": "A compressão PDF afeta a qualidade ou a legibilidade do texto?",
         "answer": "Não. Ao comprimir PDF, nossa ferramenta não modifica o conteúdo visível do PDF. Texto, fontes, layout e pesquisabilidade permanecem exatamente como estão, porque o processo apenas recodifica a estrutura do documento e remove metadados opcionais. Diferente de ferramentas com perdas baseadas em imagem, nada na aparência do documento é degradado."
       },
       {
-        "question": "Meus dados PDF estão seguros durante compressão?",
-        "answer": "Absolutamente! Toda compressão acontece localmente no seu navegador usando JavaScript e Web Workers. Seus PDFs nunca saem do seu dispositivo ou são enviados para qualquer servidor. Não armazenamos, transmitimos ou acessamos seus documentos. Isso garante completa privacidade e segurança para PDFs sensíveis ou confidenciais."
+        "question": "Meus dados PDF ficam seguros durante a compressão?",
+        "answer": "Absolutamente! Toda a compressão acontece localmente no seu navegador com JavaScript. Seus PDFs nunca saem do seu dispositivo e nunca são enviados a um servidor. Não armazenamos, transmitimos nem acessamos seus documentos. Isso garante privacidade e segurança para PDFs sensíveis ou confidenciais."
       },
       {
-        "question": "Quais recursos PDF são preservados durante compressão?",
-        "answer": "Todos os recursos essenciais são preservados: texto, formatação, fontes, hiperlinks, marcadores, campos de formulário, anotações, assinaturas digitais e estrutura do documento. Apenas imagens incorporadas são otimizadas e metadados opcionais são removidos. Seu PDF comprimido mantém funcionalidade e compatibilidade completas."
+        "question": "Quais recursos PDF são preservados durante a compressão?",
+        "answer": "Todos os recursos visíveis e funcionais são preservados: texto, formatação, fontes, hiperlinks, marcadores, campos de formulário, anotações, assinaturas digitais e estrutura do documento. As imagens incorporadas não são recomprimidas. A remoção opcional de metadados é controlada por um único botão. Seu PDF comprimido mantém funcionalidade e compatibilidade completas."
       },
       {
-        "question": "Posso comprimir arquivos PDF protegidos por senha ou criptografados?",
-        "answer": "Nossa ferramenta atualmente funciona melhor com PDFs não protegidos. Se seu PDF está protegido por senha, você precisará remover a senha primeiro usando Adobe Acrobat ou outras ferramentas PDF, depois comprimi-lo, e opcionalmente reaplicar proteção por senha depois. Isso garante resultados de compressão ótimos."
+        "question": "Posso comprimir PDFs protegidos por senha ou criptografados?",
+        "answer": "Nossa ferramenta funciona melhor com PDFs não protegidos. Se seu PDF estiver protegido por senha, remova a senha primeiro com o Adobe Acrobat ou outra ferramenta PDF, comprima o arquivo e, se quiser, reaplique a proteção depois."
       },
       {
-        "question": "Quanto tempo leva compressão PDF com sua ferramenta?",
-        "answer": "Velocidade de compressão depende de tamanho e complexidade do arquivo. PDFs típicos (1-10MB) comprimem em 5-15 segundos. Arquivos grandes (10-50MB) podem levar 30-60 segundos. Processamento acontece inteiramente no seu dispositivo, então desempenho varia baseado na potência de CPU do seu computador. Todo processamento inclui atualizações de progresso em tempo real."
+        "question": "Quanto tempo leva para comprimir PDF com a ferramenta?",
+        "answer": "O tempo de processamento depende do tamanho do arquivo, da complexidade e do dispositivo. O processamento acontece inteiramente no seu dispositivo, e o progresso é mostrado em tempo real."
       },
       {
         "question": "Qual é a diferença entre compressão PDF sem perdas e com perdas?",
-        "answer": "Compressão sem perdas (usada para texto e vetores) reduz tamanho sem nenhuma perda de qualidade - reconstrução perfeita é possível. Compressão com perdas (usada para imagens) remove dados visualmente pouco importantes para maior redução de tamanho com mínima perda de qualidade percebida. Nossa ferramenta aplica inteligentemente ambos os métodos: sem perdas para texto/vetores, com perdas controlada para imagens."
+        "answer": "A compressão sem perdas reduz o tamanho sem perda de qualidade - os dados originais podem ser reconstruídos perfeitamente. Nossa ferramenta usa otimização estrutural sem perdas para o PDF em si, então nenhum conteúdo visível é degradado. Algumas ferramentas de desktop também oferecem compressão de imagem com perdas; nós não modificamos as imagens incorporadas."
       },
       {
-        "question": "Posso comprimir múltiplos arquivos PDF em lote de uma vez?",
-        "answer": "Atualmente nossa ferramenta otimiza arquivos PDF individuais para melhores resultados e processamento mais rápido. Para necessidades de compressão em lote, você pode processar múltiplos arquivos sequencialmente. Estamos planejando adicionar processamento em lote em futuras atualizações baseadas em feedback e demanda de usuários."
+        "question": "Posso comprimir vários arquivos PDF de uma vez?",
+        "answer": "Atualmente nossa ferramenta otimiza um PDF por vez para obter os melhores resultados e o processamento mais rápido. Para lotes, você pode processar vários arquivos em sequência. Pretendemos adicionar processamento em lote em atualizações futuras com base no feedback e na demanda dos usuários."
       },
       {
         "question": "PDFs comprimidos funcionarão em todos os dispositivos e leitores PDF?",
-        "answer": "Sim! PDFs comprimidos mantêm compatibilidade completa com todos os leitores PDF e dispositivos - Adobe Acrobat, navegadores web, aplicativos móveis e visualizadores de sistemas operacionais. O processo de compressão preserva conformidade com padrão PDF, garantindo que seus documentos funcionem em qualquer lugar onde PDFs sejam suportados."
+        "answer": "Sim! PDFs comprimidos mantêm compatibilidade completa com todos os leitores PDF e dispositivos - Adobe Acrobat, navegadores, aplicativos móveis e visualizadores dos sistemas operacionais. O processo de compressão preserva a conformidade com o padrão PDF, garantindo que seus documentos funcionem em qualquer lugar onde PDFs sejam suportados."
       },
       {
         "question": "Qual é o tamanho máximo de arquivo PDF que posso comprimir?",
-        "answer": "Nossa ferramenta atualmente suporta arquivos PDF de até 50MB de tamanho. Isso cobre a maioria dos casos de uso comuns - documentos, apresentações, relatórios e arquivos escaneados de resolução moderada. Para arquivos maiores, considere dividi-los em seções menores ou usar software PDF de desktop dedicado para resultados ótimos."
+        "answer": "Nossa ferramenta suporta arquivos PDF de até 100 MB. Para arquivos maiores, considere dividi-los em seções menores ou usar software PDF de desktop dedicado."
       },
       {
-        "question": "Posso usar arquivos PDF comprimidos comercialmente?",
-        "answer": "Sim, absolutamente! Compressão não afeta licenciamento ou direitos de uso do seu PDF. O arquivo comprimido mantém todas as propriedades do original - se você possui os direitos do PDF original, você possui os mesmos direitos da versão comprimida. Nenhuma marca d'água, restrição ou limitação é adicionada durante compressão."
+        "question": "Posso usar os arquivos PDF comprimidos comercialmente?",
+        "answer": "Sim, absolutamente! A compressão não afeta o licenciamento nem os direitos de uso do seu PDF. O arquivo comprimido mantém todas as propriedades do original - se você possui os direitos do PDF original, possui os mesmos direitos da versão comprimida. Nenhuma marca d’água, restrição ou limitação é adicionada durante a compressão."
       }
     ]
   },

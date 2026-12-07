@@ -29,47 +29,47 @@
       },
       {
         "question": "Wie viel kann ich meine PDF-Dateien komprimieren?",
-        "answer": "Komprimierungsergebnisse variieren erheblich nach Inhaltstyp. Bildlastige PDFs (Präsentationen, gescannte Dokumente) erreichen typischerweise 40-70% Größenreduktion. Textlastige Dokumente komprimieren 15-30%. Hochauflösende Scans können 70-85% komprimieren. Bereits optimierte Dokumente können nur 5-15% komprimieren. Unser Tool wendet automatisch optimale Einstellungen basierend auf Ihrem PDF-Inhalt an."
+        "answer": "Die Einsparung hängt vom Dokument ab. PDFs mit viel strukturellem Overhead oder eingebetteten Metadaten können deutlich kleiner werden. Bereits optimierte PDFs oder Dateien mit bereits komprimierten Streams ändern sich möglicherweise kaum oder gar nicht; in diesem Fall bleibt das Original erhalten. Das Tool zeigt immer die tatsächliche Größe vor und nach der Komprimierung sowie die Einsparung an."
       },
       {
-        "question": "Wird PDF-Komprimierung die Textqualität oder Lesbarkeit beeinträchtigen?",
+        "question": "Wird die PDF-Komprimierung die Textqualität oder Lesbarkeit beeinträchtigen?",
         "answer": "Nein. Beim PDF komprimieren wird der sichtbare Inhalt Ihrer PDF nicht verändert. Text, Schriftarten, Layout und Suchbarkeit bleiben genau wie sie sind, weil der Prozess nur die Dokumentstruktur neu kodiert und optionale Metadaten entfernt. Anders als verlustbehaftete bildbasierte Tools wird nichts an der Darstellung Ihres Dokuments verschlechtert."
       },
       {
         "question": "Sind meine PDF-Daten während der Komprimierung sicher?",
-        "answer": "Absolut! Alle Komprimierung erfolgt lokal in Ihrem Browser mit JavaScript und Web Workers. Ihre PDFs verlassen niemals Ihr Gerät oder werden auf einen Server hochgeladen. Wir speichern, übertragen oder greifen nicht auf Ihre Dokumente zu. Dies gewährleistet vollständige Privatsphäre und Sicherheit für sensible oder vertrauliche PDFs."
+        "answer": "Absolut! Die gesamte Komprimierung erfolgt lokal in Ihrem Browser mit JavaScript. Ihre PDFs verlassen niemals Ihr Gerät und werden niemals auf einen Server hochgeladen. Wir speichern, übertragen oder öffnen Ihre Dokumente nicht. Das gewährleistet Privatsphäre und Sicherheit für sensible oder vertrauliche PDFs."
       },
       {
         "question": "Welche PDF-Features bleiben bei der Komprimierung erhalten?",
-        "answer": "Alle wesentlichen Features bleiben erhalten: Text, Formatierung, Schriftarten, Hyperlinks, Lesezeichen, Formularfelder, Anmerkungen, digitale Signaturen und Dokumentstruktur. Nur eingebettete Bilder werden optimiert und optionale Metadaten entfernt. Ihr komprimiertes PDF behält vollständige Funktionalität und Kompatibilität."
+        "answer": "Alle sichtbaren und funktionalen Features bleiben erhalten: Text, Formatierung, Schriftarten, Hyperlinks, Lesezeichen, Formularfelder, Anmerkungen, digitale Signaturen und Dokumentstruktur. Eingebettete Bilder werden nicht neu komprimiert. Das optionale Entfernen von Metadaten wird über eine einzelne Einstellung gesteuert. Ihre komprimierte PDF behält volle Funktionalität und Kompatibilität."
       },
       {
         "question": "Kann ich passwortgeschützte oder verschlüsselte PDFs komprimieren?",
-        "answer": "Unser Tool funktioniert derzeit am besten mit ungeschützten PDFs. Wenn Ihr PDF passwortgeschützt ist, müssen Sie zuerst das Passwort mit Adobe Acrobat oder anderen PDF-Tools entfernen, es dann komprimieren und optional anschließend erneut Passwortschutz anwenden. Dies gewährleistet optimale Komprimierungsergebnisse."
+        "answer": "Unser Tool funktioniert am besten mit ungeschützten PDFs. Wenn Ihr PDF passwortgeschützt ist, entfernen Sie zuerst das Passwort mit Adobe Acrobat oder einem anderen PDF-Tool, komprimieren Sie es und wenden Sie den Schutz anschließend bei Bedarf erneut an."
       },
       {
-        "question": "Wie lange dauert PDF-Komprimierung mit unserem Tool?",
-        "answer": "Komprimierungsgeschwindigkeit hängt von Dateigröße und Komplexität ab. Typische PDFs (1-10MB) komprimieren in 5-15 Sekunden. Große Dateien (10-50MB) können 30-60 Sekunden dauern. Die Verarbeitung erfolgt vollständig auf Ihrem Gerät, daher variiert die Leistung basierend auf der CPU-Leistung Ihres Computers. Alle Verarbeitung umfasst Echtzeit-Fortschrittsaktualisierungen."
+        "question": "Wie lange dauert das Komprimieren einer PDF mit dem Tool?",
+        "answer": "Die Verarbeitungszeit hängt von Dateigröße, Komplexität und Gerät ab. Die Verarbeitung erfolgt vollständig auf Ihrem Gerät und der Fortschritt wird in Echtzeit angezeigt."
       },
       {
         "question": "Was ist der Unterschied zwischen verlustfreier und verlustbehafteter PDF-Komprimierung?",
-        "answer": "Verlustfreie Komprimierung (für Text und Vektoren) reduziert die Größe ohne Qualitätsverlust - perfekte Rekonstruktion ist möglich. Verlustbehaftete Komprimierung (für Bilder) entfernt visuell unwichtige Daten für größere Größenreduktion mit minimalem wahrgenommenem Qualitätsverlust. Unser Tool wendet beide Methoden intelligent an: verlustfrei für Text/Vektoren, kontrolliert verlustbehaftet für Bilder."
+        "answer": "Verlustfreie Komprimierung reduziert die Größe ohne Qualitätsverlust - die Originaldaten können exakt rekonstruiert werden. Unser Tool verwendet verlustfreie strukturelle Optimierung für die PDF selbst, sodass keine sichtbaren Inhalte beeinträchtigt werden. Manche Desktop-Tools bieten zusätzlich verlustbehaftete Bildkomprimierung an; wir verändern eingebettete Bilder nicht."
       },
       {
-        "question": "Kann ich mehrere PDF-Dateien gleichzeitig stapelweise komprimieren?",
-        "answer": "Derzeit optimiert unser Tool einzelne PDF-Dateien für beste Ergebnisse und schnellste Verarbeitung. Für Stapelkomprimierungsbedürfnisse können Sie mehrere Dateien sequenziell verarbeiten. Wir planen, Stapelverarbeitung in zukünftigen Updates basierend auf Benutzerfeedback und -nachfrage hinzuzufügen."
+        "question": "Kann ich mehrere PDF-Dateien gleichzeitig komprimieren?",
+        "answer": "Derzeit optimiert unser Tool einzelne PDF-Dateien für beste Ergebnisse und schnellste Verarbeitung. Für Stapel können Sie mehrere Dateien nacheinander verarbeiten. Wir planen, die Stapelverarbeitung in zukünftigen Updates basierend auf Benutzerfeedback und Nachfrage hinzuzufügen."
       },
       {
         "question": "Werden komprimierte PDFs auf allen Geräten und PDF-Readern funktionieren?",
-        "answer": "Ja! Komprimierte PDFs behalten vollständige Kompatibilität mit allen PDF-Readern und Geräten - Adobe Acrobat, Webbrowsern, mobilen Apps und Betriebssystem-Viewern. Der Komprimierungsprozess bewahrt PDF-Standardkonformität und stellt sicher, dass Ihre Dokumente überall funktionieren, wo PDFs unterstützt werden."
+        "answer": "Ja! Komprimierte PDFs behalten die vollständige Kompatibilität mit allen PDF-Readern und Geräten - Adobe Acrobat, Webbrowsern, mobilen Apps und Betriebssystem-Viewern. Der Komprimierungsprozess bewahrt die PDF-Standardkonformität und stellt sicher, dass Ihre Dokumente überall funktionieren, wo PDFs unterstützt werden."
       },
       {
         "question": "Was ist die maximale PDF-Dateigröße, die ich komprimieren kann?",
-        "answer": "Unser Tool unterstützt derzeit PDF-Dateien bis zu 50MB Größe. Dies deckt die meisten gängigen Anwendungsfälle ab - Dokumente, Präsentationen, Berichte und mäßig auflösende gescannte Dateien. Für größere Dateien erwägen Sie, sie in kleinere Abschnitte zu teilen oder dedizierte Desktop-PDF-Software für optimale Ergebnisse zu verwenden."
+        "answer": "Unser Tool unterstützt PDF-Dateien bis zu 100 MB. Für größere Dateien sollten Sie sie in kleinere Abschnitte aufteilen oder dedizierte Desktop-PDF-Software verwenden."
       },
       {
         "question": "Kann ich komprimierte PDF-Dateien kommerziell verwenden?",
-        "answer": "Ja, absolut! Komprimierung beeinträchtigt nicht die Lizenz oder Nutzungsrechte Ihres PDFs. Die komprimierte Datei behält alle Eigenschaften des Originals - wenn Sie die Rechte am ursprünglichen PDF besitzen, besitzen Sie die gleichen Rechte an der komprimierten Version. Es werden keine Wasserzeichen, Beschränkungen oder Einschränkungen während der Komprimierung hinzugefügt."
+        "answer": "Ja, absolut! Die Komprimierung beeinträchtigt nicht die Lizenz oder die Nutzungsrechte Ihres PDFs. Die komprimierte Datei behält alle Eigenschaften des Originals - wenn Sie die Rechte am ursprünglichen PDF besitzen, besitzen Sie die gleichen Rechte an der komprimierten Version. Es werden keine Wasserzeichen, Einschränkungen oder Begrenzungen während der Komprimierung hinzugefügt."
       }
     ]
   },
