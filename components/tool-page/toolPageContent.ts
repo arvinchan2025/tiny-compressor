@@ -178,8 +178,12 @@ export function getToolTabs(
   category: string,
   format: string,
   targetFormat: string | undefined,
-  locale: Locale
+  locale: Locale,
+  actionLabel?: (format: string) => string | undefined
 ): ToolPageTab[] {
+  const actionTabLabel = (id: string, fallback: string): string =>
+    actionLabel?.(id) ?? fallback;
+
   if (category === 'converters') {
     const pairs = [
       ['jpg-to-png', 'JPG → PNG'],
@@ -211,7 +215,7 @@ export function getToolTabs(
   if (format === 'remove-pdf-metadata') {
     return [
       {
-        label: 'PDF',
+        label: actionTabLabel('pdf', 'PDF'),
         href: getLocalizedPath('/compressor/compress-pdf', locale),
         active: false,
       },
@@ -226,17 +230,20 @@ export function getToolTabs(
         active: true,
       },
       {
-        label: localized(locale, 'Video', 'Vidéo', 'Видео', 'Video', 'Video', '비디오', '视频', '動画', 'Vídeo', 'فيديو'),
+        label: actionTabLabel(
+          'video',
+          localized(locale, 'Video', 'Vidéo', 'Видео', 'Video', 'Video', '비디오', '视频', '動画', 'Vídeo', 'فيديو')
+        ),
         href: getLocalizedPath('/compressor/compress-video', locale),
         active: false,
       },
       {
-        label: 'JPEG',
+        label: actionTabLabel('jpeg', 'JPEG'),
         href: getLocalizedPath('/compressor/compress-jpeg', locale),
         active: false,
       },
       {
-        label: 'PNG',
+        label: actionTabLabel('png', 'PNG'),
         href: getLocalizedPath('/compressor/compress-png', locale),
         active: false,
       },
@@ -246,22 +253,25 @@ export function getToolTabs(
   if (format === 'pdf' || format === 'video') {
     return [
       {
-        label: 'PDF',
+        label: actionTabLabel('pdf', 'PDF'),
         href: getLocalizedPath('/compressor/compress-pdf', locale),
         active: format === 'pdf',
       },
       {
-        label: localized(locale, 'Video', 'Vidéo', 'Видео', 'Video', 'Video', '비디오', '视频', '動画', 'Vídeo', 'فيديو'),
+        label: actionTabLabel(
+          'video',
+          localized(locale, 'Video', 'Vidéo', 'Видео', 'Video', 'Video', '비디오', '视频', '動画', 'Vídeo', 'فيديو')
+        ),
         href: getLocalizedPath('/compressor/compress-video', locale),
         active: format === 'video',
       },
       {
-        label: 'JPEG',
+        label: actionTabLabel('jpeg', 'JPEG'),
         href: getLocalizedPath('/compressor/compress-jpeg', locale),
         active: false,
       },
       {
-        label: 'PNG',
+        label: actionTabLabel('png', 'PNG'),
         href: getLocalizedPath('/compressor/compress-png', locale),
         active: false,
       },
@@ -274,7 +284,7 @@ export function getToolTabs(
     ['webp', 'WebP'],
     ['avif', 'AVIF'],
   ] as const).map(([id, tabLabel]) => ({
-    label: tabLabel,
+    label: actionTabLabel(id, tabLabel),
     href: getLocalizedPath(`/compressor/compress-${id}`, locale),
     active: format === id,
   }));
@@ -297,7 +307,7 @@ export function getToolTabs(
   });
   if (format === 'gif' || format === 'bmp') {
     tabs.unshift({
-      label: label(format),
+      label: actionTabLabel(format, label(format)),
       href: getLocalizedPath(`/compressor/compress-${format}`, locale),
       active: true,
     });

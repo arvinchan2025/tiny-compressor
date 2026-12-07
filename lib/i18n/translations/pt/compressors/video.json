@@ -75,7 +75,7 @@
         "url": "/compressor"
       },
       {
-        "title": "Compressor PDF",
+        "title": "Comprimir PDF",
         "description": "Comprima arquivos PDF",
         "url": "/compressor/compress-pdf"
       },

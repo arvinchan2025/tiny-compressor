@@ -68,7 +68,7 @@
     "title": "Mehr Tools Entdecken",
     "items": [
       {
-        "title": "JPEG Kompressor",
+        "title": "JPEG komprimieren",
         "description": "JPEG-Bilder komprimieren",
         "path": "/compressor/compress-jpeg"
       },

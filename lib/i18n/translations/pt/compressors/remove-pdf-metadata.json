@@ -64,7 +64,7 @@
     ],
     "links": {
       "lead": "Depois de limpar o arquivo, você pode",
-      "compress": "comprimir um PDF",
+      "compress": "comprimir PDF",
       "browse": "ver todos os compressores",
       "directory": "abrir o diretório completo de ferramentas",
       "conjunction": "ou"
@@ -75,12 +75,12 @@
     "description": "Continue com outra ferramenta de PDF ou imagem no navegador",
     "items": [
       {
-        "title": "Compressor PDF",
+        "title": "Comprimir PDF",
         "description": "Reconstrua um PDF com fluxos de objetos compactos",
         "url": "/compressor/compress-pdf"
       },
       {
-        "title": "Compressor JPEG",
+        "title": "Comprimir JPEG",
         "description": "Comprima fotos antes de adicioná-las a um PDF",
         "url": "/compressor/compress-jpeg"
       },

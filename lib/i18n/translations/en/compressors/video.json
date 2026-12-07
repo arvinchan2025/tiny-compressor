@@ -65,7 +65,7 @@
         "url": "/compressor/compress-png"
       },
       {
-        "title": "JPEG Compressor",
+        "title": "Compress JPEG",
         "description": "Compress JPEG images",
         "url": "/compressor/compress-jpeg"
       },
@@ -75,7 +75,7 @@
         "url": "/compressor/compress-webp"
       },
       {
-        "title": "PDF Compressor",
+        "title": "Compress PDF",
         "description": "Compress PDF files",
         "url": "/compressor/compress-pdf"
       },

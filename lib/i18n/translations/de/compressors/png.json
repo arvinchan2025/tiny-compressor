@@ -61,7 +61,7 @@
     "description": "Entdecken Sie mehr Bildkompressions- und Konvertierungswerkzeuge",
     "items": [
       {
-        "title": "JPEG-Komprimierer",
+        "title": "JPEG komprimieren",
         "description": "JPEG-Bilder für Web und Mobile komprimieren",
         "url": "/compressor/compress-jpeg",
         "icon": "📷"

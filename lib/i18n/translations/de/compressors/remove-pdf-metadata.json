@@ -64,7 +64,7 @@
     ],
     "links": {
       "lead": "Nach dem Bereinigen der Datei können Sie",
-      "compress": "eine PDF komprimieren",
+      "compress": "PDF komprimieren",
       "browse": "alle Kompressoren ansehen",
       "directory": "das vollständige Tool-Verzeichnis öffnen",
       "conjunction": "oder"
@@ -75,12 +75,12 @@
     "description": "Weiter mit einem anderen PDF- oder Bildtool im Browser",
     "items": [
       {
-        "title": "PDF-Kompressor",
+        "title": "PDF komprimieren",
         "description": "Eine PDF mit kompakten Objektstreams neu aufbauen",
         "url": "/compressor/compress-pdf"
       },
       {
-        "title": "JPEG-Kompressor",
+        "title": "JPEG komprimieren",
         "description": "Fotos komprimieren, bevor Sie sie einer PDF hinzufügen",
         "url": "/compressor/compress-jpeg"
       },

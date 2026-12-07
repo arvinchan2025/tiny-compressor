@@ -64,7 +64,7 @@
     ],
     "links": {
       "lead": "After cleaning the file, you can",
-      "compress": "compress a PDF",
+      "compress": "compress PDF",
       "browse": "browse all compressors",
       "directory": "open the full tool directory",
       "conjunction": "or"
@@ -75,12 +75,12 @@
     "description": "Continue with another browser-based PDF or image tool",
     "items": [
       {
-        "title": "PDF Compressor",
+        "title": "Compress PDF",
         "description": "Rebuild a PDF with compact object streams",
         "url": "/compressor/compress-pdf"
       },
       {
-        "title": "JPEG Compressor",
+        "title": "Compress JPEG",
         "description": "Compress photos before adding them to a PDF",
         "url": "/compressor/compress-jpeg"
       },

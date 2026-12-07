@@ -54,7 +54,7 @@
         "url": "/converter/convert-jpg-to-png"
       },
       {
-        "title": "JPEG Compressor",
+        "title": "Compress JPEG",
         "description": "Further compress JPG files",
         "url": "/compressor/compress-jpeg"
       }

@@ -49,7 +49,7 @@
         "path": "/compressor/compress-webp"
       },
       {
-        "title": "JPEG-Kompressor",
+        "title": "JPEG komprimieren",
         "description": "JPEG-Bilder komprimieren",
         "path": "/compressor/compress-jpeg"
       },

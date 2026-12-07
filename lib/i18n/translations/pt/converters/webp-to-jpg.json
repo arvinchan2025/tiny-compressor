@@ -49,7 +49,7 @@
         "url": "/converter/convert-jpg-to-webp"
       },
       {
-        "title": "Compressão JPG",
+        "title": "Comprimir JPEG",
         "description": "Otimizar arquivos JPG para tamanhos menores",
         "url": "/compressor/compress-jpeg"
       },

@@ -1,6 +1,10 @@
 import StandardContainer from '@/components/ui/StandardContainer';
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
-import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
+import {
+  getTranslationString,
+  loadServerTranslations,
+  type ServerTranslator,
+} from '@/lib/i18n/ssr-optimization';
 
 import { getToolBreadcrumb, getToolTabs } from './toolPageContent';
 
@@ -20,7 +24,7 @@ const TRUST_ITEMS_AR = ['بلا رفع', 'بلا تسجيل', 'بلا علامة
 const TRUST_ITEMS_PT = ['Sem upload', 'Sem cadastro', "Sem marca d'água"];
 const TRUST_ITEMS_DE = ['Kein Upload', 'Keine Anmeldung', 'Kein Wasserzeichen'];
 
-export default function ToolPageHeader({
+export default async function ToolPageHeader({
   locale,
   category,
   format,
@@ -29,6 +33,15 @@ export default function ToolPageHeader({
   experimentBadge,
 }: ToolPageHeaderProps) {
   const { t } = translator;
+  const navigationTranslations = await loadServerTranslations(
+    'common/navigation',
+    locale
+  );
+  const actionLabel = (toolFormat: string): string | undefined =>
+    getTranslationString(
+      navigationTranslations,
+      `compressorNavigation.tools.${toolFormat}.buttonText`
+    );
   const trustItems =
     locale === 'fr'
       ? TRUST_ITEMS_FR
@@ -80,7 +93,13 @@ export default function ToolPageHeader({
     targetFormat,
     locale
   );
-  const tabs = getToolTabs(category, format, targetFormat, locale);
+  const tabs = getToolTabs(
+    category,
+    format,
+    targetFormat,
+    locale,
+    actionLabel
+  );
 
   return (
     <section className="border-b border-hairline bg-paper">

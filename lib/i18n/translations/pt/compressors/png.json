@@ -61,7 +61,7 @@
     "description": "Explore mais ferramentas de compressão e conversão de imagens",
     "items": [
       {
-        "title": "Compressor JPEG",
+        "title": "Comprimir JPEG",
         "description": "Comprimir imagens JPEG para web e móvel",
         "url": "/compressor/compress-jpeg",
         "icon": "📷"

@@ -49,7 +49,7 @@
         "url": "/compressor/compress-avif"
       },
       {
-        "title": "Comprimir JPG",
+        "title": "Comprimir JPEG",
         "description": "Otimize arquivos JPG para tamanhos menores",
         "url": "/compressor/compress-jpeg"
       },

@@ -122,7 +122,7 @@
         "url": "/compressor/compress-png"
       },
       {
-        "title": "JPEG Compressor",
+        "title": "Compress JPEG",
         "description": "Compress JPEG images",
         "url": "/compressor/compress-jpeg"
       },
