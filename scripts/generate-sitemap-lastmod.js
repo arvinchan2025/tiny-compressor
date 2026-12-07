@@ -8,7 +8,11 @@
  * environment has no Git history. A dirty working tree uses today's date, so
  * regenerating before a commit still reflects the pending content change.
  *
- * Run: npm run generate:sitemap-lastmod
+ * Run manually before committing page-content changes:
+ *   npm run generate:sitemap-lastmod
+ *
+ * It is intentionally NOT part of prebuild: Vercel checks out a shallow Git
+ * history, where older files collapse to the same recent commit date.
  */
 const fs = require('fs');
 const path = require('path');
