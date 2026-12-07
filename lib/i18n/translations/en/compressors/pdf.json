@@ -13,6 +13,14 @@
       "Keeps original when result is not smaller"
     ]
   },
+  "factText": {
+    "imagesPreserved": "Embedded images are not recompressed.",
+    "imagesRecompressed": "Embedded images are recompressed.",
+    "ocrSupported": "OCR is supported.",
+    "ocrUnsupported": "OCR is not supported.",
+    "outputMayChange": "The result may stay the same or become larger; the original is kept when the rebuilt file is not smaller.",
+    "outputAlwaysSmaller": "The result is always smaller than the original."
+  },
   "hero": {
     "title": "Compress PDF Files Online",
     "description": "Compress PDF files online free — no upload. Rebuild object streams, remove metadata, and keep the result only if it is smaller.",
@@ -29,7 +37,7 @@
       },
       {
         "question": "How much can I compress my PDF files?",
-        "answer": "Savings vary by document. PDFs with heavy structural overhead or embedded metadata often shrink noticeably. PDFs that are already optimized, or that use already-compressed streams, may show little or no change - in that case the original file is kept. The tool always reports the actual before/after size and savings so you can see the real result for your specific document."
+        "answer": "Savings vary by document. PDFs with heavy structural overhead or embedded metadata often shrink noticeably. {outputSize} The tool always reports the actual before/after size and savings so you can see the real result for your specific document."
       },
       {
         "question": "Will PDF compression affect text quality or readability?",
@@ -41,7 +49,7 @@
       },
       {
         "question": "What PDF features are preserved during compression?",
-        "answer": "All visible and functional features are preserved: text, formatting, fonts, hyperlinks, bookmarks, form fields, annotations, digital signatures, and document structure. Optional metadata removal is controlled by a single toggle. Your compressed PDF maintains full functionality and compatibility."
+        "answer": "All visible and functional features are preserved: text, formatting, fonts, hyperlinks, bookmarks, form fields, annotations, digital signatures, and document structure. {imageHandling} Optional metadata removal is controlled by a single toggle. Your compressed PDF maintains full functionality and compatibility."
       },
       {
         "question": "Can I compress password-protected or encrypted PDFs?",
@@ -53,7 +61,7 @@
       },
       {
         "question": "What's the difference between lossless and lossy PDF compression?",
-        "answer": "Lossless compression reduces size without any quality loss - the original data can be perfectly reconstructed. Our tool uses lossless structural optimization for the PDF itself, meaning no visible content is degraded. Some desktop PDF tools additionally offer lossy image compression that removes visually unimportant image data; we do not modify embedded images."
+        "answer": "Lossless compression reduces size without any quality loss - the original data can be perfectly reconstructed. Our tool uses lossless structural optimization for the PDF itself, meaning no visible content is degraded. Some desktop PDF tools additionally offer lossy image compression that removes visually unimportant image data; {imageHandling}"
       },
       {
         "question": "Can I batch compress multiple PDF files at once?",
@@ -65,7 +73,7 @@
       },
       {
         "question": "What's the maximum PDF file size I can compress?",
-        "answer": "Our tool supports PDF files up to 100MB in size. For larger files, consider splitting them into smaller sections or using dedicated desktop PDF software."
+        "answer": "Our tool supports PDF files up to {maxSize} in size. For larger files, consider splitting them into smaller sections or using dedicated desktop PDF software."
       },
       {
         "question": "Can I use the compressed PDF files commercially?",
@@ -110,7 +118,7 @@
   "operation": {
     "upload": {
       "title": "Drop PDF file here or click to upload",
-      "subtitle": "Maximum file size: 50MB",
+      "subtitle": "Maximum file size: 100MB",
       "selectFiles": "Choose PDF File"
     },
     "files": {
@@ -168,7 +176,7 @@
     },
     "error": {
       "title": "Error",
-      "tip": "💡 Tip: Make sure your file is a valid PDF and under 50MB",
+      "tip": "💡 Tip: Make sure your file is a valid PDF and under 100MB",
       "unknownError": "Unknown error",
       "processingFailed": "Failed to process {fileName}",
       "compressionFailed": "Compression failed"

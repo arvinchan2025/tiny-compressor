@@ -1,3 +1,4 @@
+import { PDF_FACTS } from '@/lib/pdf-processing/pdf-facts';
 import type { ToolSpecs } from './toolPageContent';
 
 const FORMAT_LABEL: Record<string, string> = {
@@ -179,22 +180,30 @@ export function getToolSpecsPt(
       rows: [
         { label: 'Entrada', value: 'PDF', strong: true },
         { label: 'Saída', value: 'PDF', strong: true },
-        { label: 'Limite de arquivo', value: '100 MB' },
+        {
+          label: 'Limite de arquivo',
+          value: `${PDF_FACTS.maxFileSizeMb} MB`,
+        },
         {
           label: 'Processamento',
           value: 'Local no navegador; sem upload de arquivos',
         },
-        { label: 'OCR', value: 'Não suportado' },
+        {
+          label: 'OCR',
+          value: PDF_FACTS.supportsOcr ? 'Suportado' : 'Não suportado',
+        },
         { label: 'Metadados', value: 'Removidos durante a compressão' },
         {
           label: 'Recompressão de imagens',
-          value:
-            'Não realizada — imagens incorporadas mantêm sua codificação original',
+          value: PDF_FACTS.recompressesEmbeddedImages
+            ? 'Realizada — imagens incorporadas são recodificadas'
+            : 'Não realizada — imagens incorporadas mantêm sua codificação original',
         },
         {
           label: 'Tamanho da saída',
-          value:
-            'Pode permanecer igual ou aumentar; o original é mantido quando o arquivo reconstruído não é menor',
+          value: PDF_FACTS.outputMayBeUnchangedOrLarger
+            ? 'Pode permanecer igual ou aumentar; o original é mantido quando o arquivo reconstruído não é menor'
+            : 'Sempre menor que o original',
         },
         {
           label: 'Não indicado para',

@@ -44,6 +44,10 @@ import {
 } from '@/lib/seo/structured-data';
 import { getToolByPath } from '@/config/tools';
 import { getPageRobots } from '@/lib/seo/page-robots';
+import {
+  getPdfFactText,
+  resolvePdfFaqItems,
+} from '@/lib/pdf-processing/pdf-facts';
 
 // 懒加载压缩管理器组件 - LCP优化版本
 
@@ -112,6 +116,21 @@ export default async function ModernPageLayout(props: any) {
   const heroTitle = getTranslationString(translations, 'hero.title');
   const seoDescription = getTranslationString(translations, 'seo.description');
   const faqs = getTranslationArray(translations, 'faq.items');
+  const faqItems =
+    faqs
+      ?.filter(isFaqTranslationItem)
+      .map((item) => ({
+        question: item.question,
+        answer: item.answer,
+      })) ?? [];
+  const pdfFactText =
+    category === 'compressors' && format === 'pdf'
+      ? getPdfFactText(translations)
+      : undefined;
+  const displayFaqs =
+    pdfFactText !== undefined
+      ? resolvePdfFaqItems(faqItems, pdfFactText)
+      : faqItems;
   const structuredFeatures = getTranslationArray(
     translations,
     'structuredData.features'
@@ -186,13 +205,10 @@ export default async function ModernPageLayout(props: any) {
       buildCanonical(pathname, locale),
     ),
   ];
-  if (faqs !== undefined && faqs.length > 0) {
+  if (displayFaqs.length > 0) {
     blocks.push(
       faqStructuredData(
-        faqs.filter(isFaqTranslationItem).map((item) => ({
-          question: item.question,
-          answer: item.answer,
-        })),
+        displayFaqs,
         buildCanonical(pathname, locale),
       ),
     );
@@ -276,7 +292,11 @@ export default async function ModernPageLayout(props: any) {
           ) : null}
 
           {/* FAQ Section - 延迟渲染直到翻译加载完成 */}
-          <FAQSection translator={translator} locale={locale}/>
+          <FAQSection
+            translator={translator}
+            locale={locale}
+            items={displayFaqs}
+          />
 
           {/* Related tools - white hairline cards */}
           <CTASection translator={translator} locale={locale}/>

@@ -13,6 +13,14 @@
       "Mantém o original quando o resultado não é menor"
     ]
   },
+  "factText": {
+    "imagesPreserved": "As imagens incorporadas não são recomprimidas.",
+    "imagesRecompressed": "As imagens incorporadas são recomprimidas.",
+    "ocrSupported": "O OCR é suportado.",
+    "ocrUnsupported": "O OCR não é suportado.",
+    "outputMayChange": "O resultado pode permanecer igual ou ficar maior; o original é mantido quando o arquivo reconstruído não é menor.",
+    "outputAlwaysSmaller": "O resultado é sempre menor que o original."
+  },
   "hero": {
     "title": "Comprimir PDF Online",
     "description": "Comprimir PDF online grátis — sem upload. Reconstrua fluxos de objetos, remova metadados e mantenha o resultado só se for menor.",
@@ -29,7 +37,7 @@
       },
       {
         "question": "Quanto posso comprimir meus arquivos PDF?",
-        "answer": "A economia varia por documento. PDFs com muito overhead estrutural ou metadados incorporados podem diminuir bastante. PDFs já otimizados ou que usam fluxos já comprimidos podem não mudar ou mudar pouco; nesse caso, o original é mantido. A ferramenta sempre mostra o tamanho real antes e depois e a economia, para você ver o resultado do seu documento."
+        "answer": "A economia varia por documento. PDFs com muito overhead estrutural ou metadados incorporados podem diminuir bastante. {outputSize} A ferramenta sempre mostra o tamanho real antes e depois e a economia, para você ver o resultado do seu documento."
       },
       {
         "question": "A compressão PDF afeta a qualidade ou a legibilidade do texto?",
@@ -41,7 +49,7 @@
       },
       {
         "question": "Quais recursos PDF são preservados durante a compressão?",
-        "answer": "Todos os recursos visíveis e funcionais são preservados: texto, formatação, fontes, hiperlinks, marcadores, campos de formulário, anotações, assinaturas digitais e estrutura do documento. As imagens incorporadas não são recomprimidas. A remoção opcional de metadados é controlada por um único botão. Seu PDF comprimido mantém funcionalidade e compatibilidade completas."
+        "answer": "Todos os recursos visíveis e funcionais são preservados: texto, formatação, fontes, hiperlinks, marcadores, campos de formulário, anotações, assinaturas digitais e estrutura do documento. {imageHandling} A remoção opcional de metadados é controlada por um único botão. Seu PDF comprimido mantém funcionalidade e compatibilidade completas."
       },
       {
         "question": "Posso comprimir PDFs protegidos por senha ou criptografados?",
@@ -53,7 +61,7 @@
       },
       {
         "question": "Qual é a diferença entre compressão PDF sem perdas e com perdas?",
-        "answer": "A compressão sem perdas reduz o tamanho sem perda de qualidade - os dados originais podem ser reconstruídos perfeitamente. Nossa ferramenta usa otimização estrutural sem perdas para o PDF em si, então nenhum conteúdo visível é degradado. Algumas ferramentas de desktop também oferecem compressão de imagem com perdas; nós não modificamos as imagens incorporadas."
+        "answer": "A compressão sem perdas reduz o tamanho sem perda de qualidade - os dados originais podem ser reconstruídos perfeitamente. Nossa ferramenta usa otimização estrutural sem perdas para o PDF em si, então nenhum conteúdo visível é degradado. Algumas ferramentas de desktop também oferecem compressão de imagem com perdas; {imageHandling}"
       },
       {
         "question": "Posso comprimir vários arquivos PDF de uma vez?",
@@ -65,7 +73,7 @@
       },
       {
         "question": "Qual é o tamanho máximo de arquivo PDF que posso comprimir?",
-        "answer": "Nossa ferramenta suporta arquivos PDF de até 100 MB. Para arquivos maiores, considere dividi-los em seções menores ou usar software PDF de desktop dedicado."
+        "answer": "Nossa ferramenta suporta arquivos PDF de até {maxSize}. Para arquivos maiores, considere dividi-los em seções menores ou usar software PDF de desktop dedicado."
       },
       {
         "question": "Posso usar os arquivos PDF comprimidos comercialmente?",
@@ -105,7 +113,7 @@
   "operation": {
     "upload": {
       "title": "Arraste o arquivo PDF aqui ou clique para carregar",
-      "subtitle": "Tamanho máximo de arquivo: 50MB",
+      "subtitle": "Tamanho máximo de arquivo: 100MB",
       "selectFiles": "Escolher Arquivo PDF"
     },
     "files": {
@@ -169,7 +177,7 @@
     },
     "error": {
       "title": "Erro",
-      "tip": "💡 Dica: Certifique-se que seu arquivo é um PDF válido e menor que 50MB",
+      "tip": "💡 Dica: Certifique-se que seu arquivo é um PDF válido e menor que 100MB",
       "unknownError": "Erro desconhecido",
       "processingFailed": "Falha ao processar {fileName}",
       "compressionFailed": "Compressão falhou"

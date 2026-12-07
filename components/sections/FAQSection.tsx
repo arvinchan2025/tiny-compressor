@@ -5,14 +5,17 @@ import type { ServerTranslator } from '@/lib/i18n/ssr-optimization';
 interface FAQSectionProps {
   translator: ServerTranslator;
   locale?: Locale;
+  /** Resolved items for pages whose answers contain shared facts. */
+  items?: { question: string; answer: string }[];
 }
 
 export function FAQSection({
   translator,
   locale = 'en',
+  items: resolvedItems,
 }: FAQSectionProps) {
   const { t, getRecords } = translator;
-  const items = getRecords('faq.items');
+  const items = resolvedItems ?? getRecords('faq.items');
   const faqLabel =
     locale === 'pt'
       ? 'Perguntas frequentes'

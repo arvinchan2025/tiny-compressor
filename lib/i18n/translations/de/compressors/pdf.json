@@ -13,6 +13,14 @@
       "Original bleibt erhalten, wenn das Ergebnis nicht kleiner ist"
     ]
   },
+  "factText": {
+    "imagesPreserved": "Eingebettete Bilder werden nicht neu komprimiert.",
+    "imagesRecompressed": "Eingebettete Bilder werden neu komprimiert.",
+    "ocrSupported": "OCR wird unterstützt.",
+    "ocrUnsupported": "OCR wird nicht unterstützt.",
+    "outputMayChange": "Das Ergebnis kann unverändert bleiben oder größer werden; das Original bleibt erhalten, wenn die neu erstellte Datei nicht kleiner ist.",
+    "outputAlwaysSmaller": "Das Ergebnis ist immer kleiner als das Original."
+  },
   "hero": {
     "title": "PDF komprimieren online",
     "description": "PDF komprimieren online kostenlos — kein Upload. Objektströme neu aufbauen, Metadaten entfernen und das Ergebnis nur bei kleinerer Datei behalten.",
@@ -29,7 +37,7 @@
       },
       {
         "question": "Wie viel kann ich meine PDF-Dateien komprimieren?",
-        "answer": "Die Einsparung hängt vom Dokument ab. PDFs mit viel strukturellem Overhead oder eingebetteten Metadaten können deutlich kleiner werden. Bereits optimierte PDFs oder Dateien mit bereits komprimierten Streams ändern sich möglicherweise kaum oder gar nicht; in diesem Fall bleibt das Original erhalten. Das Tool zeigt immer die tatsächliche Größe vor und nach der Komprimierung sowie die Einsparung an."
+        "answer": "Die Einsparung hängt vom Dokument ab. PDFs mit viel strukturellem Overhead oder eingebetteten Metadaten können deutlich kleiner werden. {outputSize} Das Tool zeigt immer die tatsächliche Größe vor und nach der Komprimierung sowie die Einsparung an."
       },
       {
         "question": "Wird die PDF-Komprimierung die Textqualität oder Lesbarkeit beeinträchtigen?",
@@ -41,7 +49,7 @@
       },
       {
         "question": "Welche PDF-Features bleiben bei der Komprimierung erhalten?",
-        "answer": "Alle sichtbaren und funktionalen Features bleiben erhalten: Text, Formatierung, Schriftarten, Hyperlinks, Lesezeichen, Formularfelder, Anmerkungen, digitale Signaturen und Dokumentstruktur. Eingebettete Bilder werden nicht neu komprimiert. Das optionale Entfernen von Metadaten wird über eine einzelne Einstellung gesteuert. Ihre komprimierte PDF behält volle Funktionalität und Kompatibilität."
+        "answer": "Alle sichtbaren und funktionalen Features bleiben erhalten: Text, Formatierung, Schriftarten, Hyperlinks, Lesezeichen, Formularfelder, Anmerkungen, digitale Signaturen und Dokumentstruktur. {imageHandling} Das optionale Entfernen von Metadaten wird über eine einzelne Einstellung gesteuert. Ihre komprimierte PDF behält volle Funktionalität und Kompatibilität."
       },
       {
         "question": "Kann ich passwortgeschützte oder verschlüsselte PDFs komprimieren?",
@@ -53,7 +61,7 @@
       },
       {
         "question": "Was ist der Unterschied zwischen verlustfreier und verlustbehafteter PDF-Komprimierung?",
-        "answer": "Verlustfreie Komprimierung reduziert die Größe ohne Qualitätsverlust - die Originaldaten können exakt rekonstruiert werden. Unser Tool verwendet verlustfreie strukturelle Optimierung für die PDF selbst, sodass keine sichtbaren Inhalte beeinträchtigt werden. Manche Desktop-Tools bieten zusätzlich verlustbehaftete Bildkomprimierung an; wir verändern eingebettete Bilder nicht."
+        "answer": "Verlustfreie Komprimierung reduziert die Größe ohne Qualitätsverlust - die Originaldaten können exakt rekonstruiert werden. Unser Tool verwendet verlustfreie strukturelle Optimierung für die PDF selbst, sodass keine sichtbaren Inhalte beeinträchtigt werden. Manche Desktop-Tools bieten zusätzlich verlustbehaftete Bildkomprimierung an; {imageHandling}"
       },
       {
         "question": "Kann ich mehrere PDF-Dateien gleichzeitig komprimieren?",
@@ -65,7 +73,7 @@
       },
       {
         "question": "Was ist die maximale PDF-Dateigröße, die ich komprimieren kann?",
-        "answer": "Unser Tool unterstützt PDF-Dateien bis zu 100 MB. Für größere Dateien sollten Sie sie in kleinere Abschnitte aufteilen oder dedizierte Desktop-PDF-Software verwenden."
+        "answer": "Unser Tool unterstützt PDF-Dateien bis zu {maxSize}. Für größere Dateien sollten Sie sie in kleinere Abschnitte aufteilen oder dedizierte Desktop-PDF-Software verwenden."
       },
       {
         "question": "Kann ich komprimierte PDF-Dateien kommerziell verwenden?",
@@ -105,7 +113,7 @@
   "operation": {
     "upload": {
       "title": "PDF-Datei hier ablegen oder klicken zum Hochladen",
-      "subtitle": "Maximale Dateigröße: 50MB",
+      "subtitle": "Maximale Dateigröße: 100MB",
       "selectFiles": "PDF-Datei wählen"
     },
     "files": {
@@ -169,7 +177,7 @@
     },
     "error": {
       "title": "Fehler",
-      "tip": "💡 Tipp: Stellen Sie sicher, dass Ihre Datei ein gültiges PDF und unter 50MB ist",
+      "tip": "💡 Tipp: Stellen Sie sicher, dass Ihre Datei ein gültiges PDF und unter 100MB ist",
       "unknownError": "Unbekannter Fehler",
       "processingFailed": "Verarbeitung von {fileName} fehlgeschlagen",
       "compressionFailed": "Komprimierung fehlgeschlagen"

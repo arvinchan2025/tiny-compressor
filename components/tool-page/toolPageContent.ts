@@ -5,6 +5,7 @@
  */
 import { getLocalizedPath, type Locale } from '@/lib/i18n';
 
+import { PDF_FACTS } from '@/lib/pdf-processing/pdf-facts';
 import { getToolSpecsAr } from './toolPageContent.ar';
 import { getToolSpecsDe } from './toolPageContent.de';
 import { getToolSpecsEs } from './toolPageContent.es';
@@ -485,18 +486,24 @@ export function getToolSpecs(
       rows: [
         { label: 'Input', value: 'PDF', strong: true },
         { label: 'Output', value: 'PDF', strong: true },
-        { label: 'File limit', value: '100 MB' },
+        { label: 'File limit', value: `${PDF_FACTS.maxFileSizeMb} MB` },
         { label: 'Processing', value: 'Browser-local; no file upload' },
-        { label: 'OCR', value: 'Not supported' },
+        {
+          label: 'OCR',
+          value: PDF_FACTS.supportsOcr ? 'Supported' : 'Not supported',
+        },
         { label: 'Metadata', value: 'Removed during compression' },
         {
           label: 'Image recompression',
-          value: 'Not performed — embedded images keep their original encoding',
+          value: PDF_FACTS.recompressesEmbeddedImages
+            ? 'Performed — embedded images are re-encoded'
+            : 'Not performed — embedded images keep their original encoding',
         },
         {
           label: 'Output size',
-          value:
-            'May be unchanged or larger; the original is kept when the rebuilt file is not smaller',
+          value: PDF_FACTS.outputMayBeUnchangedOrLarger
+            ? 'May be unchanged or larger; the original is kept when the rebuilt file is not smaller'
+            : 'Always smaller than the original',
         },
         { label: 'Not for', value: 'Text extraction, OCR, or editing document contents' },
       ],
