@@ -101,9 +101,10 @@ export default function StandardHeader({
               <Image
                 src="/logo-mark.svg"
                 alt="TinyCompressor"
-                fill
+                width={405}
+                height={470}
                 unoptimized
-                className="object-contain"
+                className="h-8 w-8 object-contain"
               />
             </span>
             <span className="text-xl font-bold tracking-tight text-ink dark:text-white">

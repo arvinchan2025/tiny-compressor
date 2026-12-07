@@ -33,12 +33,12 @@ test.describe('round 2 pt/de regressions', () => {
     page,
   }) => {
     for (const [path, label] of [
-      ['/tools', '15 tools + 5 experimental'],
-      ['/pt/tools', '15 ferramentas + 5 experimentais'],
-      ['/de/tools', '15 Tools + 5 experimentell'],
       ['/', 'Browse all 15 tools + 5 experimental'],
+      ['/tools', '15 tools + 5 experimental'],
       ['/pt', 'Ver todas as 15 ferramentas + 5 experimentais'],
+      ['/pt/tools', '15 ferramentas + 5 experimentais'],
       ['/de', 'Alle 15 Tools + 5 experimentell entdecken'],
+      ['/de/tools', '15 Tools + 5 experimentell'],
     ] as const) {
       await page.context().clearCookies();
       await page.context().addCookies([

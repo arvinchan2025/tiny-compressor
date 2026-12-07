@@ -50,6 +50,8 @@ interface SelectedFile {
   file: File;
   format: CompressPageFormat;
   previewUrl: string;
+  width: number;
+  height: number;
 }
 
 interface QuickResult {
@@ -66,6 +68,19 @@ export interface QuickCompressPanelProps {
 
 function percent(template: string, value: number): string {
   return template.replace('{percent}', String(value));
+}
+
+function readImageDimensions(
+  url: string
+): Promise<{ width: number; height: number } | null> {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => {
+      resolve({ width: image.naturalWidth, height: image.naturalHeight });
+    };
+    image.onerror = () => resolve(null);
+    image.src = url;
+  });
 }
 
 /**
@@ -161,7 +176,19 @@ export default function QuickCompressPanel({
       clearPreview();
       const previewUrl = URL.createObjectURL(file);
       previewRef.current = previewUrl;
-      setSelected({ file, format: resolution.format, previewUrl });
+      const dimensions = await readImageDimensions(previewUrl);
+      if (dimensions === null) {
+        clearPreview();
+        setError(text.errorFailed);
+        return;
+      }
+      setSelected({
+        file,
+        format: resolution.format,
+        previewUrl,
+        width: dimensions.width,
+        height: dimensions.height,
+      });
       setQuality(80);
       setResult(null);
       setPhase('selected');
@@ -407,6 +434,8 @@ export default function QuickCompressPanel({
               <img
                 src={selected.previewUrl}
                 alt=""
+                width={selected.width}
+                height={selected.height}
                 className="h-[46px] w-[46px] flex-none rounded-[10px] border border-hairline object-cover"
               />
               <div className="min-w-0 flex-1">

@@ -91,9 +91,10 @@ export default function StandardFooter({
                   <Image
                     src="/logo-mark.svg"
                     alt=""
-                    fill
+                    width={405}
+                    height={470}
                     unoptimized
-                    className="object-contain"
+                    className="h-8 w-8 object-contain"
                   />
                 </span>
                 <span className="text-lg font-bold tracking-tight">

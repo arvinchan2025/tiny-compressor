@@ -17,9 +17,10 @@ export default function Logo() {
         <Image
           src="/logo-mark.svg"
           alt={'TinyCompressor'}
-          fill
+          width={405}
+          height={470}
           unoptimized
-          className="object-contain"
+          className="h-8 w-8 object-contain"
         />
       </div>
       <span className="text-xl font-bold text-gray-900 dark:text-gray-100">
