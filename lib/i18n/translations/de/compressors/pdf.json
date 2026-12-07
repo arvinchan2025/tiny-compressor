@@ -94,6 +94,11 @@
     "description": "Erkunden Sie mehr Komprimierungs- und Konvertierungstools",
     "items": [
       {
+        "title": "PDF-Metadaten-Entferner",
+        "description": "Autor, Titel und Softwareeigenschaften entfernen",
+        "url": "/compressor/remove-pdf-metadata"
+      },
+      {
         "title": "PNG-Kompressor",
         "description": "PNG-Bilder komprimieren",
         "url": "/compressor/compress-png"
