@@ -26,7 +26,7 @@
   "compressor": {
     "seo": {
       "title": "Image Compressor - Free Online Compression Tool | TinyCompressor",
-      "description": "Compress images online for free! Reduce JPG, PNG, WebP, AVIF, GIF file sizes by up to 90% while maintaining quality. Smart compression. No registration required.",
+      "description": "Compress images online for free. Reduce JPG, PNG, WebP, AVIF and GIF file sizes by up to 95% depending on the file, without uploading. No sign-up required.",
       "keywords": "image compressor, compress images, reduce file size, JPG compression, PNG compression, WebP compression, AVIF compression, GIF compression, batch compression, online image optimizer, free image compression tool"
     },
     "title": "Image Compressor",
@@ -469,17 +469,17 @@
     },
     "heroStats": [
       {
-        "number": "15M+",
-        "label": "Files Processed",
+        "number": "0",
+        "label": "Files Uploaded",
         "color": "blue"
       },
       {
-        "number": "95%",
-        "label": "Max Reduction",
+        "number": "3",
+        "label": "Languages",
         "color": "green"
       },
       {
-        "number": "8+",
+        "number": "8",
         "label": "Supported Formats",
         "color": "purple"
       },
@@ -603,7 +603,7 @@
     ],
     "sections": {
       "hero": {
-        "subtitle": "Professional compression tools that reduce file sizes by up to 95% while maintaining excellent quality. No registration required."
+        "subtitle": "Professional compression tools that reduce file sizes by up to 95% – depending on the file – while maintaining quality. No registration required."
       },
       "compressionTechniques": {
         "title": "Advanced Compression Techniques",
@@ -623,7 +623,7 @@
       },
       "cta": {
         "title": "Ready to Compress Your Files?",
-        "description": "Join millions of users who trust TinyCompressor for their daily file optimization needs. Start processing your images, documents, and videos in seconds.",
+        "description": "No upload, no account, no watermark — everything runs in your browser.",
         "buttons": {
           "startCompression": "Start Compression",
           "backToHome": "Back to Home"

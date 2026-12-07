@@ -21,7 +21,7 @@
   "compressor": {
     "seo": {
       "title": "Compressor de Imagens - Ferramenta Gratuita de Compressão Online | TinyCompressor",
-      "description": "Comprima imagens online gratuitamente! Reduza o tamanho dos arquivos JPG, PNG, WebP, AVIF, GIF mantendo a qualidade. Compressão inteligente, um arquivo por vez. Não requer registro.",
+      "description": "Comprima imagens online gratuitamente. Reduza JPG, PNG, WebP, AVIF e GIF em até 95% dependendo do arquivo, sem upload. Não requer registro.",
       "keywords": "compressor de imagens, comprimir imagens, reduzir tamanho arquivo, compressão JPG, compressão PNG, compressão WebP, compressão AVIF, compressão GIF, compressão em lote, otimizador imagem online, ferramenta gratuita compressão imagem"
     },
     "title": "Compressor de imagens",
@@ -790,7 +790,7 @@
   "compressorNavigation": {
     "sections": {
       "hero": {
-        "subtitle": "Ferramentas profissionais de compressão de imagens que processam suas imagens com qualidade perfeita e compatibilidade universal. Nenhum registro necessário."
+        "subtitle": "Ferramentas profissionais de compressão que reduzem o tamanho dos arquivos em até 95% dependendo do arquivo, mantendo a qualidade. Nenhum registro necessário."
       },
       "toolsSection": {
         "title": "Escolha Sua Ferramenta de Compressão",
@@ -814,7 +814,7 @@
       },
       "cta": {
         "title": "Pronto para comprimir suas imagens?",
-        "description": "Junte-se a milhões de usuários que confiam no TinyCompressor para suas necessidades diárias de compressão de imagens. Comece a comprimir suas imagens em segundos.",
+        "description": "Sem upload, sem conta, sem marca d'água — tudo funciona no seu navegador.",
         "buttons": {
           "startCompression": "Iniciar Compressão",
           "backToHome": "Voltar ao Início",
@@ -829,18 +829,18 @@
     },
     "heroStats": [
       {
-        "number": "95%",
-        "label": "Redução Máxima",
+        "number": "0",
+        "label": "Arquivos enviados",
         "color": "blue"
       },
       {
-        "number": "6+",
-        "label": "Formatos",
+        "number": "3",
+        "label": "Idiomas",
         "color": "green"
       },
       {
-        "number": "Rápido",
-        "label": "Processamento",
+        "number": "8",
+        "label": "Formatos suportados",
         "color": "purple"
       },
       {

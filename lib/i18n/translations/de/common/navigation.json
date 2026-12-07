@@ -21,7 +21,7 @@
   "compressor": {
     "seo": {
       "title": "Bildkompressor - Kostenloses Online-Komprimierungstool | TinyCompressor",
-      "description": "Bilder kostenlos online komprimieren! Reduzieren Sie die Dateigrößen von JPG, PNG, WebP, AVIF und GIF bei gleichbleibender Qualität. Intelligente Komprimierung direkt in Ihrem Browser. Keine Registrierung erforderlich.",
+      "description": "Bilder kostenlos online komprimieren. JPG, PNG, WebP, AVIF und GIF um bis zu 95% verkleinern – je nach Datei, ohne Upload und ohne Registrierung.",
       "keywords": "Bildkompressor, Bilder komprimieren, Dateigröße reduzieren, JPG-Komprimierung, PNG-Komprimierung, WebP-Komprimierung, AVIF-Komprimierung, GIF-Komprimierung, Stapelkomprimierung, Online-Bildoptimierer, kostenloses Bildkomprimierungstool"
     },
     "title": "Bildkompressor",
@@ -786,7 +786,7 @@
   "compressorNavigation": {
     "sections": {
       "hero": {
-        "subtitle": "Professionelle Bildkomprimierungstools, die Ihre Bilder mit perfekter Qualität und universeller Kompatibilität verarbeiten. Keine Registrierung erforderlich."
+        "subtitle": "Professionelle Komprimierungstools, die die Dateigröße um bis zu 95% reduzieren – je nach Datei – und dabei die Qualität erhalten. Keine Registrierung erforderlich."
       },
       "toolsSection": {
         "title": "Wählen Sie Ihr Komprimierungstool",
@@ -810,7 +810,7 @@
       },
       "cta": {
         "title": "Bereit, Ihre Bilder zu komprimieren?",
-        "description": "Schließen Sie sich Millionen von Nutzern an, die TinyCompressor für ihre täglichen Bildkomprimierungsanforderungen vertrauen. Beginnen Sie in Sekunden mit der Komprimierung Ihrer Bilder.",
+        "description": "Kein Upload, kein Konto, kein Wasserzeichen — alles läuft in Ihrem Browser.",
         "buttons": {
           "startCompression": "Komprimierung starten",
           "backToHome": "Zurück zur Startseite",
@@ -825,18 +825,18 @@
     },
     "heroStats": [
       {
-        "number": "95%",
-        "label": "Max. Reduktion",
+        "number": "0",
+        "label": "Hochgeladene Dateien",
         "color": "blue"
       },
       {
-        "number": "6+",
-        "label": "Formate",
+        "number": "3",
+        "label": "Sprachen",
         "color": "green"
       },
       {
-        "number": "Schnell",
-        "label": "Verarbeitung",
+        "number": "8",
+        "label": "Unterstützte Formate",
         "color": "purple"
       },
       {
