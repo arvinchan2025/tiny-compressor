@@ -37,8 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       urls.push({
         url,
         ...(lastModified !== undefined ? { lastModified } : {}),
-        changeFrequency: page.changefreq,
-        priority: page.priority,
         alternates: {
           languages: {
             ...Object.fromEntries(

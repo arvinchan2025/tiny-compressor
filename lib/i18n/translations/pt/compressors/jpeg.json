@@ -4,6 +4,15 @@
     "description": "Comprima imagens JPEG online com nosso compressor JPEG gratuito. Reduza tamanho de arquivo JPEG mantendo qualidade. Rápido, seguro e fácil de usar.",
     "keywords": "compressor JPEG, comprimir JPEG, otimização JPEG, reduzir tamanho JPEG, compressor JPEG online, compressor JPEG gratuito"
   },
+  "structuredData": {
+    "features": [
+      "Processamento local no navegador",
+      "Sem upload de arquivo",
+      "Controle de qualidade JPEG",
+      "Comparação de tamanho antes/depois",
+      "Retenção opcional de metadados"
+    ]
+  },
   "hero": {
     "title": "Comprimir JPEG Online",
     "description": "Comprima imagens JPEG online com nossa tecnologia avançada de compressão. Reduza tamanho de arquivo mantendo qualidade e compatibilidade.",

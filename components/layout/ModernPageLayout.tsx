@@ -112,6 +112,10 @@ export default async function ModernPageLayout(props: any) {
   const heroTitle = getTranslationString(translations, 'hero.title');
   const seoDescription = getTranslationString(translations, 'seo.description');
   const faqs = getTranslationArray(translations, 'faq.items');
+  const structuredFeatures = getTranslationArray(
+    translations,
+    'structuredData.features'
+  )?.filter((value): value is string => typeof value === 'string');
   const breadcrumbName = heroTitle ?? seoTitle ?? format;
   const breadcrumbs = [
     { name: 'TinyCompressor', path: '/' },
@@ -171,6 +175,9 @@ export default async function ModernPageLayout(props: any) {
       description: seoDescription ?? '',
       path: pathname,
       locale,
+      ...(structuredFeatures !== undefined && structuredFeatures.length > 0
+        ? { features: structuredFeatures }
+        : {}),
     }),
     breadcrumbStructuredData(breadcrumbs, locale),
     howToStructuredData(

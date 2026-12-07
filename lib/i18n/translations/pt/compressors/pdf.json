@@ -4,6 +4,15 @@
     "description": "Comprimir PDF online grátis — sem upload. Reconstrua fluxos de objetos, remova metadados e mantenha o resultado só se for menor.",
     "keywords": "compressor PDF, comprimir PDF, otimização PDF, reduzir tamanho PDF, compressor PDF online, compressor PDF gratuito"
   },
+  "structuredData": {
+    "features": [
+      "Processamento local no navegador",
+      "Sem upload de arquivo",
+      "Remoção de metadados",
+      "Reconstrução com fluxos de objetos compactos",
+      "Mantém o original quando o resultado não é menor"
+    ]
+  },
   "hero": {
     "title": "Comprimir PDF Online",
     "description": "Comprimir PDF online grátis — sem upload. Reconstrua fluxos de objetos, remova metadados e mantenha o resultado só se for menor.",

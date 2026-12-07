@@ -4,6 +4,15 @@
     "description": "Compress JPEG images in your browser. See a real before/after, measured size examples, supported formats, and answers about quality, metadata, and browser encoding.",
     "keywords": "JPEG compressor, compress JPEG, JPEG before after, JPEG size examples, reduce JPEG size, browser JPEG compressor"
   },
+  "structuredData": {
+    "features": [
+      "Browser-local processing",
+      "No file upload",
+      "JPEG quality control",
+      "Before/after size comparison",
+      "Optional metadata retention"
+    ]
+  },
   "hero": {
     "title": "Compress JPEG Online",
     "description": "Compress JPEG images online with our advanced compression technology. Reduce file size while maintaining quality and compatibility.",

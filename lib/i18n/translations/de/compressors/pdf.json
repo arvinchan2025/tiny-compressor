@@ -4,6 +4,15 @@
     "description": "PDF komprimieren online kostenlos — kein Upload. Objektströme neu aufbauen, Metadaten entfernen und das Ergebnis nur bei kleinerer Datei behalten.",
     "keywords": "PDF-Kompressor, PDF komprimieren, PDF-Optimierung, PDF-Größe reduzieren, PDF-Kompressor online, kostenloser PDF-Kompressor"
   },
+  "structuredData": {
+    "features": [
+      "Verarbeitung lokal im Browser",
+      "Kein Datei-Upload",
+      "Entfernung von Metadaten",
+      "Neuaufbau mit kompakten Objektströmen",
+      "Original bleibt erhalten, wenn das Ergebnis nicht kleiner ist"
+    ]
+  },
   "hero": {
     "title": "PDF komprimieren online",
     "description": "PDF komprimieren online kostenlos — kein Upload. Objektströme neu aufbauen, Metadaten entfernen und das Ergebnis nur bei kleinerer Datei behalten.",

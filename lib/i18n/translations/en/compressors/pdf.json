@@ -4,6 +4,15 @@
     "description": "Compress PDF files online free — no upload. Rebuild object streams, remove metadata, and keep the result only if it is smaller.",
     "keywords": "PDF compressor, compress PDF, PDF optimization, reduce PDF size, PDF compressor online, free PDF compressor"
   },
+  "structuredData": {
+    "features": [
+      "Browser-local processing",
+      "No file upload",
+      "Metadata removal",
+      "Compact object-stream rebuilding",
+      "Keeps original when result is not smaller"
+    ]
+  },
   "hero": {
     "title": "Compress PDF Files Online",
     "description": "Compress PDF files online free — no upload. Rebuild object streams, remove metadata, and keep the result only if it is smaller.",
