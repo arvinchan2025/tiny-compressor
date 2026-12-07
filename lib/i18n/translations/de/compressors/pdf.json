@@ -64,6 +64,14 @@
       }
     ]
   },
+  "limits": {
+    "eyebrow": "Grenzen der PDF-Größe",
+    "title": "Warum manche PDFs gleich groß bleiben",
+    "whyTitle": "Warum manche PDFs nicht kleiner werden",
+    "whyText": "Ein großer Teil der Dateigröße eines PDFs stammt häufig aus eingebetteten Bildern. Viele davon sind bereits als JPEG- oder JPEG2000-Daten gespeichert, und manche PDFs enthalten Bilder, die schon vor dem Einfügen optimiert wurden. Dieses Tool dekodiert oder kodiert diese Bildströme nicht neu; es baut lediglich die PDF-Struktur mit kompakten Objektströmen neu auf und entfernt optionale Dokumentmetadaten. Objektströme, Querverweisströme und komprimierte Inhaltsströme sind in modernen PDFs ebenfalls üblich. Wenn sie bereits vorhanden sind, verändert die Neuserialisierung vor allem die Anordnung der Objekte, nicht die Bild- oder Textdaten. Metadaten machen meist nur einen kleinen Teil der Datei aus; ihr Entfernen garantiert daher keine sichtbare Verkleinerung. Ein PDF, das überwiegend aus Text und Vektorgrafik besteht, kann bereits nahe an der kleinsten Struktur liegen, die dieser Durchlauf erzeugen kann. Die neu erzeugte Datei kann durch eine andere Objektanordnung sogar etwas größer ausfallen. Deshalb vergleicht das Tool die erzeugte PDF mit dem Original und behält das Original immer dann, wenn das Ergebnis nicht strikt kleiner ist. Bei diesem Vergleich wird nichts hochgeladen.",
+    "alternativesTitle": "Wann ein anderes Werkzeug die bessere Wahl ist",
+    "alternativesText": "Manche PDFs benötigen eine andere Art der Verarbeitung. Ein gescanntes PDF besteht normalerweise aus einer Folge von Seitenbildern; um es zu verkleinern, müssen diese Bilder neu abgetastet oder neu komprimiert werden, was dieses Tool nicht tut. PDF/A-Archivdateien erfordern Konformitätsprüfungen, die Normalisierung von Schriften und Farbräumen sowie Metadatenregeln; dieses Tool erstellt oder validiert kein PDF/A. Wenn ein gescanntes Dokument durchsuchbar sein soll, muss OCR eine Textebene hinzufügen, und dieses Tool führt kein OCR aus. Auch das Aufteilen, Zusammenführen, Schwärzen, Reparieren beschädigter Dateien oder Umwandeln von Scans in Text erfordert spezialisierte Software. Seitenzahl, Schriften und die ursprüngliche Bildkodierung beeinflussen die endgültige Größe; es gibt keine einzelne Einstellung, die jedes PDF kleiner macht. Verwenden Sie ein spezialisiertes Werkzeug, wenn die Datei Bild-, Archiv- oder Textebenenarbeit benötigt, und prüfen Sie das Ergebnis vor der Veröffentlichung oder Archivierung."
+  },
   "quickLinks": {
     "title": "Verwandte Tools",
     "description": "Erkunden Sie mehr Komprimierungs- und Konvertierungstools",

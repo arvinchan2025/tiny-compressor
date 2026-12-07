@@ -64,6 +64,14 @@
       }
     ]
   },
+  "limits": {
+    "eyebrow": "PDF size limits",
+    "title": "Why some PDFs stay the same size",
+    "whyTitle": "Why some PDFs do not get smaller",
+    "whyText": "Most of a PDF's size often comes from its embedded images. Many of those images are already stored as JPEG or JPEG2000 data, and some PDFs contain images that were optimized before they were placed in the document. This tool does not decode or re-encode those image streams; it rebuilds the PDF structure with compact object streams and removes optional document metadata. Object streams, cross-reference streams, and compressed content streams are also common in modern PDFs. When those are already present, re-serializing the file mainly changes how objects are arranged rather than removing image or text data. Metadata is usually a small part of the file, so clearing it cannot guarantee a visible reduction. A PDF that is mostly text and vector graphics may already be close to the smallest structure this pass can produce. The rebuilt file can even be slightly larger because of a different object layout. For that reason, the tool compares the generated PDF with the original and keeps the original whenever the result is not strictly smaller. Nothing is uploaded during that comparison.",
+    "alternativesTitle": "When another tool is the better choice",
+    "alternativesText": "Some PDFs need a different kind of processing. A scanned PDF is usually a sequence of page images; making it smaller requires resampling or recompressing those images, which this tool does not do. PDF/A archival files require conformance checks, font and color-space normalization, and metadata rules; this tool does not create or validate PDF/A. If you need a searchable scan, OCR must add a text layer, and this tool does not perform OCR. Splitting, merging, redacting, repairing damaged files, or converting scans to text also require dedicated software. Page count, fonts, and the way images were originally encoded all affect the final size; there is no single setting that makes every PDF smaller. Use a dedicated tool when the source needs image, archival, or text-layer work, and check the result before publishing or archiving it."
+  },
   "quickLinks": {
     "title": "Related Tools",
     "description": "Explore more compression and conversion tools",

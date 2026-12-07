@@ -64,6 +64,14 @@
       }
     ]
   },
+  "limits": {
+    "eyebrow": "Limites de tamanho do PDF",
+    "title": "Por que alguns PDFs continuam do mesmo tamanho",
+    "whyTitle": "Por que alguns PDFs não ficam menores",
+    "whyText": "Boa parte do tamanho de um PDF costuma vir das imagens incorporadas. Muitas já estão armazenadas como dados JPEG ou JPEG2000, e alguns arquivos contêm imagens que foram otimizadas antes de serem colocadas no documento. Esta ferramenta não decodifica nem recodifica esses fluxos de imagem; ela reconstrói a estrutura do PDF com fluxos de objetos compactos e remove metadados opcionais do documento. Fluxos de objetos, fluxos de referências cruzadas e fluxos de conteúdo comprimidos também são comuns em PDFs modernos. Quando já estão presentes, a nova serialização muda principalmente a organização dos objetos, não os dados de imagem ou texto. Os metadados costumam ocupar uma parte pequena do arquivo, então removê-los não garante uma redução visível. Um PDF formado principalmente por texto e gráficos vetoriais pode já estar próximo da menor estrutura que essa passagem consegue produzir. O arquivo reconstruído pode até ficar um pouco maior por causa de uma organização diferente dos objetos. Por isso, a ferramenta compara o PDF gerado com o original e mantém o original sempre que o resultado não é estritamente menor. Nada é enviado durante essa comparação.",
+    "alternativesTitle": "Quando outra ferramenta é a melhor escolha",
+    "alternativesText": "Alguns PDFs precisam de outro tipo de processamento. Um PDF digitalizado normalmente é uma sequência de imagens de página; para reduzi-lo, é necessário reamostrar ou recomprimir essas imagens, e esta ferramenta não faz isso. Arquivos PDF/A exigem verificações de conformidade, normalização de fontes e espaços de cor e regras de metadados; esta ferramenta não cria nem valida PDF/A. Se você precisa de um documento digitalizado pesquisável, o OCR deve adicionar uma camada de texto, e esta ferramenta não executa OCR. Dividir, unir, tarjar, reparar arquivos danificados ou converter digitalizações em texto também exige software dedicado. O número de páginas, as fontes e a forma como as imagens foram originalmente codificadas afetam o tamanho final; não existe uma configuração única que deixe todo PDF menor. Use uma ferramenta dedicada quando o arquivo precisar de trabalho de imagem, arquivamento ou camada de texto, e confira o resultado antes de publicar ou arquivar."
+  },
   "quickLinks": {
     "title": "Ferramentas Relacionadas",
     "description": "Explore mais ferramentas de compressão e conversão",

@@ -19,6 +19,7 @@ import {
 import { getToolHowTo } from "components/sections/howToContent";
 import ToolPageHeader from "@/components/tool-page/ToolPageHeader";
 import ToolSpecSection from "@/components/tool-page/ToolSpecSection";
+import PdfCompressionLimitsSection from "@/components/tool-page/PdfCompressionLimitsSection";
 import ToolHydrationGate from "@/components/tool-page/ToolHydrationGate";
 import ToolServerFallback from "@/components/tool-page/ToolServerFallback";
 import JpegInternalLink from "@/components/seo/JpegInternalLink";
@@ -256,6 +257,10 @@ export default async function ModernPageLayout(props: any) {
             targetFormat={targetFormat}
             locale={locale}
           />
+
+          {category === 'compressors' && format === 'pdf' ? (
+            <PdfCompressionLimitsSection locale={locale} />
+          ) : null}
 
           {sectionsAfterSpecs}
 
