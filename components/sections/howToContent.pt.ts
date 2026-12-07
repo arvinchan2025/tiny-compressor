@@ -153,7 +153,7 @@ export function getToolHowToPt({
     return {
       title: 'Como comprimir um PDF',
       description:
-        'Salve o PDF novamente com fluxos de objetos e remova os metadados do documento. Imagens incorporadas não são recomprimidas.',
+        'Comprimir PDF com fluxos de objetos e remoção de metadados do documento. Imagens incorporadas não são recomprimidas.',
       steps: [
         {
           name: 'Adicionar seu PDF',

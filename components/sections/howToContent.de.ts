@@ -153,7 +153,7 @@ export function getToolHowToDe({
     return {
       title: 'So komprimieren Sie ein PDF',
       description:
-        'Das PDF wird mit Objektstreams neu gespeichert und Dokumentmetadaten werden entfernt. Eingebettete Bilder werden nicht neu komprimiert.',
+        'PDF komprimieren durch Neuspeichern der Objektströme und Entfernen der Dokumentmetadaten. Eingebettete Bilder werden nicht neu komprimiert.',
       steps: [
         {
           name: 'PDF hinzufügen',

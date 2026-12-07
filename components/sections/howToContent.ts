@@ -181,7 +181,7 @@ function getToolHowToEn({
     return {
       title: 'How to compress a PDF',
       description:
-        'Re-save the PDF with object streams and remove document metadata. Embedded images are not re-compressed.',
+        'Compress PDF files by re-saving object streams and removing document metadata. Embedded images are not re-compressed.',
       steps: [
         {
           name: 'Add your PDF',

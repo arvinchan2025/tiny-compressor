@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "PDF Compressor - Compress PDF Files Online Free",
-    "description": "Compress PDFs in your browser with no upload. Remove author, title, and software metadata, then compare the original and output sizes before downloading.",
+    "description": "Compress PDF files online free — no upload. Rebuild object streams, remove metadata, and keep the result only if it is smaller.",
     "keywords": "PDF compressor, compress PDF, PDF optimization, reduce PDF size, PDF compressor online, free PDF compressor"
   },
   "hero": {
-    "title": "PDF Compressor",
-    "description": "Compress PDFs entirely in your browser — files are never uploaded. Clear author, title, and creation-software metadata, then compare the original and output size before downloading.",
+    "title": "Compress PDF Files Online",
+    "description": "Compress PDF files online free — no upload. Rebuild object streams, remove metadata, and keep the result only if it is smaller.",
     "subtitle": "Rebuild PDFs locally with compact object streams and removed metadata. Embedded images are not recompressed.",
     "badge": "Compressor"
   },
@@ -16,7 +16,7 @@
     "items": [
       {
         "question": "What is PDF compression and how does it work?",
-        "answer": "Our PDF compressor re-encodes your document's internal structure (using compact object streams) and can remove optional metadata such as author, title, and software signatures - all locally in your browser. Text, layout, fonts, and interactive features are preserved. The re-encoded result is only used when it is strictly smaller than the original, so you never end up with a larger file."
+        "answer": "To compress PDF files, our tool re-encodes your document's internal structure (using compact object streams) and can remove optional metadata such as author, title, and software signatures - all locally in your browser. Text, layout, fonts, and interactive features are preserved. The re-encoded result is only used when it is strictly smaller than the original, so you never end up with a larger file."
       },
       {
         "question": "How much can I compress my PDF files?",
@@ -24,7 +24,7 @@
       },
       {
         "question": "Will PDF compression affect text quality or readability?",
-        "answer": "No. Our compression does not modify the visible content of your PDF. Text, fonts, layout, and searchability remain exactly as they are, because the process only re-encodes the document structure and removes optional metadata. Unlike lossy image-based tools, nothing in your document's appearance is degraded."
+        "answer": "No. When you compress PDF files, our tool does not modify the visible content of your PDF. Text, fonts, layout, and searchability remain exactly as they are, because the process only re-encodes the document structure and removes optional metadata. Unlike lossy image-based tools, nothing in your document's appearance is degraded."
       },
       {
         "question": "Is my PDF data secure during compression?",

@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "Compressor PDF - Comprimir Arquivos PDF Online Grátis",
-    "description": "Comprima arquivos PDF online com nosso compressor PDF gratuito. Reduza o tamanho do arquivo PDF mantendo a qualidade. Rápido, seguro e fácil de usar.",
+    "description": "Comprimir PDF online grátis — sem upload. Reconstrua fluxos de objetos, remova metadados e mantenha o resultado só se for menor.",
     "keywords": "compressor PDF, comprimir PDF, otimização PDF, reduzir tamanho PDF, compressor PDF online, compressor PDF gratuito"
   },
   "hero": {
-    "title": "Compressor PDF",
-    "description": "Comprima arquivos PDF online com nossa tecnologia de compressão avançada. Reduza o tamanho do arquivo mantendo qualidade e legibilidade.",
+    "title": "Comprimir PDF Online",
+    "description": "Comprimir PDF online grátis — sem upload. Reconstrua fluxos de objetos, remova metadados e mantenha o resultado só se for menor.",
     "subtitle": "Comprima arquivos PDF online com nossa tecnologia de compressão avançada. Reduza o tamanho do arquivo mantendo qualidade e legibilidade.",
     "badge": "Compressor"
   },
@@ -16,7 +16,7 @@
     "items": [
       {
         "question": "O que é compressão PDF e como funciona?",
-        "answer": "Compressão PDF reduz tamanho de arquivo otimizando imagens, subconjuntando fontes, removendo metadados e comprimindo fluxos de conteúdo. Nosso compressor analisa seu PDF e aplica otimização inteligente - tipicamente reduzindo tamanho em 20-60% para documentos ricos em imagens e 10-30% para documentos de texto, preservando qualidade, pesquisabilidade e todos os recursos interativos."
+        "answer": "Ao comprimir PDF, nossa ferramenta recodifica a estrutura interna do documento (com fluxos de objetos compactos) e pode remover metadados opcionais como autor, título e assinaturas de software - tudo localmente no seu navegador. Texto, layout, fontes e recursos interativos são preservados. O resultado recodificado só é usado quando é estritamente menor que o original, então você nunca termina com um arquivo maior."
       },
       {
         "question": "Quanto posso comprimir meus arquivos PDF?",
@@ -24,7 +24,7 @@
       },
       {
         "question": "Compressão PDF afetará qualidade ou legibilidade do texto?",
-        "answer": "Não, qualidade do texto permanece perfeita. Compressão PDF não afeta texto vetorial, fontes ou pesquisabilidade. Apenas imagens incorporadas são otimizadas usando configurações de qualidade inteligentes que mantêm clareza visual reduzindo tamanho de arquivo. Todo texto permanece nítido, selecionável e pesquisável exatamente como no original."
+        "answer": "Não. Ao comprimir PDF, nossa ferramenta não modifica o conteúdo visível do PDF. Texto, fontes, layout e pesquisabilidade permanecem exatamente como estão, porque o processo apenas recodifica a estrutura do documento e remove metadados opcionais. Diferente de ferramentas com perdas baseadas em imagem, nada na aparência do documento é degradado."
       },
       {
         "question": "Meus dados PDF estão seguros durante compressão?",
@@ -35,7 +35,7 @@
         "answer": "Todos os recursos essenciais são preservados: texto, formatação, fontes, hiperlinks, marcadores, campos de formulário, anotações, assinaturas digitais e estrutura do documento. Apenas imagens incorporadas são otimizadas e metadados opcionais são removidos. Seu PDF comprimido mantém funcionalidade e compatibilidade completas."
       },
       {
-        "question": "Posso comprimir PDFs protegidos por senha ou criptografados?",
+        "question": "Posso comprimir arquivos PDF protegidos por senha ou criptografados?",
         "answer": "Nossa ferramenta atualmente funciona melhor com PDFs não protegidos. Se seu PDF está protegido por senha, você precisará remover a senha primeiro usando Adobe Acrobat ou outras ferramentas PDF, depois comprimi-lo, e opcionalmente reaplicar proteção por senha depois. Isso garante resultados de compressão ótimos."
       },
       {

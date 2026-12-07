@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "PDF-Kompressor - PDF-Dateien online kostenlos komprimieren",
-    "description": "Komprimieren Sie PDF-Dateien online mit unserem kostenlosen PDF-Kompressor. Reduzieren Sie die Dateigröße bei gleichbleibender Qualität. Schnell, sicher und einfach zu verwenden.",
+    "description": "PDF komprimieren online kostenlos — kein Upload. Objektströme neu aufbauen, Metadaten entfernen und das Ergebnis nur bei kleinerer Datei behalten.",
     "keywords": "PDF-Kompressor, PDF komprimieren, PDF-Optimierung, PDF-Größe reduzieren, PDF-Kompressor online, kostenloser PDF-Kompressor"
   },
   "hero": {
-    "title": "PDF-Kompressor",
-    "description": "Komprimieren Sie PDF-Dateien online mit unserer fortschrittlichen Komprimierungstechnologie. Reduzieren Sie die Dateigröße bei gleichbleibender Qualität und Lesbarkeit.",
+    "title": "PDF komprimieren online",
+    "description": "PDF komprimieren online kostenlos — kein Upload. Objektströme neu aufbauen, Metadaten entfernen und das Ergebnis nur bei kleinerer Datei behalten.",
     "subtitle": "Komprimieren Sie PDF-Dateien online mit unserer fortschrittlichen Komprimierungstechnologie. Reduzieren Sie die Dateigröße bei gleichbleibender Qualität und Lesbarkeit.",
     "badge": "Kompressor"
   },
@@ -16,7 +16,7 @@
     "items": [
       {
         "question": "Was ist PDF-Komprimierung und wie funktioniert sie?",
-        "answer": "PDF-Komprimierung reduziert die Dateigröße durch Optimierung von Bildern, Subsetting von Schriftarten, Entfernung von Metadaten und Komprimierung von Inhaltsströmen. Unser Kompressor analysiert Ihr PDF und wendet intelligente Optimierung an - reduziert typischerweise die Größe um 20-60% für bildlastige Dokumente und 10-30% für Textdokumente, während Qualität, Suchbarkeit und alle interaktiven Features erhalten bleiben."
+        "answer": "Beim PDF komprimieren wird die interne Struktur des Dokuments neu kodiert (mit kompakten Objektströmen) und optionale Metadaten wie Autor, Titel und Softwaresignaturen können entfernt werden - alles lokal in Ihrem Browser. Text, Layout, Schriftarten und interaktive Funktionen bleiben erhalten. Das neu kodierte Ergebnis wird nur verwendet, wenn es strikt kleiner als das Original ist, sodass Sie nie eine größere Datei erhalten."
       },
       {
         "question": "Wie viel kann ich meine PDF-Dateien komprimieren?",
@@ -24,7 +24,7 @@
       },
       {
         "question": "Wird PDF-Komprimierung die Textqualität oder Lesbarkeit beeinträchtigen?",
-        "answer": "Nein, die Textqualität bleibt perfekt. PDF-Komprimierung beeinträchtigt nicht Vektortext, Schriftarten oder Suchbarkeit. Nur eingebettete Bilder werden mit intelligenten Qualitätseinstellungen optimiert, die visuelle Klarheit bei reduzierter Dateigröße beibehalten. Alle Texte bleiben scharf, auswählbar und durchsuchbar genau wie im Original."
+        "answer": "Nein. Beim PDF komprimieren wird der sichtbare Inhalt Ihrer PDF nicht verändert. Text, Schriftarten, Layout und Suchbarkeit bleiben genau wie sie sind, weil der Prozess nur die Dokumentstruktur neu kodiert und optionale Metadaten entfernt. Anders als verlustbehaftete bildbasierte Tools wird nichts an der Darstellung Ihres Dokuments verschlechtert."
       },
       {
         "question": "Sind meine PDF-Daten während der Komprimierung sicher?",
