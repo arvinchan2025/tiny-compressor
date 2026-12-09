@@ -27,7 +27,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       paragraphs: [
         `${SITE_NAME} provides free browser-based tools for compressing and converting images, optimizing PDFs, and compressing videos. This policy explains the limited data involved when you use the Site.`,
         'We do not upload, store, or have access to the files you choose. Processing happens on your device. We do not require an account and do not sell your files or contact details.',
-        'We use Google Analytics and Google AdSense to understand usage and keep the tools free. The details and the choices available to you are below.',
+        'We use Google Analytics, Google AdSense, and PVUV.ai to understand usage and keep the tools free. The details and the choices available to you are below.',
       ],
     },
     {
@@ -46,7 +46,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       id: 'cookies',
       title: 'Cookies and local storage',
       paragraphs: [
-        'We use a small amount of first-party browser storage to remember your language and theme. Google Analytics and Google AdSense may also set cookies when their scripts run.',
+        'We use a small amount of first-party browser storage to remember your language and theme. PVUV.ai also uses first-party cookies and local storage for anonymous visitor and session statistics, including first-touch source attribution. Google Analytics and Google AdSense may also set cookies when their scripts run.',
       ],
       table: {
         headers: ['Name', 'Provider', 'Purpose', 'Typical lifetime'],
@@ -62,6 +62,12 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
             'TinyCompressor (local storage)',
             'Remembers your light, dark, or system theme choice.',
             'Until you clear browser storage',
+          ],
+          [
+            '_pv_id, _pv_sid, _pv_ft (cookies); _pv_id (local storage)',
+            'PVUV.ai (first-party)',
+            'Anonymous visitor and session statistics; first-touch source attribution.',
+            'Cookies: up to 396 days; local storage: until cleared',
           ],
           [
             '_ga, _ga_*',
@@ -84,8 +90,8 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
         ],
       },
       paragraphsAfterTable: [
-        'The only first-party storage we intentionally use is for language and theme. We do not use local storage to profile you or to store your files.',
-        'You can block or delete these entries in your browser. Blocking the language or theme entries may reset those preferences. Blocking Google cookies may affect ads and analytics, but the file tools will still work.',
+        'Besides language and theme, PVUV.ai uses first-party storage for anonymous visitor and session statistics and first-touch attribution. We do not use local storage to store your files.',
+        'You can block or delete these entries in your browser. Blocking the language or theme entries may reset those preferences. Blocking Google or PVUV.ai cookies may affect ads and analytics, but the file tools will still work.',
       ],
       links: [
         {
@@ -98,6 +104,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       id: 'analytics-advertising',
       title: 'Analytics and advertising',
       paragraphs: [
+        'We use PVUV.ai for anonymous visitor and session statistics, including first-touch source attribution. It uses the first-party cookies and local storage listed above.',
         'Google Analytics 4 records page views, interactions, approximate location derived from your IP address, device and browser information, language, and the referring page. Our tag requests IP anonymization and disables ad-personalization signals; Google Signals is enabled for aggregate reporting. We use this information to improve the Site and the tools.',
         'Google AdSense and its partners may use cookies to serve ads based on your prior visits to this Site or other websites, to measure ad performance, to limit how often you see an ad, and to prevent fraud. Our tag disables ad-personalization signals, so ads may be non-personalized or contextual. We do not receive your name, email address, or payment details from Google.',
         'Third-party vendors, including Google, use cookies to serve ads based on a user\'s prior visits to this website or other websites. Google\'s use of advertising cookies enables it and its partners to serve ads based on visits to this Site and/or other sites on the Internet. You may opt out of personalized advertising by visiting Google Ads Settings or www.aboutads.info. Opting out does not mean you will stop seeing ads; ads may be less relevant.',
@@ -123,11 +130,11 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       id: 'sharing-retention',
       title: 'Sharing, retention, and security',
       paragraphs: [
-        'We do not sell your files or contact details. We share limited information with Google for analytics, ads, and consent management; with hosting, content delivery, and security providers that deliver the Site and process standard request logs; with our email provider when you contact support; and with authorities when required by law or necessary to protect rights and safety. Google may process information outside your country using the safeguards described in its privacy policy.',
+        'We do not sell your files or contact details. We share limited information with Google for analytics, ads, and consent management; with PVUV.ai for anonymous visitor and session statistics and first-touch attribution; with hosting, content delivery, and security providers that deliver the Site and process standard request logs; with our email provider when you contact support; and with authorities when required by law or necessary to protect rights and safety. Google may process information outside your country using the safeguards described in its privacy policy.',
       ],
       bullets: [
         'Files: not retained by us. Working data stays in your browser and is cleared when you close or refresh the page.',
-        'Analytics: retained according to our Google Analytics property setting, up to 14 months. Advertising data is controlled by Google.',
+        'Analytics: Google Analytics data is retained according to our property setting, up to 14 months. PVUV.ai first-party cookies are retained for up to 396 days, and its local storage entry remains until you clear browser storage. Advertising data is controlled by Google.',
         'Support emails and technical logs: kept only as long as needed to respond, keep reasonable records, investigate abuse, or comply with law.',
       ],
     },

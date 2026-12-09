@@ -17,6 +17,8 @@ import {
 import {createTranslator, loadServerTranslations} from "@/lib/i18n/ssr-optimization";
 import { SITE_URL } from '@/lib/seo/seo-url';
 
+const PVUV_SITE_ID = 'H6SVwHkA';
+
 const languageInfo = {
   en: {
     direction: 'ltr',
@@ -290,6 +292,14 @@ export default function LocaleLayout({
             {children}
           <PerformanceMonitor />
         </ClientProviders>
+
+        <Script
+          id="pvuv-analytics"
+          src="https://www.pvuv.ai/f.js"
+          data-site={PVUV_SITE_ID}
+          data-api="https://in.pvuv.ai"
+          strategy="afterInteractive"
+        />
 
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-R23Y0Z9XSP"
