@@ -10,6 +10,15 @@ export const HOME_DE: HomeContent = {
     description:
       'Bild komprimieren im Browser: JPG, PNG, WebP oder AVIF ablegen, Qualität einstellen und ohne Upload und Anmeldung herunterladen.',
   },
+  structuredData: {
+    features: [
+      'Verarbeitung lokal im Browser',
+      'Kein Datei-Upload',
+      'JPG-, PNG-, WebP- und AVIF-Komprimierung',
+      'Qualitätskontrolle und Vorher/Nachher-Größenvergleich',
+      'Stapelverarbeitung, Formatkonvertierung und Bildskalierung',
+    ],
+  },
   hero: {
     eyebrow: 'Kostenloser Online-Bildkompressor',
     title: 'Bild komprimieren',

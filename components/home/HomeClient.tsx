@@ -15,9 +15,18 @@ interface HomeClientProps {
   locale: Locale;
 }
 
-export default function HomeClient({ locale }: HomeClientProps) {
+/** 构建首页结构化数据区块，按语言注入可选的 SoftwareApplication 功能列表 */
+export function buildHomeStructuredDataBlocks(
+  locale: Locale
+): { script: string }[] {
   const content = getHomeContent(locale);
-  const blocks = [
+  const rawFeatures = content.structuredData?.features;
+  const features =
+    rawFeatures !== undefined && rawFeatures.length > 0
+      ? [...rawFeatures]
+      : undefined;
+
+  return [
     organizationStructuredData(),
     websiteStructuredData(),
     webPageStructuredData({
@@ -32,6 +41,7 @@ export default function HomeClient({ locale }: HomeClientProps) {
       description: content.seo.description,
       path: '/',
       locale,
+      ...(features !== undefined ? { features } : {}),
     }),
     faqStructuredData(
       content.faq.items.map((item) => ({
@@ -40,6 +50,10 @@ export default function HomeClient({ locale }: HomeClientProps) {
       }))
     ),
   ];
+}
+
+export default function HomeClient({ locale }: HomeClientProps) {
+  const blocks = buildHomeStructuredDataBlocks(locale);
 
   return (
     <>

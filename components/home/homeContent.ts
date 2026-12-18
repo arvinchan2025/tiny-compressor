@@ -40,7 +40,13 @@ const HOME_EN = {
   cta: HOME_CTA,
 } as const;
 
-export type HomeContent = Widen<typeof HOME_EN>;
+export interface HomeStructuredData {
+  readonly features?: readonly string[];
+}
+
+export type HomeContent = Widen<typeof HOME_EN> & {
+  readonly structuredData?: HomeStructuredData;
+};
 
 /**
  * French homepage copy. Kept as structured content instead of flat translation
