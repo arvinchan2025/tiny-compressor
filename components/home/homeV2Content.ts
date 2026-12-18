@@ -53,6 +53,16 @@ export const HOME_SEO = {
     'Compress JPG, PNG, WebP, and AVIF images in your browser. Set quality, compare the result, and download — no upload, no sign-up.',
 } as const;
 
+export const HOME_STRUCTURED_DATA = {
+  features: [
+    'Browser-local processing',
+    'No file upload',
+    'JPG, PNG, WebP, and AVIF compression',
+    'Quality control and before/after size comparison',
+    'Batch processing, format conversion, and image resizing',
+  ],
+} as const;
+
 export const HOME_HERO = {
   eyebrow: 'Free online image compressor',
   title: 'Smaller images, without the upload — the browser image compressor.',

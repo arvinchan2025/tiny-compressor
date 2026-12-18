@@ -10,6 +10,15 @@ export const HOME_PT: HomeContent = {
     description:
       'Comprimir imagem no navegador: solte um JPG, PNG, WebP ou AVIF, ajuste a qualidade e baixe o resultado — sem upload e sem cadastro.',
   },
+  structuredData: {
+    features: [
+      'Processamento local no navegador',
+      'Sem upload de arquivo',
+      'Compressão de JPG, PNG, WebP e AVIF',
+      'Controle de qualidade e comparação de tamanho antes/depois',
+      'Processamento em lote, conversão de formatos e redimensionamento de imagens',
+    ],
+  },
   hero: {
     eyebrow: 'Compressor de imagens online grátis',
     title: 'Comprimir imagem',

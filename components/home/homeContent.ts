@@ -7,6 +7,7 @@ import {
   HOME_PROOF,
   HOME_SEO,
   HOME_SHELF,
+  HOME_STRUCTURED_DATA,
   HOME_USE_CASES,
   QUICK_COMPRESS_TEXT,
 } from './homeV2Content';
@@ -29,7 +30,7 @@ type Widen<T> = T extends string
         ? { readonly [K in keyof T]: Widen<T[K]> }
         : T;
 
-const HOME_EN = {
+const HOME_EN_SECTIONS = {
   seo: HOME_SEO,
   hero: HOME_HERO,
   quick: QUICK_COMPRESS_TEXT,
@@ -44,8 +45,13 @@ export interface HomeStructuredData {
   readonly features?: readonly string[];
 }
 
-export type HomeContent = Widen<typeof HOME_EN> & {
+export type HomeContent = Widen<typeof HOME_EN_SECTIONS> & {
   readonly structuredData?: HomeStructuredData;
+};
+
+const HOME_EN: HomeContent = {
+  ...HOME_EN_SECTIONS,
+  structuredData: HOME_STRUCTURED_DATA,
 };
 
 /**
